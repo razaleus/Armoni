@@ -1,0 +1,30 @@
+{
+ "name": "ProjectX Müzik Topluluğu Armoni Rehberi",
+ "short_name": "ProjectX Armoni",
+ "lang": "tr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#000000",
+ "theme_color": "#000000",
+ "orientation": "any",
+ "description": "Dört sesli armoni, kontrpuan, kulak eğitimi ve Bach koralleri — internetsiz çalışır.",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
