@@ -548,6 +548,35 @@ html.light .box p,html.light .box li,html.light details.acc .in,html.light .ref,
 html.light .issue .more{color:#4a443b}
 html.light .jz-cls b{color:#1565c0}
 html.light .hero img,html.light .topbar .tb-logo{filter:brightness(.72) saturate(1.25) drop-shadow(0 1px 0 rgba(0,0,0,.15))}
+/* ileri armoni */
+.adv-ex{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.adv-ex:first-child{border-top:0;margin-top:0;padding-top:0}
+.adv-sh{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:0 0 4px}
+.adv-sh b{font-size:calc(15px*var(--fs,1))}
+.adv-tag{font-size:calc(11.5px*var(--fs,1));color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.adv-cap{font-size:calc(13px*var(--fs,1));line-height:1.5;color:var(--muted);margin:6px 2px}
+.adv-deg{font-size:calc(12.5px*var(--fs,1));margin:4px 2px}
+.adv-play{margin-top:6px}
+.adv-chain{font-size:calc(13.5px*var(--fs,1));line-height:1.7;margin:4px 2px}
+.adv-op{color:var(--gold2);font-weight:700;font-size:calc(12px*var(--fs,1));margin:0 1px}
+.adv-big{font-size:calc(20px*var(--fs,1));font-weight:700;margin:4px 0}
+.adv-tninfo{text-align:center;margin:4px 0}
+.adv-tn{margin:6px 0}
+.adv-tnsvg{width:100%;height:auto;max-width:560px;display:block;margin:0 auto;touch-action:manipulation}
+.adv-tnsvg polygon{cursor:pointer}
+.adv-ops{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.adv-opb{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:6px 10px}
+.adv-opb b{font-size:calc(18px*var(--fs,1));line-height:1.1}
+.adv-opb small{font-size:calc(11px*var(--fs,1));font-weight:600}
+.adv-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.adv-chip{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:5px 6px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text)}
+.adv-chip small{font-size:calc(11px*var(--fs,1));color:var(--muted)}
+.adv-chip b{font-size:calc(14px*var(--fs,1))}
+.adv-chip.sel{border-color:var(--gold);background:rgba(227,185,95,.14)}
+.adv-chip.ok{border-color:var(--ok)}
+.adv-chip.bad{border-color:var(--err)}
+.adv-errs{margin:6px 0 0;padding-left:18px;font-size:calc(13px*var(--fs,1));line-height:1.5}
+.ear-svg.fit svg{max-width:100%;height:auto}
 
 </style>
 </head>
@@ -4695,7 +4724,7 @@ window.KontrpuanData.SOL = {"kp1-1":"{\"rh\":[],\"p\":[[\"A4\"],[\"D5\"],[\"C5\"
 (function () {
 'use strict';
 const H = window.Harmony, D = window.ArmoniData, GL = window.GLYPHS, AS = window.ASSETS || {};
-const APP = _T(1133), VERSION = '6.1';
+const APP = _T(1133), VERSION = '6.2';
 const VOICES = H.VOICES, VTR = H.VTR;
 const VCOL = { S: '#c0392b', A: '#1e8449', T: '#1f5fa8', B: '#7d3c98' };
 const INK = '#1b1b1b', SOLCOL = '#0e6f78';
@@ -4827,7 +4856,9 @@ const routes = [
   [/^\/sinav\/sonuc\/(\d+)$/, viewExamResult], [/^\/sinav\/sonuc\/(\d+)\/(\d+)$/, viewExamPart], [/^\/sinif$/, viewClassBook],
   [/^\/sinif\/r\/(\d+)$/, i => viewResult(i, null, '#/sinif')], [/^\/sinif\/r\/(\d+)\/(\d+)$/, (i, j) => viewResult(i, j, '#/sinif')],
   [/^\/caz$/, viewJzHub], [/^\/caz\/dersler\/(h|f)$/, viewJzLessons], [/^\/caz\/ders\/([\w-]+)$/, viewJzLesson], [/^\/caz\/stiller$/, viewJzStyles], [/^\/caz\/stil\/([\w-]+)$/, viewJzStyle],
-  [/^\/caz\/sozluk$/, viewJzGloss], [/^\/caz\/kaynak$/, viewJzRefs], [/^\/caz\/egitim\/(\w+)$/, viewJzTrain], [/^\/caz\/calisma\/(\w+)$/, viewJzWork]
+  [/^\/caz\/sozluk$/, viewJzGloss], [/^\/caz\/kaynak$/, viewJzRefs], [/^\/caz\/egitim\/(\w+)$/, viewJzTrain], [/^\/caz\/calisma\/(\w+)$/, viewJzWork],
+  [/^\/ileri$/, viewAdvHub], [/^\/ileri\/dersler\/(r|g)$/, viewAdvLessons], [/^\/ileri\/ders\/([\w-]+)$/, viewAdvLesson], [/^\/ileri\/egitim\/(\w+)$/, viewAdvTrain], [/^\/ileri\/tonnetz$/, viewAdvTonnetz],
+  [/^\/ileri\/partimento$/, viewAdvPartimento], [/^\/ileri\/semalar$/, viewAdvSchemas], [/^\/ileri\/sozluk$/, viewAdvGloss], [/^\/ileri\/kaynak$/, viewAdvRefs]
 ];
 let cleanup = null;
 function route() {
@@ -4917,6 +4948,7 @@ function viewHome() {
     ['sigma', _T(1178), _T(1179), '#/sifre'],
     ['note', _T(1180), _T(1181), '#/koral'],
     ['sigma', _T(1182), _T(1183), '#/analiz'],
+    ['sigma', J('İleri Armoni', 'Advanced Harmony'), J('Kromatizm, Neo-Riemann, partimento, galant şemalar', 'Chromaticism, Neo-Riemann, partimento, galant schemata'), '#/ileri'],
     ['play', _T(1184), _T(1185), '#/pop'],
     ['lib', _T(1167), _T(1186), '#/refs'],
     ['bulb', _T(1170), _T(1171), '#/zayif?a']
@@ -6427,6 +6459,11 @@ function viewAbout() {
   const pg = el('div', { class: 'page' });
   pg.appendChild(el('div', { class: 'hero', style: 'padding-top:10px' }, (AS.logo ? `<img src="${AS.logo}" alt="ProjectX">` : '') + _F(1484,[esc(APP),VERSION])));
   pg.appendChild(el('div', { class: 'box' }, _T(1485)));
+  pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Sürüm 6.2’de yeni', 'New in version 6.2')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
+    J('<b>İleri Armoni</b> (Armoni sekmesi): Romantik kromatik armoni (kromatik medyantlar, Neo-Riemann kuramı, Tristan akoru, doğrusal kromatizm, üçlü ilişkili ton planları) ve partimento geleneği (oktav kuralı, kadanslar, 20 galant şema) üzerine 10 ders', '<b>Advanced Harmony</b> (Harmony tab): 10 lessons on Romantic chromatic harmony (chromatic mediants, Neo-Riemannian theory, the Tristan chord, linear chromaticism, third-related key schemes) and the partimento tradition (rule of the octave, cadences, 20 galant schemata)'),
+    J('Eğitimler: P·L·R dönüşümleri, medyant kulağı, şema tanıma ve oktav kuralı; çalışmalar: etkileşimli Tonnetz ve partimento şifreleme (ton seçilebilir)', 'Drills: P·L·R transformations, mediant ear, schema recognition and the rule of the octave; exercises: an interactive Tonnetz and partimento figuring (any key)'),
+    J('Şema kataloğu, sözlük ve Türkçe kaynakları da içeren akademik kaynakça', 'A schema catalogue, glossary and an academic bibliography that includes Turkish sources')
+  ].map(x => '<li>' + x + '</li>').join('')}</ul>`));
   pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Sürüm 6.1’de yeni', 'New in version 6.1')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
     J('<b>Güncelleme uyarısı</b>: yeni sürüm çıkınca ana sayfada haber verilir (Ayarlar → Güncellemeler; istenirse kapatılabilir)', '<b>Update notice</b>: the home page tells you when a new version is out (Settings → Updates; can be turned off)'),
     J('<b>Açık tema</b> ve <b>yazı boyutu</b> ayarı (Ayarlar → Tema, Yazı boyutu)', '<b>Light theme</b> and <b>text size</b> (Settings → Theme, Text size)'),
@@ -10369,7 +10406,7 @@ async function parseCode(code) {
 }
 
 /* ---------- yedekleme ---------- */
-const BK_KEYS = ['ans', 'best', 'custom', 'set', 'kp', 'tkey', 'stats', 'ear', 'koral', 'results', 'packs', 'pop', 'last', 'homeTab', 'form', 'anl', 'plan', 'examHist', 'ptPat', 'jazz'];
+const BK_KEYS = ['ans', 'best', 'custom', 'set', 'kp', 'tkey', 'stats', 'ear', 'koral', 'results', 'packs', 'pop', 'last', 'homeTab', 'form', 'anl', 'plan', 'examHist', 'ptPat', 'jazz', 'adv'];
 function backupObj() {
   const s = {};
   for (const k of BK_KEYS) if (store[k] !== undefined) s[k] = store[k];
@@ -10428,6 +10465,11 @@ function restoreBackup(obj, mode) {
       const Z = store.jazz = store.jazz || {};
       for (const k of ['read', 'quiz']) { Z[k] = Z[k] || {}; for (const kk in s.jazz[k] || {}) { const a = Z[k][kk], b = s.jazz[k][kk]; if (a === undefined || (typeof b === 'number' && typeof a === 'number' && b > a)) Z[k][kk] = b; } }
       for (const k of ['tr', 'wk']) { Z[k] = Z[k] || {}; mergeCounts(Z[k], s.jazz[k]); }
+    }
+    if (s.adv) {   // ileri armoni: okunan dersler, test puanları, eğitim / çalışma sayaçları
+      const A = store.adv = store.adv || {};
+      for (const k of ['read', 'quiz']) { A[k] = A[k] || {}; for (const kk in s.adv[k] || {}) { const a = A[k][kk], b = s.adv[k][kk]; if (a === undefined || (typeof b === 'number' && typeof a === 'number' && b > a)) A[k][kk] = b; } }
+      for (const k of ['tr', 'wk']) { A[k] = A[k] || {}; mergeCounts(A[k], s.adv[k]); }
     }
     if (s.anl && (!store.anl || (s.anl.n || 0) > (store.anl.n || 0))) store.anl = s.anl;
     if (s.plan) {
@@ -11586,11 +11628,11 @@ function earPlayNotes(list, tempo) {
   for (const x of list) for (const m of x.ms) tone(m, t0 + x.t, x.d, 0.3);
 }
 // Çoklu sütunlu küçük porte: cols = [[pitch...]...]
-function earStaffSvg(cols, sig, w) {
+function earStaffSvg(cols, sig, w, stp) {
   sig = sig || H.parseKey('C');
   const T = { clef: 'T', top: 22 }, B = { clef: 'B', top: 92 }, HH = 150;
   const KG = { sig: sig, nks: Math.min(7, Math.abs(H.keyFifths(sig))) };
-  const x0 = 58 + KG.nks * 8.5 + 20, step = cols.length > 6 ? 42 : 56;
+  const x0 = 58 + KG.nks * 8.5 + 20, step = stp || (cols.length > 6 ? 42 : 56);
   w = w || Math.max(170, x0 + cols.length * step + 10);
   let s = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${HH}" viewBox="0 0 ${w} ${HH}">`;
   s += '<defs>' + ['sharp', 'flat', 'natural', 'dsharp', 'dflat'].map(n => `<path id="g-${n}" d="${GL[n].d}"/>`).join('') + '</defs>';
@@ -16118,6 +16160,1404 @@ function viewJzWork(mode) {
   drawSc(); newTask();
 }
 window.PXT = Object.assign(window.PXT || {}, { JZD: JZD, jzQ: jzQ, JZ_P: JZ_P, JZ_F: JZ_F, JZ_CS: JZ_CS, JZ_Q: JZ_Q, jzProg: jzProg, jzVoice: jzVoice, jzRH: JZ_RH, jzBL: JZ_BL, jzRealize: jzRealize, jzCheckRootless: jzCheckRootless, jzCheckGuide: jzCheckGuide, jzBeats: jzBeats, jzUp: jzUp, JZ_IV: JZ_IV, jzSamePc: jzSamePc, jzKeys: JZ_TON12 });
+
+/* ------------------------------------------------------------------ */
+/* İleri armoni — kuram çekirdeği (iki dilli; görünümden bağımsız)        */
+/* Neo-Riemann P/L/R dönüşümleri, üçlü ilişkileri, galant şemalar,        */
+/* oktav kuralı ve partimento basları                                     */
+/* ------------------------------------------------------------------ */
+const AJ = (tr, en) => (typeof _L !== 'undefined' && _L === 'en') ? en : tr;
+const AL = x => Array.isArray(x) ? ((typeof _L !== 'undefined' && _L === 'en' && x[1] != null) ? x[1] : x[0]) : (x == null ? '' : x);
+const AD_SEMI = [0, 2, 4, 5, 7, 9, 11];
+function adPc(p) { return (((AD_SEMI[p.s] + p.a) % 12) + 12) % 12; }
+// kökten k derece, t yarım ses yukarıdaki ses (doğru yazımla)
+function adUp(r, k, t) {
+  const s = (r.s + k) % 7, want = ((adPc(r) + t) % 12 + 12) % 12;
+  let a = want - AD_SEMI[s]; while (a > 6) a -= 12; while (a < -6) a += 12;
+  return { s: s, a: a };
+}
+// çift değiştirici ve Fa♭/Do♭/Mi♯/Si♯ yazımlarını sadeleştir (Neo-Riemann zincirlerinde enarmonik eşdeğer)
+function adNorm(r) {
+  if (Math.abs(r.a) < 2 && !(r.a === -1 && (r.s === 3 || r.s === 0)) && !(r.a === 1 && (r.s === 2 || r.s === 6))) return { s: r.s, a: r.a };
+  const pc = adPc(r);
+  const nat = AD_SEMI.indexOf(pc);
+  if (nat >= 0) return { s: nat, a: 0 };
+  const up = AD_SEMI.indexOf((pc + 11) % 12);   // diyezli yazım (ör. Do♯)
+  if (r.a > 0 && up >= 0) return { s: up, a: 1 };
+  const dn = AD_SEMI.indexOf((pc + 1) % 12);    // bemollü yazım (ör. Re♭)
+  return dn >= 0 ? { s: dn, a: -1 } : { s: up, a: 1 };
+}
+/* ---------- üç sesli akorlar ve P / L / R ---------- */
+// T = { r: {s,a}, q: 'M' | 'm' }
+function adTriad(r, q) { return { r: adNorm(r), q: q }; }
+function adTones(T) { return [T.r, adUp(T.r, 2, T.q === 'M' ? 4 : 3), adUp(T.r, 4, 7)]; }
+function adSame(A, B) { return A.q === B.q && adPc(A.r) === adPc(B.r); }
+function adP(T) { return adTriad(T.r, T.q === 'M' ? 'm' : 'M'); }
+function adR(T) { return T.q === 'M' ? adTriad(adUp(T.r, 5, 9), 'm') : adTriad(adUp(T.r, 2, 3), 'M'); }
+function adL(T) { return T.q === 'M' ? adTriad(adUp(T.r, 2, 4), 'm') : adTriad(adUp(T.r, 5, 8), 'M'); }
+const AD_OPS = { P: adP, L: adL, R: adR };
+// bileşik adlar: S (Slide) = LPR, N (Nebenverwandt) = RLP, H (heksatonik kutup) = LPL
+const AD_NAMED = { S: 'LPR', N: 'RLP', H: 'LPL' };
+function adApply(T, word) {
+  let x = T;
+  for (const ch of String(word)) {
+    if (AD_NAMED[ch]) x = adApply(x, AD_NAMED[ch]);
+    else if (AD_OPS[ch]) x = AD_OPS[ch](x);
+  }
+  return x;
+}
+// en kısa P/L/R sözcüğü (genişlik öncelikli arama, en çok 4 harf)
+function adFind(A, B, max) {
+  max = max || 4;
+  if (adSame(A, B)) return '';
+  let front = [['', A]];
+  for (let d = 1; d <= max; d++) {
+    const nx = [];
+    for (const [w, T] of front) for (const o of 'PLR') {
+      if (w && w[w.length - 1] === o) continue;   // her işlem kendi tersidir
+      const U = AD_OPS[o](T), w2 = w + o;
+      if (adSame(U, B)) return w2;
+      nx.push([w2, U]);
+    }
+    front = nx;
+  }
+  return null;
+}
+// ad: büyük harf majör, küçük harf minör (Neo-Riemann geleneği: C, c, A♭, a♭)
+function adNm(T, long) {
+  const n = typeof H !== 'undefined' && H.nn ? H.nn(T.r) : ('CDEFGAB'[T.r.s] + (T.r.a > 0 ? '♯'.repeat(T.r.a) : '♭'.repeat(-T.r.a)));
+  if (long) return n + (T.q === 'M' ? AJ(' majör', ' major') : AJ(' minör', ' minor'));
+  return T.q === 'M' ? n : n.charAt(0).toLowerCase() + n.slice(1);
+}
+/* ---------- üçlü (medyant) ilişkileri ---------- */
+// tonik T0'a göre ikinci akorun Romen rakamı (T0'ın kendi dizisine göre ♭/♯)
+function adRoman(T0, T) {
+  const k = ((T.r.s - T0.r.s) % 7 + 7) % 7, semi = ((adPc(T.r) - adPc(T0.r)) % 12 + 12) % 12;
+  const base = (T0.q === 'M' ? [0, 2, 4, 5, 7, 9, 11] : [0, 2, 3, 5, 7, 8, 10])[k];
+  let d = semi - base; if (d > 6) d -= 12; if (d < -6) d += 12;
+  const num = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][k];
+  return (d < 0 ? '♭'.repeat(-d) : d > 0 ? '♯'.repeat(d) : '') + (T.q === 'M' ? num : num.toLowerCase());
+}
+function adCommon(A, B) { const a = adTones(A).map(adPc), b = adTones(B).map(adPc); return a.filter(x => b.indexOf(x) >= 0).length; }
+// tür: 'dia' diyatonik (2 ortak ses), 'chr' kromatik (1 ortak ses, aynı tür), 'dbl' çift kromatik (ortak ses yok); üçlü değilse null
+function adMediant(A, B) {
+  const iv = ((adPc(B.r) - adPc(A.r)) % 12 + 12) % 12;
+  if ([3, 4, 8, 9].indexOf(iv) < 0) return null;
+  const c = adCommon(A, B);
+  return c === 2 ? 'dia' : c === 1 ? (A.q === B.q ? 'chr' : 'oth') : 'dbl';
+}
+const AD_MED_N = { dia: ['Diyatonik üçlü ilişkisi (2 ortak ses)', 'Diatonic third relation (2 common tones)'], chr: ['Kromatik medyant (1 ortak ses, aynı tür)', 'Chromatic mediant (1 common tone, same quality)'],
+  dbl: ['Çift kromatik medyant (ortak ses yok)', 'Doubly chromatic mediant (no common tone)'], oth: ['Diğer (1 ortak ses, tür değişir)', 'Other (1 common tone, quality changes)'] };
+/* ---------- galant şemalar (Gjerdingen 2007; Open Music Theory özet tablosu) ---------- */
+// st: [bas derecesi, bas değişikliği, [[ezgi derecesi, değişiklik], ...], şifre]; ezgide iki ses = aynı olay içinde iki nota
+const AD_SCH = {
+  romanesca: { n: 'Romanesca', pos: 'o', lv: 1, st: [[1, 0, [[1, 0]], '53'], [7, 0, [[5, 0]], '6'], [6, 0, [[1, 0]], '53'], [3, 0, [[1, 0]], '6']],
+    d: ['Açılış kalıbı. Bas 1–7–6–3 (adım adım inen ya da 1–5–6–3 biçiminde atlayan), ezgi 1–5–1–1. Pachelbel’in Kanonu’nun bas ve armonisi bu kalıbın atlayan biçimidir.', 'An opening gambit. Bass 1–7–6–3 (stepwise, or leaping as 1–5–6–3), melody 1–5–1–1. The bass and harmony of Pachelbel’s Canon are the leaping form.'] },
+  doremi: { n: 'Do–Re–Mi', pos: 'o', lv: 1, st: [[1, 0, [[1, 0]], '53'], [7, 0, [[2, 0]], '6'], [1, 0, [[3, 0]], '53']],
+    d: ['Açılış: ezgi 1–2–3, bas 1–7–1; tonik, kısa bir dominant (V6) ve yine tonik.', 'Opening: melody 1–2–3 over bass 1–7–1; tonic, a brief dominant (V6), tonic again.'] },
+  meyer: { n: 'Meyer', pos: 'o', lv: 1, st: [[1, 0, [[1, 0]], '53'], [2, 0, [[7, 0]], '643'], [7, 0, [[4, 0]], '65'], [1, 0, [[3, 0]], '53']],
+    d: ['İki aşamalı açılış: ezgi 1–7 … 4–3, bas 1–2 … 7–1 (I – V4/3 … V6/5 – I). Adını Leonard B. Meyer’den alır.', 'A two-stage opening: melody 1–7 … 4–3 over bass 1–2 … 7–1 (I – V4/3 … V6/5 – I). Named after Leonard B. Meyer.'] },
+  aprile: { n: 'Aprile', pos: 'o', lv: 2, st: [[1, 0, [[1, 0]], '53'], [2, 0, [[7, 0]], '643'], [7, 0, [[2, 0]], '65'], [1, 0, [[1, 0]], '53']],
+    d: ['Meyer’in akrabası: ezgi 1–7 … 2–1, bas yine 1–2 … 7–1.', 'A relative of the Meyer: melody 1–7 … 2–1, again over bass 1–2 … 7–1.'] },
+  solfami: { n: 'Sol–Fa–Mi', pos: 'o', lv: 2, st: [[1, 0, [[5, 0]], '53'], [2, 0, [[4, 0]], '53'], [7, 0, [[4, 0]], '65'], [1, 0, [[3, 0]], '53']],
+    d: ['Açılış: ezgi 5–4 … 4–3, bas 1–2 … 7–1 (I – ii … V6/5 – I); çoğu zaman ağır ve şarkı gibi.', 'Opening: melody 5–4 … 4–3 over bass 1–2 … 7–1 (I – ii … V6/5 – I); often slow and songful.'] },
+  jupiter: { n: 'Jupiter', pos: 'o', lv: 2, st: [[1, 0, [[1, 0]], '53'], [7, 0, [[2, 0]], '6'], [5, 0, [[4, 0]], '7'], [1, 0, [[3, 0]], '53']],
+    d: ['Ezgi 1–2 … 4–3, bas 1–7 … 5–1. Adı Mozart’ın “Jüpiter” Senfonisi’nin (K. 551) finalindeki ana motiften gelir.', 'Melody 1–2 … 4–3 over bass 1–7 … 5–1. Named after the main motive of the finale of Mozart’s “Jupiter” Symphony (K. 551).'] },
+  pastorella: { n: 'Pastorella', pos: 'o', lv: 3, st: [[1, 0, [[3, 0]], '53'], [5, 0, [[2, 0]], '53'], [5, 0, [[4, 0]], '7'], [1, 0, [[3, 0]], '53']],
+    d: ['Kırsal (pastoral) sahnelerin açılışı: ezgi 3–2 … 4–3, bas 1–5 … 5–1; çoğu zaman paralel üçlü ve altılılarla.', 'An opening for pastoral scenes: melody 3–2 … 4–3 over bass 1–5 … 5–1, often in parallel thirds and sixths.'] },
+  prinner: { n: 'Prinner', pos: 'c', lv: 1, st: [[4, 0, [[6, 0]], '53'], [3, 0, [[5, 0]], '6'], [2, 0, [[4, 0]], '6'], [1, 0, [[3, 0]], '53']],
+    d: ['Açılışa “yanıt” (riposte): ezgi 6–5–4–3, bas 4–3–2–1; iki ses onlu aralıklarla paralel iner. Bas 2’de çoğu zaman 7–6 gecikmesi bulunur. Adını J. J. Prinner’den (1677) alır.', 'A “riposte” to the opening: melody 6–5–4–3 over bass 4–3–2–1, the two voices descending in parallel tenths. Bass 2 often carries a 7–6 suspension. Named after J. J. Prinner (1677).'] },
+  modprinner: { n: ['Modülasyonlu Prinner', 'Modulating Prinner'], pos: 'c', lv: 3, st: [[8, 0, [[3, 0]], '53'], [7, 0, [[2, 0]], '6'], [6, 0, [[1, 0]], '#6'], [5, 0, [[7, 0]], '53']],
+    d: ['Prinner’in dominant tonuna götüren biçimi: ezgi 3–2–1–7, bas 8–7–6–5; bas 6’nın üstündeki ♯6, yeni tonun yeden sesidir.', 'The Prinner form that leads to the dominant key: melody 3–2–1–7 over bass 8–7–6–5; the ♯6 over bass 6 is the leading tone of the new key.'] },
+  fonte: { n: 'Fonte', pos: 'm', lv: 2, st: [[1, 1, [[5, 0]], '65'], [2, 0, [[4, 0]], '53'], [7, 0, [[4, 0]], '65'], [1, 0, [[3, 0]], '53']],
+    d: ['Ortada inen sekvens: aynı kalıp (ezgide yerel 4–3, basta 7–1) önce ii’de (minör), sonra bir ses aşağıda I’de (majör) duyulur. Joseph Riepel’in (1755) “çeşme”si.', 'A descending sequence in the middle: the same pattern (local 4–3 over 7–1) is heard first in ii (minor), then a step lower in I (major). Joseph Riepel’s (1755) “fountain”.'] },
+  monte: { n: 'Monte', pos: 'm', lv: 2, st: [[3, 0, [[1, 0], [7, -1]], '6b5'], [4, 0, [[6, 0]], '53'], [4, 1, [[2, 0], [1, 0]], '65'], [5, 0, [[7, 0]], '53']],
+    d: ['Ortada yükselen sekvens: ikincil dominantlarla önce IV’e, sonra bir ses yukarıda V’e tırmanır (bas 3–4, ♯4–5). Riepel’in “dağ”ı.', 'An ascending sequence in the middle: climbs through secondary dominants to IV, then a step higher to V (bass 3–4, ♯4–5). Riepel’s “mountain”.'] },
+  ponte: { n: 'Ponte', pos: 'm', lv: 2, st: [[5, 0, [[5, 0]], '53'], [5, 0, [[7, 0]], '7'], [5, 0, [[2, 0]], '7']],
+    d: ['Dominant üzerinde “köprü”: bas 5’te durur, üst sesler dominant akorunu tarar (5–7–2); ana temanın dönüşünü hazırlar. Riepel’in üçüncü terimi.', 'A “bridge” on the dominant: the bass holds 5 while the upper voices arpeggiate the dominant (5–7–2), preparing a return. Riepel’s third term.'] },
+  fenaroli: { n: 'Fenaroli', pos: 'p', lv: 3, st: [[7, 0, [[4, 0]], '65'], [1, 0, [[3, 0]], '53'], [2, 0, [[7, 0]], '6'], [3, 0, [[1, 0]], '6']],
+    d: ['Kadans öncesi: bas 7–1–2–3, ezgi 4–3–7–1; iki ses birbirinin hareketini tersinden yansıtır ve çoğu zaman yinelenir. Adı Fedele Fenaroli’nin partimento kurallarından gelir.', 'Pre-cadential: bass 7–1–2–3 against melody 4–3–7–1; each voice mirrors the other and the pair is often repeated. Named after Fedele Fenaroli’s partimento rules.'] },
+  indugio: { n: 'Indugio', pos: 'p', lv: 3, st: [[4, 0, [[2, 0]], '65'], [4, 0, [[4, 0]], '65'], [4, 0, [[6, 0]], '65'], [4, 1, [[1, 0]], '65'], [5, 0, [[7, 0]], '53']],
+    d: ['“Oyalanma”: kadans beklenirken bas 4’te kalır, ezgi ii6/5 akorunu tarar (2–4–6–1); sonra ♯4 üzerinden V’e varılır.', 'A “dawdling”: where a cadence is expected the bass stays on 4 while the melody arpeggiates ii6/5 (2–4–6–1); then ♯4 leads to V.'] },
+  converging: { n: ['Yakınsayan kadans', 'Converging cadence'], pos: 'p', lv: 3, st: [[3, 0, [[3, 0]], '6'], [4, 0, [[2, 0]], '65'], [4, 1, [[1, 0]], '65'], [5, 0, [[7, 0]], '53']],
+    d: ['Bas 3–4–♯4–5 çıkarken ezgi 3–2–1–7 iner; iki ses dominanta doğru birbirine yaklaşır (yarım kadans).', 'The bass rises 3–4–♯4–5 while the melody falls 3–2–1–7; the voices converge on the dominant (a half cadence).'] },
+  passo: { n: 'Passo indietro', pos: 'p', lv: 2, st: [[4, 0, [[7, 0]], '42'], [3, 0, [[1, 0]], '6']],
+    d: ['“Geri adım”: kadanstan hemen önce bas 4–3 geri çekilir (V4/2 – I6), ezgi 7–1; ardından gerçek kadans gelir.', 'A “step back”: just before a cadence the bass steps back 4–3 (V4/2 – I6) under melody 7–1; the real cadence follows.'] },
+  semplice: { n: 'Cadenza semplice', pos: 'k', lv: 2, st: [[3, 0, [[1, 0]], '6'], [4, 0, [[2, 0]], '65'], [5, 0, [[2, 0]], '53'], [1, 0, [[1, 0]], '53']],
+    d: ['Yalın kadans: bas 3–4–5–1, ezgi 1–2–2–1; dominant tek akordur.', 'Simple cadence: bass 3–4–5–1, melody 1–2–2–1; the dominant is a single chord.'] },
+  composta: { n: 'Cadenza composta', pos: 'k', lv: 2, st: [[3, 0, [[1, 0]], '6'], [4, 0, [[2, 0]], '65'], [5, 0, [[3, 0]], '64'], [5, 0, [[2, 0]], '7'], [1, 0, [[1, 0]], '53']],
+    d: ['Bileşik kadans: dominant bası iki kez vurulur, önce 6/4 sonra 7 (kadans 6/4’ü); ezgi 1–2–3–2–1.', 'Compound cadence: the dominant bass is struck twice, first with 6/4, then with 7 (the cadential six-four); melody 1–2–3–2–1.'] },
+  doppia: { n: 'Cadenza doppia', pos: 'k', lv: 3, st: [[5, 0, [[4, 0]], '7'], [5, 0, [[3, 0]], '64'], [5, 0, [[2, 0]], '54'], [5, 0, [[2, 0]], '53'], [1, 0, [[1, 0]], '53']],
+    d: ['Çift kadans: bas 5 dört vuruş boyunca tutulur; üstünde 5 – 6/4 – 5/4 – 5/3 dizisi, ezgi 4–3–2–(2)–1. Barok ve erken galant üslubun en ağırbaşlı kapanışı.', 'Double cadence: the bass holds 5 for four beats under 5 – 6/4 – 5/4 – 5/3, melody 4–3–2–(2)–1. The most solemn close of the late Baroque and early galant style.'] },
+  quiescenza: { n: 'Quiescenza', pos: 'q', lv: 3, ped: 1, st: [[1, 0, [[7, -1]], 'b7'], [1, 0, [[6, 0]], '64'], [1, 0, [[7, 0]], '742'], [1, 0, [[1, 0]], '53']],
+    d: ['Kadans sonrası “dinlenme”: tonik org noktası üzerinde ezgi ♭7–6–♮7–1; IV’e eğilip toniğe döner.', 'Post-cadential “repose”: over a tonic pedal the melody goes ♭7–6–♮7–1, leaning toward IV and back.'] }
+};
+const AD_SCH_POS = { o: ['açılış', 'opening'], m: ['orta / sekvens', 'middle / sequence'], c: ['yanıt / geçiş', 'riposte / transition'], p: ['kadans öncesi', 'pre-cadential'], k: ['kadans', 'cadence'], q: ['kadans sonrası', 'post-cadential'] };
+function adSchName(sch) { return Array.isArray(sch.n) ? AL(sch.n) : sch.n; }
+// derece (1–8) ve değişiklikten ses sınıfı
+function adDeg(key, d, alt) { const p = H.scale(key, (d - 1) % 7); return { s: p.s, a: p.a + (alt || 0) }; }
+// ilk yerleşim: [lo, hi] aralığında; sonra öncekine en yakın oktav
+function adPlace(pc, lo, hi) {
+  for (let o = 1; o <= 7; o++) { const p = { s: pc.s, a: pc.a, o: o }, m = H.midi(p); if (m >= lo && m <= hi) return p; }
+  return { s: pc.s, a: pc.a, o: 4 };
+}
+function adNear(pc, prev, lo, hi) {
+  let best = null, bd = 99;
+  for (let o = 1; o <= 7; o++) { const p = { s: pc.s, a: pc.a, o: o }, m = H.midi(p); if (m < lo || m > hi) continue; const d = Math.abs(m - prev); if (d < bd) { bd = d; best = p; } }
+  return best || adPlace(pc, lo, hi);
+}
+// şema → olaylar: { b: bas, m: [ezgi sesleri], inn: [iç sesler], fig }
+function adSchemaEvents(sch, key) {
+  let pb = null, pm = null;
+  return sch.st.map(([bd, ba, mel, fig]) => {
+    const bpc = adDeg(key, bd, ba);
+    const b = pb == null ? adPlace(bpc, 43, 55) : adNear(bpc, pb, 38, 57); pb = H.midi(b);
+    const ms = mel.map(([md, ma]) => { const q = pm == null ? adPlace(adDeg(key, md, ma), 67, 79) : adNear(adDeg(key, md, ma), pm, 62, 82); pm = H.midi(q); return q; });
+    let pcs = [];
+    try { pcs = H.figureChord(b, fig, key); } catch (e) { pcs = []; }
+    const used = [adPc(b)].concat(ms.map(adPc));
+    const inner = [];
+    pcs.forEach(p => { if (used.indexOf(adPc(p)) < 0 && !inner.some(x => adPc(x) === adPc(p))) inner.push(p); });
+    // iç sesler ezginin altına sıkı konumda
+    let top = H.midi(ms[0]); const ins = [];
+    inner.slice(0, 2).forEach(p => {
+      let best = null;
+      for (let o = 1; o <= 7; o++) { const q = { s: p.s, a: p.a, o: o }, mm = H.midi(q); if (mm < top && mm > H.midi(b) && (!best || mm > H.midi(best))) best = q; }
+      if (best) { ins.unshift(best); top = H.midi(best); }
+    });
+    return { b: b, m: ms, inn: ins, fig: fig, pcs: pcs };
+  });
+}
+// porte sütunları (ezgide iki ses varsa ikinci sütunda yalnız ezgi)
+function adSchemaCols(sch, key) {
+  const cols = [], figs = [];
+  adSchemaEvents(sch, key).forEach(ev => {
+    cols.push([ev.b].concat(ev.inn, [ev.m[0]])); figs.push(ev.fig);
+    for (let i = 1; i < ev.m.length; i++) { cols.push([ev.m[i]]); figs.push(''); }
+  });
+  return { cols: cols, figs: figs };
+}
+// çalma listesi: her olay bir vuruş (iki sesli ezgide yarım vuruşlar)
+function adSchemaPlay(sch, key, beat) {
+  beat = beat || 0.62; const out = []; let t = 0;
+  adSchemaEvents(sch, key).forEach(ev => {
+    out.push({ ms: [H.midi(ev.b)].concat(ev.inn.map(H.midi)), t: t, d: beat * 0.96 });
+    const k = ev.m.length;
+    ev.m.forEach((q, i) => out.push({ ms: [H.midi(q)], t: t + i * beat / k, d: beat / k * 0.94 }));
+    t += beat;
+  });
+  return out;
+}
+// şifre görüntüsü: '643' → ['6','4','3'] (yukarıdan aşağı); '53' → ['5','3']
+function adFigLines(fig) {
+  if (!fig) return [];
+  const out = []; const s = String(fig); let i = 0;
+  while (i < s.length) {
+    let a = '';
+    if (s[i] === '#' || s[i] === 'b' || s[i] === 'n') { a = s[i] === '#' ? '♯' : s[i] === 'b' ? '♭' : '♮'; i++; }
+    if (i < s.length && /\d/.test(s[i])) { out.push(a + s[i]); i++; } else if (a) out.push(a);
+  }
+  return out;
+}
+/* ---------- oktav kuralı (Campion 1716; Napoli okulu) ---------- */
+// derece 1..7 → [çıkarken, inerken]. Minörde: 2 → ♯6/4/3, inen 4 → ♯4/2, 5 → ♯, çıkan 7 yükseltilmiş (yeden ses) 6/5, inen 7 doğal ve 6
+const AD_RO = { 1: ['53', '53'], 2: ['643', '643'], 3: ['6', '6'], 4: ['65', '42'], 5: ['53', '53'], 6: ['6', '#643'], 7: ['65', '6'] };
+const AD_RO_MIN = { 1: ['53', '53'], 2: ['#643', '#643'], 3: ['6', '6'], 4: ['65', '#42'], 5: ['#', '#'], 6: ['6', '#643'], 7: ['65', '6'] };
+function adRO(deg, up, minor) { const d = deg === 8 ? 1 : deg; return (minor ? AD_RO_MIN : AD_RO)[d][up ? 0 : 1]; }
+// oktav kuralındaki akorun Romen rakamı (gösterim için)
+const AD_RO_RN = { M: { 1: ['I', 'I'], 2: ['V4/3', 'V4/3'], 3: ['I6', 'I6'], 4: ['ii6/5', 'V4/2'], 5: ['V', 'V'], 6: ['IV6', 'V4/3/V'], 7: ['V6/5', 'V6'] },
+  m: { 1: ['i', 'i'], 2: ['V4/3', 'V4/3'], 3: ['i6', 'i6'], 4: ['ii⌀6/5', 'V4/2'], 5: ['V', 'V'], 6: ['iv6', 'Fr+6'], 7: ['V6/5', 'v6'] } };
+const AD_FIGS = ['53', '#', '6', '643', '#643', '65', '42', '#42'];
+// partimento bası: çoğunlukla adım adım; son iki ses 5–1 (kadans). Minörde 6→7 çıkışı yok (artık ikili olmasın)
+function adPartimentoBass(n, minor) {
+  n = n || 10;
+  for (let g = 0; g < 400; g++) {
+    const ds = [1]; let d = 1;
+    while (ds.length < n - 2) {
+      const r = Math.random();
+      let nd = r < 0.42 ? d + 1 : r < 0.84 ? d - 1 : (d === 1 ? 4 : d === 4 ? 5 : d === 5 ? 1 : d + 1);
+      if (nd < 1) nd = 2; if (nd > 8) nd = 7;
+      if (minor && d === 6 && nd === 7) nd = 5;
+      if (ds.length >= 2 && nd === ds[ds.length - 2] && Math.random() < 0.6) nd = d + (d < 5 ? 1 : -1);
+      if (minor && d === 6 && nd === 7) nd = 5;
+      ds.push(nd); d = nd;
+    }
+    ds.push(5); ds.push(1);
+    const pre = ds[ds.length - 3];
+    if ([4, 6, 1, 8].indexOf(pre) < 0) continue;
+    if (ds.some((x, i) => i > 0 && x === ds[i - 1])) continue;
+    if (minor && ds.some((x, i) => x === 7 && ds[i + 1] !== 8 && ds[i - 1] === 8 && ds[i + 1] !== 6)) continue;
+    return ds;
+  }
+  return [1, 2, 3, 4, 5, 6, 5, 4, 5, 1].slice(0, n);
+}
+// her basa oktav kuralı şifresi: yön sonraki sese göre; atlamadan önce ve kadansta kök durumu
+function adPartimentoFigs(ds, minor) {
+  return ds.map((d, i) => {
+    const dd = d === 8 ? 1 : d;
+    if (i === ds.length - 1) return '53';
+    if (i === ds.length - 2) return minor ? '#' : '53';
+    const nx = ds[i + 1];
+    if (Math.abs(nx - d) !== 1) return dd === 5 && minor ? '#' : '53';
+    return adRO(dd, nx > d, minor);
+  });
+}
+// bas sesleri (oktavlı): tonik [41, 52] aralığında; minörde 8’e çıkan 7 yükseltilir
+function adPartPitches(ds, key) {
+  const minor = key.m === 'm';
+  const t0 = adPlace(key.t, 40, 51), m0 = H.midi(t0);   // tonik Mi2–Mi♭3 arasında
+  return ds.map((d, i) => {
+    const k = d - 1, s = (key.t.s + k) % 7, o = t0.o + Math.floor((key.t.s + k) / 7);
+    let a = H.ksAlt(key, s);
+    if (minor && d === 7 && ds[i + 1] === 8) a += 1;
+    if (minor && d === 6 && ds[i + 1] === 7 && ds[i + 2] === 8) a += 1;   // çıkan melodik minör: 6 ve 7 yükselir
+    const p = { s: s, a: a, o: o };
+    if (H.midi(p) < m0 - 1) p.o += 1;
+    return p;
+  });
+}
+// gerçekleştirme: üç üst ses, en yakın ses yürütmeyle (çalmak ve göstermek için)
+function adRealize(bass, figs, key) {
+  let prev = null; const out = [];
+  bass.forEach((b, i) => {
+    let pcs = [];
+    try { pcs = H.figureChord(b, figs[i] || '53', key); } catch (e) { pcs = [b]; }
+    const uniq = []; pcs.forEach(p => { if (!uniq.some(x => adPc(x) === adPc(p))) uniq.push(p); });
+    let up = uniq.length >= 4 ? uniq.filter(p => adPc(p) !== adPc(b)) : uniq.slice();
+    while (up.length < 3) up.push(up[0]);
+    up = up.slice(0, 3);
+    const perms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+    let best = null, bc = 1e9;
+    for (const pm of perms) {
+      const v = []; let c = 0, ok = true;
+      for (let k = 0; k < 3; k++) {
+        const p = up[pm[k]], ref = prev ? prev[k] : [60, 64, 67][k];
+        let q = null, bd = 99;
+        for (let o = 2; o <= 6; o++) { const x = { s: p.s, a: p.a, o: o }, m = H.midi(x); if (m < Math.max(H.midi(b) + 3, 53) || m > 79) continue; const dd = Math.abs(m - ref); if (dd < bd) { bd = dd; q = x; } }
+        if (!q) { ok = false; break; }
+        v.push(q); c += bd;
+      }
+      if (!ok) continue;
+      const ms = v.map(H.midi);
+      if (!(ms[0] <= ms[1] && ms[1] <= ms[2])) c += 30;
+      if (ms[2] - ms[0] > 14) c += 8;
+      if (c < bc) { bc = c; best = v; }
+    }
+    best = best || up.map(p => adPlace(p, 60, 71));
+    prev = best.map(H.midi);
+    out.push([b].concat(best));
+  });
+  return out;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { adPc, adUp, adNorm, adTriad, adTones, adSame, adP, adL, adR, adApply, adFind, adRoman, adCommon, adMediant, AD_SCH, AD_RO, AD_RO_MIN, adRO, adSchemaCols, adSchemaEvents, adSchemaPlay, adFigLines, adDeg, adPlace, adPartimentoBass, adPartimentoFigs, adPartPitches, adRealize, AD_RO_RN, AD_FIGS, AD_NAMED };
+}
+
+/* ------------------------------------------------------------------ */
+/* İleri armoni — dersler (iki dilli: [Türkçe, İngilizce])               */
+/* R: Romantik kromatik armoni · G: partimento ve galant şemalar          */
+/* ------------------------------------------------------------------ */
+const ADVD = {};
+ADVD.UNITS = {
+  r: [['Romantik Kromatik Armoni', 'Romantic Chromatic Harmony'],
+    ['19. yüzyıl müziğinde tonu bozmadan genişleten kromatik ilişkiler: üçlü ilişkili akorlar, Neo-Riemann dönüşümleri, Tristan akoru, doğrusal kromatizm ve üçlü ilişkili ton planları. Dersler ikincil dominant, ödünç akor ve artık altılı bilgisinin üzerine kuruludur.',
+      'Chromatic relations that expand tonality in nineteenth-century music without breaking it: third-related chords, Neo-Riemannian transformations, the Tristan chord, linear chromaticism and third-related key schemes. The lessons build on secondary dominants, borrowed chords and augmented sixths.']],
+  g: [['Partimento ve Galant Şemalar', 'Partimento & Galant Schemata'],
+    ['18. yüzyıl Napoli konservatuvarlarında besteciliğin klavye başında, bas çizgileri ve ezberlenmiş kalıplarla öğretildiği partimento geleneği; oktav kuralı, kadans türleri ve Gjerdingen’in galant şemaları.',
+      'The partimento tradition of the eighteenth-century Neapolitan conservatories, where composition was taught at the keyboard through bass lines and memorized patterns; the rule of the octave, cadence types and Gjerdingen’s galant schemata.']]
+};
+ADVD.L = [
+  /* ---------------- R1 ---------------- */
+  { id: 'medyant', u: 'r', t: ['Kromatik medyantlar', 'Chromatic mediants'],
+    s: ['Kökleri üçlü aralıkla ayrılan akorlar: diyatonik, kromatik ve çift kromatik medyantlar; ortak ses, ses yürütme ve 19. yüzyıldaki kullanımları.', 'Chords whose roots lie a third apart: diatonic, chromatic and doubly chromatic mediants; common tones, voice leading and their nineteenth-century uses.'],
+    b: [
+      ['p', 'Klasik armonide kökleri üçlü aralıkla ayrılan akorlar (ör. Do majörde I–vi ya da I–iii) iki ortak ses paylaşır ve aynı diyatonik diziden gelir: bunlar <b>diyatonik üçlü ilişkileridir</b>. 19. yüzyılda besteciler, kökleri büyük ya da küçük üçlü uzaklıkta olan ve <i>aynı türden</i> (ikisi de majör ya da ikisi de minör) akorları da art arda kullanmaya başladı. Do majör ile Mi, La, Mi♭ ve La♭ majör arasındaki bu ilişkilere <b>kromatik medyant</b> (kromatik üçlü ilişkisi) denir.',
+        'In classical harmony, chords whose roots lie a third apart (e.g. I–vi or I–iii in C major) share two common tones and come from the same diatonic collection: these are <b>diatonic third relations</b>. In the nineteenth century composers began to juxtapose chords a major or minor third apart that are of the <i>same quality</i> (both major or both minor). The relations of C major with E, A, E♭ and A♭ major are called <b>chromatic mediants</b> (chromatic third relations).'],
+      ['tbl', [['İlişki', 'Do majörde', 'Ortak ses', 'Tür'], ['Relation', 'In C major', 'Common tones', 'Type']], [
+        ['I – iii, I – vi', ['Do – mi, Do – la', 'C – e, C – a'], '2', ['diyatonik', 'diatonic']],
+        ['I – III, I – VI', ['Do – Mi, Do – La', 'C – E, C – A'], '1', ['kromatik (yükseltilmiş)', 'chromatic (raised)']],
+        ['I – ♭III, I – ♭VI', ['Do – Mi♭, Do – La♭', 'C – E♭, C – A♭'], '1', ['kromatik (alçaltılmış)', 'chromatic (lowered)']],
+        ['I – ♭iii, I – ♭vi', ['Do – mi♭, Do – la♭', 'C – e♭, C – a♭'], '0', ['çift kromatik', 'doubly chromatic']]]],
+      ['p', 'Kopp (2002), kromatik medyantların yalnızca bir “renk” olmadığını, kendi başına bir işlevsel ilişki oluşturduğunu savunur: ortak ses korunur, öteki iki ses yarım ya da tam ses kayar. İlişki bu yüzden kulağa hem şaşırtıcı hem de pürüzsüz gelir. Almanca kuram geleneğinde bu akrabalığa <i>Terzverwandtschaft</i> (üçlü akrabalığı) denir.',
+        'Kopp (2002) argues that chromatic mediants are not mere “colour” but a functional relation in their own right: the common tone is kept while the other two voices slide by half or whole step. That is why the relation sounds both surprising and smooth. German theory calls this kinship <i>Terzverwandtschaft</i> (third relationship).'],
+      ['stf', { c: [['C3', 'G3', 'C4', 'E4'], ['E3', 'G#3', 'B3', 'E4'], ['C3', 'G3', 'C4', 'E4'], ['Ab2', 'Ab3', 'C4', 'Eb4'], ['C3', 'G3', 'C4', 'E4']], lab: ['I', 'III', 'I', '♭VI', 'I'], key: 'C',
+        cap: ['Do majör – Mi majör – Do majör – La♭ majör – Do majör. Mi (sonra Do) ortak ses olarak aynı seste kalır; Sol→Sol♯ ve Mi→Mi♭ yarım ses hareketleri aynı seste yapılır.', 'C – E – C – A♭ – C. E (then C) stays in the same voice as the common tone; the half steps G→G♯ and E→E♭ happen within one voice.'] }],
+      ['h', 'Ses yürütme', 'Voice leading'],
+      ['ul', [
+        ['Ortak sesi aynı seste tutun; öteki sesleri en kısa yoldan (yarım ya da tam ses) yürütün.', 'Keep the common tone in the same voice; move the others by the shortest path (half or whole step).'],
+        ['Kromatik yarım sesi (ör. Sol–Sol♯) aynı seste yürütün. İki ayrı sese dağılırsa <b>yan ilişki</b> (çapraz ilişki) oluşur.', 'Keep a chromatic half step (e.g. G–G♯) in one voice. Split between two voices it creates a <b>cross relation</b>.'],
+        ['Bas genellikle kökten köke üçlü ya da altılı atlar; bu atlama ilişkinin kulaktaki “sıçrama” etkisini taşır.', 'The bass usually leaps root to root by a third or sixth; that leap carries the audible “jolt” of the relation.']]],
+      ['h', 'Repertuvarda', 'In the repertoire'],
+      ['ul', [
+        ['Beethoven, Piyano Sonatı Op. 53 “Waldstein”, I. bölüm: Do majör sergide ikinci tema dominantta değil, Mi majörde (III) gelir.', 'Beethoven, Piano Sonata Op. 53 “Waldstein”, I: in the C-major exposition the second theme arrives not in the dominant but in E major (III).'],
+        ['Beethoven, Piyano Sonatı Op. 13 “Pathétique”, II. bölüm (La♭ majör): orta bölüm la♭ minörde başlar ve Mi majöre (enarmonik olarak Fa♭, ♭VI) geçer. Karadağlı (2021) bu bölümdeki kromatik büyük üçlü ilişkilerini çözümler.', 'Beethoven, Piano Sonata Op. 13 “Pathétique”, II (A♭ major): the middle episode starts in A♭ minor and moves to E major (enharmonically F♭, ♭VI). Karadağlı (2021) analyses the chromatic major-third relations of the movement.'],
+        ['Schubert, Piyano Sonatı D. 960, I. bölüm: Si♭ majör ana temanın hemen ardından Sol♭ majöre (♭VI) sapar; ikinci tema bölgesi fa♯ minörde başlar.', 'Schubert, Piano Sonata D. 960, I: right after the B♭-major main theme the music swerves to G♭ major (♭VI); the second group begins in F♯ minor.'],
+        ['Film müziği: kromatik medyantlar sinemada ihtişam, büyü ya da tekinsizlik anlatmak için sık kullanılır (Lehman 2018; Lee ve Lee 2021, 2022).', 'Film music: chromatic mediants often signal grandeur, magic or the uncanny on screen (Lehman 2018; Lee & Lee 2021, 2022).']]],
+      ['note', 'İpucu: Bir akorun kromatik medyant olup olmadığını anlamak için iki soru sorun: kökler üçlü aralıkla mı ayrılıyor, ve iki akor aynı türden mi? İkisi de evetse ve tek ortak ses varsa kromatik medyanttır.', 'Tip: to decide whether a chord is a chromatic mediant, ask two questions: are the roots a third apart, and are the two chords of the same quality? If both are yes and there is exactly one common tone, it is a chromatic mediant.']
+    ],
+    q: [
+      [['Do majörde La♭ majör akoru hangi ilişkidir?', 'In C major, what is an A♭-major chord?'], [['Kromatik medyant (♭VI), 1 ortak ses', 'Chromatic mediant (♭VI), 1 common tone'], ['Diyatonik üçlü ilişkisi (vi), 2 ortak ses', 'Diatonic third relation (vi), 2 common tones'], ['Çift kromatik medyant, ortak ses yok', 'Doubly chromatic mediant, no common tone'], ['Napoliten akor (♭II)', 'Neapolitan chord (♭II)']], 0,
+        ['La♭ majör (La♭–Do–Mi♭) Do majörle yalnız Do sesini paylaşır; iki akor da majör olduğu için bu bir kromatik medyanttır (♭VI).', 'A♭ major (A♭–C–E♭) shares only C with C major; both chords are major, so this is a chromatic mediant (♭VI).']],
+      [['Do majörden Mi majöre geçerken en düzgün ses yürütme hangisidir?', 'Which is the smoothest voice leading from C major to E major?'], [['Mi ortak ses olarak kalır; Do→Si ve Sol→Sol♯ aynı seslerde yürür', 'E stays as the common tone; C→B and G→G♯ within single voices'], ['Bütün sesler paralel olarak büyük üçlü yukarı kayar', 'All voices move up a major third in parallel'], ['Sol bir seste kalır, başka bir ses Sol♯ çalar', 'G stays in one voice while another voice plays G♯'], ['Bas ve soprano paralel beşli yapar', 'Bass and soprano move in parallel fifths']], 0,
+        ['Ortak ses (Mi) korunur, öteki iki ses yarım ses kayar. Sol ile Sol♯ farklı seslerde olursa yan ilişki doğar.', 'The common tone (E) is kept and the other two voices move by half step. G and G♯ in different voices would make a cross relation.']],
+      [['Do majör ile la♭ minör arasındaki ilişki için hangisi doğrudur?', 'Which is true of C major and A♭ minor?'], [['Ortak ses yoktur: çift kromatik medyant (Neo-Riemann kuramında “heksatonik kutup”)', 'They share no tone: a doubly chromatic mediant (the “hexatonic pole” of Neo-Riemannian theory)'], ['İki ortak ses vardır', 'They share two tones'], ['Diyatonik bir ilişkidir', 'It is a diatonic relation'], ['Bir triton ilişkisidir', 'It is a tritone relation']], 0,
+        ['Do–Mi–Sol ile La♭–Do♭–Mi♭ ortak ses taşımaz; her ses yarım ses kayar. Cohn bu ilişkiye heksatonik kutup der.', 'C–E–G and A♭–C♭–E♭ share no tone; every voice moves by half step. Cohn calls this the hexatonic pole.']]
+    ],
+    listen: [['Beethoven: Sonat Op. 53, I; Sonat Op. 13, II', 'Beethoven: Sonata Op. 53, I; Sonata Op. 13, II'], ['Schubert: Sonat D. 960, I', 'Schubert: Sonata D. 960, I']],
+    r: ['kopp2002', 'aldwell', 'kostka', 'karadagli2021', 'cohn2012', 'lehman2018', 'leelee2021', 'leelee2022'] },
+
+  /* ---------------- R2 ---------------- */
+  { id: 'neoriemann', u: 'r', t: ['Neo-Riemann kuramı: P, L, R ve Tonnetz', 'Neo-Riemannian theory: P, L, R and the Tonnetz'],
+    s: ['Lewin, Hyer ve Cohn’un geliştirdiği dönüşüm kuramı: iki ortak sesi koruyan üç temel işlem, bileşik dönüşümler (S, N, H), döngüler ve Tonnetz.', 'The transformational theory developed by Lewin, Hyer and Cohn: three basic operations that keep two common tones, compound transformations (S, N, H), cycles and the Tonnetz.'],
+    b: [
+      ['p', 'Hugo Riemann (1849–1919), üç sesli akorları birbirine doğrudan bağlayan dönüşümler tanımlamıştı. David Lewin 1980’lerde bu fikri, Riemann’ın düalist (majör–minör ayna) varsayımlarından bağımsız bir matematiksel dönüşüm kuramına çevirdi (Lewin 1982, 1987). Brian Hyer (1995) ve Richard Cohn (1996, 1997, 1998), kuramı üç seslilere dayanan ama tonal merkezi belirsizleşen geç Romantik müziği çözümlemek için sistemleştirdi; bu yaklaşım <b>Neo-Riemann kuramı</b> diye anılır.',
+        'Hugo Riemann (1849–1919) defined transformations that link triads directly to one another. In the 1980s David Lewin recast the idea as a mathematical theory of transformations, independent of Riemann’s dualist (major–minor mirror) premises (Lewin 1982, 1987). Brian Hyer (1995) and Richard Cohn (1996, 1997, 1998) systematized it for late-Romantic music that is triadic but no longer firmly centred on one key; the approach is known as <b>Neo-Riemannian theory</b>.'],
+      ['h', 'Üç temel işlem', 'The three basic operations'],
+      ['tbl', [['İşlem', 'Ne yapar?', 'Örnek', 'Ortak sesler'], ['Operation', 'What it does', 'Example', 'Common tones']], [
+        ['P', ['Aynı adlı (paralel): kök ve beşli kalır, üçlü yarım ses kayar.', 'Parallel: root and fifth stay, the third moves a half step.'], ['Do ↔ do', 'C ↔ c'], ['Do, Sol', 'C, G']],
+        ['R', ['İlgili (relatif): majörde beşli tam ses çıkar; minörde kök tam ses iner.', 'Relative: in major the fifth rises a whole step; in minor the root falls a whole step.'], ['Do ↔ la', 'C ↔ a'], ['Do, Mi', 'C, E']],
+        ['L', ['Yeden sesi değişimi (Leittonwechsel): majörde kök yarım ses iner; minörde beşli yarım ses çıkar.', 'Leading-tone exchange (Leittonwechsel): in major the root falls a half step; in minor the fifth rises a half step.'], ['Do ↔ mi', 'C ↔ e'], ['Mi, Sol', 'E, G']]]],
+      ['note', 'Terim uyarısı: Almanca gelenekte <i>Parallele</i> ilgili tonu (Do majör – la minör), <i>Variante</i> ise aynı adlı tonu (Do majör – do minör) anlatır. Neo-Riemann kuramı İngilizce adlandırmayı izler: P aynı adlı (Do–do), R ilgili (Do–la) dönüşümdür. Türkçe kaynaklarda “paralel” sözcüğü bazen ilgili ton için de kullanıldığından bu derste P her zaman Do–do türü ilişkidir. Cohn’a (1997) göre P ortak beşliyi, L ortak küçük üçlüyü, R ortak büyük üçlüyü paylaşan akorları bağlar.',
+        'Terminology: in German usage <i>Parallele</i> means the relative key (C major – A minor) and <i>Variante</i> the parallel key (C major – C minor). Neo-Riemannian theory follows English usage: P is the parallel (C–c), R the relative (C–a) transformation. As Cohn (1997) puts it, P links triads sharing a common fifth, L triads sharing a minor third and R triads sharing a major third.'],
+      ['p', 'Üç işlemin her biri kendi tersidir (iki kez uygulanınca başa dönülür), iki ortak sesi korur ve tek bir sesi adım hareketiyle kaydırır. Cohn bu özelliğe <b>tutumlu ses yürütme</b> (parsimonious voice leading) der ve bunun majör ile minör üç seslilerin akustiğinden değil, 12 eşit yarım sesli sistemdeki yapısal özelliklerinden doğduğunu gösterir (Cohn 1997).',
+        'Each of the three operations is its own inverse (applied twice it returns to the start), keeps two common tones and moves a single voice by step. Cohn calls this <b>parsimonious voice leading</b> and shows that it stems not from the acoustics of major and minor triads but from their structural properties in twelve-tone equal temperament (Cohn 1997).'],
+      ['h', 'Bileşik dönüşümler', 'Compound transformations'],
+      ['ul', [
+        ['<b>S (Slide)</b> = LPR: üçlü ortak kalır, kök ve beşli yarım ses kayar: Do ↔ do♯.', '<b>S (Slide)</b> = LPR: the third stays, root and fifth slide a half step: C ↔ c♯.'],
+        ['<b>N (Nebenverwandt)</b> = RLP: majör tonik ile minör alt dominant: Do ↔ fa.', '<b>N (Nebenverwandt)</b> = RLP: a major tonic and its minor subdominant: C ↔ f.'],
+        ['<b>H (heksatonik kutup)</b> = LPL: ortak ses yoktur, üç ses de yarım ses kayar: Do ↔ la♭. Cohn (2004), 19. yüzyılda bu ilişkinin tekinsiz, doğaüstü sahnelerle ilişkilendirildiğini gösterir.', '<b>H (hexatonic pole)</b> = LPL: no common tone, all three voices move by half step: C ↔ a♭. Cohn (2004) shows that the nineteenth century associated this relation with the uncanny and the supernatural.']]],
+      ['h2', 'Döngüler', 'Cycles'],
+      ['chain', { r: 'C', q: 'M', w: 'PLPLPL', cap: ['Heksatonik döngü (PL): Do – do – La♭ – la♭ – Mi – mi – Do. Altı akorun hepsi, iki artık üç seslinin birleşimi olan altı sesli diziden (Do, Mi♭, Mi, Sol, La♭, Si) çıkar (Cohn 1996).', 'The hexatonic cycle (PL): C – c – A♭ – a♭ – E – e – C. All six triads come from the six-note collection formed by two augmented triads (C, E♭, E, G, A♭, B) (Cohn 1996).'] }],
+      ['chain', { r: 'C', q: 'M', w: 'PRPRPRPR', cap: ['Oktatonik döngü (PR): Do – do – Mi♭ – mi♭ – Sol♭ – fa♯ – La – la – Do. Sekiz akor yarım–tam ses (oktatonik) diziden çıkar.', 'The octatonic cycle (PR): C – c – E♭ – e♭ – G♭ – f♯ – A – a – C. The eight triads come from the half–whole (octatonic) scale.'] }],
+      ['chain', { r: 'C', q: 'M', w: 'RLRLRLRLRLRLRLRLRL', cap: ['R ve L’nin dönüşümlü uygulanması 24 akorun hepsinden geçen uzun bir zincir kurar. Beethoven’in 9. Senfonisi’nin Scherzo’sunda (gelişme, yaklaşık ölç. 143–176) Do – la – Fa – re – Si♭ – sol – Mi♭ – do – La♭ – fa – Re♭ – si♭ – Sol♭ – mi♭ – Si – sol♯ – Mi – do♯ – La zinciri duyulur; Cohn bu pasajı Tonnetz üzerinde bir yol olarak yorumlar.', 'Alternating R and L builds a long chain through all 24 triads. The Scherzo of Beethoven’s Ninth Symphony (development, about mm. 143–176) presents C – a – F – d – B♭ – g – E♭ – c – A♭ – f – D♭ – b♭ – G♭ – e♭ – B – g♯ – E – c♯ – A; Cohn reads the passage as a path on the Tonnetz.'] }],
+      ['h2', 'Tonnetz', 'The Tonnetz'],
+      ['p', '<i>Tonnetz</i> (Almanca “ses ağı”), Euler’in (1739) önerdiği, 19. yüzyılda Oettingen ve Riemann’ın geliştirdiği bir ağdır: yatay eksende tam beşliler, çapraz eksenlerde büyük ve küçük üçlüler sıralanır. Her üçgen bir üç sesli akordur; P, L ve R, bir üçgeni kenarlarından biri üzerinde çevirerek komşu üçgene geçmektir. Eşit düzende ağ bir simit (torus) gibi kendi üzerine kapanır. Uygulamanın “Tonnetz” bölümünde bu yolları kendiniz çizebilirsiniz.',
+        'The <i>Tonnetz</i> (German for “tone network”), proposed by Euler (1739) and developed in the nineteenth century by Oettingen and Riemann, lays out perfect fifths on one axis and major and minor thirds on the diagonals. Every triangle is a triad; P, L and R flip a triangle over one of its edges onto a neighbour. In equal temperament the network wraps around like a torus. In the app’s “Tonnetz” section you can draw these paths yourself.'],
+      ['p', 'Türkçe kaynaklardan Uyan’ın (2024) “Uyumlu Üçül Dönüşümleri: Neo-Riemannian Teori” bölümü kuramın temel kavramlarını Türkçe terimlerle sunar. Gül ve Baysal (2024), Türk Beşleri’nin bazı eserlerini Neo-Riemann dönüşümleriyle çözümler.',
+        'In Turkish, Uyan’s (2024) chapter “Uyumlu Üçül Dönüşümleri: Neo-Riemannian Teori” introduces the theory’s basic concepts. Gül and Baysal (2024) apply Neo-Riemannian transformations to works by the Turkish Five.'],
+      ['note', 'Eleştiri: Tymoczko (2011), Neo-Riemann işlemleriyle gerçek ses yürütme arasındaki bağın yalnızca yaklaşık olduğunu, asıl ölçütün ses yürütme uzaklığı olduğunu savunur. Kuram, tonal işlevi açıklamaktan çok, işlevin zayıfladığı kromatik pasajları betimlemekte yararlıdır.', 'Critique: Tymoczko (2011) argues that the link between Neo-Riemannian operations and actual voice leading is only approximate and that voice-leading distance is the real measure. The theory is most useful for describing chromatic passages where tonal function weakens, rather than for explaining function itself.']
+    ],
+    q: [
+      [['Do majöre L uygulanırsa hangi akor elde edilir?', 'Applying L to C major gives which triad?'], [['mi minör', 'E minor'], ['la minör', 'A minor'], ['do minör', 'C minor'], ['Mi majör', 'E major']], 0,
+        ['L majör akorun kökünü yarım ses indirir: Do–Mi–Sol → Si–Mi–Sol = mi minör.', 'L lowers the root of a major triad by a half step: C–E–G → B–E–G = E minor.']],
+      [['Hangi dönüşümde iki akorun ortak sesi yoktur?', 'Which transformation leaves no common tone?'], [['H = LPL (heksatonik kutup)', 'H = LPL (hexatonic pole)'], ['P', 'P'], ['R', 'R'], ['S = LPR', 'S = LPR']], 0,
+        ['P, L ve R iki ortak ses, S bir ortak ses (üçlü) bırakır; H’de üç ses de yarım ses kayar.', 'P, L and R keep two common tones, S keeps one (the third); in H all three voices move by half step.']],
+      [['PL döngüsü kaç farklı akordan geçerek başa döner?', 'How many different triads does the PL cycle pass through before it returns?'], ['6', '8', '24', '4'], 0,
+        ['Heksatonik döngü altı akordur: Do – do – La♭ – la♭ – Mi – mi.', 'The hexatonic cycle has six triads: C – c – A♭ – a♭ – E – e.']],
+      [['Beethoven’in 9. Senfonisi’nin Scherzo’sundaki uzun zincir hangi işlemlerin dönüşümlü uygulanmasıdır?', 'The long chain in the Scherzo of Beethoven’s Ninth alternates which operations?'], [['R ve L', 'R and L'], ['P ve L', 'P and L'], ['P ve R', 'P and R'], ['Yalnız S', 'S only']], 0,
+        ['Do – la (R) – Fa (L) – re (R) – Si♭ (L) …: R ile L dönüşümlü uygulanır.', 'C – a (R) – F (L) – d (R) – B♭ (L) …: R and L alternate.']]
+    ],
+    terms: [['aynı adlı dönüşüm (P)', 'parallel (P)'], ['ilgili dönüşüm (R)', 'relative (R)'], ['yeden sesi değişimi (L)', 'leading-tone exchange (L)'], ['tutumlu ses yürütme', 'parsimonious voice leading'], ['heksatonik kutup', 'hexatonic pole'], ['Tonnetz (ses ağı)', 'Tonnetz']],
+    r: ['lewin1982', 'lewin1987', 'hyer1995', 'cohn1996', 'cohn1997', 'cohn1998', 'cohn2004', 'cohn2012', 'crans2009', 'tymoczko2011', 'uyan2024', 'gul2024'] },
+
+  /* ---------------- R3 ---------------- */
+  { id: 'tristan', u: 'r', t: ['Tristan akoru ve yarı eksik yedili', 'The Tristan chord and the half-diminished seventh'],
+    s: ['Wagner’in Tristan und Isolde Prelüdü’nün açılışı: akorun farklı çözümlemeleri ve yarı eksik ile dominant yedili akorlar arasındaki tutumlu bağlantılar.', 'The opening of Wagner’s Prelude to Tristan und Isolde: rival analyses of the chord and the parsimonious links between half-diminished and dominant sevenths.'],
+    b: [
+      ['p', 'Wagner’in <i>Tristan und Isolde</i> operasının Prelüdü’nde (1857–59), ikinci ölçüde Fa–Si–Re♯–Sol♯ seslerinden oluşan bir akor duyulur. Bu <b>Tristan akoru</b> kulağa yarı eksik yedili gibi gelir (Fa–La♭–Do♭–Mi♭ ile enarmonik) ve üçüncü ölçüde Mi–Sol♯–Re–Si’ye, yani la minörün dominant yedilisine gider. Üst ses bu sırada Sol♯–La–La♯–Si diye kromatik olarak yükselir. Prelüd boyunca la minör toniği açıkça duyulmaz: dominantlar çözülmeden birbirini izler.',
+        'In the Prelude to Wagner’s <i>Tristan und Isolde</i> (1857–59), bar 2 sounds a chord of F–B–D♯–G♯. This <b>Tristan chord</b> sounds like a half-diminished seventh (enharmonic with F–A♭–C♭–E♭) and in bar 3 moves to E–G♯–D–B, the dominant seventh of A minor, while the upper voice rises chromatically G♯–A–A♯–B. The A-minor tonic is never plainly stated in the Prelude: dominants follow one another without resolving.'],
+      ['stf', { c: [['F3', 'B3', 'D#4', 'G#4'], ['F3', 'B3', 'D#4', 'A4'], ['E3', 'B3', 'D4', 'G#4']], lab: ['Tristan', 'Fr+6', 'V7'], key: 'a',
+        cap: ['İndirgeme: Tristan akoru; Sol♯ La’ya gidince oluşan Fa–Si–Re♯–La (la minörde Fransız artık altılısı); la minörün V7’si. Akorlar ortak sesleri korunarak, ses sınıfı düzeyinde gösterilmiştir; partisyondaki çalgılama farklıdır.', 'Reduction: the Tristan chord; F–B–D♯–A when G♯ moves to A (a French augmented sixth in A minor); V7 of A minor. The chords are shown at pitch-class level with common tones kept; the orchestral layout differs.'] }],
+      ['h', 'Çözümleme tartışması', 'The analytical debate'],
+      ['p', 'Akorun nasıl adlandırılacağı 19. yüzyıldan beri tartışılır; Nattiez (1990) bu yorumları karşılaştırmalı olarak inceler. Başlıca görüşler:', 'How to name the chord has been debated since the nineteenth century; Nattiez (1990) compares the interpretations. The main views:'],
+      ['ul', [
+        ['<b>Artık altılı ve apojatur:</b> Sol♯, La’ya giden bir apojaturdur; asıl akor Fa–Si–Re♯–La, yani la minörde Fransız artık altılısıdır ve V7’ye gider. Lerdahl (2001) bu okumayı ve Sol♯’i akor sesi sayan okumayı karşılaştırır, ikincisini daha güçlü bulur.', '<b>Augmented sixth with appoggiatura:</b> G♯ is an appoggiatura to A; the real chord is F–B–D♯–A, a French augmented sixth in A minor, moving to V7. Lerdahl (2001) compares this with the reading that keeps G♯ as a chord tone and finds the latter stronger.'],
+        ['<b>II. derece / alt dominant:</b> akor, la minörün II. derecesine (Si–Re–Fa–La) dayanan değiştirilmiş bir alt dominanttır; Nattiez II. dereceyi öne çıkarır.', '<b>Supertonic / predominant:</b> the chord is an altered predominant based on the second degree of A minor (B–D–F–A); Nattiez privileges II.'],
+        ['<b>Kurth’un enerjetik yorumu:</b> Kurth (1920) akoru Si köklü, dominantın dominantı gibi işleyen değiştirilmiş bir akor olarak okur; asıl katkısı Romantik armoniyi seslerin kromatik “çekim enerjisi” üzerinden açıklamasıdır.', '<b>Kurth’s energetic view:</b> Kurth (1920) reads it as an altered chord on B acting like a dominant of the dominant; his larger contribution is to explain Romantic harmony through the chromatic “tension energy” of the voices.'],
+        ['<b>Küme kuramı:</b> Forte akoru 4-27 kümesi olarak sınıflandırır; bu küme hem yarı eksik yedili hem de (tersi olarak) dominant yedili akoru kapsar.', '<b>Set theory:</b> Forte classifies the chord as set class 4-27, which contains both the half-diminished seventh and (by inversion) the dominant seventh.']]],
+      ['h', 'Yarı eksik ve dominant yedili: tutumlu bağlantılar', 'Half-diminished and dominant sevenths: parsimonious links'],
+      ['p', 'Tristan akoru ile E7 arasında iki ortak ses (Si, Sol♯) vardır; öteki iki ses yarım ses iner (Fa→Mi, Re♯→Re). Douthett ve Steinbach (1998), yarı eksik ve dominant yedili akorları bir ya da iki yarım ses hareketiyle bağlayan “tutumlu çizgeler” (ör. <i>Power Towers</i>) önerir; Childs (1998) de yedili akorlar için benzer bir dönüşüm modeli kurar. Bu modeller, Neo-Riemann kuramının Wagner ve sonrasındaki yedili akor zincirlerine genişletilmesidir.',
+        'The Tristan chord and E7 share two tones (B, G♯); the other two voices fall by half step (F→E, D♯→D). Douthett and Steinbach (1998) propose “parsimonious graphs” (e.g. <i>Power Towers</i>) that connect half-diminished and dominant sevenths by one or two half-step moves, and Childs (1998) builds a similar transformational model for seventh chords. These models extend Neo-Riemannian theory to the seventh-chord chains of Wagner and after.'],
+      ['p', 'Klasik armonide yarı eksik yedili üç rolde görülür: minörde ii⌀7 (alt dominant), majörde vii⌀7 (dominant işlevli yeden akoru) ve kromatik ses yürütmede, dominant yedili akorun tersi olarak. Tristan’ın önemi, bu akoru işlevinden çok ses yürütmesiyle duyurmasıdır.', 'In classical harmony the half-diminished seventh appears in three roles: ii⌀7 in minor (predominant), vii⌀7 in major (a leading-tone chord with dominant function), and in chromatic voice leading as the inversion of the dominant seventh. Tristan matters because it makes the chord heard through voice leading more than through function.']
+    ],
+    q: [
+      [['Tristan akorunun sesleri hangileridir?', 'Which pitches form the Tristan chord?'], [['Fa – Si – Re♯ – Sol♯', 'F – B – D♯ – G♯'], ['Fa – La – Do – Mi', 'F – A – C – E'], ['Mi – Sol♯ – Si – Re', 'E – G♯ – B – D'], ['Re – Fa – La – Do', 'D – F – A – C']], 0,
+        ['Prelüdün ikinci ölçüsündeki akor Fa–Si–Re♯–Sol♯’dir.', 'The chord in bar 2 of the Prelude is F–B–D♯–G♯.']],
+      [['Akor Fransız artık altılısı olarak okunursa hangi ses apojatur sayılır?', 'If the chord is read as a French augmented sixth, which note is the appoggiatura?'], [['Sol♯ (La’ya çözülür)', 'G♯ (resolving to A)'], ['Fa', 'F'], ['Re♯', 'D♯'], ['Si', 'B']], 0,
+        ['Bu okumada asıl akor Fa–Si–Re♯–La’dır; Sol♯ La’ya giden apojaturdur.', 'In this reading the real chord is F–B–D♯–A; G♯ is an appoggiatura to A.']],
+      [['Tristan akorundan E7’ye geçişte kaç ses ortak kalır?', 'How many tones are common to the Tristan chord and E7?'], [['İki (Si ve Sol♯)', 'Two (B and G♯)'], ['Hiçbiri', 'None'], ['Üç', 'Three'], ['Bir', 'One']], 0,
+        ['Si ve Sol♯ ortaktır; Fa→Mi ve Re♯→Re yarım ses iner.', 'B and G♯ are common; F→E and D♯→D fall by half step.']]
+    ],
+    listen: [['Wagner: Tristan und Isolde, Prelüd ve “Liebestod”', 'Wagner: Tristan und Isolde, Prelude and “Liebestod”']],
+    r: ['bailey1985', 'kurth1920', 'nattiez1990', 'lerdahl2001', 'forte1973', 'douthett1998', 'childs1998', 'aldwell'] },
+
+  /* ---------------- R4 ---------------- */
+  { id: 'dogrusal', u: 'r', t: ['Doğrusal kromatizm', 'Linear chromaticism'],
+    s: ['Akorları işlevden çok ses yürütmesiyle bağlayan teknikler: ortak sesli akorlar, omnibus, kromatik sekvensler, oktavın eşit bölünmesi ve enarmonik dönüşler.', 'Techniques that connect chords through voice leading more than function: common-tone chords, the omnibus, chromatic sequences, equal division of the octave and enharmonic pivots.'],
+    b: [
+      ['p', 'Romantik müzikte bazı akorlar bir tondaki işlevleriyle değil, seslerin yarım ses adımlarıyla birbirine kaymasıyla açıklanır. Bu derste, armoni kitaplarında (Aldwell–Schachter–Cadwallader; Kostka–Payne–Almén; Gauldin) “kromatik süsleme akorları” ve “doğrusal kromatizm” başlıklarıyla anlatılan teknikleri bir araya getiriyoruz.',
+        'In Romantic music some chords are explained not by their function in a key but by voices sliding into one another by half step. This lesson gathers the techniques that harmony textbooks (Aldwell–Schachter–Cadwallader; Kostka–Payne–Almén; Gauldin) present as “chromatic embellishing chords” and “linear chromaticism”.'],
+      ['h', 'Ortak sesli akorlar', 'Common-tone chords'],
+      ['p', '<b>Ortak sesli eksik yedili</b> (ct°7), bir majör akoru süsleyen ve onunla kök sesini paylaşan eksik yedilidir: Do majörde Do–Mi–Sol → Re♯–Fa♯–La–Do → Do–Mi–Sol. Do ortak kalır, öteki sesler komşu notalar gibi davranır. <b>Ortak sesli artık altılı</b> (ct+6) da Do–Mi–Sol’ü La♭–Do–Mi♭–Fa♯ ile süsler. Bu akorların işlevi süslemedir; çözüldükleri akorla aynı kökü paylaşmazlar.',
+        'The <b>common-tone diminished seventh</b> (ct°7) embellishes a major triad and shares its root: in C major C–E–G → D♯–F♯–A–C → C–E–G. C stays while the other tones act like neighbour notes. The <b>common-tone augmented sixth</b> (ct+6) likewise embellishes C–E–G with A♭–C–E♭–F♯. These chords are embellishing; they do not share the root of the chord they resolve to.'],
+      ['stf', { c: [['C3', 'G3', 'C4', 'E4'], ['C3', 'F#3', 'A3', 'D#4'], ['C3', 'G3', 'C4', 'E4']], lab: ['I', 'ct°7', 'I'], key: 'C',
+        cap: ['Ortak sesli eksik yedili: bas Do’da kalır; Sol–Fa♯–Sol ve Mi–Re♯–Mi alt komşu notalardır.', 'Common-tone diminished seventh: the bass holds C; G–F♯–G and E–D♯–E are lower neighbours.'] }],
+      ['h', 'Omnibus', 'The omnibus'],
+      ['p', '<b>Omnibus</b> (adını Bernhard Ziehn koymuştur; görünüşünden ötürü “kama ilerleyişi” de denir), basın kromatik olarak inip bir üst sesin zıt yönde, dominanttan toniğe doğru kromatik olarak çıktığı, iç seslerin ise dominant armonisini uzattığı bir kalıptır. En dolu biçiminde bas bir oktav boyunca iner. Aradaki akorlar arasında dominant yedili ve ona enarmonik artık altılı akorlar bulunur; Telesco (1998) kalıbın Klasik dönemdeki bu enarmonik temelini, Yellin (1998) ise tarihini inceler. Mozart kalıbı öğrencisi Thomas Attwood’a kompozisyon alıştırması olarak vermiştir; Gauldin (2004) Romantik müzikteki “kama” ilerleyişlerini ele alır.',
+        'The <b>omnibus</b> (a name coined by Bernhard Ziehn; also called a “wedge progression” from its look) is a pattern in which the bass descends chromatically while an upper voice rises chromatically in the opposite direction, from the dominant toward the tonic, and the inner voices prolong dominant harmony. In its fullest form the bass descends a whole octave. The chords along the way include the dominant seventh and its enharmonic augmented-sixth equivalent; Telesco (1998) studies this enharmonic basis in the Classical era and Yellin (1998) its history. Mozart set the pattern as a composition exercise for his pupil Thomas Attwood; Gauldin (2004) discusses Romantic “wedge” progressions.'],
+      ['h', 'Oktavın eşit bölünmesi', 'Equal division of the octave'],
+      ['p', 'Romantik besteciler oktavı eşit parçalara bölen ton planları ve sekvensler kullanır: büyük üçlülerle (Do – Mi – La♭ – Do: artık üç sesli döngü) ya da küçük üçlülerle (Do – Mi♭ – Fa♯ – La – Do: eksik yedili döngü). Bu bölünmeler diyatonik dizinin I–V hiyerarşisini bilinçli olarak askıya alır; her durak birbirine eşit uzaklıktadır. Schubert ve Liszt’te büyük üçlü döngüleri sık görülür (Cohn 2012; Kinderman ve Krebs 1996).',
+        'Romantic composers use key schemes and sequences that divide the octave equally: by major thirds (C – E – A♭ – C: an augmented-triad cycle) or by minor thirds (C – E♭ – F♯ – A – C: a diminished-seventh cycle). Such divisions deliberately suspend the I–V hierarchy of the diatonic scale; every station is equidistant. Major-third cycles are frequent in Schubert and Liszt (Cohn 2012; Kinderman & Krebs 1996).'],
+      ['stf', { c: [['C3', 'G3', 'C4', 'E4'], ['E3', 'G#3', 'B3', 'E4'], ['Ab2', 'Ab3', 'C4', 'Eb4'], ['C3', 'G3', 'C4', 'E4']], lab: ['I', 'III', '♭VI', 'I'], key: 'C',
+        cap: ['Büyük üçlülerle eşit bölünme: Do – Mi – La♭ – Do. Her geçişte bir ses ortak kalır (Sol♯ = La♭ enarmonik).', 'Equal division by major thirds: C – E – A♭ – C. One tone is common at each step (G♯ = A♭ enharmonically).'] }],
+      ['h', 'Enarmonik dönüşler', 'Enharmonic pivots'],
+      ['p', 'Eksik yedili akor dört farklı yeden akoru olarak okunabilir (Si–Re–Fa–La♭ = Re–Fa–La♭–Do♭ = …); bu yüzden dört ayrı tona çözülebilir. Alman artık altılısı ile dominant yedili de kulakta aynıdır (La♭–Do–Mi♭–Fa♯ = La♭7): biri ötekinin yerine okunarak uzak tonlara geçilir. Bu çift anlamlılık Romantik modülasyonun en güçlü araçlarındandır.',
+        'A diminished seventh can be read as four different leading-tone chords (B–D–F–A♭ = D–F–A♭–C♭ = …) and can therefore resolve to four keys. The German augmented sixth and the dominant seventh also sound the same (A♭–C–E♭–F♯ = A♭7): reinterpreting one as the other opens remote keys. This ambiguity is among the strongest tools of Romantic modulation.'],
+      ['h', 'Kromatik sekvensler', 'Chromatic sequences'],
+      ['p', 'Dominant yedili zincirleri (ör. E7 – A7 – D7 – G7 – C) beşli çemberinde ilerler; her akorun yedilisi bir sonrakinin üçlüsüne iner. Akorlar dönüşümlü olarak kök durumu ve 4/2 çevrimiyle kullanılırsa bas yarım ses yarım ses iner. Yükselen 5–6 sekvensinin kromatik biçiminde (Do – La/Do♯ – re – Si/Re♯ – mi …) her 6’lı akor bir sonrakinin ikincil dominantı olur ve bas kromatik olarak çıkar.',
+        'Chains of dominant sevenths (e.g. E7 – A7 – D7 – G7 – C) move round the circle of fifths, each seventh falling to the next chord’s third. Alternating root position and 4/2 inversion makes the bass descend by half steps. In the chromatic form of the ascending 5–6 sequence (C – A/C♯ – d – B/D♯ – e …) each 6/3 chord becomes the secondary dominant of the next and the bass rises chromatically.']
+    ],
+    q: [
+      [['Ortak sesli eksik yedili akor (ct°7) Do majör akorunu süslerken hangi ses ortaktır?', 'When a ct°7 embellishes C major, which tone is common?'], [['Do', 'C'], ['Mi', 'E'], ['Sol', 'G'], ['Si', 'B']], 0,
+        ['ct°7, süslediği akorun kökünü paylaşır: Re♯–Fa♯–La–Do.', 'The ct°7 shares the root of the chord it embellishes: D♯–F♯–A–C.']],
+      [['Oktav küçük üçlülerle eşit bölünürse hangi akorun sesleri elde edilir?', 'Dividing the octave by minor thirds yields the tones of which chord?'], [['Eksik yedili akor', 'A diminished seventh'], ['Artık üç sesli', 'An augmented triad'], ['Dominant yedili', 'A dominant seventh'], ['Majör yedili', 'A major seventh']], 0,
+        ['Do – Mi♭ – Fa♯ – La: dört eşit küçük üçlü, eksik yedili akorun sesleridir.', 'C – E♭ – F♯ – A: four equal minor thirds, the tones of a diminished seventh.']],
+      [['Omnibus kalıbında dış sesler nasıl hareket eder?', 'How do the outer voices move in the omnibus?'], [['Zıt yönde, kromatik adımlarla', 'In contrary motion, by chromatic steps'], ['Paralel oktavlarla', 'In parallel octaves'], ['İkisi de yerinde kalır', 'Both stay put'], ['Yalnız atlamalarla', 'Only by leaps']], 0,
+        ['Bas kromatik olarak inerken bir üst ses kromatik olarak çıkar (“kama”); iç sesler dominant armonisini uzatır.', 'The bass descends chromatically while an upper voice rises chromatically (a “wedge”); the inner voices prolong the dominant.']],
+      [['Alman artık altılısı (La♭–Do–Mi♭–Fa♯) hangi akorla enarmonik olarak aynı duyulur?', 'The German sixth A♭–C–E♭–F♯ sounds the same as which chord?'], [['La♭ dominant yedili (La♭–Do–Mi♭–Sol♭)', 'A♭ dominant seventh (A♭–C–E♭–G♭)'], ['Fa♯ eksik yedili', 'F♯ diminished seventh'], ['do minör', 'C minor'], ['Re yarı eksik yedili', 'D half-diminished seventh']], 0,
+        ['Fa♯ = Sol♭ olduğundan akor La♭7 ile aynı duyulur; bu eşitlik enarmonik modülasyonun temelidir.', 'Since F♯ = G♭ the chord sounds like A♭7; the equivalence underlies enharmonic modulation.']]
+    ],
+    r: ['telesco1998', 'yellin1998', 'gauldin2004w', 'aldwell', 'kostka', 'gauldin2004', 'cohn2012', 'kinderman1996', 'harrison1994'] },
+
+  /* ---------------- R5 ---------------- */
+  { id: 'tonplan', u: 'r', t: ['Üçlü ilişkili ton planları', 'Third-related key schemes'],
+    s: ['Romantik büyük formda ton planı: dominant yerine üçlü ilişkili tonlar, üç tonlu sergi, yönelimli tonalite ve iki tonlu kompleks.', 'Key schemes in Romantic large forms: third-related keys in place of the dominant, the three-key exposition, directional tonality and the double-tonic complex.'],
+    b: [
+      ['p', 'Klasik sonat formunda sergi, majörde toniğin karşısına dominantı koyar (I – V). Beethoven’dan başlayarak besteciler ikinci tema bölgesini giderek daha sık üçlü ilişkili tonlara yerleştirdi:', 'In the Classical sonata form the exposition sets the dominant against the tonic (I – V in major). From Beethoven onwards composers increasingly placed the second group in third-related keys:'],
+      ['tbl', [['Eser', 'Ana ton', 'İkinci bölge', 'İlişki'], ['Work', 'Home key', 'Second group', 'Relation']], [
+        [['Beethoven, Sonat Op. 53 “Waldstein”, I', 'Beethoven, Sonata Op. 53 “Waldstein”, I'], ['Do majör', 'C major'], ['Mi majör', 'E major'], ['III (kromatik medyant)', 'III (chromatic mediant)']],
+        [['Beethoven, Sonat Op. 106 “Hammerklavier”, I', 'Beethoven, Sonata Op. 106 “Hammerklavier”, I'], ['Si♭ majör', 'B♭ major'], ['Sol majör', 'G major'], ['VI (kromatik medyant)', 'VI (chromatic mediant)']],
+        [['Schubert, Sonat D. 960, I', 'Schubert, Sonata D. 960, I'], ['Si♭ majör', 'B♭ major'], ['fa♯ minör, sonra Fa majör', 'F♯ minor, then F major'], ['♭vi (enarmonik), sonra V', '♭vi (enharmonic), then V']],
+        [['Chopin, Balad No. 2 Op. 38', 'Chopin, Ballade No. 2 Op. 38'], ['Fa majör', 'F major'], ['la minör (eser la minörde biter)', 'A minor (the piece ends in A minor)'], ['iii: yönelimli tonalite', 'iii: directional tonality']]]],
+      ['p', 'Krebs (1981), bir tonda başlayıp başka bir tonda biten parçalar için <b>yönelimli tonalite</b> (directional tonality) terimini kullanır; Chopin’in 2. Baladı bilinen örneklerdendir. Bailey (1985) ise Wagner’in Tristan’ında la minör ile Do majörün tek bir tonik işlevini paylaştığını öne sürerek <b>iki tonlu kompleks</b> (double-tonic complex) kavramını geliştirir. Kinderman ve Krebs’in derlediği <i>The Second Practice of Nineteenth-Century Tonality</i> (1996), bu “ikinci pratiği” örneklerle tartışır.',
+        'Krebs (1981) uses the term <b>directional tonality</b> for pieces that begin in one key and end in another; Chopin’s Second Ballade is a familiar example. Bailey (1985), arguing that A minor and C major share a single tonic function in Wagner’s Tristan, developed the idea of the <b>double-tonic complex</b>. The collection <i>The Second Practice of Nineteenth-Century Tonality</i>, edited by Kinderman and Krebs (1996), discusses this “second practice” through case studies.'],
+      ['p', 'Schubert’in sergilerinde sık görülen bir yol, ikinci tema bölgesine bir ara ton üzerinden varmaktır (<b>üç tonlu sergi</b>): ana ton – üçlü ilişkili ton – dominant. Webster (1978), Schubert’in ve genç Brahms’ın sonat formlarında bu tekniği inceler.', 'A route common in Schubert’s expositions reaches the second group through an intermediate key (the <b>three-key exposition</b>): home key – third-related key – dominant. Webster (1978) studies the technique in Schubert and the young Brahms.'],
+      ['p', 'Cohn (2012) bu ilişkileri Neo-Riemann kuramıyla bağlar: büyük üçlü ilişkili tonlar heksatonik sistemlerde, küçük üçlü ilişkili tonlar oktatonik sistemlerde komşudur. Böylece ton planı, akor düzeyindeki tutumlu ses yürütmenin büyük ölçekteki yansıması olarak okunabilir. Cohn’un Schubert çözümlemeleri (1999) bu bakışın ilk örneklerindendir.', 'Cohn (2012) links these relations to Neo-Riemannian theory: major-third-related keys are neighbours in hexatonic systems, minor-third-related keys in octatonic systems. A key scheme can thus be read as the large-scale image of chord-level parsimonious voice leading. Cohn’s Schubert analyses (1999) were among the first examples of this view.'],
+      ['note', 'Çözümleme ipucu: Bir Romantik eserde beklenmedik bir tona varıldığında üç soru sorun: (1) Yeni ton ana tonla kaç ortak ses paylaşıyor? (2) Geçiş akor düzeyinde mi (P, L, R gibi), yoksa bir ara ton (pivot) üzerinden mi? (3) Bu ton, eserin bütün ton planında bir simetri (ör. büyük üçlü döngüsü) kuruyor mu?', 'Analytical tip: when a Romantic work reaches an unexpected key, ask three questions: (1) How many tones does the new key share with the home key? (2) Is the move made at chord level (like P, L, R) or through a pivot key? (3) Does the key form a symmetry (e.g. a major-third cycle) in the work’s overall plan?']
+    ],
+    q: [
+      [['Beethoven’in “Waldstein” Sonatı’nın birinci bölümünde ikinci tema hangi tondadır?', 'In the first movement of Beethoven’s “Waldstein” Sonata, what key is the second theme in?'], [['Mi majör (III)', 'E major (III)'], ['Sol majör (V)', 'G major (V)'], ['la minör (vi)', 'A minor (vi)'], ['Fa majör (IV)', 'F major (IV)']], 0,
+        ['Do majör sergide ikinci tema Mi majördedir: kromatik medyant ilişkisi.', 'In the C-major exposition the second theme is in E major: a chromatic-mediant relation.']],
+      [['Bir parçanın bir tonda başlayıp başka bir tonda bitmesi için Krebs’in terimi nedir?', 'What is Krebs’s term for a piece that begins in one key and ends in another?'], [['Yönelimli tonalite', 'Directional tonality'], ['Modülasyonlu sekvens', 'Modulating sequence'], ['Tonal belirsizlik', 'Tonal ambiguity'], ['Bitonalite', 'Bitonality']], 0,
+        ['Krebs (1981) bu durumu yönelimli tonalite olarak adlandırır; Chopin’in 2. Baladı Fa majörde başlar, la minörde biter.', 'Krebs (1981) calls it directional tonality; Chopin’s Second Ballade begins in F major and ends in A minor.']],
+      [['İki tonlu kompleks kavramını Tristan bağlamında kim geliştirmiştir?', 'Who developed the double-tonic complex with reference to Tristan?'], [['Robert Bailey', 'Robert Bailey'], ['Heinrich Schenker', 'Heinrich Schenker'], ['Jean-Philippe Rameau', 'Jean-Philippe Rameau'], ['Joseph Riepel', 'Joseph Riepel']], 0,
+        ['Bailey (1985), la minör ile Do majörün Tristan’da birlikte tonik işlevi taşıdığını savunur.', 'Bailey (1985) argues that A minor and C major jointly carry tonic function in Tristan.']]
+    ],
+    listen: [['Beethoven: Sonat Op. 53, I; Sonat Op. 106, I', 'Beethoven: Sonata Op. 53, I; Sonata Op. 106, I'], ['Schubert: Sonat D. 960, I', 'Schubert: Sonata D. 960, I'], ['Chopin: Balad No. 2 Op. 38', 'Chopin: Ballade No. 2 Op. 38']],
+    r: ['krebs1981', 'bailey1985', 'kinderman1996', 'webster1978', 'cohn1999', 'cohn2012', 'kopp2002'] },
+
+  /* ---------------- G1 ---------------- */
+  { id: 'partimento', u: 'g', t: ['Partimento geleneği', 'The partimento tradition'],
+    s: ['17.–19. yüzyıl Napoli konservatuvarlarında besteciliğin klavye başında öğretildiği yöntem: partimento nedir, kimler yazdı, nasıl çalışılır?', 'How composition was taught at the keyboard in the Neapolitan conservatories from the seventeenth to the nineteenth century: what a partimento is, who wrote them and how they were studied.'],
+    b: [
+      ['p', '<b>Partimento</b> (çoğulu <i>partimenti</i>), tek bir porteye yazılmış, çoğu zaman şifresiz ya da az şifreli bir bas çizgisidir; öğrenci bu bastan klavye başında doğaçlayarak eksiksiz bir müzik kurar. Sürekli bastan (basso continuo) farkı, bir eşlik değil bütün bir bestenin ipucu olmasıdır. 17. yüzyılın sonundan 19. yüzyılın başına dek Avrupa’da, özellikle Napoli’nin dört konservatuvarında müzisyen yetiştirmenin temeliydi (Sanguinetti 2012).',
+        'A <b>partimento</b> (plural <i>partimenti</i>) is a bass line on a single staff, often unfigured or lightly figured, from which the student improvises a complete piece at the keyboard. Unlike a basso continuo it is not an accompaniment but the guide to a whole composition. From the late seventeenth to the early nineteenth century it was the basis of musical training in Europe, above all in the four conservatories of Naples (Sanguinetti 2012).'],
+      ['p', 'Başlıca ustalar arasında Francesco Durante (1684–1755), Leonardo Leo (1694–1744), Nicola Sala (1713–1801), Carlo Cotumacci, Giovanni Furno ve Fedele Fenaroli (1730–1818) vardır. Fenaroli’nin <i>Regole musicali per i principianti di cembalo</i> (1775) adlı kural kitabı ve partimento dizileri 19. yüzyılda da yaygın olarak kullanıldı.',
+        'Leading masters include Francesco Durante (1684–1755), Leonardo Leo (1694–1744), Nicola Sala (1713–1801), Carlo Cotumacci, Giovanni Furno and Fedele Fenaroli (1730–1818). Fenaroli’s rule book <i>Regole musicali per i principianti di cembalo</i> (1775) and his partimento series remained in wide use in the nineteenth century.'],
+      ['h', 'Öğrenim sırası', 'The order of study'],
+      ['ul', [
+        ['<b>Kurallar</b> (regole): aralıklar, akorların basa göre şifreleri, kadanslar.', '<b>Rules</b> (regole): intervals, figures of chords above the bass, cadences.'],
+        ['<b>Oktav kuralı</b> (regola dell’ottava): dizinin her derecesinin, basın çıkışına ya da inişine göre hangi akoru taşıdığı (bkz. sonraki ders).', '<b>The rule of the octave</b> (regola dell’ottava): which chord each scale degree carries as the bass rises or falls (see the next lesson).'],
+        ['<b>Bas hareketleri</b> (moti del basso): adım adım çıkış ve iniş, dörtlü çıkıp beşli inme gibi sekvens kalıpları ve onlara eşlik eden gecikmeler (4–3, 7–6, 9–8, basta 2–3).', '<b>Bass motions</b> (moti del basso): stepwise rising and falling, sequence patterns such as up a fourth, down a fifth, and the suspensions that go with them (4–3, 7–6, 9–8, 2–3 in the bass).'],
+        ['<b>Partimentolar</b>: kolaydan zora sıralanmış bas dizileri; önce akorlarla, sonra taklitli ve figürlü (diminüsyonlu) olarak gerçekleştirilir.', '<b>Partimenti</b>: graded bass lines, realized first in chords, then with imitation and figuration (diminution).'],
+        ['<b>Solfej ve kontrpuan</b>: aynı kalıpların şarkı söylenerek ve yazılı olarak çalışılması (van Tour 2015).', '<b>Solfeggi and counterpoint</b>: the same patterns studied through singing and writing (van Tour 2015).']]],
+      ['p', 'Gjerdingen’in (2007) gösterdiği gibi partimento eğitimi, galant üslubun kalıplarını (şemalarını) öğrencinin parmaklarına ve kulağına yerleştiriyordu: bir bas çizgisini gören öğrenci onun hangi kalıba ait olduğunu tanıyıp uygun üst sesleri neredeyse kendiliğinden çalabiliyordu. Bugün partimento, doğaçlama ve üslup bestesi derslerinde yeniden kullanılmaktadır (IJzerman 2018; Rabinovitch ve Slominski 2015).',
+        'As Gjerdingen (2007) shows, partimento training wired the patterns (schemata) of the galant style into the student’s fingers and ears: seeing a bass, a student recognized its pattern and could play suitable upper voices almost automatically. Today partimento is used again in improvisation and style-composition teaching (IJzerman 2018; Rabinovitch & Slominski 2015).'],
+      ['note', 'Bu uygulamada: “Partimento” çalışmasında şifresiz bir bas verilir; her nota için oktav kuralına uygun şifreyi seçersiniz, uygulama denetler ve gerçekleştirmeyi çalar. “Oktav kuralı” eğitimi bu çalışmanın ön adımıdır.', 'In this app: the “Partimento” exercise gives an unfigured bass; you choose a figure for each note according to the rule of the octave, the app checks it and plays the realization. The “Rule of the octave” drill prepares for it.']
+    ],
+    q: [
+      [['Partimentoyu sürekli bastan ayıran temel özellik nedir?', 'What mainly distinguishes a partimento from a basso continuo?'], [['Eşlik değil, bütün bir bestenin ipucu olması', 'It is the guide to a whole composition, not an accompaniment'], ['Her zaman tam şifreli olması', 'It is always fully figured'], ['Yalnız org için yazılması', 'It is written only for organ'], ['Ezginin yazılı olması', 'Its melody is written out']], 0,
+        ['Partimento tek porteye yazılmış bir bastır, ama ondan eksiksiz bir müzik doğaçlanır.', 'A partimento is a single-staff bass from which a complete piece is improvised.']],
+      [['18. yüzyılda partimento eğitiminin merkezi hangi şehirdir?', 'Which city was the centre of partimento training in the eighteenth century?'], [['Napoli', 'Naples'], ['Viyana', 'Vienna'], ['Leipzig', 'Leipzig'], ['Paris', 'Paris']], 0,
+        ['Napoli’nin dört konservatuvarı partimento geleneğinin merkeziydi.', 'The four conservatories of Naples were the centre of the tradition.']],
+      [['Fenaroli’nin kural kitabının adı nedir?', 'What is the title of Fenaroli’s rule book?'], ['Regole musicali per i principianti di cembalo', 'Gradus ad Parnassum', 'Traité de l’harmonie', 'Der vollkommene Capellmeister'], 0,
+        ['Fenaroli’nin <i>Regole musicali per i principianti di cembalo</i> (1775) kitabı uzun süre ders kitabı olarak kullanıldı.', 'Fenaroli’s <i>Regole musicali per i principianti di cembalo</i> (1775) served as a textbook for generations.']]
+    ],
+    r: ['sanguinetti2012', 'gjerdingen2007', 'ijzerman2018', 'vantour2015', 'rabinovitch2015', 'fenaroli1775', 'christensen1992'] },
+
+  /* ---------------- G2 ---------------- */
+  { id: 'oktavkurali', u: 'g', t: ['Oktav kuralı ve kadanslar', 'The rule of the octave and cadences'],
+    s: ['Campion’un (1716) adlandırdığı oktav kuralı: majörde ve minörde her derecenin akoru; yalın, bileşik ve çift kadans.', 'The rule of the octave named by Campion (1716): the chord of each degree in major and minor; simple, compound and double cadences.'],
+    b: [
+      ['p', '<b>Oktav kuralı</b> (Fransızca <i>règle de l’octave</i>, İtalyanca <i>regola dell’ottava</i>), basın dizide adım adım çıkıp inerken her dereceye hangi akorun konacağını gösteren bir modeldir. Adını François Campion’un 1716 tarihli kitabı yaygınlaştırdı; ancak kural İtalyan sürekli bas geleneğinde daha önce de biliniyordu (Christensen 1992; Holtmeier 2007).',
+        'The <b>rule of the octave</b> (French <i>règle de l’octave</i>, Italian <i>regola dell’ottava</i>) is a model of which chord to place on each scale degree as the bass rises or falls by step. François Campion’s book of 1716 made the name current, but the rule was already known in the Italian thoroughbass tradition (Christensen 1992; Holtmeier 2007).'],
+      ['p', 'Temel ilke: 1. ve 5. dereceler (tonik ve dominant) kök durumunda (5/3) akor taşır; öteki dereceler bu iki “durak” arasındaki geçişi sağlayan 6’lı akorları (6, 6/5, 6/4/3, 4/2) alır. Basın yönü önemlidir: 4. derece çıkarken 6/5 (ii6/5 → V), inerken 4/2 (V4/2 → I6) alır; 6. derece inerken ♯6/4/3 (V4/3/V) ile dominanta yönelir.',
+        'The principle: degrees 1 and 5 (tonic and dominant) carry root-position chords (5/3); the other degrees take sixth chords (6, 6/5, 6/4/3, 4/2) that connect these two “stations”. Direction matters: degree 4 takes 6/5 when rising (ii6/5 → V) but 4/2 when falling (V4/2 → I6); degree 6 falling takes ♯6/4/3 (V4/3 of V) and leans to the dominant.'],
+      ['ro', 'M'],
+      ['p', 'Minörde dominant akoru yükseltilmiş yeden sesi gerektirir: 5. derecenin şifresi ♯’dir (majör üç sesli); 2. derece ♯6/4/3 (V4/3), inen 4. derece ♯4/2 (V4/2) alır. Çıkan bas melodik minörü izler: yükselen 7. derece (yeden ses) 6/5 (V6/5) taşır. İnen basta doğal 7. derece 6 (v6) alır ve 6. derece ♯6/4/3 ile artık altılı (Fransız) akoru olur.',
+        'In minor the dominant needs the raised leading tone: degree 5 is figured ♯ (a major triad); degree 2 takes ♯6/4/3 (V4/3) and falling degree 4 takes ♯4/2 (V4/2). The rising bass follows melodic minor: the raised seventh (leading tone) carries 6/5 (V6/5). In the falling bass the natural seventh takes 6 (v6) and degree 6 with ♯6/4/3 becomes an augmented-sixth (French) chord.'],
+      ['ro', 'm'],
+      ['h2', 'Kadanslar', 'Cadences'],
+      ['p', 'Partimento kurallarında kadanslar üç türdür (Fenaroli; Sanguinetti 2012): <b>yalın kadans</b> (cadenza semplice) dominantta tek bir akor; <b>bileşik kadans</b> (cadenza composta) dominant basının üstünde 6/4 – 5/3 (ya da 5/4 – 5/3 gecikmesi); <b>çift kadans</b> (cadenza doppia) dominantın dört vuruş tutulduğu 5/3 – 6/4 – 5/4 – 5/3 dizisi.',
+        'Partimento rules distinguish three cadences (Fenaroli; Sanguinetti 2012): the <b>simple cadence</b> (cadenza semplice) with a single chord on the dominant; the <b>compound cadence</b> (cadenza composta) with 6/4 – 5/3 (or a 5/4 – 5/3 suspension) over the dominant bass; and the <b>double cadence</b> (cadenza doppia), 5/3 – 6/4 – 5/4 – 5/3 over a dominant held for four beats.'],
+      ['sch', 'semplice'], ['sch', 'composta'], ['sch', 'doppia']
+    ],
+    q: [
+      [['Oktav kuralında majörde inen bas 4. dereceye hangi şifreyi verir?', 'In the rule of the octave, what figure does a falling bass give degree 4 in major?'], [['4/2 (V4/2)', '4/2 (V4/2)'], ['6/5 (ii6/5)', '6/5 (ii6/5)'], ['5/3', '5/3'], ['6', '6']], 0,
+        ['İnen basta 4. derece V4/2 taşır ve I6’ya çözülür; çıkarken ii6/5 alır.', 'Falling, degree 4 carries V4/2 resolving to I6; rising, it takes ii6/5.']],
+      [['Majörde inen basta 6. derecenin akoru nedir?', 'In major, which chord does degree 6 take in a falling bass?'], [['♯6/4/3: dominantın dominantı (V4/3/V)', '♯6/4/3: dominant of the dominant (V4/3/V)'], ['6 (IV6)', '6 (IV6)'], ['5/3 (vi)', '5/3 (vi)'], ['6/5', '6/5']], 0,
+        ['La üzerindeki ♯6/4/3 (La–Do–Re–Fa♯) Sol’e çözülen V4/3/V’dir.', '♯6/4/3 over A (A–C–D–F♯) is V4/3 of V resolving to G.']],
+      [['Minörde 5. derecenin şifresi neden ♯’dir?', 'Why is degree 5 figured ♯ in minor?'], [['Dominant akorunun üçlüsü yükseltilmiş yeden sestir', 'The third of the dominant is the raised leading tone'], ['Dominant minör kalmalıdır', 'The dominant must stay minor'], ['Pikardi üçlüsü gereği', 'Because of the Picardy third'], ['Tonik majör olduğu için', 'Because the tonic is major']], 0,
+        ['Minörde dominantın majör olması için yeden ses yükseltilir; tek başına ♯ “yükseltilmiş üçlü” demektir.', 'To make the dominant major in minor the leading tone is raised; a lone ♯ means “raised third”.']],
+      [['Çift kadansta dominant basının üstündeki akor dizisi hangisidir?', 'Which succession lies over the dominant bass in the double cadence?'], ['5/3 – 6/4 – 5/4 – 5/3', '6 – 6/5 – 5/3', '4/2 – 6', '7 – 6 – 5'], 0,
+        ['Cadenza doppia’da dominant dört vuruş tutulur: 5/3 – 6/4 – 5/4 – 5/3, sonra tonik.', 'In the cadenza doppia the dominant is held for four beats: 5/3 – 6/4 – 5/4 – 5/3, then the tonic.']]
+    ],
+    r: ['campion1716', 'christensen1992', 'holtmeier2007', 'sanguinetti2012', 'fenaroli1775', 'gjerdingen2007', 'omt'] },
+
+  /* ---------------- G3 ---------------- */
+  { id: 'sema1', u: 'g', t: ['Galant şemalar I: açılışlar ve yanıtlar', 'Galant schemata I: openings and ripostes'],
+    s: ['Gjerdingen’in şema kuramı; Romanesca, Do–Re–Mi, Meyer, Aprile, Sol–Fa–Mi, Jupiter, Pastorella ve Prinner.', 'Gjerdingen’s schema theory; the Romanesca, Do–Re–Mi, Meyer, Aprile, Sol–Fa–Mi, Jupiter, Pastorella and Prinner.'],
+    b: [
+      ['p', 'Robert Gjerdingen <i>Music in the Galant Style</i> (2007) adlı kitabında, 18. yüzyıl ortasının saray ve kilise müziğindeki “galant” üslubu, bestecilerin ezbere bildiği ses yürütme kalıplarıyla açıklar. Bir <b>şema</b>, birkaç “olay”dan oluşan bir iskelettir: her olayda basın ve ezginin dizi derecesi (ör. bas 4, ezgi 6), çoğu zaman bir akor ya da şifre bellidir. Besteciler bu iskeletleri süsler, birleştirir ve sıralar; dinleyici de onları tanıyarak beklentiler kurar.',
+        'In <i>Music in the Galant Style</i> (2007) Robert Gjerdingen explains the “galant” style of mid-eighteenth-century court and church music through voice-leading patterns that composers knew by heart. A <b>schema</b> is a skeleton of a few “events”: each event fixes the scale degrees of bass and melody (e.g. bass 4, melody 6) and often a chord or figure. Composers ornament, combine and sequence these skeletons; listeners recognize them and form expectations.'],
+      ['p', 'Şemalar cümledeki yerlerine göre gruplanır: açılış kalıpları, açılışa “yanıt” veren kalıplar, ortadaki sekvenslar, kadans öncesi kalıplar, kadanslar ve kadans sonrası kalıplar. Bazı adlar 18. yüzyıldan (Riepel’in Monte, Fonte, Ponte’si) ya da daha eskiden (16. yüzyılın Romanesca’sı) gelir; bazılarını Gjerdingen koymuştur (Prinner, Meyer, Fenaroli…). Byros (2012), şema kavramının bilişsel temellerini tartışır.',
+        'Schemata are grouped by their place in the phrase: openings, ripostes that answer an opening, middle sequences, pre-cadential patterns, cadences and post-cadential patterns. Some names come from the eighteenth century (Riepel’s Monte, Fonte, Ponte) or earlier (the sixteenth-century Romanesca); others were coined by Gjerdingen (Prinner, Meyer, Fenaroli…). Byros (2012) discusses the cognitive basis of the schema concept.'],
+      ['note', 'Örneklerde bas, iç sesler ve ezgi birlikte yazılmıştır; basın altındaki rakamlar şifredir. Her örneği “Dinle” ile çalabilir, tonunu yukarıdan değiştirebilirsiniz. Derece numaraları Gjerdingen’in tablolarını ve Open Music Theory özetini izler.', 'In the examples bass, inner voices and melody are written together; the numbers under the bass are figures. Play each example with “Listen” and change its key above. Scale degrees follow Gjerdingen’s tables and the Open Music Theory summary.'],
+      ['sch', 'romanesca'], ['sch', 'doremi'], ['sch', 'meyer'], ['sch', 'aprile'], ['sch', 'solfami'], ['sch', 'jupiter'], ['sch', 'pastorella'],
+      ['h2', 'Yanıt: Prinner', 'The riposte: Prinner'],
+      ['p', 'Tipik bir galant cümle bir açılış kalıbıyla (ör. Romanesca ya da Do–Re–Mi) başlar ve bir Prinner’la “yanıtlanır”: açılış toniği kurar, Prinner 4’ten 1’e inerek ilk durağı hazırlar. Caplin (2015) Prinner’in armonik ve kadanssal işlevini ayrıntılı olarak inceler.', 'A typical galant phrase begins with an opening (e.g. a Romanesca or Do–Re–Mi) and is “answered” by a Prinner: the opening establishes the tonic, the Prinner descends from 4 to 1 to prepare the first goal. Caplin (2015) examines the harmonic and cadential role of the Prinner in detail.'],
+      ['sch', 'prinner'], ['sch', 'modprinner']
+    ],
+    q: [
+      [['Prinner’in bas ve ezgi dereceleri hangisidir?', 'What are the bass and melody degrees of the Prinner?'], [['Bas 4–3–2–1, ezgi 6–5–4–3', 'Bass 4–3–2–1, melody 6–5–4–3'], ['Bas 1–7–6–3, ezgi 1–5–1–1', 'Bass 1–7–6–3, melody 1–5–1–1'], ['Bas 1–2–7–1, ezgi 1–7–4–3', 'Bass 1–2–7–1, melody 1–7–4–3'], ['Bas 3–4–5–1, ezgi 1–2–2–1', 'Bass 3–4–5–1, melody 1–2–2–1']], 0,
+        ['Prinner’de bas 4’ten 1’e, ezgi 6’dan 3’e paralel onlularla iner.', 'In the Prinner the bass falls from 4 to 1 and the melody from 6 to 3 in parallel tenths.']],
+      [['Pachelbel’in Kanonu’nun bası hangi şemanın bir biçimidir?', 'The bass of Pachelbel’s Canon is a form of which schema?'], ['Romanesca', 'Prinner', 'Monte', 'Fenaroli'], 0,
+        ['Pachelbel’in bası Romanesca’nın atlayan biçimidir (1–5–6–3 …).', 'Pachelbel’s bass is the leaping form of the Romanesca (1–5–6–3 …).']],
+      [['Meyer şemasında ezgi hangi dereceleri izler?', 'Which degrees does the melody follow in the Meyer?'], ['1–7 … 4–3', '5–4 … 4–3', '1–2–3', '6–5–4–3'], 0,
+        ['Meyer: ezgi 1–7 … 4–3, bas 1–2 … 7–1. 5–4 … 4–3 Sol–Fa–Mi’dir.', 'Meyer: melody 1–7 … 4–3 over bass 1–2 … 7–1. 5–4 … 4–3 is the Sol–Fa–Mi.']]
+    ],
+    r: ['gjerdingen2007', 'byros2012', 'caplin2015', 'omt', 'rabinovitch2015'] },
+
+  /* ---------------- G4 ---------------- */
+  { id: 'sema2', u: 'g', t: ['Galant şemalar II: sekvensler, kadans öncesi ve sonrası', 'Galant schemata II: sequences, pre- and post-cadential patterns'],
+    s: ['Riepel’in Monte, Fonte ve Ponte’si; Fenaroli, Indugio, yakınsayan kadans, Passo indietro ve Quiescenza.', 'Riepel’s Monte, Fonte and Ponte; the Fenaroli, Indugio, converging cadence, Passo indietro and Quiescenza.'],
+    b: [
+      ['p', 'Joseph Riepel, 1755’te yayımlanan kompozisyon kitabında (<i>Anfangsgründe zur musicalischen Setzkunst</i>, II) cümlenin ortasındaki üç kalıba mecazlı adlar verdi: <b>Monte</b> (dağ: yükselen), <b>Fonte</b> (çeşme: inen) ve <b>Ponte</b> (köprü: dominantta duran). Bu kalıplar özellikle iki bölümlü dans formlarının ikinci bölümünün başında, dominanttan toniğe dönüşü hazırlamak için kullanılır.',
+        'In his composition treatise of 1755 (<i>Anfangsgründe zur musicalischen Setzkunst</i>, II) Joseph Riepel gave figurative names to three mid-phrase patterns: <b>Monte</b> (mountain: rising), <b>Fonte</b> (fountain: falling) and <b>Ponte</b> (bridge: standing on the dominant). They are typical at the start of the second half of binary dance forms, preparing the return from the dominant to the tonic.'],
+      ['sch', 'fonte'], ['sch', 'monte'], ['sch', 'ponte'],
+      ['p', 'Monte ikincil dominantlarla yükselir, Fonte minör ii’den majör I’e iki halkayla iner: ikisi de tonun “yolculuğunu” dramatize eder. Fonte’nin ikinci halkasının ana tonda olması, dönüşün yaklaştığını duyurur.', 'The Monte climbs through secondary dominants while the Fonte falls in two links from minor ii to major I: both dramatize the key’s “journey”. That the Fonte’s second link lies in the home key announces the approaching return.'],
+      ['h2', 'Kadans öncesi ve sonrası', 'Before and after the cadence'],
+      ['p', 'Kadans öncesi kalıplar kadansı hazırlar ya da geciktirir: Fenaroli (7–1–2–3 bası üzerinde 4–3–7–1), Indugio (4 üzerinde oyalanma), yakınsayan kadans (bas 3–4–♯4–5 çıkarken ezgi 3–2–1–7 iner) ve Passo indietro (V4/2–I6 “geri adımı”). Kadans sonrası Quiescenza ise tonik org noktası üzerinde ♭7–6–♮7–1 ile dinlenir.',
+        'Pre-cadential patterns prepare or delay the cadence: the Fenaroli (4–3–7–1 over a 7–1–2–3 bass), the Indugio (dawdling on 4), the converging cadence (bass rising 3–4–♯4–5 against melody falling 3–2–1–7) and the Passo indietro (the V4/2–I6 “step back”). After the cadence the Quiescenza rests over a tonic pedal with ♭7–6–♮7–1.'],
+      ['sch', 'fenaroli'], ['sch', 'indugio'], ['sch', 'converging'], ['sch', 'passo'], ['sch', 'quiescenza']
+    ],
+    q: [
+      [['Fonte’de kalıp önce hangi akorun bölgesinde duyulur?', 'In the Fonte, where is the pattern heard first?'], [['ii (minör)', 'ii (minor)'], ['V (majör)', 'V (major)'], ['IV (majör)', 'IV (major)'], ['vi (minör)', 'vi (minor)']], 0,
+        ['Fonte’nin ilk halkası ii’de (minör), ikincisi bir ses aşağıda I’dedir (majör).', 'The Fonte’s first link is in ii (minor), the second a step lower in I (major).']],
+      [['Ponte’de bas ne yapar?', 'What does the bass do in the Ponte?'], [['Dominantta (5) durur', 'It holds the dominant (5)'], ['1–7–6–3 iner', 'It falls 1–7–6–3'], ['Kromatik çıkar', 'It rises chromatically'], ['4’ten 1’e iner', 'It falls from 4 to 1']], 0,
+        ['Ponte dominant üzerinde bir köprüdür; üst sesler V akorunu tarar.', 'The Ponte is a bridge on the dominant; the upper voices arpeggiate V.']],
+      [['Quiescenza’nın ezgisi hangisidir?', 'What is the melody of the Quiescenza?'], ['♭7–6–♮7–1', '4–3–7–1', '6–5–4–3', '1–2–3'], 0,
+        ['Quiescenza tonik org noktası üzerinde ♭7–6–♮7–1 ile IV’e eğilip döner.', 'Over a tonic pedal the Quiescenza goes ♭7–6–♮7–1, leaning toward IV and back.']]
+    ],
+    r: ['riepel1755', 'gjerdingen2007', 'sanguinetti2012', 'omt', 'caplin2015'] },
+
+  /* ---------------- G5 ---------------- */
+  { id: 'sema3', u: 'g', t: ['Şemaları birleştirmek: galant cümle', 'Combining schemata: the galant phrase'],
+    s: ['Şemaların cümle içindeki sırası, örnek galant cümleler ve kendi cümlenizi kurmak için bir yol haritası.', 'The order of schemata in a phrase, sample galant phrases and a roadmap for building your own.'],
+    b: [
+      ['p', 'Gjerdingen’in çözümlemelerinde galant bir parça, şemaların belirli bir sırayla dizilmesinden oluşur. En tipik sıra: açılış (Romanesca, Do–Re–Mi, Meyer…) → yanıt (Prinner) → (dominant tona geçiş: modülasyonlu Prinner) → kadans. İkinci bölümde: dominantta Ponte ya da Fonte/Monte ile dönüş → ana tonda açılış ya da Prinner → kadans öncesi (Fenaroli, Indugio) → kadans (composta, doppia) → Quiescenza.',
+        'In Gjerdingen’s analyses a galant piece is a succession of schemata in a characteristic order. The most typical: opening (Romanesca, Do–Re–Mi, Meyer…) → riposte (Prinner) → (to the dominant key: modulating Prinner) → cadence. In the second half: a Ponte on the dominant or a Fonte/Monte to return → an opening or Prinner in the home key → pre-cadential pattern (Fenaroli, Indugio) → cadence (composta, doppia) → Quiescenza.'],
+      ['seq', ['romanesca', 'prinner', 'composta', 'quiescenza'], ['Birinci cümle (Do majör): Romanesca → Prinner → Cadenza composta → Quiescenza.', 'First phrase (C major): Romanesca → Prinner → Cadenza composta → Quiescenza.']],
+      ['seq', ['ponte', 'fonte', 'prinner', 'doppia'], ['İkinci bölüm başı (Do majör): Ponte → Fonte → Prinner → Cadenza doppia.', 'Start of the second half (C major): Ponte → Fonte → Prinner → Cadenza doppia.']],
+      ['h', 'Kendi cümlenizi kurun', 'Build your own phrase'],
+      ['ul', [
+        ['Bir açılış kalıbı seçin ve ezgiyi ritimle süsleyin.', 'Choose an opening and ornament its melody rhythmically.'],
+        ['Prinner ile yanıt verin; bas 4’ten 1’e iner.', 'Answer with a Prinner; the bass falls from 4 to 1.'],
+        ['Kadansı seçin: yalın, bileşik ya da çift.', 'Choose a cadence: simple, compound or double.'],
+        ['İkinci yarıda Ponte, Fonte ya da Monte ile hareket katın; sonra bir kadans öncesi kalıpla (Fenaroli, Indugio) kapanışı geciktirin.', 'In the second half add motion with a Ponte, Fonte or Monte; then delay the close with a pre-cadential pattern (Fenaroli, Indugio).'],
+        ['Kadans sonrası Quiescenza ile bitirin.', 'End with a post-cadential Quiescenza.']]],
+      ['p', 'Rabinovitch ve Slominski’nin (2015) önerdiği gibi bu yöntem, galant üslupta doğaçlama öğretiminin de temelidir: öğrenci önce şemaların bas ve ezgisini ezberler, sonra onları farklı tonlarda ve süslemelerle birleştirir. IJzerman (2018) aynı yaklaşımı armoni ve kontrpuan öğretimiyle birleştiren bir yöntem önerir.',
+        'As Rabinovitch and Slominski (2015) propose, this method also underlies teaching improvisation in the galant style: students first memorize the bass and melody of schemata, then combine them in different keys and with ornamentation. IJzerman (2018) offers a method that joins this approach with the teaching of harmony and counterpoint.']
+    ],
+    q: [
+      [['Galant cümlede bir açılış kalıbını genellikle hangi şema “yanıtlar”?', 'Which schema usually “answers” an opening in a galant phrase?'], ['Prinner', 'Quiescenza', 'Ponte', 'Cadenza doppia'], 0,
+        ['Prinner, açılışın ardından 4’ten 1’e inerek yanıt verir.', 'The Prinner answers the opening, descending from 4 to 1.']],
+      [['İkinci bölümün başında dominanttan dönüşü hazırlamak için hangileri kullanılır?', 'Which schemata prepare the return from the dominant at the start of the second half?'], [['Ponte, Fonte ve Monte', 'Ponte, Fonte and Monte'], ['Romanesca ve Meyer', 'Romanesca and Meyer'], ['Quiescenza ve Passo indietro', 'Quiescenza and Passo indietro'], ['Yalnız kadanslar', 'Only cadences']], 0,
+        ['Riepel’in üç orta kalıbı tam da bu iş içindir.', 'Riepel’s three mid-phrase patterns serve exactly this purpose.']],
+      [['Kadanstan sonra tonik org noktası üzerinde hangi şema gelir?', 'Which schema follows the cadence over a tonic pedal?'], ['Quiescenza', 'Fenaroli', 'Fonte', 'Do–Re–Mi'], 0,
+        ['Quiescenza kadans sonrası bir dinlenmedir.', 'The Quiescenza is a post-cadential repose.']]
+    ],
+    r: ['gjerdingen2007', 'rabinovitch2015', 'ijzerman2018', 'sanguinetti2012'] }
+];
+
+/* ------------------------------------------------------------------ */
+/* İleri armoni — sözlük ve kaynakça (iki dilli)                         */
+/* ------------------------------------------------------------------ */
+ADVD.GL = [
+  ['kromatik medyant', 'chromatic mediant', ['Kökleri büyük ya da küçük üçlü uzaklıkta olan, aynı türden (ikisi de majör ya da minör) ve tek ortak sesi bulunan iki akorun ilişkisi (Do – Mi, Do – La♭).', 'The relation of two chords of the same quality whose roots lie a major or minor third apart and which share one tone (C – E, C – A♭).']],
+  ['diyatonik üçlü ilişkisi', 'diatonic third relation', ['Aynı dizideki, kökleri üçlü aralıkla ayrılan ve iki ortak sesi olan akorlar (I – vi, I – iii).', 'Chords of one diatonic collection whose roots lie a third apart and which share two tones (I – vi, I – iii).']],
+  ['çift kromatik medyant', 'doubly chromatic mediant', ['Kökleri üçlü uzaklıkta olup türü değişen ve ortak sesi olmayan akorlar (Do – la♭, Do – mi♭).', 'Third-related chords of opposite quality with no common tone (C – a♭, C – e♭).']],
+  ['yan ilişki (çapraz ilişki)', 'cross relation', ['Bir sesin doğal ve değiştirilmiş biçiminin (Sol – Sol♯) art arda iki ayrı seste duyulması.', 'A pitch and its chromatic alteration (G – G♯) heard in succession in two different voices.']],
+  ['Neo-Riemann kuramı', 'Neo-Riemannian theory', ['Lewin, Hyer ve Cohn’un geliştirdiği, üç seslileri tutumlu dönüşümlerle (P, L, R) bağlayan kuram.', 'The theory developed by Lewin, Hyer and Cohn that links triads through parsimonious transformations (P, L, R).']],
+  ['P (aynı adlı dönüşüm)', 'P (parallel)', ['Kök ve beşli sabit, üçlü yarım ses kayar: Do ↔ do.', 'Root and fifth stay, the third moves a half step: C ↔ c.']],
+  ['R (ilgili dönüşüm)', 'R (relative)', ['Majör ile ilgili minörü arasındaki dönüşüm: Do ↔ la.', 'The transformation between a major triad and its relative minor: C ↔ a.']],
+  ['L (yeden sesi değişimi)', 'L (leading-tone exchange)', ['Majörde kök yarım ses iner, minörde beşli yarım ses çıkar: Do ↔ mi.', 'In major the root falls a half step, in minor the fifth rises a half step: C ↔ e.']],
+  ['S (Slide)', 'S (slide)', ['LPR bileşimi: üçlü ortak kalır, öteki iki ses yarım ses kayar: Do ↔ do♯.', 'The compound LPR: the third stays, the other two voices slide a half step: C ↔ c♯.']],
+  ['N (Nebenverwandt)', 'N (Nebenverwandt)', ['RLP bileşimi: majör tonik ile minör alt dominant: Do ↔ fa.', 'The compound RLP: a major tonic and its minor subdominant: C ↔ f.']],
+  ['H (heksatonik kutup)', 'H (hexatonic pole)', ['LPL bileşimi: ortak ses yoktur, üç ses de yarım ses kayar: Do ↔ la♭.', 'The compound LPL: no common tone, all three voices move a half step: C ↔ a♭.']],
+  ['tutumlu ses yürütme', 'parsimonious voice leading', ['Akorlar arasında ortak seslerin korunduğu ve öteki seslerin yalnız yarım ya da tam ses kaydığı bağlantı.', 'A connection that keeps common tones and moves the other voices only by half or whole step.']],
+  ['heksatonik döngü', 'hexatonic cycle', ['P ve L’nin dönüşümlü uygulanmasıyla oluşan altı akorlu döngü (Do – do – La♭ – la♭ – Mi – mi).', 'The six-chord cycle produced by alternating P and L (C – c – A♭ – a♭ – E – e).']],
+  ['oktatonik döngü', 'octatonic cycle', ['P ve R’nin dönüşümlü uygulanmasıyla oluşan sekiz akorlu döngü.', 'The eight-chord cycle produced by alternating P and R.']],
+  ['Tonnetz (ses ağı)', 'Tonnetz', ['Beşlileri ve üçlüleri iki boyutlu bir ağda dizen şema; her üçgen bir üç sesli akordur.', 'A lattice arranging fifths and thirds in two dimensions; each triangle is a triad.']],
+  ['Tristan akoru', 'Tristan chord', ['Wagner’in Tristan Prelüdü’nün ikinci ölçüsündeki Fa–Si–Re♯–Sol♯ akoru.', 'The chord F–B–D♯–G♯ in bar 2 of Wagner’s Prelude to Tristan.']],
+  ['yarı eksik yedili', 'half-diminished seventh', ['Eksik üç sesli ve küçük yediliden oluşan dört sesli akor (Si–Re–Fa–La); minörde ii⌀7, majörde vii⌀7.', 'A diminished triad plus a minor seventh (B–D–F–A); ii⌀7 in minor, vii⌀7 in major.']],
+  ['ortak sesli eksik yedili', 'common-tone diminished seventh', ['Süslediği majör akorla kök sesini paylaşan eksik yedili (Do – Re♯–Fa♯–La–Do – Do).', 'A diminished seventh that shares the root of the major chord it embellishes (C – D♯–F♯–A–C – C).']],
+  ['omnibus (kama ilerleyişi)', 'omnibus (wedge progression)', ['Basın kromatik inip bir üst sesin zıt yönde kromatik çıktığı, iç seslerin dominantı uzattığı kalıp.', 'A pattern with a chromatically falling bass against a chromatically rising upper voice while the inner voices prolong the dominant.']],
+  ['oktavın eşit bölünmesi', 'equal division of the octave', ['Oktavın büyük üçlülerle (üç parça) ya da küçük üçlülerle (dört parça) eşit bölünmesine dayanan ton planı ya da sekvens.', 'A key scheme or sequence that divides the octave equally by major thirds (three parts) or minor thirds (four parts).']],
+  ['enarmonik dönüş', 'enharmonic reinterpretation', ['Bir akorun aynı duyulan başka bir yazımla yeniden okunarak uzak bir tona çözülmesi (Ger+6 = V7).', 'Reading a chord as another, identically sounding spelling to resolve to a remote key (Ger+6 = V7).']],
+  ['yönelimli tonalite', 'directional tonality', ['Bir parçanın bir tonda başlayıp başka bir tonda bitmesi (Krebs).', 'A piece beginning in one key and ending in another (Krebs).']],
+  ['iki tonlu kompleks', 'double-tonic complex', ['İki tonun (ör. la minör ve Do majör) birlikte tonik işlevi taşıması (Bailey).', 'Two keys (e.g. A minor and C major) jointly carrying tonic function (Bailey).']],
+  ['üç tonlu sergi', 'three-key exposition', ['Sergide ikinci tema bölgesine bir ara ton üzerinden varılması (ör. I – ♭VI – V).', 'An exposition that reaches the second group through an intermediate key (e.g. I – ♭VI – V).']],
+  ['partimento', 'partimento', ['Tek porteye yazılmış, çoğu zaman şifresiz bas; öğrenci ondan klavyede eksiksiz bir müzik doğaçlar.', 'A bass on one staff, often unfigured, from which the student improvises a complete piece at the keyboard.']],
+  ['oktav kuralı', 'rule of the octave', ['Bas dizide çıkarken ve inerken her dereceye konacak akoru gösteren model (Campion 1716).', 'A model of the chord placed on each degree as the bass rises or falls through the scale (Campion 1716).']],
+  ['bas hareketleri (moti del basso)', 'bass motions (moti del basso)', ['Partimento eğitiminde ezberlenen bas sekvensleri ve onlara uyan akor ve gecikmeler.', 'Bass sequences memorized in partimento training, with their chords and suspensions.']],
+  ['yalın kadans (cadenza semplice)', 'simple cadence (cadenza semplice)', ['Dominantta tek bir akorla yapılan kadans.', 'A cadence with a single chord on the dominant.']],
+  ['bileşik kadans (cadenza composta)', 'compound cadence (cadenza composta)', ['Dominant basının üstünde 6/4 – 5/3 (ya da 5/4 – 5/3) içeren kadans.', 'A cadence with 6/4 – 5/3 (or 5/4 – 5/3) over the dominant bass.']],
+  ['çift kadans (cadenza doppia)', 'double cadence (cadenza doppia)', ['Dominantın dört vuruş tutulduğu 5/3 – 6/4 – 5/4 – 5/3 kadansı.', 'The cadence 5/3 – 6/4 – 5/4 – 5/3 over a dominant held for four beats.']],
+  ['galant üslup', 'galant style', ['18. yüzyıl ortasının zarif, şarkı gibi ezgilere ve ezberlenmiş kalıplara dayanan üslubu.', 'The mid-eighteenth-century style of elegant, songful melodies built on memorized patterns.']],
+  ['şema (galant şema)', 'schema (galant schema)', ['Bas ve ezgi derecelerinin birkaç olayda belirlendiği, bestecilerin ezbere kullandığı ses yürütme kalıbı (Gjerdingen).', 'A voice-leading pattern of a few events fixing bass and melody degrees, used by composers from memory (Gjerdingen).']],
+  ['Romanesca', 'Romanesca', ['Açılış şeması: bas 1–7–6–3, ezgi 1–5–1–1.', 'Opening schema: bass 1–7–6–3, melody 1–5–1–1.']],
+  ['Prinner', 'Prinner', ['Yanıt şeması: bas 4–3–2–1, ezgi 6–5–4–3.', 'Riposte schema: bass 4–3–2–1, melody 6–5–4–3.']],
+  ['Monte', 'Monte', ['Yükselen orta sekvens: ikincil dominantlarla IV’e, sonra V’e.', 'Rising mid-phrase sequence: through secondary dominants to IV, then V.']],
+  ['Fonte', 'Fonte', ['İnen orta sekvens: aynı kalıp önce ii’de, sonra I’de.', 'Falling mid-phrase sequence: the same pattern first in ii, then in I.']],
+  ['Ponte', 'Ponte', ['Dominant üzerinde köprü: bas 5’te durur.', 'A bridge on the dominant: the bass holds 5.']],
+  ['Quiescenza', 'Quiescenza', ['Kadans sonrası: tonik org noktası üzerinde ezgi ♭7–6–♮7–1.', 'Post-cadential: melody ♭7–6–♮7–1 over a tonic pedal.']],
+  ['ses değişimi', 'voice exchange', ['İki sesin bir akorun iki sesini karşılıklı olarak değiştirmesi; armoniyi uzatan bir teknik.', 'Two voices swapping two tones of a chord; a technique that prolongs a harmony.']],
+  ['gecikme', 'suspension', ['Önceki akordan tutulup aşağı adımla çözülen uyumsuz ses (4–3, 7–6, 9–8; basta 2–3).', 'A dissonance held over from the previous chord and resolved down by step (4–3, 7–6, 9–8; 2–3 in the bass).']]
+];
+ADVD.REFINTRO = ['Bu bölümdeki dersler ve alıştırmalar aşağıdaki akademik kaynaklara dayanır. Türkçe kaynaklar ve Türkiye’de yayımlanan çalışmalar ayrıca gösterilmiştir.', 'The lessons and exercises in this section draw on the academic sources below. Turkish-language sources and work published in Turkey are listed separately.'];
+ADVD.REF = {
+  uyan2024: ['Uyan, Mehmet Ozan. “Uyumlu Üçül Dönüşümleri: Neo-Riemannian Teori.” <i>Klasikten Çağdaşa Armonide Güncel Yaklaşımlar</i> içinde, ed. Sercan Özkeleş, 75 vd. Ankara: Akademisyen Kitabevi, 2024.', 'Uyan, Mehmet Ozan. “Uyumlu Üçül Dönüşümleri: Neo-Riemannian Teori” [Consonant triad transformations: Neo-Riemannian theory]. In <i>Klasikten Çağdaşa Armonide Güncel Yaklaşımlar</i>, ed. Sercan Özkeleş, 75 ff. Ankara: Akademisyen Kitabevi, 2024.'],
+  karadagli2021: ['Karadağlı, Özgecan. “Beethoven’ın No.8, Op.13 Pathetique Sonat, Adagio Cantabile Analiz, Yorum ve Kromatik Majör Üçlü Değişimleri.” <i>Afyon Kocatepe Üniversitesi Akademik Müzik Araştırmaları Dergisi (AMADER)</i> 7/13 (2021).', 'Karadağlı, Özgecan. “Beethoven’ın No.8, Op.13 Pathetique Sonat, Adagio Cantabile…” [Analysis, interpretation and chromatic major-third changes in the Adagio cantabile of the Pathétique]. <i>AMADER</i> 7/13 (2021).'],
+  gul2024: ['Gül, Recep ve Ozan Baysal. “Blended Operations, Flavored Transformations: A Neo-Riemannian Case from the Turkish Five.” <i>Transformational Analysis in Practice</i> içinde, ed. Bozhidar Chapkanov, 119 vd. Wilmington: Vernon Press, 2024.', 'Gül, Recep, and Ozan Baysal. “Blended Operations, Flavored Transformations: A Neo-Riemannian Case from the Turkish Five.” In <i>Transformational Analysis in Practice</i>, ed. Bozhidar Chapkanov, 119 ff. Wilmington: Vernon Press, 2024.'],
+  leelee2021: ['Lee, I. ve J. Lee. “A Study on Film Score Applying the Neo-Riemannian Theory: Focusing on Bernard Herrmann’s <i>Mysterious Island</i>.” <i>Rast Müzikoloji Dergisi</i> 9/3 (2021): 2983–2996.', 'Lee, I., and J. Lee. “A Study on Film Score Applying the Neo-Riemannian Theory: Focusing on Bernard Herrmann’s <i>Mysterious Island</i>.” <i>Rast Musicology Journal</i> 9/3 (2021): 2983–2996.'],
+  leelee2022: ['Lee, J. ve I. Lee. “Analysis of Chromatic Mediant Relationship in Film Music Score with Neo-Riemannian Theory.” <i>Rast Müzikoloji Dergisi</i> 10/4 (2022): 449 vd.', 'Lee, J., and I. Lee. “Analysis of Chromatic Mediant Relationship in Film Music Score with Neo-Riemannian Theory.” <i>Rast Musicology Journal</i> 10/4 (2022): 449 ff.'],
+  aldwell: ['Aldwell, Edward, Carl Schachter ve Allen Cadwallader. <i>Harmony and Voice Leading</i>. 5. bs. Boston: Cengage, 2019.', 'Aldwell, Edward, Carl Schachter, and Allen Cadwallader. <i>Harmony and Voice Leading</i>. 5th ed. Boston: Cengage, 2019.'],
+  kostka: ['Kostka, Stefan, Dorothy Payne ve Byron Almén. <i>Tonal Harmony</i>. 8. bs. New York: McGraw-Hill, 2018.', 'Kostka, Stefan, Dorothy Payne, and Byron Almén. <i>Tonal Harmony</i>. 8th ed. New York: McGraw-Hill, 2018.'],
+  gauldin2004: ['Gauldin, Robert. <i>Harmonic Practice in Tonal Music</i>. 2. bs. New York: W. W. Norton, 2004.', 'Gauldin, Robert. <i>Harmonic Practice in Tonal Music</i>. 2nd ed. New York: W. W. Norton, 2004.'],
+  gauldin2004w: 'Gauldin, Robert. “The Theory and Practice of Chromatic Wedge Progressions in Romantic Music.” <i>Music Theory Spectrum</i> 26/1 (2004): 1–22.',
+  kopp2002: 'Kopp, David. <i>Chromatic Transformations in Nineteenth-Century Music</i>. Cambridge: Cambridge University Press, 2002.',
+  harrison1994: 'Harrison, Daniel. <i>Harmonic Function in Chromatic Music: A Renewed Dualist Theory and an Account of Its Precedents</i>. Chicago: University of Chicago Press, 1994.',
+  kinderman1996: ['Kinderman, William ve Harald Krebs (ed.). <i>The Second Practice of Nineteenth-Century Tonality</i>. Lincoln: University of Nebraska Press, 1996.', 'Kinderman, William, and Harald Krebs, eds. <i>The Second Practice of Nineteenth-Century Tonality</i>. Lincoln: University of Nebraska Press, 1996.'],
+  krebs1981: 'Krebs, Harald. “Alternatives to Monotonality in Early Nineteenth-Century Music.” <i>Journal of Music Theory</i> 25/1 (1981): 1–16.',
+  webster1978: ['Webster, James. “Schubert’s Sonata Form and Brahms’s First Maturity.” <i>19th-Century Music</i> 2/1 (1978) ve 3/1 (1979).', 'Webster, James. “Schubert’s Sonata Form and Brahms’s First Maturity.” <i>19th-Century Music</i> 2/1 (1978) and 3/1 (1979).'],
+  telesco1998: 'Telesco, Paula J. “Enharmonicism and the Omnibus Progression in Classical-Era Music.” <i>Music Theory Spectrum</i> 20/2 (1998): 242–279.',
+  yellin1998: ['Yellin, Victor Fell. <i>The Omnibus Idea</i>. Warren (Michigan): Harmonie Park Press, 1998.', 'Yellin, Victor Fell. <i>The Omnibus Idea</i>. Warren, MI: Harmonie Park Press, 1998.'],
+  lewin1982: 'Lewin, David. “A Formal Theory of Generalized Tonal Functions.” <i>Journal of Music Theory</i> 26/1 (1982): 23–60.',
+  lewin1984: 'Lewin, David. “Amfortas’s Prayer to Titurel and the Role of D in <i>Parsifal</i>: The Tonal Spaces of the Drama and the Enharmonic C♭/B.” <i>19th-Century Music</i> 7/3 (1984): 336–349.',
+  lewin1987: ['Lewin, David. <i>Generalized Musical Intervals and Transformations</i>. New Haven: Yale University Press, 1987 (yeni bs. Oxford University Press, 2007).', 'Lewin, David. <i>Generalized Musical Intervals and Transformations</i>. New Haven: Yale University Press, 1987 (repr. Oxford University Press, 2007).'],
+  hyer1995: 'Hyer, Brian. “Reimag(in)ing Riemann.” <i>Journal of Music Theory</i> 39/1 (1995): 101–138.',
+  cohn1996: 'Cohn, Richard. “Maximally Smooth Cycles, Hexatonic Systems, and the Analysis of Late-Romantic Triadic Progressions.” <i>Music Analysis</i> 15/1 (1996): 9–40.',
+  cohn1997: 'Cohn, Richard. “Neo-Riemannian Operations, Parsimonious Trichords, and Their <i>Tonnetz</i> Representations.” <i>Journal of Music Theory</i> 41/1 (1997): 1–66.',
+  cohn1998: 'Cohn, Richard. “Introduction to Neo-Riemannian Theory: A Survey and a Historical Perspective.” <i>Journal of Music Theory</i> 42/2 (1998): 167–180.',
+  cohn1999: 'Cohn, Richard. “As Wonderful as Star Clusters: Instruments for Gazing at Tonality in Schubert.” <i>19th-Century Music</i> 22/3 (1999): 213–232.',
+  cohn2004: 'Cohn, Richard. “Uncanny Resemblances: Tonal Signification in the Freudian Age.” <i>Journal of the American Musicological Society</i> 57/2 (2004): 285–323.',
+  cohn2012: 'Cohn, Richard. <i>Audacious Euphony: Chromatic Harmony and the Triad’s Second Nature</i>. New York: Oxford University Press, 2012.',
+  douthett1998: ['Douthett, Jack ve Peter Steinbach. “Parsimonious Graphs: A Study in Parsimony, Contextual Transformations, and Modes of Limited Transposition.” <i>Journal of Music Theory</i> 42/2 (1998): 241–263.', 'Douthett, Jack, and Peter Steinbach. “Parsimonious Graphs: A Study in Parsimony, Contextual Transformations, and Modes of Limited Transposition.” <i>Journal of Music Theory</i> 42/2 (1998): 241–263.'],
+  childs1998: 'Childs, Adrian P. “Moving beyond Neo-Riemannian Triads: Exploring a Transformational Model for Seventh Chords.” <i>Journal of Music Theory</i> 42/2 (1998): 181–194.',
+  crans2009: ['Crans, Alissa S., Thomas M. Fiore ve Ramon Satyendra. “Musical Actions of Dihedral Groups.” <i>The American Mathematical Monthly</i> 116/6 (2009): 479–495.', 'Crans, Alissa S., Thomas M. Fiore, and Ramon Satyendra. “Musical Actions of Dihedral Groups.” <i>The American Mathematical Monthly</i> 116/6 (2009): 479–495.'],
+  tymoczko2011: 'Tymoczko, Dmitri. <i>A Geometry of Music: Harmony and Counterpoint in the Extended Common Practice</i>. New York: Oxford University Press, 2011.',
+  lehman2018: 'Lehman, Frank. <i>Hollywood Harmony: Musical Wonder and the Sound of Cinema</i>. New York: Oxford University Press, 2018.',
+  bailey1985: 'Bailey, Robert (ed.). <i>Richard Wagner: Prelude and Transfiguration from Tristan and Isolde</i>. Norton Critical Scores. New York: W. W. Norton, 1985.',
+  kurth1920: 'Kurth, Ernst. <i>Romantische Harmonik und ihre Krise in Wagners „Tristan“</i>. Bern: Haupt, 1920.',
+  nattiez1990: ['Nattiez, Jean-Jacques. <i>Music and Discourse: Toward a Semiology of Music</i>. Çev. Carolyn Abbate. Princeton: Princeton University Press, 1990.', 'Nattiez, Jean-Jacques. <i>Music and Discourse: Toward a Semiology of Music</i>. Trans. Carolyn Abbate. Princeton: Princeton University Press, 1990.'],
+  lerdahl2001: 'Lerdahl, Fred. <i>Tonal Pitch Space</i>. New York: Oxford University Press, 2001.',
+  forte1973: 'Forte, Allen. <i>The Structure of Atonal Music</i>. New Haven: Yale University Press, 1973.',
+  gjerdingen2007: 'Gjerdingen, Robert O. <i>Music in the Galant Style</i>. New York: Oxford University Press, 2007.',
+  sanguinetti2012: 'Sanguinetti, Giorgio. <i>The Art of Partimento: History, Theory, and Practice</i>. New York: Oxford University Press, 2012.',
+  ijzerman2018: 'IJzerman, Job. <i>Harmony, Counterpoint, Partimento: A New Method Inspired by Old Masters</i>. New York: Oxford University Press, 2018.',
+  vantour2015: 'van Tour, Peter. <i>Counterpoint and Partimento: Methods of Teaching Composition in Late Eighteenth-Century Naples</i>. Uppsala: Acta Universitatis Upsaliensis, 2015.',
+  rabinovitch2015: ['Rabinovitch, Gilad ve Johnandrew Slominski. “Towards a Galant Pedagogy: Partimenti and Schemata as Tools in the Pedagogy of Eighteenth-Century Style Improvisation.” <i>Music Theory Online</i> 21/3 (2015).', 'Rabinovitch, Gilad, and Johnandrew Slominski. “Towards a Galant Pedagogy: Partimenti and Schemata as Tools in the Pedagogy of Eighteenth-Century Style Improvisation.” <i>Music Theory Online</i> 21/3 (2015).'],
+  byros2012: 'Byros, Vasili. “Meyer’s Anvil: Revisiting the Schema Concept.” <i>Music Analysis</i> 31/3 (2012): 273–346.',
+  caplin2015: ['Caplin, William E. “Harmony and Cadence in Gjerdingen’s ‘Prinner’.” <i>What Is a Cadence?</i> içinde, ed. Markus Neuwirth ve Pieter Bergé. Leuven: Leuven University Press, 2015.', 'Caplin, William E. “Harmony and Cadence in Gjerdingen’s ‘Prinner’.” In <i>What Is a Cadence?</i>, ed. Markus Neuwirth and Pieter Bergé. Leuven: Leuven University Press, 2015.'],
+  omt: ['Gotham, Mark ve diğ. (ed.). <i>Open Music Theory</i>, 2. sürüm. VIVA Pressbooks, 2021–. “Galant Schemas” bölümleri (çevrimiçi).', 'Gotham, Mark, et al., eds. <i>Open Music Theory</i>, version 2. VIVA Pressbooks, 2021–. “Galant Schemas” chapters (online).'],
+  campion1716: 'Campion, François. <i>Traité d’accompagnement et de composition selon la règle des octaves de musique</i>. Paris, 1716.',
+  fenaroli1775: ['Fenaroli, Fedele. <i>Regole musicali per i principianti di cembalo</i>. Napoli, 1775.', 'Fenaroli, Fedele. <i>Regole musicali per i principianti di cembalo</i>. Naples, 1775.'],
+  riepel1755: ['Riepel, Joseph. <i>Anfangsgründe zur musicalischen Setzkunst</i>, 2. bölüm. 1755.', 'Riepel, Joseph. <i>Anfangsgründe zur musicalischen Setzkunst</i>, chapter 2. 1755.'],
+  christensen1992: 'Christensen, Thomas. “The <i>Règle de l’Octave</i> in Thorough-Bass Theory and Practice.” <i>Acta Musicologica</i> 64/2 (1992): 91–117.',
+  holtmeier2007: 'Holtmeier, Ludwig. “Heinichen, Rameau, and the Italian Thoroughbass Tradition: Concepts of Tonality and Chord in the Rule of the Octave.” <i>Journal of Music Theory</i> 51/1 (2007): 5–49.'
+};
+ADVD.REFG = [
+  [['Türkçe ve Türkiye’de yayımlanan kaynaklar', 'Turkish and Turkey-published sources'], ['uyan2024', 'karadagli2021', 'gul2024', 'leelee2021', 'leelee2022']],
+  [['Ders kitapları', 'Textbooks'], ['aldwell', 'kostka', 'gauldin2004']],
+  [['Kromatik armoni', 'Chromatic harmony'], ['kopp2002', 'harrison1994', 'kinderman1996', 'krebs1981', 'webster1978', 'telesco1998', 'yellin1998', 'gauldin2004w', 'lehman2018']],
+  [['Neo-Riemann kuramı', 'Neo-Riemannian theory'], ['lewin1982', 'lewin1984', 'lewin1987', 'hyer1995', 'cohn1996', 'cohn1997', 'cohn1998', 'cohn1999', 'cohn2004', 'cohn2012', 'douthett1998', 'childs1998', 'crans2009', 'tymoczko2011']],
+  [['Wagner ve Tristan', 'Wagner and Tristan'], ['bailey1985', 'kurth1920', 'nattiez1990', 'lerdahl2001', 'forte1973']],
+  [['Partimento ve galant şemalar', 'Partimento and galant schemata'], ['gjerdingen2007', 'sanguinetti2012', 'ijzerman2018', 'vantour2015', 'rabinovitch2015', 'byros2012', 'caplin2015', 'omt']],
+  [['Tarihsel kaynaklar ve oktav kuralı', 'Historical sources and the rule of the octave'], ['campion1716', 'fenaroli1775', 'riepel1755', 'christensen1992', 'holtmeier2007']]
+];
+
+/* ------------------------------------------------------------------ */
+/* İleri armoni — görünümler (dersler, eğitim, Tonnetz, partimento)      */
+/* Bütün metinler iki dillidir: J(tr, en) / JL([tr, en])                 */
+/* ------------------------------------------------------------------ */
+function advStore() {
+  store.adv = store.adv || {};
+  const S = store.adv;
+  S.read = S.read || {}; S.quiz = S.quiz || {}; S.tr = S.tr || {}; S.wk = S.wk || {};
+  return S;
+}
+function advStat(mode, grp) { const S = advStore(), T = S[grp || 'tr']; return (T[mode] = Object.assign({ n: 0, ok: 0 }, T[mode] || {})); }
+const advRoot = n => { const p = H.parsePitch(n + '4'); return { s: p.s, a: p.a }; };
+const advTriKey = T => adPc(T.r) + T.q;
+const advDeg = (d, a) => (a > 0 ? '♯' : a < 0 ? '♭' : '') + d;
+const advFigTxt = f => f === '53' ? '5/3' : adFigLines(f).join('/');
+
+/* ---------- porte: etiketler üstte, şifreler basın altında ---------- */
+function advStaff(cols, sig, o) {
+  o = o || {};
+  sig = sig || H.parseKey('C');
+  const step = cols.length > 4 ? 46 : 56, raw = earStaffSvg(cols, sig, null, step);
+  const w = +(/width="(\d+(?:\.\d+)?)"/.exec(raw) || [0, 300])[1];
+  const inner = raw.slice(raw.indexOf('>') + 1, raw.lastIndexOf('</svg>'));
+  const nks = Math.min(7, Math.abs(H.keyFifths(sig)));
+  const x0 = 58 + nks * 8.5 + 20;
+  const top = o.lab && o.lab.some(Boolean) ? 16 : 0;
+  const fl = (o.figs || []).map(f => adFigLines(f));
+  const nf = fl.reduce((m, x) => Math.max(m, x.length), 0);
+  const HH = top + 150 + (nf ? nf * 12 + 14 : 0);
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${HH}" viewBox="0 0 ${w} ${HH}"><rect width="${w}" height="${HH}" rx="10" fill="#fbf7ee"/>`;
+  if (o.hi != null) s += `<rect x="${x0 + o.hi * step - 17}" y="${top + 14}" width="34" height="${HH - top - 18}" rx="7" fill="rgba(227,185,95,.28)"/>`;
+  s += `<g transform="translate(0,${top})">${inner}</g>`;
+  (o.lab || []).forEach((l, i) => { if (l) s += `<text x="${x0 + i * step + (o.labStart ? -14 : 0)}" y="13" font-size="11.5" font-weight="700" text-anchor="${o.labStart ? 'start' : 'middle'}" fill="${(o.labCol && o.labCol[i]) || '#7a5a12'}" font-family="system-ui,sans-serif">${esc(l)}</text>`; });
+  fl.forEach((lines, i) => lines.forEach((ln, k) => { s += `<text x="${x0 + i * step}" y="${top + 164 + k * 12}" font-size="12" font-weight="700" text-anchor="middle" fill="${(o.figCol && o.figCol[i]) || '#1b1b1b'}" font-family="system-ui,sans-serif">${esc(ln)}</text>`; }));
+  return s + '</svg>';
+}
+function advStaffRows(cols, sig, o, per) {
+  o = o || {}; per = per || 7; let h = '';
+  for (let i = 0; i < cols.length; i += per) {
+    const sl = a => a ? a.slice(i, i + per) : undefined;
+    h += `<div class="ear-svg fit">${advStaff(cols.slice(i, i + per), sig, { lab: sl(o.lab), figs: sl(o.figs), figCol: sl(o.figCol), labCol: sl(o.labCol), labStart: o.labStart, hi: o.hi != null && o.hi >= i && o.hi < i + per ? o.hi - i : null })}</div>`;
+  }
+  return h;
+}
+// yalnız bas anahtarı (partimento ve oktav kuralı için)
+function advBassSvg(ps, sig, o) {
+  o = o || {}; sig = sig || H.parseKey('C');
+  const top = 44, B = { clef: 'B', top: top }, KG = { sig: sig, nks: Math.min(7, Math.abs(H.keyFifths(sig))) };
+  const x0 = 58 + KG.nks * 8.5 + 22, step = 44;
+  const fl = (o.figs || []).map(f => adFigLines(f)), nf = fl.reduce((m, x) => Math.max(m, x.length), 0);
+  const w = Math.max(170, x0 + ps.length * step), HH = top + 64 + (nf ? nf * 12 + 8 : 0);
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${HH}" viewBox="0 0 ${w} ${HH}">`;
+  s += '<defs>' + ['sharp', 'flat', 'natural', 'dsharp', 'dflat'].map(n => `<path id="g-${n}" d="${GL[n].d}"/>`).join('') + '</defs>';
+  s += `<rect width="${w}" height="${HH}" rx="10" fill="#fbf7ee"/>`;
+  if (o.hi != null) s += `<rect x="${x0 + o.hi * step - 17}" y="18" width="34" height="${HH - 22}" rx="7" fill="rgba(227,185,95,.3)"/>`;
+  for (let i = 0; i < 5; i++) s += `<line x1="8" y1="${top + i * 10}" x2="${w - 8}" y2="${top + i * 10}" stroke="#333" stroke-width="0.9"/>`;
+  s += `<path d="${GL.fclef.d}" transform="translate(11,${(top + 10 + 567 * KC).toFixed(1)}) scale(${KC.toFixed(4)})" fill="${INK}"/>`;
+  s += knKeySig(KG, B);
+  ps.forEach((p, i) => { s += kpNote(p, x0 + i * step, B, 4, (o.noteCol && o.noteCol[i]) || '#1b1b1b', H.ksAlt(sig, p.s) !== p.a, false).s; });
+  (o.lab || []).forEach((l, i) => { if (l) s += `<text x="${x0 + i * step}" y="14" font-size="11.5" font-weight="700" text-anchor="middle" fill="${(o.labCol && o.labCol[i]) || '#7a5a12'}" font-family="system-ui,sans-serif">${esc(l)}</text>`; });
+  fl.forEach((lines, i) => lines.forEach((ln, k) => { s += `<text x="${x0 + i * step}" y="${top + 72 + k * 12}" font-size="12" font-weight="700" text-anchor="middle" fill="${(o.figCol && o.figCol[i]) || '#1b1b1b'}" font-family="system-ui,sans-serif">${esc(ln)}</text>`; }));
+  return s + '</svg>';
+}
+function advBassRows(ps, sig, o, per) {
+  o = o || {}; per = per || 8; let h = '';
+  for (let i = 0; i < ps.length; i += per) {
+    const sl = a => a ? a.slice(i, i + per) : undefined;
+    h += `<div class="ear-svg fit">${advBassSvg(ps.slice(i, i + per), sig, { lab: sl(o.lab), figs: sl(o.figs), figCol: sl(o.figCol), labCol: sl(o.labCol), hi: o.hi != null && o.hi >= i && o.hi < i + per ? o.hi - i : null })}</div>`;
+  }
+  return h;
+}
+const advPlayCols = (cols, beat) => { beat = beat || 0.75; earPlayNotes(cols.map((c, i) => ({ ms: c.map(H.midi), t: i * beat, d: beat * 0.95 }))); };
+
+/* ---------- üç sesli akorlar: ses yürütme ve gösterim ---------- */
+function advVoiceTri(T, prev) {
+  const tones = adTones(T);
+  if (!prev) {
+    const r = adPlace(tones[0], 57, 68), v = [r]; let lo = H.midi(r);
+    [tones[1], tones[2]].forEach(p => { for (let o = 2; o <= 7; o++) { const x = { s: p.s, a: p.a, o: o }; if (H.midi(x) > lo) { v.push(x); lo = H.midi(x); break; } } });
+    return v;
+  }
+  const perms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+  let best = null, bc = 1e9;
+  for (const pm of perms) {
+    const v = []; let c = 0;
+    for (let k = 0; k < 3; k++) {
+      const p = tones[pm[k]], ref = H.midi(prev[k]); let q = null, bd = 99;
+      for (let o = 2; o <= 7; o++) { const x = { s: p.s, a: p.a, o: o }, d = Math.abs(H.midi(x) - ref); if (d < bd) { bd = d; q = x; } }
+      v.push(q); c += bd;
+    }
+    const ms = v.map(H.midi);
+    if (!(ms[0] < ms[1] && ms[1] < ms[2])) c += 24;
+    if (ms[0] < 53 || ms[2] > 81) c += 12;
+    if (c < bc) { bc = c; best = v; }
+  }
+  return best;
+}
+// akor dizisi → sütunlar (kök basta)
+function advTriCols(tris) {
+  let prev = null, pb = null;
+  return tris.map(T => {
+    const v = advVoiceTri(T, prev); prev = v;
+    const b = pb == null ? adPlace(T.r, 40, 52) : adNear(T.r, pb, 38, 54); pb = H.midi(b);
+    return [b].concat(v);
+  });
+}
+function advPlayTris(tris, slow) { advPlayCols(advTriCols(tris), slow ? 0.95 : 0.7); }
+function advPath(A, w) {
+  const out = [A]; let x = A;
+  for (const ch of String(w)) for (const o of (AD_NAMED[ch] || ch)) { x = adApply(x, o); out.push(x); }
+  return out;
+}
+function advWordName(w) { return { S: 'S (Slide)', N: 'N (Nebenverwandt)', H: J('H (heksatonik kutup)', 'H (hexatonic pole)') }[w] || w; }
+function advPathTxt(A, w) {
+  let s = esc(adNm(A)), x = A;
+  for (const ch of String(w)) for (const o of (AD_NAMED[ch] || ch)) { x = adApply(x, o); s += ` <span class="adv-op">–${o}→</span> ${esc(adNm(x))}`; }
+  return s;
+}
+// tek işlemde hangi ses nereye gider
+function advMoveTxt(A, B) {
+  const a = adTones(A), b = adTones(B), pa = a.map(adPc), pb = b.map(adPc);
+  const com = a.filter(p => pb.indexOf(adPc(p)) >= 0).map(p => H.nn(p));
+  const mv = [];
+  a.forEach(p => { if (pb.indexOf(adPc(p)) < 0) { let best = null, bd = 99; b.forEach(q => { if (pa.indexOf(adPc(q)) >= 0) return; let d = ((adPc(q) - adPc(p)) % 12 + 12) % 12; if (d > 6) d -= 12; if (Math.abs(d) < Math.abs(bd)) { bd = d; best = q; } }); if (best) mv.push(`${H.nn(p)} → ${H.nn(best)} (${Math.abs(bd) === 1 ? J('yarım ses', 'half step') : Math.abs(bd) === 2 ? J('tam ses', 'whole step') : Math.abs(bd) + ' ' + J('yarım ses', 'semitones')} ${bd > 0 ? J('yukarı', 'up') : J('aşağı', 'down')})`); } });
+  return (com.length ? J('Ortak: ', 'Common: ') + com.join(', ') : J('Ortak ses yok', 'No common tone')) + (mv.length ? ' · ' + mv.join(' · ') : '');
+}
+function advTrisSvg(tris, lab) { return advStaffRows(advTriCols(tris), H.parseKey('C'), { lab: lab || tris.map(T => adNm(T)) }, 6); }
+
+/* ---------- ders blokları ---------- */
+function advBlock(b, ctx) {
+  const k = b[0];
+  if (k === 'stf') return advStfBox(b[1]);
+  if (k === 'chain') return advChainBox(b[1]);
+  if (k === 'sch') return advSchBox(b[1], ctx);
+  if (k === 'ro') return advROBox(b[1]);
+  if (k === 'seq') return advSeqBox(b[1], b[2], ctx);
+  return jzBlock(b, ctx);
+}
+function advPlayBtn(fn, txt) {
+  const b = el('button', { class: 'btn adv-play', onclick: fn }, ic('play') + ' ' + esc(txt || J('Dinle', 'Listen')));
+  b.querySelector('svg').style.cssText = 'width:16px;height:16px';
+  return b;
+}
+function advStfBox(o) {
+  const key = H.parseKey(o.key || 'C'), cols = o.c.map(c => c.map(n => H.parsePitch(n)));
+  const box = el('div', { class: 'adv-ex' }, advStaffRows(cols, key, { lab: o.lab }, 6) + (o.cap ? `<p class="adv-cap">${JL(o.cap)}</p>` : ''));
+  box.appendChild(advPlayBtn(() => advPlayCols(cols, 1)));
+  return box;
+}
+function advChainBox(o) {
+  const A = adTriad(advRoot(o.r), o.q || 'M'), tris = advPath(A, o.w);
+  const box = el('div', { class: 'adv-ex' }, `<p class="adv-chain">${advPathTxt(A, o.w)}</p>` + advTrisSvg(tris) + (o.cap ? `<p class="adv-cap">${JL(o.cap)}</p>` : ''));
+  box.appendChild(advPlayBtn(() => advPlayTris(tris)));
+  return box;
+}
+function advDegLine(Sch) {
+  const b = Sch.st.map(x => advDeg(x[0], x[1])).join('–'), m = Sch.st.map(x => x[2].map(y => advDeg(y[0], y[1])).join('·')).join('–');
+  return `${J('Bas', 'Bass')}: ${b} · ${J('Ezgi', 'Melody')}: ${m}`;
+}
+function advSchKey(ctx) { return H.parseKey(JZ_TON12[ctx && ctx.ton != null ? ctx.ton : 0][0]); }
+function advSchBox(id, ctx) {
+  const Sch = AD_SCH[id], box = el('div', { class: 'adv-ex' });
+  function draw() {
+    const key = advSchKey(ctx), sc = adSchemaCols(Sch, key);
+    let n = 0; const lab = sc.figs.map(f => f ? String(++n) : '');
+    box.innerHTML = `<div class="adv-sh"><b>${esc(adSchName(Sch))}</b><span class="adv-tag">${esc(JL(AD_SCH_POS[Sch.pos]))}</span></div><p class="adv-cap">${JL(Sch.d)}</p>` +
+      advStaffRows(sc.cols, key, { lab: lab, figs: sc.figs.map(f => f === '53' ? '' : f) }, 6) + `<p class="muted adv-deg">${esc(advDegLine(Sch))}</p>`;
+    box.appendChild(advPlayBtn(() => earPlayNotes(adSchemaPlay(Sch, key))));
+  }
+  draw(); if (ctx && ctx.redraw) ctx.redraw.push(draw);
+  return box;
+}
+function advSeqBox(ids, cap, ctx) {
+  const box = el('div', { class: 'adv-ex' });
+  function draw() {
+    const key = advSchKey(ctx), cols = [], figs = [], lab = [];
+    ids.forEach(id => { const sc = adSchemaCols(AD_SCH[id], key); sc.cols.forEach((c, i) => { cols.push(c); figs.push(sc.figs[i] === '53' ? '' : sc.figs[i]); lab.push(i === 0 ? adSchName(AD_SCH[id]) : ''); }); });
+    box.innerHTML = advStaffRows(cols, key, { lab: lab, figs: figs, labStart: true }, 6) + (cap ? `<p class="adv-cap">${JL(cap)}</p>` : '');
+    box.appendChild(advPlayBtn(() => {
+      let t = 0; const out = [];
+      ids.forEach(id => { const pl = adSchemaPlay(AD_SCH[id], key, 0.6); pl.forEach(x => out.push({ ms: x.ms, t: x.t + t, d: x.d })); t += AD_SCH[id].st.length * 0.6 + 0.15; });
+      earPlayNotes(out);
+    }));
+  }
+  draw(); if (ctx && ctx.redraw) ctx.redraw.push(draw);
+  return box;
+}
+// oktav kuralı tablosu ve portesi (Do majör / la minör)
+const AD_RO_WHY = {
+  '1': ['Tonik: her zaman kök durumu (5/3).', 'Tonic: always root position (5/3).'],
+  '5': ['Dominant: kök durumu; minörde üçlü yükseltilir (♯).', 'Dominant: root position; in minor the third is raised (♯).'],
+  '2u': ['I ile I6 arasında geçit: V4/3 (6/4/3).', 'Passing between I and I6: V4/3 (6/4/3).'], '2d': ['I6’dan I’e inişte geçit: V4/3 (6/4/3).', 'Passing from I6 down to I: V4/3 (6/4/3).'],
+  '3u': ['Toniğin birinci çevrimi: I6 (6).', 'First inversion of the tonic: I6 (6).'], '3d': ['Toniğin birinci çevrimi: I6 (6).', 'First inversion of the tonic: I6 (6).'],
+  '4u': ['Dominanta hazırlık: ii6/5 (6/5).', 'Preparing the dominant: ii6/5 (6/5).'], '4d': ['Dominantın üçüncü çevrimi, I6’ya iner: V4/2 (4/2).', 'Third inversion of the dominant, falling to I6: V4/2 (4/2).'],
+  '6u': ['Alt dominantın birinci çevrimi: IV6 (6).', 'First inversion of the subdominant: IV6 (6).'], '6d': ['Dominanta yönelen ikincil dominant: V4/3/V (♯6/4/3); minörde artık altılı.', 'A secondary dominant leaning to V: V4/3 of V (♯6/4/3); an augmented sixth in minor.'],
+  '7u': ['Yeden ses toniğe çıkar: V6/5 (6/5).', 'The leading tone rises to the tonic: V6/5 (6/5).'], '7d': ['İnen 7. derece: V6 (majör), v6 (minör) (6).', 'Falling degree 7: V6 (major), v6 (minor) (6).']
+};
+function advROData(minor, up) {
+  const key = H.parseKey(minor ? 'a' : 'C'), ds = up ? [1, 2, 3, 4, 5, 6, 7, 8] : [8, 7, 6, 5, 4, 3, 2, 1];
+  const figs = ds.map((d, i) => i < 7 ? adRO(d, up, minor) : '53'), bass = adPartPitches(ds, key);
+  return { key: key, ds: ds, figs: figs, bass: bass, cols: adRealize(bass, figs, key) };
+}
+function advROBox(mode) {
+  const minor = mode === 'm', box = el('div', { class: 'adv-ex' });
+  const rn = AD_RO_RN[minor ? 'm' : 'M'];
+  let h = `<div class="adv-sh"><b>${minor ? J('Oktav kuralı: la minör', 'Rule of the octave: A minor') : J('Oktav kuralı: Do majör', 'Rule of the octave: C major')}</b></div>`;
+  h += `<div style="overflow-x:auto"><table class="t jz-t"><tr><th>${J('Derece', 'Degree')}</th><th>${J('Çıkarken', 'Rising')}</th><th>${J('İnerken', 'Falling')}</th></tr>`;
+  for (let d = 1; d <= 7; d++) h += `<tr><td><b>${d}</b></td><td>${esc(advFigTxt(adRO(d, true, minor)))} <span class="muted">(${esc(rn[d][0])})</span></td><td>${esc(advFigTxt(adRO(d, false, minor)))} <span class="muted">(${esc(rn[d][1])})</span></td></tr>`;
+  h += '</table></div>';
+  box.innerHTML = h;
+  for (const up of [true, false]) {
+    const D = advROData(minor, up);
+    const w = el('div', null, `<p class="adv-cap" style="margin-top:10px"><b>${up ? J('Çıkan bas', 'Rising bass') : J('İnen bas', 'Falling bass')}</b></p>` + advBassRows(D.bass, D.key, { lab: D.ds.map(String), figs: D.figs }, 8));
+    w.appendChild(advPlayBtn(() => advPlayCols(D.cols, 0.62)));
+    box.appendChild(w);
+  }
+  return box;
+}
+
+/* ---------- ana sayfa ---------- */
+function viewAdvHub() {
+  const S = advStore(), L = ADVD.L, nRead = L.filter(x => S.read[x.id]).length;
+  app.appendChild(topbar(J('İleri Armoni', 'Advanced Harmony'), { backTo: '#/' }));
+  const pg = el('div', { class: 'page' });
+  pg.appendChild(el('div', { class: 'box' }, `<p style="margin:0 0 8px">${J('Klasik armoninin ötesi: 19. yüzyılın kromatik armonisi (kromatik medyantlar, Neo-Riemann kuramı, Tristan akoru, doğrusal kromatizm) ve 18. yüzyılın partimento geleneği (oktav kuralı, kadanslar, galant şemalar). Dersler akademik kaynaklara dayanır; eğitim ve çalışmalarda ton seçilebilir.', 'Beyond classical harmony: nineteenth-century chromatic harmony (chromatic mediants, Neo-Riemannian theory, the Tristan chord, linear chromaticism) and the eighteenth-century partimento tradition (rule of the octave, cadences, galant schemata). Lessons draw on academic sources; keys can be chosen in drills and exercises.')}</p><div class="prog" style="margin:0"><div class="row"><span>${J('Okunan dersler', 'Lessons read')}: <b style="color:var(--text)">${nRead} / ${L.length}</b></span></div><div class="bar"><i style="width:${Math.round(100 * nRead / L.length)}%"></i></div></div>`));
+  if (S.last) {
+    const x = L.find(l => l.id === S.last);
+    if (x) {
+      const c = el('button', { class: 'cont', onclick: () => go('#/ileri/ders/' + x.id) }, `${ic('book')}<div><small>${J('Kaldığın ders', 'Continue reading')}</small><b>${esc(JL(x.t))}</b></div>`);
+      c.querySelector('svg').style.cssText = 'width:22px;height:22px;color:var(--gold);flex:none';
+      pg.appendChild(c);
+    }
+  }
+  const sec = (title, tiles) => {
+    pg.appendChild(el('h3', { class: 'fm-unit' }, esc(title)));
+    const g = el('div', { class: 'grid' });
+    for (const [icn, t, sub, h] of tiles) g.appendChild(el('button', { class: 'tile', onclick: () => go(h) }, `${ic(icn)}<b>${esc(t)}</b><span>${esc(sub)}</span>`));
+    pg.appendChild(g);
+  };
+  const nr = L.filter(x => x.u === 'r').length, ng = L.filter(x => x.u === 'g').length;
+  sec(J('Dersler', 'Lessons'), [
+    ['book', J('Romantik Kromatik Armoni', 'Romantic Chromatic Harmony'), J(`${nr} ders · medyantlar, Neo-Riemann, Tristan`, `${nr} lessons · mediants, Neo-Riemann, Tristan`), '#/ileri/dersler/r'],
+    ['book', J('Partimento ve Galant Şemalar', 'Partimento & Galant Schemata'), J(`${ng} ders · oktav kuralı, kadanslar, şemalar`, `${ng} lessons · rule of the octave, cadences, schemata`), '#/ileri/dersler/g']]);
+  sec(J('Eğitim', 'Drills'), [
+    ['sigma', 'P · L · R', J('Neo-Riemann dönüşümleri', 'Neo-Riemannian transformations'), '#/ileri/egitim/plr'],
+    ['play', J('Medyant Kulağı', 'Mediant Ear'), J('Üçlü ilişkilerini kulaktan tanı', 'Hear third relations'), '#/ileri/egitim/medyant'],
+    ['note', J('Şema Tanıma', 'Schema Recognition'), J('Galant şemaları gör ve dinle', 'See and hear galant schemata'), '#/ileri/egitim/sema'],
+    ['sigma', J('Oktav Kuralı', 'Rule of the Octave'), J('Her derecenin şifresi', 'The figure for every degree'), '#/ileri/egitim/oktav']]);
+  sec(J('Çalışmalar', 'Exercises'), [
+    ['pen', 'Tonnetz', J('Dönüşüm yollarını çiz, hedefe ulaş', 'Draw transformation paths, reach the goal'), '#/ileri/tonnetz'],
+    ['pen', 'Partimento', J('Şifresiz bası oktav kuralıyla şifrele', 'Figure an unfigured bass by the rule of the octave'), '#/ileri/partimento']]);
+  sec(J('Başvuru', 'Reference'), [
+    ['list', J('Şema Kataloğu', 'Schema Catalogue'), J(`${Object.keys(AD_SCH).length} şema, her tonda dinle`, `${Object.keys(AD_SCH).length} schemata in any key`), '#/ileri/semalar'],
+    ['book', J('Sözlük', 'Glossary'), J('Terimler ve karşılıkları', 'Terms and equivalents'), '#/ileri/sozluk'],
+    ['lib', J('Kaynaklar', 'References'), J('Türkçe ve uluslararası akademik kaynaklar', 'Turkish and international scholarship'), '#/ileri/kaynak']]);
+  app.appendChild(pg);
+}
+function viewAdvLessons(u) {
+  const S = advStore(), U = ADVD.UNITS[u]; if (!U) return go('#/ileri');
+  app.appendChild(topbar(JL(U[0]), { backTo: '#/ileri' }));
+  const pg = el('div', { class: 'page' });
+  pg.appendChild(el('div', { class: 'box' }, `<p>${JL(U[1])}</p>`));
+  ADVD.L.filter(L => L.u === u).forEach((L, i) => {
+    const qs = S.quiz[L.id];
+    pg.appendChild(el('button', { class: 'card', onclick: () => go('#/ileri/ders/' + L.id) }, `<div class="ic">${i + 1}</div><div class="bd"><b>${esc(JL(L.t))}</b><span>${esc(JL(L.s))}</span></div>${S.read[L.id] ? `<span class="badge ok">✓${qs != null ? ' ' + qs + '%' : ''}</span>` : ''}`));
+  });
+  app.appendChild(pg);
+}
+function viewAdvLesson(id) {
+  const L = ADVD.L.find(x => x.id === id); if (!L) return go('#/ileri');
+  const S = advStore(); S.last = id; save();
+  const list = ADVD.L.filter(x => x.u === L.u), idx = list.indexOf(L);
+  app.appendChild(topbar(JL(L.t), { backTo: '#/ileri/dersler/' + L.u }));
+  const pg = el('div', { class: 'page fm-ders' });
+  pg.appendChild(el('div', { class: 'box fm-sum' }, `<p class="muted" style="margin:0 0 6px;font-size:calc(12.5px*var(--fs,1))">${idx + 1}. ${J('ders', 'lesson')} · ${esc(JL(ADVD.UNITS[L.u][0]))}</p><p style="margin:0">${JL(L.s)}</p>`));
+  const ctx = { ton: S.exTon != null ? S.exTon : 0, redraw: [] };
+  if (L.b.some(x => x[0] === 'sch' || x[0] === 'seq')) {
+    const kr = jzSel({ ton: ctx.ton }, () => {}, J('Örneklerin tonu', 'Key of the examples'), 'M');
+    const sel = kr.querySelector('select');
+    sel.querySelector('option[value="rnd"]').remove();
+    sel.value = String(ctx.ton);
+    sel.addEventListener('change', () => { ctx.ton = +sel.value; S.exTon = ctx.ton; save(); ctx.redraw.forEach(f => f()); });
+    pg.appendChild(kr);
+  }
+  let box = null;
+  for (const b of L.b) {
+    if (b[0] === 'h2' || !box) { box = el('div', { class: 'box' }); pg.appendChild(box); if (b[0] === 'h2') { box.appendChild(el('h3', null, esc(JL([b[1], b[2]])))); continue; } }
+    box.appendChild(advBlock(b, ctx));
+  }
+  if (L.terms && L.terms.length) pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Terimler', 'Terms')}</h3><table class="t fm-terms"><tr><th>${J('Türkçe', 'Turkish')}</th><th>${J('İngilizce', 'English')}</th></tr>${L.terms.map(t => `<tr><td><b>${esc(t[0])}</b></td><td>${esc(t[1])}</td></tr>`).join('')}</table>`));
+  if (L.q && L.q.length) {
+    const qb = el('div', { class: 'box' }, `<h3>${J('Kendini dene', 'Check yourself')}</h3>`);
+    const ans = {};
+    L.q.forEach((q, i) => {
+      const w = el('div', { class: 'fm-q' }, `<p><b>${i + 1}.</b> ${JL(q[0])}</p>`);
+      const g = el('div', { class: 'ear-opts col1' });
+      jzShuffle(q[1].map((o, j) => j)).forEach(j => {
+        const b = el('button', { class: 'ear-opt' }, JL(q[1][j]));
+        b.dataset.j = j;
+        b.addEventListener('click', () => {
+          if (ans[i] != null) return;
+          ans[i] = j;
+          g.querySelectorAll('button').forEach(bb => { const jj = +bb.dataset.j; if (jj === q[2]) bb.classList.add('ok'); else if (jj === j) bb.classList.add('bad'); });
+          w.appendChild(el('p', { class: 'fm-why ' + (j === q[2] ? 'ok' : 'bad') }, `<b>${j === q[2] ? J('Doğru.', 'Correct.') : J('Olmadı.', 'Not quite.')}</b> ${JL(q[3])}`));
+          if (Object.keys(ans).length === L.q.length) {
+            const good = L.q.filter((qq, k) => ans[k] === qq[2]).length;
+            S.quiz[id] = Math.round(100 * good / L.q.length); S.read[id] = true; save();
+            qb.appendChild(el('p', { class: 'fm-res' }, J(`Sonuç: <b>${good} / ${L.q.length}</b>. Ders tamamlandı olarak işaretlendi.`, `Result: <b>${good} / ${L.q.length}</b>. Lesson marked as completed.`)));
+          }
+        });
+        g.appendChild(b);
+      });
+      w.appendChild(g); qb.appendChild(w);
+    });
+    pg.appendChild(qb);
+  }
+  if (L.listen && L.listen.length) pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Dinleme önerileri', 'Listening')}</h3><ul>${L.listen.map(x => `<li>${JL(x)}</li>`).join('')}</ul>`));
+  if (L.r && L.r.length) pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Kaynaklar', 'References')}</h3><ul class="fm-refs">${L.r.map(r => `<li>${ADVD.REF[r] ? JL(ADVD.REF[r]) : esc(r)}</li>`).join('')}</ul>`));
+  const nav = el('div', { class: 'row2', style: 'margin:10px 0 18px' });
+  if (idx > 0) nav.appendChild(el('button', { class: 'btn', onclick: () => go('#/ileri/ders/' + list[idx - 1].id) }, J('‹ Önceki ders', '‹ Previous')));
+  nav.appendChild(el('button', { class: 'btn gold', onclick: () => { S.read[id] = true; save(true); if (idx + 1 < list.length) go('#/ileri/ders/' + list[idx + 1].id); else go('#/ileri/dersler/' + L.u); } }, S.read[id] ? J('Sonraki ders ›', 'Next lesson ›') : J('Okudum, sonraki ›', 'Done, next ›')));
+  pg.appendChild(nav);
+  app.appendChild(pg);
+}
+function viewAdvSchemas() {
+  const S = advStore();
+  app.appendChild(topbar(J('Şema Kataloğu', 'Schema Catalogue'), { backTo: '#/ileri' }));
+  const pg = el('div', { class: 'page' });
+  pg.appendChild(el('div', { class: 'box' }, `<p style="margin:0">${J('Gjerdingen’in (2007) galant şemaları, cümledeki yerlerine göre. Bas, iç sesler ve ezgi birlikte yazılmıştır; basın altındaki rakamlar şifredir (şifresiz nota 5/3 akoru taşır).', 'Gjerdingen’s (2007) galant schemata, grouped by their place in the phrase. Bass, inner voices and melody are written together; the numbers under the bass are figures (an unfigured note carries 5/3).')}</p>`));
+  const ctx = { ton: S.exTon != null ? S.exTon : 0, redraw: [] };
+  const kr = jzSel({ ton: ctx.ton }, () => {}, J('Ton', 'Key'), 'M');
+  const sel = kr.querySelector('select'); sel.querySelector('option[value="rnd"]').remove(); sel.value = String(ctx.ton);
+  sel.addEventListener('change', () => { ctx.ton = +sel.value; S.exTon = ctx.ton; save(); ctx.redraw.forEach(f => f()); });
+  pg.appendChild(kr);
+  for (const pos of ['o', 'c', 'm', 'p', 'k', 'q']) {
+    const ids = Object.keys(AD_SCH).filter(id => AD_SCH[id].pos === pos); if (!ids.length) continue;
+    const box = el('div', { class: 'box' }, `<h3>${esc(JL(AD_SCH_POS[pos]))}</h3>`);
+    ids.forEach(id => box.appendChild(advSchBox(id, ctx)));
+    pg.appendChild(box);
+  }
+  app.appendChild(pg);
+}
+function viewAdvGloss() {
+  app.appendChild(topbar(J('İleri Armoni Sözlüğü', 'Advanced Harmony Glossary'), { backTo: '#/ileri' }));
+  const pg = el('div', { class: 'page' });
+  const inp = el('input', { class: 'inp', placeholder: J('Ara: ör. medyant, Prinner, Tonnetz', 'Search: e.g. mediant, Prinner, Tonnetz') });
+  pg.appendChild(inp);
+  const list = el('div'); pg.appendChild(list);
+  const loc = _L === 'en' ? 'en' : 'tr';
+  const rows = ADVD.GL.slice().sort((a, b) => (_L === 'en' ? a[1].localeCompare(b[1], 'en') : a[0].localeCompare(b[0], 'tr')));
+  function draw() {
+    const q = inp.value.trim().toLocaleLowerCase(loc);
+    list.innerHTML = rows.filter(r => !q || (r[0] + ' ' + r[1] + ' ' + JL(r[2])).toLocaleLowerCase(loc).indexOf(q) >= 0)
+      .map(r => `<div class="box jz-gl"><b>${esc(_L === 'en' ? r[1] : r[0])}</b> <span class="muted">${esc(_L === 'en' ? r[0] : r[1])}</span><p>${JL(r[2])}</p></div>`).join('') || `<p class="muted">${J('Sonuç yok.', 'No results.')}</p>`;
+  }
+  inp.addEventListener('input', draw); draw();
+  app.appendChild(pg);
+}
+function viewAdvRefs() {
+  app.appendChild(topbar(J('İleri Armoni Kaynakları', 'Advanced Harmony References'), { backTo: '#/ileri' }));
+  const pg = el('div', { class: 'page' });
+  pg.appendChild(el('div', { class: 'box' }, `<p>${JL(ADVD.REFINTRO)}</p>`));
+  for (const [g, ids] of ADVD.REFG) pg.appendChild(el('div', { class: 'box' }, `<h3>${esc(JL(g))}</h3><ul class="fm-refs">${ids.map(r => `<li>${JL(ADVD.REF[r])}</li>`).join('')}</ul>`));
+  app.appendChild(pg);
+}
+
+/* ---------- çoktan seçmeli eğitimler ---------- */
+const AD_TR = {
+  plr: { t: ['P · L · R dönüşümleri', 'P · L · R transformations'], d: ['Akora verilen dönüşümü uygula; üçüncü seviyede iki akor arasındaki dönüşümü bul.', 'Apply the given transformation; at level 3 also name the transformation between two triads.'], sel: ['Kök', 'Root'], lv: [['Tek işlem', 'Single'], ['İki işlem', 'Two steps'], ['Bileşik ve tanıma', 'Compound & naming']] },
+  medyant: { t: ['Medyant kulağı', 'Mediant ear'], d: ['Tonik – ? – tonik dizisini dinle; ortadaki akorun tonikle ilişkisini bul.', 'Listen to tonic – ? – tonic and name the middle chord’s relation to the tonic.'], sel: ['Ton', 'Key'], lv: [['Kromatik', 'Chromatic'], ['+ diyatonik', '+ diatonic'], ['+ çift kromatik', '+ doubly chromatic']] },
+  sema: { t: ['Şema tanıma', 'Schema recognition'], d: ['Galant şemayı notadan ya da kulaktan tanı.', 'Recognize the galant schema from notation or by ear.'], sel: ['Ton', 'Key'], lv: [['Temel', 'Basic'], ['Orta', 'Intermediate'], ['Tümü', 'All']] },
+  oktav: { t: ['Oktav kuralı', 'Rule of the octave'], d: ['İşaretli bas notasına oktav kuralına göre hangi şifre konur?', 'Which figure does the rule of the octave give the marked bass note?'], sel: ['Ton', 'Key'] }
+};
+function advQ(mode, S) {
+  const lv = S.lv || 1;
+  if (mode === 'plr') {
+    const key = jzKeyOf(S, 'M'), A = adTriad(key.t, Math.random() < 0.5 ? 'M' : 'm');
+    const all = ['P', 'L', 'R', 'S', 'N', 'H', 'PL', 'LP', 'PR', 'RP', 'LR', 'RL'];
+    if (lv === 3 && Math.random() < 0.5) {
+      const w = jzRand(['S', 'N', 'H', 'PL', 'LP', 'PR', 'RP', 'P', 'L', 'R']), B = adApply(A, w), opts = [w];
+      for (const x of jzShuffle(all.slice())) { if (opts.length >= 4) break; if (opts.indexOf(x) >= 0 || adSame(adApply(A, x), B)) continue; opts.push(x); }
+      return { prompt: `<div class="adv-big">${esc(adNm(A, true))} → ${esc(adNm(B, true))}</div><div class="muted">${J('Hangi dönüşüm?', 'Which transformation?')}</div>`, opts: jzShuffle(opts).map(x => [x, advWordName(x)]), answer: w,
+        play: () => advPlayTris([A, B]), reveal: `<b>${esc(advWordName(w))}</b>: ${advPathTxt(A, w)}<br><span class="muted">${esc(advMoveTxt(A, B))}</span>`, svg: advTrisSvg(advPath(A, w)) };
+    }
+    const w = jzRand(lv === 1 ? ['P', 'L', 'R'] : lv === 2 ? ['PL', 'LP', 'PR', 'RP', 'LR', 'RL'] : ['S', 'N', 'H', 'PL', 'LP', 'RL', 'LR']), B = adApply(A, w), cand = [];
+    for (const x of jzShuffle(all.slice())) { const C = adApply(A, x); if (adSame(C, B) || adSame(C, A) || cand.some(c => adSame(c, C))) continue; cand.push(C); if (cand.length >= 3) break; }
+    return { prompt: `<div class="adv-big">${esc(adNm(A, true))} + <b>${esc(advWordName(w))}</b> = ?</div>`, opts: jzShuffle([B].concat(cand)).map(T => [advTriKey(T), adNm(T, true)]), answer: advTriKey(B),
+      play: () => advPlayTris(advPath(A, w)), reveal: `${advPathTxt(A, w)}<br><span class="muted">${esc(advMoveTxt(A, B))}</span>`, svg: advTrisSvg(advPath(A, w)) };
+  }
+  if (mode === 'medyant') {
+    const key = jzKeyOf(S, 'M'), T0 = adTriad(key.t, 'M');
+    const REL = { III: [2, 4, 'M'], VI: [5, 9, 'M'], bIII: [2, 3, 'M'], bVI: [5, 8, 'M'], iii: [2, 4, 'm'], vi: [5, 9, 'm'], biii: [2, 3, 'm'], bvi: [5, 8, 'm'] };
+    const pool = lv === 1 ? ['III', 'VI', 'bIII', 'bVI'] : lv === 2 ? ['III', 'VI', 'bIII', 'bVI', 'iii', 'vi'] : Object.keys(REL);
+    const id = jzRand(pool), r = REL[id], X = adTriad(adUp(T0.r, r[0], r[1]), r[2]);
+    const lab = x => x.replace(/^b/, '♭');
+    return { prompt: `<div class="muted">${J('Ton', 'Key')}: <b>${esc(H.keyName(key))}</b> · I – ? – I</div>`, opts: pool.map(x => [x, lab(x)]), answer: id, auto: true, sm: true,
+      play: () => advPlayTris([T0, X, T0], true), playAlt: () => advPlayTris([X], true), altLabel: J('Yalnız ortadaki akor', 'Middle chord only'),
+      reveal: `${esc(adNm(T0, true))} → ${esc(adNm(X, true))}: <b>${esc(lab(id))}</b> — ${esc(JL(AD_MED_N[adMediant(T0, X)]))}<br><span class="muted">${esc(advMoveTxt(T0, X))}</span>`, svg: advTrisSvg([T0, X, T0], ['I', lab(id), 'I']) };
+  }
+  if (mode === 'sema') {
+    const pool = Object.keys(AD_SCH).filter(id => AD_SCH[id].lv <= lv), id = jzRand(pool), Sch = AD_SCH[id], key = jzKeyOf(S, 'M');
+    const opts = jzShuffle([id].concat(jzShuffle(pool.filter(x => x !== id)).slice(0, 3))).map(x => [x, adSchName(AD_SCH[x])]);
+    const sc = adSchemaCols(Sch, key), svg = advStaffRows(sc.cols, key, { figs: sc.figs.map(f => f === '53' ? '' : f) }, 6), show = S.show !== false;
+    return { prompt: show ? svg : `<div class="muted">${J('Dinle ve şemayı tanı', 'Listen and name the schema')} · ${esc(H.keyName(key))}</div>`, opts: opts, answer: id, auto: !show,
+      play: () => earPlayNotes(adSchemaPlay(Sch, key)), reveal: `<b>${esc(adSchName(Sch))}</b> (${esc(JL(AD_SCH_POS[Sch.pos]))}): ${JL(Sch.d)}<br><span class="muted">${esc(advDegLine(Sch))}</span>`, svg: show ? '' : svg };
+  }
+  if (mode === 'oktav') {
+    const md = S.md || 'M', minor = md === 'm' || (md === 'x' && Math.random() < 0.5), key = jzKeyOf(S, minor ? 'm' : 'M');
+    const up = Math.random() < 0.5, d = 1 + Math.floor(Math.random() * 7);
+    const ds = up ? [1, 2, 3, 4, 5, 6, 7, 8] : [8, 7, 6, 5, 4, 3, 2, 1], idx = up ? d - 1 : 8 - d;
+    const figs = ds.map((x, i) => i < 7 ? adRO(x, up, minor) : '53'), bass = adPartPitches(ds, key), ans = figs[idx];
+    const cols = adRealize(bass, figs, key);
+    const lab = ds.map((x, i) => i === idx ? '?' : String(x));
+    const why = AD_RO_WHY[d === 1 || d === 5 ? String(d) : d + (up ? 'u' : 'd')];
+    return { prompt: `<div class="muted" style="margin-bottom:4px">${esc(H.keyName(key))} · ${up ? J('çıkan bas', 'rising bass') : J('inen bas', 'falling bass')}</div>` + advBassRows(bass, key, { lab: lab, hi: idx, labCol: lab.map(x => x === '?' ? '#c0392b' : '') }, 8),
+      opts: AD_FIGS.map(f => [f, advFigTxt(f)]), answer: ans, sm: true, play: () => advPlayCols(cols, 0.6), altLabel: J('Gerçekleştirmeyi dinle', 'Hear the realization'),
+      reveal: `${d}. ${J('derece', 'degree')} (${esc(H.nn(bass[idx]))}), ${up ? J('çıkarken', 'rising') : J('inerken', 'falling')}: <b>${esc(advFigTxt(ans))}</b> → ${esc(AD_RO_RN[minor ? 'm' : 'M'][d][up ? 0 : 1])}. ${esc(JL(why))}`,
+      svg: advBassRows(bass, key, { lab: ds.map(String), figs: figs, hi: idx }, 8) };
+  }
+  return null;
+}
+function viewAdvTrain(mode) {
+  const M = AD_TR[mode]; if (!M) return go('#/ileri');
+  const S = advStat(mode);
+  app.appendChild(topbar(JL(M.t), { backTo: '#/ileri' }));
+  const pg = el('div', { class: 'page ear' }); app.appendChild(pg);
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, esc(JL(M.d))));
+  const ctrl = el('div', { class: 'jz-ctrl' }); pg.appendChild(ctrl);
+  ctrl.appendChild(jzSel(S, () => next(), JL(M.sel), mode === 'oktav' ? null : 'M'));
+  if (M.lv) {
+    const lvr = el('div', { class: 'seg', style: 'margin:6px 0 0' });
+    M.lv.forEach((t, i) => lvr.appendChild(el('button', { class: (S.lv || 1) === i + 1 ? 'on' : '', onclick: () => { S.lv = i + 1; save(); lvr.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i)); next(); } }, esc(JL(t)))));
+    ctrl.appendChild(lvr);
+  }
+  if (mode === 'oktav') {
+    const mr = el('div', { class: 'seg', style: 'margin:6px 0 0' });
+    [['M', J('Majör', 'Major')], ['m', J('Minör', 'Minor')], ['x', J('Karışık', 'Mixed')]].forEach(([v, t]) => mr.appendChild(el('button', { class: (S.md || 'M') === v ? 'on' : '', onclick: () => { S.md = v; save(); mr.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.textContent === t)); next(); } }, esc(t))));
+    ctrl.appendChild(mr);
+  }
+  if (mode === 'sema') {
+    const sr = el('div', { class: 'seg', style: 'margin:6px 0 0' });
+    [[true, J('Notayı göster', 'Show notation')], [false, J('Yalnız kulaktan', 'Ear only')]].forEach(([v, t]) => sr.appendChild(el('button', { class: (S.show !== false) === v ? 'on' : '', onclick: () => { S.show = v; save(); sr.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.textContent === t)); next(); } }, esc(t))));
+    ctrl.appendChild(sr);
+  }
+  const sc = el('div', { class: 'ear-score' }); pg.appendChild(sc);
+  const area = el('div'); pg.appendChild(area);
+  const st = { q: null, done: false, picked: null, sess: 0, ok: 0 };
+  const drawSc = () => { sc.innerHTML = `<span>${J('Bu oturum', 'This session')}: <b>${st.ok} / ${st.sess}</b></span><span>${J('Toplam', 'Total')}: <b>%${S.n ? Math.round(100 * S.ok / S.n) : 0}</b> (${S.n})</span>`; };
+  const grade = ok => { S.n++; st.sess++; if (ok) { S.ok++; st.ok++; } save(); drawSc(); };
+  function next() { stopAudio(); st.done = false; st.picked = null; st.q = advQ(mode, S); draw(); if (st.q && st.q.auto) st.q.play(); }
+  function draw() {
+    area.innerHTML = '';
+    const q = st.q; if (!q) return;
+    area.appendChild(el('div', { class: 'quiz-p' }, q.prompt));
+    const pl = el('div', { class: 'row2', style: 'margin:4px 0 10px' });
+    pl.appendChild(el('button', { class: 'btn' + (q.auto ? ' gold' : ''), style: 'flex:1', onclick: () => q.play() }, ic('play') + ' ' + (mode === 'oktav' ? esc(q.altLabel) : J('Dinle', 'Listen'))));
+    if (q.playAlt) pl.appendChild(el('button', { class: 'btn', style: 'flex:1', onclick: () => q.playAlt() }, esc(q.altLabel)));
+    pl.querySelectorAll('svg').forEach(x => { x.style.cssText = 'width:18px;height:18px'; });
+    area.appendChild(pl);
+    const g = el('div', { class: 'ear-opts' + (q.sm ? ' sm' : '') + (q.opts.some(o => String(o[1]).length > 24) ? ' col1' : '') });
+    for (const [v, t] of q.opts) {
+      const b = el('button', { class: 'ear-opt' }, esc(t));
+      if (st.done) { if (v === q.answer) b.classList.add('ok'); else if (v === st.picked) b.classList.add('bad'); }
+      b.addEventListener('click', () => { if (st.done) return; st.done = true; st.picked = v; grade(v === q.answer); if (!q.auto) q.play(); draw(); });
+      g.appendChild(b);
+    }
+    area.appendChild(g);
+    if (st.done) {
+      const ok = st.picked === q.answer;
+      area.appendChild(el('div', { class: 'box ear-fb ' + (ok ? 'ok' : 'bad') }, `<p><b>${ok ? J('Doğru!', 'Correct!') : J('Olmadı.', 'Not quite.')}</b> ${q.reveal}</p>${q.svg || ''}`));
+      area.appendChild(el('button', { class: 'btn gold', style: 'width:100%;margin-top:6px', onclick: next }, J('Sonraki ›', 'Next ›')));
+    }
+  }
+  drawSc(); next();
+}
+
+/* ---------- Tonnetz ---------- */
+// düğüm (i, j): kökten i beşli, j büyük üçlü uzaklıkta. Majör üçgen M(a,b): (a,b),(a+1,b),(a,b+1); minör m(a,b): (a,b),(a+1,b-1),(a+1,b)
+function advTnPitch(root, i, j) {
+  let p = { s: root.s, a: root.a };
+  for (let k = 0; k < Math.abs(i); k++) p = i > 0 ? adUp(p, 4, 7) : adUp(p, 3, 5);
+  for (let k = 0; k < Math.abs(j); k++) p = j > 0 ? adUp(p, 2, 4) : adUp(p, 5, 8);
+  return p;
+}
+function advTnMove(t, o) {
+  if (t.q === 'M') return o === 'P' ? { q: 'm', a: t.a, b: t.b } : o === 'R' ? { q: 'm', a: t.a - 1, b: t.b + 1 } : { q: 'm', a: t.a, b: t.b + 1 };
+  return o === 'P' ? { q: 'M', a: t.a, b: t.b } : o === 'R' ? { q: 'M', a: t.a + 1, b: t.b - 1 } : { q: 'M', a: t.a, b: t.b - 1 };
+}
+const advTnNodes = t => t.q === 'M' ? [[t.a, t.b], [t.a + 1, t.b], [t.a, t.b + 1]] : [[t.a, t.b], [t.a + 1, t.b - 1], [t.a + 1, t.b]];
+function viewAdvTonnetz() {
+  const S = advStat('tonnetz', 'wk');
+  app.appendChild(topbar('Tonnetz', { backTo: '#/ileri' }));
+  const pg = el('div', { class: 'page ear' }); app.appendChild(pg);
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, J('Her üçgen bir akordur. P, L ya da R düğmesine bas ya da komşu üçgene dokun: akor bir kenarı üzerinden çevrilir, iki ses ortak kalır. “Hedef” kipinde başlangıçtan hedefe en kısa yoldan ulaş.', 'Every triangle is a triad. Press P, L or R, or tap a neighbouring triangle: the chord flips over an edge and two tones stay. In “Goal” mode reach the target by the shortest path.')));
+  const ctrl = el('div', { class: 'jz-ctrl' }); pg.appendChild(ctrl);
+  const st = { root: null, cur: { q: 'M', a: 0, b: 0 }, path: [], ci: 0, cj: 0, mode: S.mode || 'free', goal: null, best: 0, moves: 0, done: false };
+  ctrl.appendChild(jzSel(S, () => reset(), J('Başlangıç kökü', 'Starting root'), 'M'));
+  const mr = el('div', { class: 'seg', style: 'margin:6px 0 0' });
+  [['free', J('Serbest', 'Free')], ['goal', J('Hedef', 'Goal')]].forEach(([v, t]) => mr.appendChild(el('button', { class: st.mode === v ? 'on' : '', onclick: () => { st.mode = v; S.mode = v; save(); mr.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.textContent === t)); reset(); } }, esc(t))));
+  ctrl.appendChild(mr);
+  const info = el('div', { class: 'adv-tninfo' }); pg.appendChild(info);
+  const wrap = el('div', { class: 'adv-tn' }); pg.appendChild(wrap);
+  const ops = el('div', { class: 'adv-ops' }); pg.appendChild(ops);
+  const chainP = el('p', { class: 'adv-chain' }); pg.appendChild(chainP);
+  const tri = t => { const p = advTnPitch(st.root, t.a, t.b); return adTriad(p, t.q); };
+  const nameOf = t => adNm(tri(t));
+  function reset() {
+    stopAudio();
+    st.root = jzKeyOf(S, 'M').t;
+    st.cur = { q: 'M', a: 0, b: 0 }; st.path = [st.cur]; st.ci = 0; st.cj = 0; st.moves = 0; st.done = false; st.goal = null;
+    if (st.mode === 'goal') {
+      for (let g = 0; g < 50; g++) {
+        const w = Array.from({ length: 2 + Math.floor(Math.random() * 3) }, () => jzRand('PLR'.split(''))).join('');
+        const T = adApply(tri(st.cur), w), d = adFind(tri(st.cur), T, 6);
+        if (d && d.length >= 2) { st.goal = T; st.best = d.length; st.bestW = d; break; }
+      }
+    }
+    draw();
+  }
+  function apply(o) {
+    if (st.done) return;
+    st.cur = advTnMove(st.cur, o); st.path.push(st.cur); st.moves++;
+    if (Math.abs(st.cur.a + st.cur.b / 2 - st.ci - st.cj / 2) > 1.6 || Math.abs(st.cur.b - st.cj) > 1) { st.ci = st.cur.a; st.cj = st.cur.b; }
+    const v = advVoiceTri(tri(st.cur), st.lastV); st.lastV = v;
+    playChord(v.map(H.midi).concat([H.midi(adPlace(tri(st.cur).r, 40, 52))]), 0.9);
+    if (st.goal && adSame(tri(st.cur), st.goal)) {
+      st.done = true; S.n++; if (st.moves <= st.best) S.ok++; save();
+    }
+    draw();
+  }
+  function undo() { if (st.path.length < 2 || st.done) return; st.path.pop(); st.cur = st.path[st.path.length - 1]; st.moves = Math.max(0, st.moves - 1); draw(); }
+  function draw() {
+    const T = tri(st.cur);
+    let h = `<div class="adv-big">${esc(adNm(T, true))}</div>`;
+    if (st.goal) h += `<div class="muted">${J('Hedef', 'Goal')}: <b style="color:var(--ok)">${esc(adNm(st.goal, true))}</b> · ${J('en kısa yol', 'shortest path')}: ${st.best} ${J('adım', 'steps')} · ${J('senin adımın', 'your moves')}: ${st.moves}</div>`;
+    if (st.done) h += `<div class="box ear-fb ${st.moves <= st.best ? 'ok' : 'bad'}" style="margin-top:6px"><p><b>${st.moves <= st.best ? J('Harika, en kısa yol!', 'Great, shortest path!') : J('Hedefe ulaştın.', 'You reached the goal.')}</b> ${J('En kısa çözümlerden biri', 'One shortest solution')}: <b>${esc(st.bestW)}</b></p></div>`;
+    info.innerHTML = h;
+    // ağ: her satır yarım adım kayar; satırlar ortalanarak dikdörtgen bir pencere oluşur
+    const W = 50, HR = 46, R = 13, cx0 = 0, rows = [], key = (i, j) => i + ',' + j, nodes = {};
+    const off = j => Math.trunc((j - st.cj) / 2);
+    for (let j = st.cj - 2; j <= st.cj + 2; j++) for (let i = st.ci - 3 - off(j); i <= st.ci + 3 - off(j); i++) nodes[key(i, j)] = 1;
+    const X = (i, j) => (i - st.ci) * W + (j - st.cj) * W / 2, Y = j => (st.cj - j) * HR;
+    let mnx = 1e9, mxx = -1e9;
+    Object.keys(nodes).forEach(k => { const [i, j] = k.split(',').map(Number); mnx = Math.min(mnx, X(i, j)); mxx = Math.max(mxx, X(i, j)); });
+    const pad = R + 6, ox = pad - mnx, oy = pad + 2 * HR, wd = mxx - mnx + 2 * pad, ht = 4 * HR + 2 * pad;
+    const PX = (i, j) => (X(i, j) + ox).toFixed(1), PY = j => (Y(j) + oy).toFixed(1);
+    let s = `<svg viewBox="0 0 ${wd.toFixed(0)} ${ht.toFixed(0)}" class="adv-tnsvg" role="img" aria-label="Tonnetz">`;
+    const nb = { P: advTnMove(st.cur, 'P'), L: advTnMove(st.cur, 'L'), R: advTnMove(st.cur, 'R') };
+    const same = (x, y) => x.q === y.q && x.a === y.a && x.b === y.b;
+    const inPath = t => st.path.some(p => same(p, t));
+    Object.keys(nodes).forEach(k => {
+      const [i, j] = k.split(',').map(Number);
+      for (const t of [{ q: 'M', a: i, b: j }, { q: 'm', a: i, b: j + 1 }]) {
+        const ns = advTnNodes(t); if (ns.some(([a, b]) => !nodes[key(a, b)])) continue;
+        const pts = ns.map(([a, b]) => `${PX(a, b)},${PY(b)}`).join(' ');
+        const op = Object.keys(nb).find(o => same(nb[o], t)), isCur = same(t, st.cur), isGoal = st.goal && adSame(tri(t), st.goal);
+        const fill = isCur ? 'rgba(227,185,95,.9)' : inPath(t) ? 'rgba(227,185,95,.34)' : isGoal ? 'rgba(95,213,156,.32)' : op ? 'rgba(120,160,255,.2)' : (t.q === 'M' ? 'rgba(128,128,128,.07)' : 'rgba(128,128,128,.02)');
+        s += `<polygon points="${pts}" fill="${fill}" stroke="${isGoal ? '#3fae5a' : 'rgba(150,150,150,.4)'}" stroke-width="${isGoal ? 2.4 : 1}" data-op="${op || ''}"/>`;
+        if (isCur || op || isGoal) {
+          const cx = ns.reduce((m, [a, b]) => m + +PX(a, b), 0) / 3, cy = ns.reduce((m, [a, b]) => m + +PY(b), 0) / 3;
+          s += `<text x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle" font-size="${isCur ? 11.5 : 11}" font-weight="800" style="fill:${isCur ? '#120c02' : isGoal ? '#2e8b57' : 'var(--gold2)'}" pointer-events="none" font-family="system-ui,sans-serif">${esc(isCur ? nameOf(t) : op || '✓')}</text>`;
+        }
+      }
+    });
+    Object.keys(nodes).forEach(k => {
+      const [i, j] = k.split(',').map(Number), p = adNorm(advTnPitch(st.root, i, j)), on = advTnNodes(st.cur).some(([a, b]) => a === i && b === j);
+      s += `<circle cx="${PX(i, j)}" cy="${PY(j)}" r="${R}" style="fill:${on ? '#e3b95f' : 'var(--panel2)'}" stroke="rgba(150,150,150,.6)" pointer-events="none"/><text x="${PX(i, j)}" y="${(+PY(j) + 4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="${on ? 800 : 600}" style="fill:${on ? '#120c02' : 'var(--text)'}" pointer-events="none" font-family="system-ui,sans-serif">${esc(H.nn(p))}</text>`;
+    });
+    s += '</svg>';
+    wrap.innerHTML = s;
+    wrap.querySelectorAll('polygon').forEach(pl => pl.addEventListener('click', () => { const o = pl.getAttribute('data-op'); if (o) apply(o); else toast(J('Komşu üçgenlerden birine dokun (P, L ya da R).', 'Tap a neighbouring triangle (P, L or R).')); }));
+    ops.innerHTML = '';
+    for (const o of ['P', 'L', 'R']) ops.appendChild(el('button', { class: 'btn gold adv-opb', onclick: () => apply(o) }, `<b>${o}</b><small>${esc(adNm(tri(nb[o])))}</small>`));
+    ops.appendChild(el('button', { class: 'btn', onclick: undo }, ic('undo') + ' ' + J('Geri al', 'Undo')));
+    ops.appendChild(el('button', { class: 'btn', onclick: () => { const tris = st.path.map(tri); advPlayTris(tris.slice(-16)); } }, ic('play') + ' ' + J('Yolu dinle', 'Play path')));
+    ops.appendChild(el('button', { class: 'btn', onclick: reset }, st.mode === 'goal' ? J('Yeni hedef', 'New goal') : J('Baştan', 'Restart')));
+    ops.querySelectorAll('svg').forEach(x => { x.style.cssText = 'width:16px;height:16px'; });
+    // zincir metni
+    let c = esc(nameOf(st.path[0]));
+    for (let k = 1; k < st.path.length; k++) {
+      const a = st.path[k - 1], b = st.path[k], o = ['P', 'L', 'R'].find(x => { const m = advTnMove(a, x); return m.q === b.q && m.a === b.a && m.b === b.b; });
+      c += ` <span class="adv-op">–${o}→</span> ${esc(nameOf(b))}`;
+    }
+    chainP.innerHTML = (st.path.length > 1 ? `${J('Yol', 'Path')} (${st.path.length - 1}): ` : '') + c + `<br><span class="muted">${J('Bitirilen hedefler', 'Goals reached')}: ${S.n} · ${J('en kısa yolla', 'by shortest path')}: ${S.ok}</span>`;
+  }
+  reset();
+}
+
+/* ---------- partimento ---------- */
+function viewAdvPartimento() {
+  const S = advStat('partimento', 'wk');
+  app.appendChild(topbar('Partimento', { backTo: '#/ileri' }));
+  const pg = el('div', { class: 'page ear' }); app.appendChild(pg);
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, J('Şifresiz basın her notasına oktav kuralına göre bir şifre seç. Notaya dokunup seçebilir, şifreye dokunup atayabilirsin. Atlamadan önceki notalar ve kadans (5–1) kök durumu alır; minörde dominant ♯ ister.', 'Choose a figure for every note of the unfigured bass by the rule of the octave. Tap a note to select it, then tap a figure to assign it. Notes before a leap and the cadence (5–1) take root position; in minor the dominant needs ♯.')));
+  const ctrl = el('div', { class: 'jz-ctrl' }); pg.appendChild(ctrl);
+  const st = { key: null, ds: [], bass: [], ans: [], figs: [], sel: 0, done: false };
+  ctrl.appendChild(jzSel(S, () => fresh(), J('Ton', 'Key')));
+  const mr = el('div', { class: 'seg', style: 'margin:6px 0 0' });
+  [['M', J('Majör', 'Major')], ['m', J('Minör', 'Minor')]].forEach(([v, t]) => mr.appendChild(el('button', { class: (S.md || 'M') === v ? 'on' : '', onclick: () => { S.md = v; save(); mr.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.textContent === t)); fresh(); } }, esc(t))));
+  ctrl.appendChild(mr);
+  const lr = el('div', { class: 'seg', style: 'margin:6px 0 0' });
+  [8, 10, 12].forEach(n => lr.appendChild(el('button', { class: (S.len || 10) === n ? 'on' : '', onclick: () => { S.len = n; save(); lr.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.textContent.split(' ')[0] === n)); fresh(); } }, n + ' ' + J('nota', 'notes'))));
+  ctrl.appendChild(lr);
+  const staff = el('div'); pg.appendChild(staff);
+  const chips = el('div', { class: 'adv-chips' }); pg.appendChild(chips);
+  const pal = el('div', { class: 'ear-opts sm', style: 'margin-top:8px' }); pg.appendChild(pal);
+  const btns = el('div', { class: 'row2', style: 'margin:10px 0 6px;flex-wrap:wrap;gap:6px' }); pg.appendChild(btns);
+  const fb = el('div'); pg.appendChild(fb);
+  const sc = el('div', { class: 'ear-score' }); pg.appendChild(sc);
+  function fresh() {
+    stopAudio();
+    const minor = (S.md || 'M') === 'm';
+    st.key = jzKeyOf(S, minor ? 'm' : 'M');
+    st.ds = adPartimentoBass(S.len || 10, minor);
+    st.bass = adPartPitches(st.ds, st.key);
+    st.ans = adPartimentoFigs(st.ds, minor);
+    st.figs = st.ds.map(() => null); st.sel = 0; st.done = false;
+    fb.innerHTML = '';
+    draw();
+  }
+  function chordOf(i, f) { return adRealize([st.bass[i]], [f], st.key)[0]; }
+  function assign(f) {
+    if (st.done) return;
+    st.figs[st.sel] = f;
+    playChord(chordOf(st.sel, f).map(H.midi), 0.8);
+    if (st.sel < st.ds.length - 1) st.sel++;
+    draw();
+  }
+  function check() {
+    if (st.figs.some(f => !f)) { toast(J('Önce bütün notalara şifre seç.', 'Choose a figure for every note first.')); return; }
+    st.done = true;
+    const good = st.figs.filter((f, i) => f === st.ans[i]).length, all = good === st.ds.length;
+    S.n++; if (all) S.ok++; save();
+    const minor = st.key.m === 'm', rn = AD_RO_RN[minor ? 'm' : 'M'];
+    const errs = st.figs.map((f, i) => {
+      if (f === st.ans[i]) return '';
+      const d = st.ds[i] === 8 ? 1 : st.ds[i], nx = st.ds[i + 1];
+      let why;
+      if (i >= st.ds.length - 2) why = J('kadans: 5–1 kök durumunda', 'cadence: 5–1 in root position');
+      else if (nx != null && Math.abs(nx - st.ds[i]) !== 1) why = J('ardından atlama geliyor: kök durumu', 'a leap follows: root position');
+      else { const up = nx > st.ds[i]; why = `${up ? J('çıkarken', 'rising') : J('inerken', 'falling')} ${d}. ${J('derece', 'degree')} → ${rn[d][up ? 0 : 1]}`; }
+      return `<li><b>${i + 1}.</b> ${esc(H.nn(st.bass[i]))}: ${J('senin', 'yours')} ${esc(advFigTxt(f))}, ${J('doğrusu', 'correct')} <b>${esc(advFigTxt(st.ans[i]))}</b> (${esc(why)})</li>`;
+    }).filter(Boolean);
+    fb.innerHTML = `<div class="box ear-fb ${all ? 'ok' : 'bad'}"><p><b>${all ? J('Kusursuz!', 'Perfect!') : J(`${good} / ${st.ds.length} doğru.`, `${good} / ${st.ds.length} correct.`)}</b> ${all ? J('Bütün şifreler oktav kuralına uygun.', 'Every figure follows the rule of the octave.') : ''}</p>${errs.length ? `<ul class="adv-errs">${errs.join('')}</ul>` : ''}</div>`;
+    draw();
+  }
+  function draw() {
+    const shown = st.figs.map((f, i) => st.done ? (f === st.ans[i] ? f : st.ans[i]) : (f || ''));
+    const figCol = st.figs.map((f, i) => st.done ? (f === st.ans[i] ? '#2e8b57' : '#c0392b') : '#1f5fbf');
+    staff.innerHTML = advBassRows(st.bass, st.key, { lab: st.ds.map((d, i) => String(i + 1)), figs: shown, figCol: figCol, hi: st.done ? null : st.sel }, 6) +
+      `<p class="muted" style="font-size:calc(12.5px*var(--fs,1));margin:4px 2px">${esc(H.keyName(st.key))}${st.done ? ' · ' + J('kırmızı: düzeltilen şifre', 'red: corrected figure') : ''}</p>`;
+    chips.innerHTML = '';
+    st.ds.forEach((d, i) => {
+      const ok = st.done ? st.figs[i] === st.ans[i] : null;
+      const b = el('button', { class: 'adv-chip' + (i === st.sel && !st.done ? ' sel' : '') + (ok === true ? ' ok' : ok === false ? ' bad' : '') }, `<small>${i + 1} · ${esc(H.nn(st.bass[i]))}</small><b>${st.figs[i] ? esc(advFigTxt(st.figs[i])) : '–'}</b>`);
+      b.addEventListener('click', () => { st.sel = i; playChord([H.midi(st.bass[i])], 0.6); draw(); });
+      chips.appendChild(b);
+    });
+    pal.innerHTML = '';
+    AD_FIGS.forEach(f => pal.appendChild(el('button', { class: 'ear-opt' + (st.figs[st.sel] === f && !st.done ? ' sel' : ''), onclick: () => assign(f) }, esc(advFigTxt(f)))));
+    btns.innerHTML = '';
+    const mk = (t, fn, cls) => { const b = el('button', { class: 'btn' + (cls ? ' ' + cls : ''), onclick: fn }, t); b.querySelectorAll('svg').forEach(x => { x.style.cssText = 'width:16px;height:16px'; }); btns.appendChild(b); };
+    mk(ic('play') + ' ' + J('Bası dinle', 'Play bass'), () => advPlayCols(st.bass.map(b => [b]), 0.55));
+    mk(ic('play') + ' ' + J('Seçimimi dinle', 'Play my figures'), () => advPlayCols(adRealize(st.bass, st.figs.map(f => f || '53'), st.key), 0.62));
+    if (!st.done) mk(ic('check') + ' ' + J('Kontrol et', 'Check'), check, 'gold');
+    else { mk(ic('play') + ' ' + J('Çözümü dinle', 'Play solution'), () => advPlayCols(adRealize(st.bass, st.ans, st.key), 0.62)); mk(J('Yeni partimento', 'New partimento'), fresh, 'gold'); }
+    sc.innerHTML = `<span>${J('Çözülen', 'Solved')}: <b>${S.n}</b></span><span>${J('Kusursuz', 'Perfect')}: <b>${S.ok}</b></span>`;
+  }
+  fresh();
+}
+window.PXT = Object.assign(window.PXT || {}, { ADVD: ADVD, AD_SCH: AD_SCH, advQ: advQ, adApply: adApply, adFind: adFind, adPartimentoFigs: adPartimentoFigs });
 
 /* ------------------------------------------------------------------ */
 /* MIDI klavye (Web MIDI): bağlanan klavyeden nota ve akor girişi       */

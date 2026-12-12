@@ -1,6 +1,8 @@
 # ProjectX Müzik Topluluğu Armoni Rehberi
 
-Armoni, kontrpuan, form bilgisi, kulak eğitimi ve caz armonisi için alıştırma uygulaması (sürüm 6.1).
+Armoni, kontrpuan, form bilgisi, kulak eğitimi ve caz armonisi için alıştırma uygulaması (sürüm 6.2).
+
+Sürüm 6.2’de yeni: **İleri Armoni** (Armoni sekmesi): Romantik kromatik armoni (kromatik medyantlar, Neo-Riemann kuramı ve etkileşimli Tonnetz, Tristan akoru, doğrusal kromatizm) ve partimento geleneği (oktav kuralı, kadanslar, 20 galant şema); eğitimler, partimento çalışması ve akademik kaynakça.
 
 Sürüm 6.1’de yeni: **güncelleme uyarısı** (yeni sürüm çıkınca uygulama haber verir), **açık tema**, **yazı boyutu** ayarı ve **MIDI klavye** ile nota girişi.
 
