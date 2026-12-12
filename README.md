@@ -1,6 +1,10 @@
 # ProjectX Müzik Topluluğu Armoni Rehberi
 
-Armoni, kontrpuan, form bilgisi ve kulak eğitimi için alıştırma uygulaması (sürüm 5.2).
+Armoni, kontrpuan, form bilgisi, kulak eğitimi ve caz armonisi için alıştırma uygulaması (sürüm 6.0).
+
+Sürüm 6.0’da yeni: **Caz** sekmesi (armoni ve form dersleri, 26 caz türü, sözlük, eğitim ve ton seçilebilen çalışmalar) ve **İngilizce** dil seçeneği.
+
+*English:* a practice app for harmony, counterpoint, musical form, ear training and jazz harmony. Open <https://razaleus.github.io/Armoni/?lang=en> or use the TR/EN button on the home page.
 
 **Uygulamayı aç:** <https://razaleus.github.io/Armoni/>
 
