@@ -1,6 +1,8 @@
 # ProjectX Müzik Topluluğu Armoni Rehberi
 
-Armoni, kontrpuan, form bilgisi, kulak eğitimi ve caz armonisi için alıştırma uygulaması (sürüm 6.0).
+Armoni, kontrpuan, form bilgisi, kulak eğitimi ve caz armonisi için alıştırma uygulaması (sürüm 6.1).
+
+Sürüm 6.1’de yeni: **güncelleme uyarısı** (yeni sürüm çıkınca uygulama haber verir), **açık tema**, **yazı boyutu** ayarı ve **MIDI klavye** ile nota girişi.
 
 Sürüm 6.0’da yeni: **Caz** sekmesi (armoni ve form dersleri, 26 caz türü, sözlük, eğitim ve ton seçilebilen çalışmalar) ve **İngilizce** dil seçeneği.
 
@@ -31,4 +33,4 @@ Her cihaz kendi ilerlemesini saklar. Cihaz değiştirirken uygulamadaki **Araçl
 
 ## Yeni sürüm yükleme
 
-Depodaki `index.html`, `sw.js`, `manifest.webmanifest`, simgeler ve APK dosyasını yenileriyle değiştirin. Açık olan uygulamalar yeni sürümü bir sonraki açılışta alır.
+Depodaki `index.html`, `sw.js`, `manifest.webmanifest`, `version.json`, simgeler ve APK dosyasını yenileriyle değiştirin. Açık olan uygulamalar yeni sürümü bir sonraki açılışta alır. `version.json` dosyası uygulamanın güncelleme uyarısını besler; sürüm numarası ve kısa notlar buradan okunur.
