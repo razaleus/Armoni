@@ -1,6 +1,8 @@
 # ProjectX Müzik Topluluğu Armoni Rehberi
 
-Armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 7.0).
+Armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 7.1).
+
+Sürüm 7.1’de yeni: **ritmik dikte ve ritim okuma** piyano sesiyle (uzun notalar tam süresiyle, isteğe bağlı metronom); **caz alt türlerinin** her birinde yakından bakış, açıklamalı dinleme rehberi, çalınabilir stil örneği ve ritim figürleri; Türk müziğinde **AEU koma işaretleri** (1, 4, 5 ve 8 komalık diyez ve bemoller, gerçek simgeleriyle) ve **ileri makamlar** dersi (Segâh, Hüzzam, Sûzinâk, Nikrîz, Neveser, Mâhur, Sultânîyegâh, Şedaraban, Evcârâ, Acemaşîran, Ferahfezâ, Acem-Kürdî, Irak, Bestenigâr; toplam 30 makam); Sabâ dizisi ile Hicazkâr ve Kürdîlihicazkâr güçlüsü düzeltildi.
 
 Sürüm 7.0’da yeni: **Tekrar Kartları** (aralıklı tekrar: kurallar, terimler ve kulak kartları; günlük yeni kart sınırı), **Çalışma Kâğıtları** (aralık adlandırma ve yazma, akor tanıma, Romen rakamından akor, donanım ve ton, Türk müziği perde adları; cevap anahtarıyla yazdırılır), cazda **akorlar üzerine ezgi** yazma ve denetimi (kılavuz sesler, 7–3 çözülmesi, kaçınılacak sesler, örnek çizgi), eşlikte daha dengeli ses düzeyleri, [gizlilik politikası](https://razaleus.github.io/Armoni/privacy.html) ve Google Play hazırlığı.
 
