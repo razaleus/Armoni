@@ -866,6 +866,21 @@ html.light .hero img,html.light .topbar .tb-logo{filter:brightness(.72) saturate
 .tn-ex-h{margin:4px 0}
 .tn-ex-n{font-size:calc(13px*var(--fs,1));text-align:left;margin:4px 0;line-height:1.5}
 .tn-exsel{margin-top:6px}
+/* temel teori */
+.tt-sigs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;align-items:end}
+.tt-sig{text-align:center;font-size:calc(12.5px*var(--fs,1))}
+.tt-sig b,.tt-sig span{display:block}
+.tt-sig span{color:var(--muted);font-size:calc(11.5px*var(--fs,1))}
+.tt-sig .ear-svg svg{width:100%;height:auto}
+.tt-sigs .adv-cap,.tt-sigs > .btn,.tt-sigs > div:not(.tt-sig){grid-column:1/-1}
+.tt-kb .jzk-wrap{margin:4px 0}
+.tt-acc{margin:8px 0 6px}
+.tt-acc button{font-size:calc(18px*var(--fs,1));min-width:44px}
+.tt-let{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.tt-let .btn{padding:10px 0;font-weight:700;min-width:0}
+.tt-circ{max-width:340px;margin:0 auto}
+.tt-circsvg{width:100%;height:auto;display:block}
+.tt-ck{cursor:pointer}
 
 </style>
 </head>
@@ -5047,7 +5062,7 @@ window.KontrpuanData.SOL = {"kp1-1":"{\"rh\":[],\"p\":[[\"A4\"],[\"D5\"],[\"C5\"
 (function () {
 'use strict';
 const H = window.Harmony, D = window.ArmoniData, GL = window.GLYPHS, AS = window.ASSETS || {};
-const APP = _T(1169), VERSION = '7.5';
+const APP = _T(1169), VERSION = '7.6';
 const VOICES = H.VOICES, VTR = H.VTR;
 const VCOL = { S: '#c0392b', A: '#1e8449', T: '#1f5fa8', B: '#7d3c98' };
 const INK = '#1b1b1b', SOLCOL = '#0e6f78';
@@ -5171,7 +5186,7 @@ const routes = [
   [/^\/custom$/, viewCustom], [/^\/custom\/new$/, viewCustomNew], [/^\/sifre$/, viewSifre],
   [/^\/kp\/custom$/, viewKpCustom], [/^\/kp\/custom\/(new|edit)\/?([\w-]*)$/, viewKpCustomEdit],
   [/^\/kp$/, viewKpList], [/^\/kp\/t\/([\w-]+)$/, viewKpTopic], [/^\/kp\/ex\/([\w-]+)$/, viewKpEx], [/^\/kp\/rules$/, viewKpRules], [/^\/kp\/refs$/, viewKpRefs],
-  [/^\/yedek$/, viewBackup], [/^\/ilerleme$/, viewProgress], [/^\/odevler$/, viewClass], [/^\/odevler\/yeni$/, viewClassNew], [/^\/odevler\/g\/([\w-]+)$/, viewClassGot], [/^\/odevler\/o\/([\w-]+)$/, viewClassOwn], [/^\/odev$/, viewOdev], [/^\/zayif$/, viewWeak], [/^\/kulak$/, viewEar], [/^\/kulak\/(\w+)$/, viewEarMode],
+  [/^\/yedek$/, viewBackup], [/^\/temel$/, viewTtHub], [/^\/temel\/dersler\/(n|d|a)$/, viewTtLessons], [/^\/temel\/ders\/([\w-]+)$/, viewTtLesson], [/^\/temel\/egitim\/(\w+)$/, viewTtTrain], [/^\/temel\/yaz\/(\w+)$/, viewTtWrite], [/^\/temel\/cember$/, viewTtCircle], [/^\/temel\/sozluk$/, viewTtGloss], [/^\/temel\/kaynak$/, viewTtRefs], [/^\/ilerleme$/, viewProgress], [/^\/odevler$/, viewClass], [/^\/odevler\/yeni$/, viewClassNew], [/^\/odevler\/g\/([\w-]+)$/, viewClassGot], [/^\/odevler\/o\/([\w-]+)$/, viewClassOwn], [/^\/odev$/, viewOdev], [/^\/zayif$/, viewWeak], [/^\/kulak$/, viewEar], [/^\/kulak\/(\w+)$/, viewEarMode],
   [/^\/pop$/, viewPop], [/^\/pop\/(\w+)$/, viewPopMode], [/^\/paket$/, viewPacks], [/^\/paket\/yeni$/, viewPackNew], [/^\/paket\/([\w-]+)$/, viewPack],
   [/^\/sonuc\/(\d+)$/, viewResult], [/^\/al\/(.+)$/, viewImportLink], [/^\/koral$/, viewKoral], [/^\/koral\/([\w-]+)$/, viewKoralEx],
   [/^\/form\/dersler$/, viewFormLessons], [/^\/form\/ders\/([\w-]+)$/, viewFormLesson], [/^\/form\/egitim$/, viewFormTrain], [/^\/form\/egitim\/(\w+)$/, viewFormTrainMode],
@@ -5229,15 +5244,15 @@ function bestBadge(id) {
 /* ana sayfa                                                           */
 /* ------------------------------------------------------------------ */
 function viewHome() {
-  const tab = ['kp', 'form', 'kulak', 'arac', 'caz', 'tm'].indexOf(store.homeTab) >= 0 ? store.homeTab : 'armoni';
-  app.appendChild(topbar({ kp: _T(1176), form: _T(1177), kulak: _T(1178), arac: _T(1179), caz: J('Caz Armonisi ve Formu', 'Jazz Harmony & Form'), tm: J('Türk Müziği', 'Turkish Music') }[tab] || _T(1180), { back: false, right: [el('button', { class: 'lang-btn', 'aria-label': _L === 'en' ? 'Türkçe' : 'English', title: _L === 'en' ? 'Türkçe' : 'English', onclick: () => setLang(_L === 'en' ? 'tr' : 'en') }, _L === 'en' ? 'TR' : 'EN'), el('button', { class: 'icon-btn', 'aria-label': _T(1181), onclick: () => go('#/settings') }, ic('gear'))] }));
+  const tab = ['temel', 'kp', 'form', 'kulak', 'arac', 'caz', 'tm'].indexOf(store.homeTab) >= 0 ? store.homeTab : 'armoni';
+  app.appendChild(topbar({ temel: J('Temel Müzik Teorisi', 'Music Fundamentals'), kp: _T(1176), form: _T(1177), kulak: _T(1178), arac: _T(1179), caz: J('Caz Armonisi ve Formu', 'Jazz Harmony & Form'), tm: J('Türk Müziği', 'Turkish Music') }[tab] || _T(1180), { back: false, right: [el('button', { class: 'lang-btn', 'aria-label': _L === 'en' ? 'Türkçe' : 'English', title: _L === 'en' ? 'Türkçe' : 'English', onclick: () => setLang(_L === 'en' ? 'tr' : 'en') }, _L === 'en' ? 'TR' : 'EN'), el('button', { class: 'icon-btn', 'aria-label': _T(1181), onclick: () => go('#/settings') }, ic('gear'))] }));
   const hero = el('div', { class: 'hero' });
   hero.innerHTML = (AS.logo ? `<img src="${AS.logo}" alt="ProjectX">` : '') +
     _T(1182) +
-    `<div class="t3">${{ kp: _T(1183), form: _T(1184), kulak: _T(1185), arac: _T(1186), caz: J('Klasik armoni terimlerinden caza: akor sembolleri, akor-dizi, ii–V–I, dizilimler, yeniden armonileme, blues ve şarkı formları, bütün alt türler', 'From classical terms to jazz: chord symbols, chord-scale, ii–V–I, voicings, reharmonization, blues and song forms, every style'), tm: J('Makam ve usul: AEU koma işaretleri ve aralıkları, çeşniler, şed ve birleşik makamlar dahil 30 makam, 10 usul, formlar, halk müziği ve İlerici’nin dörtlü armonisi', 'Makam and usul: AEU comma signs and intervals, çeşnis, 30 makams including şed and compound ones, 10 usuls, forms, folk music and İlerici’s quartal harmony') }[tab] || _T(1187)}</div>`;
+    `<div class="t3">${{ temel: J('Sesten akora: porte ve anahtarlar, nota değerleri ve ölçüler, diziler, donanım, aralıklar, akorlar, kadanslar ve aktarım; dersler, eğitimler ve yazma çalışmaları', 'From sound to chords: staff and clefs, note values and metre, scales, key signatures, intervals, chords, cadences and transposition; lessons, drills and writing exercises'), kp: _T(1183), form: _T(1184), kulak: _T(1185), arac: _T(1186), caz: J('Klasik armoni terimlerinden caza: akor sembolleri, akor-dizi, ii–V–I, dizilimler, yeniden armonileme, blues ve şarkı formları, bütün alt türler', 'From classical terms to jazz: chord symbols, chord-scale, ii–V–I, voicings, reharmonization, blues and song forms, every style'), tm: J('Makam ve usul: AEU koma işaretleri ve aralıkları, çeşniler, şed ve birleşik makamlar dahil 30 makam, 10 usul, formlar, halk müziği ve İlerici’nin dörtlü armonisi', 'Makam and usul: AEU comma signs and intervals, çeşnis, 30 makams including şed and compound ones, 10 usuls, forms, folk music and İlerici’s quartal harmony') }[tab] || _T(1187)}</div>`;
   app.appendChild(hero);
   const tabs = el('div', { class: 'htabs' });
-  for (const [k, t] of [['armoni', _T(1188)], ['kp', _T(1189)], ['form', 'Form'], ['kulak', _T(1190)], ['caz', J('Caz', 'Jazz')], ['tm', J('Türk Müziği', 'Turkish Music')], ['arac', _T(1179)]]) tabs.appendChild(el('button', { class: (tab === k ? 'on' : '') + (k === 'arac' ? ' wide' : ''), onclick: () => { store.homeTab = k; save(true); route(); } }, t));
+  for (const [k, t] of [['temel', J('Temel Teori', 'Fundamentals')], ['armoni', _T(1188)], ['kp', _T(1189)], ['form', 'Form'], ['kulak', _T(1190)], ['caz', J('Caz', 'Jazz')], ['tm', J('Türk Müziği', 'Turkish Music')], ['arac', _T(1179)]]) tabs.appendChild(el('button', { class: (tab === k ? 'on' : '') + (k === 'arac' || k === 'temel' ? ' wide' : ''), onclick: () => { store.homeTab = k; save(true); route(); } }, t));
   app.appendChild(tabs);
   { const uh = el('div'); app.appendChild(uh); updBanner(uh); }
   if (exOn()) {
@@ -5245,7 +5260,8 @@ function viewHome() {
     c.querySelector('svg').style.cssText = 'width:22px;height:22px;color:var(--gold);flex:none';
     app.appendChild(c);
   }
-  if (tab !== 'arac' && tab !== 'caz' && tab !== 'tm') { try { app.appendChild(planCard()); } catch (e) { /* plan yok */ } }
+  if (tab !== 'arac' && tab !== 'caz' && tab !== 'tm' && tab !== 'temel') { try { app.appendChild(planCard()); } catch (e) { /* plan yok */ } }
+  if (tab === 'temel') return ttHome();
   if (tab === 'form') return fmHome();
   if (tab === 'caz') return jzHome();
   if (tab === 'tm') return tmHome();
@@ -6798,6 +6814,12 @@ function viewAbout() {
   pg.appendChild(el('div', { class: 'hero', style: 'padding-top:10px' }, (AS.logo ? `<img src="${AS.logo}" alt="ProjectX">` : '') + _F(1515,[esc(APP),VERSION])));
   pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Uygulama', 'The app')}</h3><p>${J('Bu rehber; armoni, kontrpuan, form bilgisi, kulak eğitimi, caz ve Türk müziği çalışmak için hazırlandı. Armoni bölümünde verilen bas (şifreli bas) ya da verilen soprano üzerine dört sesli yazı yazarsınız; kontrpuan bölümünde Fux’un tür kontrpuanından kanon, envansiyon ve füg sergisine kadar çalışırsınız. Uygulama çözümünüzü konservatuvar kitaplarındaki kurallara göre denetler, her hatayı nedeni ve düzeltme yoluyla açıklar.', 'This guide is for studying harmony, counterpoint, musical form, ear training, jazz and Turkish music. In the harmony section you write four-part harmony over a given bass (figured bass) or a given soprano; in the counterpoint section you work from Fux’s species counterpoint up to canon, invention and fugal exposition. The app checks your solution against the rules of conservatory textbooks and explains each error with its reason and a fix.')}</p><p>${J('Form Bilgisi, İleri Armoni, 20. Yüzyıl Armonisi, Caz ve Türk Müziği bölümlerinde dersler, eğitimler ve çalışmalar bulunur; dersler Türkçe ve uluslararası akademik kaynaklara dayanır ve her bölümün kaynakçası uygulamadadır. Araçlar sekmesinde tekrar kartları, çalışma kâğıtları, sınav modu ve yedekleme yer alır.', 'The Form, Advanced Harmony, 20th-Century Harmony, Jazz and Turkish Music sections contain lessons, drills and exercises; the lessons draw on Turkish and international academic sources, and each section’s bibliography is in the app. The Tools tab holds review cards, worksheets, exam mode and backup.')}</p><p>${J('Tüm içerik cihazınızda çalışır; internet bağlantısı gerekmez.', 'Everything runs on your device; no internet connection is needed.')}</p><p class="muted" style="font-size:calc(12.5px*var(--fs,1))">${J('Bach koralleri', 'Bach chorales')}: J. S. Bach, 371 Vierstimmige Choralgesänge; ${J('dijital kodlama', 'digital encoding')} Craig Stuart Sapp (KernScores, bach-370-chorales). ${J('AEU değiştirme işaretlerinin çizimi', 'AEU accidental outlines')}: Bravura (Steinberg Media Technologies, SIL Open Font License 1.1).</p>`));
   pg.appendChild(el('div', { class: 'box priv' }, `<h3>${J('Gizlilik', 'Privacy')}</h3><p>${J('Uygulama kişisel veri toplamaz; reklam, izleme ya da hesap yoktur. Çalışmalarınız, ayarlarınız ve ilerlemeniz yalnızca bu cihazda saklanır; yedek dosyası yalnızca siz dışa aktardığınızda oluşturulur.', 'The app collects no personal data; there are no ads, no tracking and no accounts. Your work, settings and progress are stored only on this device; a backup file is created only when you export one.')}</p><p>${J('İnternet yalnızca yeni sürüm denetimi için kullanılır: GitHub Pages’teki küçük bir sürüm dosyası (version.json) okunur, isteğe kişisel bilgi eklenmez. Mikrofon yalnızca “Söyle” çalışmasında, izin verdiğinizde, perdeyi cihaz içinde algılamak için kullanılır; ses kaydedilmez ve gönderilmez. MIDI klavye de yalnızca cihaz içinde çalışır.', 'The internet is used only to check for a new version: a small version file (version.json) is read from GitHub Pages, and no personal information is added to the request. The microphone is used only in the “Sing” exercise, with your permission, to detect pitch on the device; nothing is recorded or sent. MIDI keyboard input also stays on the device.')}</p><p><a href="https://razaleus.github.io/Armoni/privacy.html" target="_blank" rel="noopener">${J('Gizlilik politikasının tam metni', 'Full privacy policy')}</a></p>`));
+  pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Sürüm 7.6’da yeni', 'New in version 7.6')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
+    J('Yeni ana sekme <b>Temel Teori</b>: üç birimde 16 ders (Nota ve Ritim; Diziler ve Aralıklar; Akorlar ve Temel Armoni), dinlenebilir nota örnekleri, klavye ve ritim gösterimleri', 'A new main tab, <b>Fundamentals</b>: 16 lessons in three units (Notation and Rhythm; Scales and Intervals; Chords and Basic Harmony) with playable notation, keyboard and rhythm examples'),
+    J('11 eğitim: nota adları (dört anahtar), aralık adlandırma ve kurma, dizi tanıma, donanım, derece adları, akor türleri, Romen rakamları, ölçü sayısı, terimler, aktarım', '11 drills: note names (four clefs), naming and building intervals, scale recognition, key signatures, scale degrees, chord qualities, Roman numerals, time signatures, terms, transposition'),
+    J('<b>Yazma çalışmaları</b>: dizi, aralık ve akoru harf ve değiştirici seçerek yaz; doğru yazım (Fa♯ / Sol♭) denetlenir', '<b>Writing exercises</b>: write scales, intervals and chords by choosing letters and accidentals; correct spelling (F♯ / G♭) is checked'),
+    J('Etkileşimli <b>beşli çemberi</b>, 50 terimlik sözlük ve kaynakça; İlerleme panosu ve Sınıf ve Ödevler Temel Teori’yi de kapsar', 'An interactive <b>circle of fifths</b>, a 50-term glossary and references; Progress and Class and Assignments now include Fundamentals')
+  ].map(x => '<li>' + x + '</li>').join('')}</ul>`));
   pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Sürüm 7.5’te yeni', 'New in version 7.5')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
     J('<b>Tonnetz laboratuvarı</b> (İleri Armoni): <b>Keşif</b> (P, L, R ve S, N, H; uzak bir üçgene dokununca en kısa yol, ses yürütme, diyatonik / heksatonik / oktatonik / Weitzmann bölgeleri, ikili ağ, 0–11 sayıları, bir sesin bütün kopyaları), <b>Bul</b>, <b>Hedef</b> (üç seviye, ipucu), <b>Döngüler</b> (PL, PR, R–L zinciri, Weitzmann; ağ üzerinde canlı) ve <b>Eserler</b> (Beethoven, Schubert, film müziği, pop)', '<b>Tonnetz laboratory</b> (Advanced Harmony): <b>Explore</b> (P, L, R and S, N, H; tap a distant triangle for a shortest path; voice leading; diatonic / hexatonic / octatonic / Weitzmann regions; dual graph; numbers 0–11; all copies of a note), <b>Find</b>, <b>Goal</b> (three levels, hints), <b>Cycles</b> (PL, PR, R–L chain, Weitzmann, animated on the lattice) and <b>Repertoire</b> (Beethoven, Schubert, film music, pop)'),
     J('Üç yeni ders: <b>Tonnetz: tarihçe, geometri ve simit</b>; <b>Döngüler, sistemler ve bölgeler</b>; <b>Neo-Riemann çözümleme: Schubert’ten film müziğine</b>', 'Three new lessons: <b>The Tonnetz: history, geometry and the torus</b>; <b>Cycles, systems and regions</b>; <b>Neo-Riemannian analysis: from Schubert to film music</b>'),
@@ -10810,7 +10832,7 @@ async function parseCode(code) {
 }
 
 /* ---------- yedekleme ---------- */
-const BK_KEYS = ['ans', 'best', 'custom', 'set', 'kp', 'tkey', 'stats', 'ear', 'koral', 'results', 'packs', 'pop', 'last', 'homeTab', 'form', 'anl', 'plan', 'examHist', 'ptPat', 'jazz', 'adv', 'yy20', 'tm', 'kl', 'srs', 'act', 'cls'];
+const BK_KEYS = ['ans', 'best', 'custom', 'set', 'kp', 'tkey', 'stats', 'ear', 'koral', 'results', 'packs', 'pop', 'last', 'homeTab', 'form', 'anl', 'plan', 'examHist', 'ptPat', 'jazz', 'adv', 'yy20', 'tm', 'kl', 'srs', 'act', 'cls', 'tt'];
 function backupObj() {
   const s = {};
   for (const k of BK_KEYS) if (store[k] !== undefined) s[k] = store[k];
@@ -23533,6 +23555,1106 @@ function viewKlDesifre() {
 if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { sfMelody: sfMelody, dsPick: dsPick, dsStaffSvg: dsStaffSvg });
 
 /* ------------------------------------------------------------------ */
+/* Temel teori — çekirdek: aralık, dizi, akor, donanım, aktarım          */
+/* hesapları ve eğitim soruları üreteçleri. Metinler iki dilli (J / JL). */
+/* ------------------------------------------------------------------ */
+const TT_SEMI = [0, 2, 4, 5, 7, 9, 11];
+const ttDia = p => p.o * 7 + p.s;
+const ttMidi = p => 12 * (p.o + 1) + TT_SEMI[p.s] + p.a;
+const ttRand = a => a[Math.floor(Math.random() * a.length)];
+function ttShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const ttP = s => H.parsePitch(s);
+const ttNm = (p, oct) => H.nn(p, oct);
+/* ---------- aralıklar ---------- */
+const TT_QN = { P: ['tam', 'perfect'], M: ['büyük', 'major'], m: ['küçük', 'minor'], A: ['artık', 'augmented'], d: ['eksik', 'diminished'], AA: ['çift artık', 'doubly augmented'], dd: ['çift eksik', 'doubly diminished'] };
+const TT_NUM = [null, ['birli', 'unison'], ['ikili', 'second'], ['üçlü', 'third'], ['dörtlü', 'fourth'], ['beşli', 'fifth'], ['altılı', 'sixth'], ['yedili', 'seventh'], ['sekizli', 'octave'], ['dokuzlu', 'ninth'], ['onlu', 'tenth'], ['on birli', 'eleventh'], ['on ikili', 'twelfth'], ['on üçlü', 'thirteenth']];
+const ttPerf = num => [1, 4, 5].indexOf(((num - 1) % 7) + 1) >= 0;
+function ttIvName(num, q) {
+  if (num === 1 && q === 'P') return J('tam birli (aynı ses)', 'perfect unison');
+  if (num === 8 && q === 'P') return J('tam sekizli (oktav)', 'perfect octave');
+  return J(TT_QN[q][0] + ' ' + TT_NUM[num][0], TT_QN[q][1] + ' ' + TT_NUM[num][1]);
+}
+const ttIvAbbr = (num, q) => q + num;
+// p2, p1’in üstünde (ya da eşit) olmalı
+function ttIv(p1, p2) {
+  const dn = ttDia(p2) - ttDia(p1), num = dn + 1, semis = ttMidi(p2) - ttMidi(p1);
+  const simple = ((dn % 7) + 7) % 7, base = TT_SEMI[simple] + 12 * Math.floor(dn / 7), diff = semis - base;
+  let q;
+  if ([0, 3, 4].indexOf(simple) >= 0) q = { 0: 'P', 1: 'A', '-1': 'd', 2: 'AA', '-2': 'dd' }[diff];
+  else q = { 0: 'M', '-1': 'm', 1: 'A', '-2': 'd', 2: 'AA', '-3': 'dd' }[diff];
+  return { num: num, q: q, semis: semis };
+}
+const TT_QD = { P: 0, M: 0, m: -1, A: 1, d: -1, AA: 2, dd: -2 };
+function ttAbove(p, num, q) {
+  const dn = num - 1, s = (p.s + dn) % 7, o = p.o + Math.floor((p.s + dn) / 7);
+  const simple = dn % 7, perf = [0, 3, 4].indexOf(simple) >= 0;
+  let adj = TT_QD[q]; if (perf && q === 'd') adj = -1; if (!perf && q === 'd') adj = -2; if (!perf && q === 'dd') adj = -3;
+  const target = ttMidi(p) + TT_SEMI[simple] + 12 * Math.floor(dn / 7) + adj;
+  return { s: s, a: target - (12 * (o + 1) + TT_SEMI[s]), o: o };
+}
+function ttBelow(p, num, q) {
+  const dn = num - 1, idx = ttDia(p) - dn, s = ((idx % 7) + 7) % 7, o = Math.floor(idx / 7);
+  const low = { s: s, a: 0, o: o }, want = ttAbove(low, num, q);
+  return { s: s, a: ttMidi(p) - ttMidi(want), o: o };
+}
+const ttOkAcc = p => Math.abs(p.a) <= 2;
+/* ---------- diziler ---------- */
+const TT_SC = {
+  major: { n: ['majör', 'major'], st: [0, 2, 4, 5, 7, 9, 11, 12], l: [0, 1, 2, 3, 4, 5, 6, 7] },
+  nat: { n: ['doğal minör', 'natural minor'], st: [0, 2, 3, 5, 7, 8, 10, 12], l: [0, 1, 2, 3, 4, 5, 6, 7] },
+  harm: { n: ['armonik minör', 'harmonic minor'], st: [0, 2, 3, 5, 7, 8, 11, 12], l: [0, 1, 2, 3, 4, 5, 6, 7] },
+  mel: { n: ['melodik minör (çıkıcı)', 'melodic minor (ascending)'], st: [0, 2, 3, 5, 7, 9, 11, 12], l: [0, 1, 2, 3, 4, 5, 6, 7] },
+  dor: { n: ['Dor modu', 'Dorian mode'], st: [0, 2, 3, 5, 7, 9, 10, 12], l: [0, 1, 2, 3, 4, 5, 6, 7] },
+  fri: { n: ['Frig modu', 'Phrygian mode'], st: [0, 1, 3, 5, 7, 8, 10, 12], l: [0, 1, 2, 3, 4, 5, 6, 7] },
+  lid: { n: ['Lidya modu', 'Lydian mode'], st: [0, 2, 4, 6, 7, 9, 11, 12], l: [0, 1, 2, 3, 4, 5, 6, 7] },
+  mik: { n: ['Miksolidya modu', 'Mixolydian mode'], st: [0, 2, 4, 5, 7, 9, 10, 12], l: [0, 1, 2, 3, 4, 5, 6, 7] },
+  lok: { n: ['Lokriya modu', 'Locrian mode'], st: [0, 1, 3, 5, 6, 8, 10, 12], l: [0, 1, 2, 3, 4, 5, 6, 7] },
+  penM: { n: ['majör pentatonik', 'major pentatonic'], st: [0, 2, 4, 7, 9, 12], l: [0, 1, 2, 4, 5, 7] },
+  penm: { n: ['minör pentatonik', 'minor pentatonic'], st: [0, 3, 5, 7, 10, 12], l: [0, 2, 3, 4, 6, 7] },
+  tam: { n: ['tam ses dizisi', 'whole-tone scale'], st: [0, 2, 4, 6, 8, 10, 12], l: [0, 1, 2, 3, 4, 5, 7] },
+  krom: { n: ['kromatik dizi', 'chromatic scale'], st: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], l: [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6, 7] }
+};
+function ttScale(t, type) {
+  const T = TT_SC[type], m0 = ttMidi(t);
+  return T.st.map((st, k) => { const idx = ttDia(t) + T.l[k], s = ((idx % 7) + 7) % 7, o = Math.floor(idx / 7); return { s: s, a: m0 + st - (12 * (o + 1) + TT_SEMI[s]), o: o }; });
+}
+/* ---------- akorlar ---------- */
+const TT_CH = {
+  M: { n: ['majör', 'major'], iv: [[2, 4], [4, 7]], sym: '' }, m: { n: ['minör', 'minor'], iv: [[2, 3], [4, 7]], sym: 'm' },
+  d: { n: ['eksik', 'diminished'], iv: [[2, 3], [4, 6]], sym: '°' }, A: { n: ['artık', 'augmented'], iv: [[2, 4], [4, 8]], sym: '+' },
+  Mm7: { n: ['dominant yedili (majör–minör)', 'dominant seventh (major–minor)'], iv: [[2, 4], [4, 7], [6, 10]], sym: '7' },
+  MM7: { n: ['majör yedili', 'major seventh'], iv: [[2, 4], [4, 7], [6, 11]], sym: 'maj7' },
+  mm7: { n: ['minör yedili', 'minor seventh'], iv: [[2, 3], [4, 7], [6, 10]], sym: 'm7' },
+  hd7: { n: ['yarı eksik yedili', 'half-diminished seventh'], iv: [[2, 3], [4, 6], [6, 10]], sym: 'ø7' },
+  dd7: { n: ['eksik yedili', 'diminished seventh'], iv: [[2, 3], [4, 6], [6, 9]], sym: '°7' }
+};
+function ttChord(r, type, inv) {
+  const T = TT_CH[type], m0 = ttMidi(r);
+  const ps = [r].concat(T.iv.map(([k, st]) => { const idx = ttDia(r) + k, s = ((idx % 7) + 7) % 7, o = Math.floor(idx / 7); return { s: s, a: m0 + st - (12 * (o + 1) + TT_SEMI[s]), o: o }; }));
+  for (let i = 0; i < (inv || 0); i++) { const x = ps.shift(); ps.push({ s: x.s, a: x.a, o: x.o + 1 }); }
+  return ps;
+}
+const TT_INV = { 3: [['kök durum', 'root position', '5/3'], ['1. çevrim', 'first inversion', '6'], ['2. çevrim', 'second inversion', '6/4']], 4: [['kök durum', 'root position', '7'], ['1. çevrim', 'first inversion', '6/5'], ['2. çevrim', 'second inversion', '4/3'], ['3. çevrim', 'third inversion', '4/2']] };
+const TT_DEG = [['tonik', 'tonic'], ['süpertonik (üst tonik)', 'supertonic'], ['medyant', 'mediant'], ['subdominant (alt dominant)', 'subdominant'], ['dominant', 'dominant'], ['submedyant (alt medyant)', 'submediant'], ['yeden (duyarlı ses)', 'leading tone']];
+const TT_RN = { M: ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'], m: ['i', 'ii°', 'III', 'iv', 'V', 'VI', 'vii°'] };
+const TT_RNQ = { M: ['M', 'm', 'm', 'M', 'M', 'm', 'd'], m: ['m', 'd', 'M', 'm', 'M', 'M', 'd'] };
+// tonun derecesindeki ses (minörde 7. derece armonik minör gibi yükseltilir: V ve vii° için)
+function ttDegP(K, d, o) { const p = H.scale(K, d); let a = p.a; if (K.m === 'm' && d === 6) a += 1; return { s: p.s, a: a, o: o != null ? o : 4 }; }
+function ttKeyTonic(K, lo) { let o = 3; const t = { s: K.t.s, a: K.t.a, o: o }; while (ttMidi(t) < (lo || 57)) t.o++; return t; }
+/* ---------- donanım ---------- */
+const TT_KEYS_M = ['C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#', 'F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb', 'Cb'];
+const TT_KEYS_m = ['a', 'e', 'b', 'f#', 'c#', 'g#', 'd#', 'a#', 'd', 'g', 'c', 'f', 'bb', 'eb', 'ab'];
+const ttSigTxt = n => n === 0 ? J('işaretsiz', 'no sharps or flats') : n > 0 ? J(`${n} diyez`, `${n} sharp${n > 1 ? 's' : ''}`) : J(`${-n} bemol`, `${-n} flat${n < -1 ? 's' : ''}`);
+/* ---------- aktarımlı çalgılar: yazılı → duyulan (yarım ses, diyatonik adım) ---------- */
+const TT_TR = [
+  { id: 'bbcl', n: ['Si♭ klarnet', 'B♭ clarinet'], st: -2, dn: -1 }, { id: 'bbtp', n: ['Si♭ trompet', 'B♭ trumpet'], st: -2, dn: -1 },
+  { id: 'acl', n: ['La klarnet', 'A clarinet'], st: -3, dn: -2 }, { id: 'fhn', n: ['Fa korno', 'horn in F'], st: -7, dn: -4 },
+  { id: 'eh', n: ['İngiliz kornosu (Fa)', 'English horn (F)'], st: -7, dn: -4 }, { id: 'asax', n: ['Mi♭ alto saksafon', 'E♭ alto saxophone'], st: -9, dn: -5 },
+  { id: 'tsax', n: ['Si♭ tenor saksafon', 'B♭ tenor saxophone'], st: -14, dn: -8 }, { id: 'gtr', n: ['gitar', 'guitar'], st: -12, dn: -7 },
+  { id: 'cb', n: ['kontrbas', 'double bass'], st: -12, dn: -7 }, { id: 'picc', n: ['pikolo flüt', 'piccolo'], st: 12, dn: 7 }
+];
+function ttTranspose(p, st, dn) { const idx = ttDia(p) + dn, s = ((idx % 7) + 7) % 7, o = Math.floor(idx / 7); return { s: s, a: ttMidi(p) + st - (12 * (o + 1) + TT_SEMI[s]), o: o }; }
+/* ---------- terimler: tempo, nüans, artikülasyon, yapı ---------- */
+const TT_TERMS = [
+  ['Grave', 'tempo', ['ağır ve ciddi; en ağır tempolardan', 'slow and solemn; among the slowest tempos']], ['Largo', 'tempo', ['geniş, çok ağır', 'broad, very slow']],
+  ['Lento', 'tempo', ['ağır', 'slow']], ['Adagio', 'tempo', ['ağır, rahat', 'slow, at ease']], ['Andante', 'tempo', ['yürür gibi, orta ağırlıkta', 'at a walking pace']],
+  ['Moderato', 'tempo', ['orta hızda', 'moderate']], ['Allegretto', 'tempo', ['biraz çabuk (Allegro’dan ağır)', 'fairly quick (slower than Allegro)']], ['Allegro', 'tempo', ['çabuk, canlı', 'quick, lively']],
+  ['Vivace', 'tempo', ['canlı ve hızlı', 'lively and fast']], ['Presto', 'tempo', ['çok çabuk', 'very fast']], ['Prestissimo', 'tempo', ['olabildiğince çabuk', 'as fast as possible']],
+  ['accelerando', 'tempo', ['giderek hızlanarak', 'gradually getting faster']], ['ritardando (rit.)', 'tempo', ['giderek yavaşlayarak', 'gradually getting slower']], ['a tempo', 'tempo', ['önceki tempoya dönerek', 'back to the previous tempo']],
+  ['rubato', 'tempo', ['temposu esnek, serbest', 'with flexible, free tempo']],
+  ['pianissimo (pp)', 'nüans', ['çok hafif', 'very soft']], ['piano (p)', 'nüans', ['hafif', 'soft']], ['mezzo piano (mp)', 'nüans', ['yarı hafif', 'moderately soft']],
+  ['mezzo forte (mf)', 'nüans', ['yarı kuvvetli', 'moderately loud']], ['forte (f)', 'nüans', ['kuvvetli', 'loud']], ['fortissimo (ff)', 'nüans', ['çok kuvvetli', 'very loud']],
+  ['crescendo (cresc.)', 'nüans', ['giderek kuvvetlenerek', 'gradually louder']], ['diminuendo (dim.)', 'nüans', ['giderek hafifleyerek', 'gradually softer']], ['sforzando (sfz)', 'nüans', ['ani ve vurgulu', 'with a sudden strong accent']],
+  ['staccato', 'artikülasyon', ['kesik kesik, notayı kısaltarak', 'detached, shortening the note']], ['legato', 'artikülasyon', ['bağlı, sesleri birbirine bağlayarak', 'smoothly connected']],
+  ['tenuto', 'artikülasyon', ['notayı tam değerinde tutarak', 'held for its full value']], ['marcato', 'artikülasyon', ['belirgin, vurgulu', 'marked, accented']],
+  ['fermata', 'artikülasyon', ['durak: nota ya da sus istenildiği kadar uzatılır', 'pause: the note or rest is held at will']], ['dolce', 'ifade', ['tatlı, yumuşak', 'sweetly']],
+  ['cantabile', 'ifade', ['şarkı söyler gibi', 'in a singing style']], ['espressivo', 'ifade', ['anlatımlı', 'expressively']], ['con brio', 'ifade', ['ateşli, canlı', 'with vigour']],
+  ['Da Capo (D.C.)', 'yapı', ['baştan', 'from the beginning']], ['Dal Segno (D.S.)', 'yapı', ['işaretten (𝄋) itibaren', 'from the sign (𝄋)']], ['Fine', 'yapı', ['son: yinelemeden sonra burada bitir', 'end: finish here after the repeat']],
+  ['Coda', 'yapı', ['bitiş bölümü (𝄌)', 'closing section (𝄌)']]
+];
+const TT_TCAT = { tempo: ['Tempo', 'Tempo'], 'nüans': ['Nüans', 'Dynamics'], 'artikülasyon': ['Artikülasyon', 'Articulation'], ifade: ['İfade', 'Expression'], yapı: ['Yapı ve yineleme', 'Form and repeats'] };
+
+/* ---------- çizim yardımcıları ---------- */
+// tek porte: notalar sırayla (dörtlük), ölçü çizgisi yok
+function ttStaff(ps, o) {
+  o = o || {};
+  const voice = ps.map((p, i) => ({ p: p, d: o.d || 1, lab: o.lab ? o.lab[i] : undefined, col: o.col ? o.col[i] : undefined }));
+  const n = voice.reduce((a, v) => a + v.d, 0) || 1;
+  return nzRender(voice, { key: o.key || 'C', time: `${Math.max(1, Math.round(n))}/4`, noTime: true, clef: o.clef || 'T', scale: store.set.zoom || 1, minStep: o.minStep || 30 }).svg;
+}
+// akor(lar): büyük porte sütunları
+function ttChordSvg(cols, key, lab) { return advStaffRows(cols, typeof key === 'string' ? H.parseKey(key) : (key || H.parseKey('C')), { lab: lab }, 6); }
+const ttPlaySeq = (ps, beat) => earPlayNotes(ps.map((p, i) => ({ ms: [ttMidi(p)], t: i * (beat || 0.42), d: (beat || 0.42) * 0.92 })));
+const ttPlayChord = ps => playChord(ps.map(ttMidi), 1.4);
+// porte üzerinde yalnız donanım (anahtar + işaretler)
+function ttSigSvg(key, clef) { return nzRender([], { key: key, time: '1/4', noTime: true, noFinal: true, clef: clef || 'T', scale: store.set.zoom || 1, minW: 150 }).svg; }
+// hangi anahtarda yazılacağı: ses alanına göre
+const ttClefFor = p => ttMidi(p) < 57 ? 'B' : 'T';
+
+/* ------------------------------------------------------------------ */
+/* Temel müzik teorisi — dersler, sözlük ve kaynaklar (TR / EN)          */
+/* ------------------------------------------------------------------ */
+const TTD = {};
+TTD.UNITS = {
+  n: [['Nota ve Ritim', 'Notation and Rhythm'], ['Müzik sesinin özellikleri, porte ve anahtarlar, yarım ve tam ses, nota ve sus değerleri, ölçü ve tartım; tempo, nüans ve artikülasyon terimleri.', 'The properties of musical sound, the staff and clefs, half and whole steps, note and rest values, metre and accent; tempo, dynamics and articulation terms.']],
+  d: [['Diziler ve Aralıklar', 'Scales and Intervals'], ['Majör ve minör diziler, derece adları, donanım ve beşli çemberi, aralıkların büyüklüğü ve niteliği; kromatik, pentatonik, tam ses dizileri ve kilise modları.', 'Major and minor scales, scale-degree names, key signatures and the circle of fifths, interval size and quality; chromatic, pentatonic and whole-tone scales and the church modes.']],
+  a: [['Akorlar ve Temel Armoni', 'Chords and Basic Harmony'], ['Üç sesli ve yedili akorlar, çevrimler ve şifreler, diyatonik akorlar ve Romen rakamları, armonik işlevler, kadanslar; aktarım, aktarımlı çalgılar ve ses alanları.', 'Triads and seventh chords, inversions and figures, diatonic chords and Roman numerals, harmonic functions, cadences; transposition, transposing instruments and ranges.']]
+};
+TTD.REFINTRO = ['Temel teori dersleri, aşağıdaki Türkçe ve uluslararası ders kitaplarını, sözlükleri ve standartları temel alır. Terimlerde Türkçe konservatuvar geleneği ile uluslararası (İngilizce) karşılıklar birlikte verilmiştir.', 'The fundamentals lessons draw on the Turkish and international textbooks, dictionaries and standards below. Terms are given in the Turkish conservatory tradition alongside their international (English) equivalents.'];
+TTD.L = [
+  /* ================= NOTA VE RİTİM ================= */
+  { id: 'ses', u: 'n', t: ['Ses ve müzik sesinin özellikleri', 'Sound and the properties of musical tones'],
+    s: ['Perde, süre, gürlük ve tını; frekans ve oktav, ölçün perdesi La4 = 440 Hz ve doğuşkanlar (harmonik dizi).', 'Pitch, duration, loudness and timbre; frequency and the octave, standard pitch A4 = 440 Hz and the harmonic series.'],
+    b: [
+      ['p', 'Ses, havada yayılan bir titreşimdir. Titreşim düzenli (periyodik) olduğunda kulak belirli bir <b>perde</b> duyar; müzik sesini gürültüden ayıran budur. Bir müzik sesinin dört temel özelliği vardır: <b>perde</b> (inceliği ya da kalınlığı; titreşimin frekansına bağlıdır), <b>süre</b> (ne kadar uzun sürdüğü), <b>gürlük</b> (ne kadar kuvvetli duyulduğu; titreşimin genliğine bağlıdır) ve <b>tını</b> (bir kemanı bir flütten ayıran “renk”).',
+        'Sound is a vibration travelling through the air. When the vibration is regular (periodic), the ear hears a definite <b>pitch</b>; this is what separates a musical tone from noise. A musical tone has four basic properties: <b>pitch</b> (how high or low it is; it depends on the frequency of vibration), <b>duration</b> (how long it lasts), <b>loudness</b> (how strong it sounds; it depends on the amplitude) and <b>timbre</b> (the “colour” that distinguishes a violin from a flute).'],
+      ['p', 'Frekans saniyedeki titreşim sayısıdır ve hertz (Hz) ile ölçülür. Frekansı iki katına çıkan ses bir <b>oktav</b> tizdir: La4 440 Hz ise La5 880 Hz, La3 220 Hz’dir. Uluslararası ölçün perdesi La4 = 440 Hz’dir (ISO 16). İnsan kulağı kabaca 20 Hz ile 20 000 Hz arasını duyar.',
+        'Frequency is the number of vibrations per second, measured in hertz (Hz). A tone with double the frequency sounds an <b>octave</b> higher: if A4 is 440 Hz, A5 is 880 Hz and A3 220 Hz. The international standard pitch is A4 = 440 Hz (ISO 16). Human hearing spans roughly 20 Hz to 20,000 Hz.'],
+      ['h', 'Doğuşkanlar (harmonik dizi)', 'Overtones (the harmonic series)'],
+      ['p', 'Bir tel ya da hava sütunu yalnız temel frekansıyla değil, aynı anda onun tam katlarıyla da titreşir (1f, 2f, 3f, 4f …). Bu üst sesler <b>doğuşkan</b> adını alır ve aralarındaki aralıklar giderek küçülür: oktav, tam beşli, tam dörtlü, büyük üçlü, küçük üçlü… Hermann von Helmholtz (1863), tınının doğuşkanların göreli güçlerinden doğduğunu göstermiştir.',
+        'A string or air column vibrates not only at its fundamental frequency but also at whole-number multiples of it (1f, 2f, 3f, 4f …). These upper tones are called <b>overtones</b> (partials), and the intervals between them shrink: octave, perfect fifth, perfect fourth, major third, minor third… Hermann von Helmholtz (1863) showed that timbre arises from the relative strengths of the partials.'],
+      ['chd', { c: ['C2', 'C3', 'G3', 'C4', 'E4', 'G4', 'Bb4', 'C5'], lab: ['1', '2', '3', '4', '5', '6', '7', '8'], cap: ['Do2’nin ilk sekiz doğuşkanı. 7. doğuşkan (Si♭) eşit düzendeki Si♭’den yaklaşık 31 sent pestir; notada yaklaşık olarak gösterilir.', 'The first eight partials of C2. The 7th partial (B♭) is about 31 cents flatter than the equal-tempered B♭ and is only approximated in notation.'], arp: true }],
+      ['note', 'Gürlük müzikte <b>nüans</b> işaretleriyle (p, f …) gösterilir; tını ise çalgı seçimiyle, çalış biçimiyle (ör. pizzicato) ve doğuşkanların dengesiyle değişir.', 'Loudness is shown in music with <b>dynamic</b> markings (p, f …); timbre changes with the choice of instrument, the manner of playing (e.g. pizzicato) and the balance of partials.']
+    ],
+    q: [
+      [['Ölçün perdesi La4 kaç hertzdir?', 'What is the standard pitch A4 in hertz?'], ['440 Hz', '220 Hz', '880 Hz', '261,6 Hz'], 0, ['ISO 16 standardına göre La4 = 440 Hz’dir; 261,6 Hz orta Do’dur (Do4).', 'By ISO 16, A4 = 440 Hz; 261.6 Hz is middle C (C4).']],
+      [['Oktav ilişkisindeki iki sesin frekans oranı nedir?', 'What is the frequency ratio of two tones an octave apart?'], ['2 : 1', '3 : 2', '4 : 3', '5 : 4'], 0, ['Oktav 2 : 1’dir; 3 : 2 tam beşli, 4 : 3 tam dörtlü, 5 : 4 büyük üçlüdür.', 'The octave is 2 : 1; 3 : 2 is a perfect fifth, 4 : 3 a perfect fourth, 5 : 4 a major third.']],
+      [['Tınıyı en çok ne belirler?', 'What mainly determines timbre?'], [['Doğuşkanların göreli güçleri', 'The relative strengths of the partials'], ['Yalnız frekans', 'Frequency alone'], ['Yalnız süre', 'Duration alone'], ['Ölçü sayısı', 'The time signature']], 0, ['Helmholtz’un gösterdiği gibi tını, temel sesle birlikte titreşen doğuşkanların dağılımından doğar.', 'As Helmholtz showed, timbre arises from the distribution of the partials sounding with the fundamental.']],
+      [['Do2’nin 3. doğuşkanı hangi sestir?', 'Which note is the 3rd partial of C2?'], [['Sol3', 'G3'], ['Do3', 'C3'], ['Mi4', 'E4'], ['Sol2', 'G2']], 0, ['1. Do2, 2. Do3 (oktav), 3. Sol3 (oktav ve tam beşli).', '1st C2, 2nd C3 (octave), 3rd G3 (octave plus a fifth).']]
+    ],
+    terms: [['perde', 'pitch'], ['frekans', 'frequency'], ['gürlük', 'loudness'], ['tını', 'timbre'], ['doğuşkan', 'overtone, partial'], ['temel ses', 'fundamental'], ['ölçün perdesi', 'standard pitch']],
+    r: ['helmholtz1863', 'iso16', 'randel2003', 'say2002', 'saygun1958'] },
+
+  { id: 'porte', u: 'n', t: ['Porte, anahtarlar ve nota adları', 'The staff, clefs and note names'],
+    s: ['Beş çizgili porte ve ek çizgiler, hece ve harf adları, sol, fa ve do anahtarları, oktav numaraları (Do4 = orta Do).', 'The five-line staff and ledger lines, syllable and letter names, treble, bass and C clefs, octave numbers (C4 = middle C).'],
+    b: [
+      ['p', '<b>Porte</b> (dizek) beş çizgi ve aralarındaki dört aralıktan oluşur; notalar çizgilere ya da aralıklara yazılır. Portenin üstüne ve altına taşan sesler için kısa <b>ek çizgiler</b> kullanılır. Yukarıdaki çizgi ya da aralık daha tiz bir sesi gösterir.',
+        'The <b>staff</b> consists of five lines and the four spaces between them; notes are written on lines or in spaces. Short <b>ledger lines</b> extend the staff above and below. A higher line or space shows a higher pitch.'],
+      ['p', 'Sesler iki biçimde adlandırılır. Türkiye’de solfej ve okulda <b>hece adları</b> kullanılır: Do, Re, Mi, Fa, Sol, La, Si. Hecelerin ilk altısı Guido d’Arezzo’nun (11. yüzyıl) bir ilahiden aldığı ut, re, mi, fa, sol, la hecelerine dayanır; “ut” daha sonra “do”ya dönüşmüş, “si” de sonradan eklenmiştir. Akor sembollerinde ve uluslararası yazımda <b>harf adları</b> kullanılır: C, D, E, F, G, A, B (Almancada B yerine H, Si♭ için B denir).',
+        'Notes are named in two ways. In Turkey, solfège and school music use <b>syllables</b>: Do, Re, Mi, Fa, Sol, La, Si. The first six go back to the syllables ut, re, mi, fa, sol, la that Guido of Arezzo (11th century) took from a hymn; “ut” later became “do” and “si” was added afterwards. Chord symbols and international usage take <b>letter names</b>: C, D, E, F, G, A, B (German uses H for B and B for B♭).'],
+      ['h', 'Anahtarlar', 'Clefs'],
+      ['ul', [
+        ['<b>Sol anahtarı</b> ikinci çizgiyi Sol4 olarak belirler; keman, flüt, soprano ve sağ el piyano için.', 'The <b>treble (G) clef</b> fixes the second line as G4; for violin, flute, soprano and the pianist’s right hand.'],
+        ['<b>Fa anahtarı</b> dördüncü çizgiyi Fa3 olarak belirler; viyolonsel, fagot, bas ses ve sol el piyano için.', 'The <b>bass (F) clef</b> fixes the fourth line as F3; for cello, bassoon, bass voice and the left hand.'],
+        ['<b>Do anahtarları</b> bir çizgiyi Do4 (orta Do) yapar: <b>alto</b> anahtarında üçüncü çizgi (viyola), <b>tenor</b> anahtarında dördüncü çizgi (viyolonsel, fagot ve trombonun tiz bölgesi).', 'The <b>C clefs</b> make one line C4 (middle C): the third line in the <b>alto</b> clef (viola), the fourth line in the <b>tenor</b> clef (the high register of cello, bassoon and trombone).']]],
+      ['clefs', { n: 'C4', cap: ['Aynı ses, orta Do (Do4), dört anahtarda.', 'The same pitch, middle C (C4), in four clefs.'] }],
+      ['h', 'Oktav numaraları', 'Octave numbers'],
+      ['p', 'Aynı adlı sesleri ayırt etmek için bilimsel gösterimde oktav numarası eklenir: piyanonun ortasındaki Do, Do4’tür (yaklaşık 261,6 Hz). Numara her Do’da artar: Si3’ten sonra Do4 gelir. Helmholtz gösteriminde aynı ses c′ (tek tırnaklı c) ile yazılır. Portede çok tiz ya da pes sesler için <i>8va</i> (bir oktav tiz çal) ve <i>8vb</i> (bir oktav pes çal) işaretleri kullanılır.',
+        'To tell notes of the same name apart, scientific pitch notation adds an octave number: the C in the middle of the piano is C4 (about 261.6 Hz). The number changes at each C: B3 is followed by C4. In Helmholtz notation the same note is written c′ (one-line c). Very high or low passages use <i>8va</i> (play an octave higher) and <i>8vb</i> (an octave lower).'],
+      ['mel', { n: 'C4 D4 E4 F4 G4 A4 B4 C5', lab: 'nn', oct: true, cap: ['Do4’ten Do5’e: oktav numarası Do5’te değişir.', 'From C4 to C5: the octave number changes at C5.'] }]
+    ],
+    q: [
+      [['Alto anahtarında üçüncü çizgi hangi sestir?', 'In the alto clef, which note is the third line?'], [['Do4', 'C4'], ['Sol4', 'G4'], ['Fa3', 'F3'], ['La3', 'A3']], 0, ['Do anahtarı, ortasından geçtiği çizgiyi orta Do (Do4) yapar; altoda bu üçüncü çizgidir.', 'A C clef makes the line through its centre middle C (C4); in the alto clef that is the third line.']],
+      [['Fa anahtarı hangi çizgiyi Fa3 yapar?', 'Which line does the bass clef fix as F3?'], [['Dördüncü', 'The fourth'], ['İkinci', 'The second'], ['Üçüncü', 'The third'], ['Birinci', 'The first']], 0, ['Fa anahtarının iki noktası dördüncü çizgiyi kuşatır.', 'The two dots of the bass clef enclose the fourth line.']],
+      [['Si3’ten bir yarım ses yukarıdaki Do hangi oktav numarasını alır?', 'Which octave number does the C a half step above B3 take?'], [['Do4', 'C4'], ['Do3', 'C3'], ['Do5', 'C5'], ['Numara almaz', 'None']], 0, ['Oktav numarası her Do’da bir artar.', 'The octave number increases at every C.']],
+      [['Almanca nota adlarında H hangi sestir?', 'In German note names, what is H?'], [['Si (B)', 'B natural'], ['Si♭ (B♭)', 'B flat'], ['La (A)', 'A'], ['Do (C)', 'C']], 0, ['Almancada H, Si’dir; B ise Si♭ anlamına gelir.', 'In German H is B natural, while B means B flat.']]
+    ],
+    terms: [['porte (dizek)', 'staff'], ['ek çizgi', 'ledger line'], ['sol anahtarı', 'treble clef'], ['fa anahtarı', 'bass clef'], ['do anahtarı', 'C clef'], ['orta Do', 'middle C'], ['bilimsel perde gösterimi', 'scientific pitch notation']],
+    r: ['gould2011', 'taylor1989', 'young1939', 'randel2003', 'saygun1958', 'onlu2023'] },
+
+  { id: 'degistirici', u: 'n', t: ['Yarım ses, tam ses ve değiştirici işaretler', 'Half steps, whole steps and accidentals'],
+    s: ['Eşit düzende on iki yarım ses, klavyede yarım ve tam sesler, diyez, bemol ve natürel, enarmonik sesler; diyatonik ve kromatik yarım ses.', 'Twelve half steps in equal temperament, half and whole steps on the keyboard, sharps, flats and naturals, enharmonic notes; diatonic and chromatic half steps.'],
+    b: [
+      ['p', 'Eşit düzende oktav on iki eşit <b>yarım sese</b> bölünür; iki yarım ses bir <b>tam ses</b> eder. Piyanoda yan yana iki tuş (beyaz ya da siyah) arası yarım sestir. Beyaz tuşlar arasında Mi–Fa ve Si–Do yarım ses, ötekiler tam sestir.',
+        'In equal temperament the octave is divided into twelve equal <b>half steps</b> (semitones); two half steps make a <b>whole step</b> (tone). On the piano any two adjacent keys (white or black) are a half step apart. Among the white keys, E–F and B–C are half steps; the others are whole steps.'],
+      ['kb', { lo: 60, hi: 72, m: [64, 65, 71, 72], t: ['Mi', 'Fa', 'Si', 'Do'], cap: ['Beyaz tuşlar arasındaki iki doğal yarım ses: Mi–Fa ve Si–Do.', 'The two natural half steps among the white keys: E–F and B–C.'] }],
+      ['h', 'Değiştirici işaretler', 'Accidentals'],
+      ['tbl', [['İşaret', 'Adı', 'Etkisi'], ['Sign', 'Name', 'Effect']], [
+        ['♯', ['diyez', 'sharp'], ['yarım ses tizleştirir', 'raises a half step']], ['♭', ['bemol', 'flat'], ['yarım ses pesleştirir', 'lowers a half step']], ['♮', ['natürel', 'natural'], ['önceki değiştiriciyi kaldırır', 'cancels a previous accidental']],
+        ['𝄪', ['çift diyez', 'double sharp'], ['tam ses tizleştirir', 'raises a whole step']], ['𝄫', ['çift bemol', 'double flat'], ['tam ses pesleştirir', 'lowers a whole step']]]],
+      ['p', 'Notanın önüne yazılan değiştirici, aynı ölçüde aynı çizgi ya da aralıktaki bütün notaları etkiler ve ölçü çizgisinde sona erer. Donanımdaki (anahtarın yanındaki) işaretler ise parça boyunca geçerlidir (Gould 2011).',
+        'An accidental placed before a note affects every note on the same line or space for the rest of the bar and is cancelled by the barline. Signs in the key signature (next to the clef) apply throughout the piece (Gould 2011).'],
+      ['h', 'Enarmonik sesler', 'Enharmonic notes'],
+      ['p', 'Aynı perdeye farklı adlar verilebilir: Fa♯ ile Sol♭, Mi♯ ile Fa, Si♯ ile Do eşit düzende aynı sestir. Bunlara <b>enarmonik</b> denir. Hangi adın yazılacağını tonalite ve aralık belirler.',
+        'One pitch can carry different names: F♯ and G♭, E♯ and F, B♯ and C sound the same in equal temperament. They are called <b>enharmonic</b>. Which name to write depends on the key and the interval.'],
+      ['p', 'Yarım ses de iki türlüdür: farklı harfler arasındaki <b>diyatonik yarım ses</b> (Do–Re♭, küçük ikili) ve aynı harfin iki biçimi arasındaki <b>kromatik yarım ses</b> (Do–Do♯, artık birli).',
+        'Half steps come in two kinds: the <b>diatonic half step</b> between different letters (C–D♭, a minor second) and the <b>chromatic half step</b> between two forms of the same letter (C–C♯, an augmented unison).'],
+      ['iv', { r: 'C4', list: ['A1', 'm2'], cap: ['Do–Do♯ (kromatik) ve Do–Re♭ (diyatonik) aynı perdeye varır ama farklı aralıklardır.', 'C–C♯ (chromatic) and C–D♭ (diatonic) reach the same pitch but are different intervals.'] }]
+    ],
+    q: [
+      [['Beyaz tuşlar arasında hangi çiftler yarım sestir?', 'Which pairs of white keys are half steps?'], [['Mi–Fa ve Si–Do', 'E–F and B–C'], ['Do–Re ve Fa–Sol', 'C–D and F–G'], ['La–Si ve Re–Mi', 'A–B and D–E'], ['Hiçbiri', 'None']], 0, ['Aralarında siyah tuş olmayan iki beyaz tuş çifti: Mi–Fa ve Si–Do.', 'The two white-key pairs with no black key between them: E–F and B–C.']],
+      [['Bir ölçüde Fa♯ yazıldıktan sonra aynı ölçüdeki işaretsiz Fa nasıl okunur?', 'After an F♯ in a bar, how is an unmarked F later in the same bar read?'], [['Fa♯ olarak', 'As F♯'], ['Fa olarak', 'As F natural'], ['Fa♭ olarak', 'As F♭'], ['Yazanın isteğine göre', 'At the writer’s choice']], 0, ['Değiştirici ölçü sonuna kadar geçerlidir; Fa natürel isteniyorsa ♮ yazılır.', 'The accidental lasts until the barline; an F natural would need a ♮.']],
+      [['Mi♯’in enarmonik eşdeğeri hangisidir?', 'What is the enharmonic equivalent of E♯?'], [['Fa', 'F'], ['Mi', 'E'], ['Fa♯', 'F♯'], ['Re♯', 'D♯']], 0, ['Mi ile Fa arası yarım ses olduğundan Mi♯ = Fa.', 'Since E–F is a half step, E♯ = F.']],
+      [['Do–Do♯ hangi aralıktır?', 'What interval is C–C♯?'], [['Artık birli (kromatik yarım ses)', 'Augmented unison (chromatic half step)'], ['Küçük ikili', 'Minor second'], ['Büyük ikili', 'Major second'], ['Tam birli', 'Perfect unison']], 0, ['Aynı harfin iki biçimi: artık birli. Do–Re♭ ise küçük ikilidir.', 'Two forms of one letter: an augmented unison. C–D♭ is a minor second.']]
+    ],
+    terms: [['yarım ses', 'half step, semitone'], ['tam ses', 'whole step, tone'], ['diyez', 'sharp'], ['bemol', 'flat'], ['natürel', 'natural'], ['enarmonik', 'enharmonic'], ['eşit düzen', 'equal temperament']],
+    r: ['gould2011', 'kostka', 'clendinning2016', 'onlu2023', 'cologlu2016'] },
+
+  { id: 'deger', u: 'n', t: ['Nota ve sus değerleri', 'Note and rest values'],
+    s: ['Birlikten otuz ikiliğe nota ve sus değerleri, nokta ve çift nokta, uzatma bağı ve legato bağı, üçleme.', 'Note and rest values from whole to thirty-second, dots and double dots, ties and slurs, triplets.'],
+    b: [
+      ['p', 'Notanın biçimi süresini gösterir. Her değer bir öncekinin yarısıdır: bir <b>birlik</b> iki <b>ikilik</b>, dört <b>dörtlük</b>, sekiz <b>sekizlik</b>, on altı <b>on altılık</b> eder. Her nota değerinin aynı süreli bir <b>sus</b> karşılığı vardır.',
+        'A note’s shape shows its length. Each value is half the previous one: a <b>whole note</b> equals two <b>half notes</b>, four <b>quarter notes</b>, eight <b>eighth notes</b>, sixteen <b>sixteenth notes</b>. Every note value has a <b>rest</b> of the same length.'],
+      ['tbl', [['Türkçe', 'İngilizce', '4/4’te vuruş'], ['Turkish', 'English', 'Beats in 4/4']], [
+        ['birlik', 'whole note', '4'], ['ikilik', 'half note', '2'], ['dörtlük', 'quarter note', '1'], ['sekizlik', 'eighth note', '½'], ['on altılık', 'sixteenth note', '¼'], ['otuz ikilik', 'thirty-second note', '⅛']]],
+      ['rh', { time: '4/4', d: [4, 2, 2, 1, 1, 1, 1, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5], cap: ['Birlik, ikilikler, dörtlükler ve sekizlikler: her ölçü dört vuruştur.', 'A whole note, half notes, quarters and eighths: every bar holds four beats.'] }],
+      ['h', 'Nokta, bağ ve üçleme', 'Dots, ties and triplets'],
+      ['p', '<b>Nokta</b> notaya kendi değerinin yarısını ekler: noktalı ikilik üç, noktalı dörtlük bir buçuk vuruştur. <b>Çift nokta</b> ayrıca dörtte birini ekler. <b>Uzatma bağı</b> aynı perdedeki iki notayı tek ses olarak birleştirir; farklı perdeleri kapsayan <b>legato bağı</b> ise bağlı çalmayı gösterir. <b>Üçleme</b>, iki notalık sürenin üç eşit parçaya bölünmesidir.',
+        'A <b>dot</b> adds half the note’s value: a dotted half lasts three beats, a dotted quarter one and a half. A <b>double dot</b> adds a further quarter. A <b>tie</b> joins two notes of the same pitch into one sound; a <b>slur</b> over different pitches means legato. A <b>triplet</b> divides the time of two notes into three equal parts.'],
+      ['rh', { time: '4/4', d: [3, 1, 1.5, 0.5, 2, -1, 1, 2], cap: ['Noktalı ikilik + dörtlük; noktalı dörtlük + sekizlik + ikilik; dörtlük sus + dörtlük + ikilik.', 'Dotted half + quarter; dotted quarter + eighth + half; quarter rest + quarter + half.'] }]
+    ],
+    q: [
+      [['Noktalı dörtlük kaç sekizlik eder?', 'How many eighths are in a dotted quarter?'], ['3', '2', '4', '1,5'], 0, ['Dörtlük iki sekizlik, nokta bir sekizlik ekler: 3.', 'A quarter is two eighths and the dot adds one: 3.']],
+      [['Bir ikilikte kaç on altılık vardır?', 'How many sixteenths are in a half note?'], ['8', '4', '16', '2'], 0, ['İkilik = 2 dörtlük = 4 sekizlik = 8 on altılık.', 'Half = 2 quarters = 4 eighths = 8 sixteenths.']],
+      [['Uzatma bağı ile legato bağının farkı nedir?', 'How does a tie differ from a slur?'], [['Uzatma bağı aynı perdeyi birleştirir, legato bağı farklı perdeleri bağlı çaldırır', 'A tie joins the same pitch; a slur connects different pitches smoothly'], ['İkisi aynıdır', 'They are the same'], ['Legato bağı süre ekler', 'A slur adds duration'], ['Uzatma bağı yalnız susta kullanılır', 'A tie is used only on rests']], 0, ['Uzatma bağı süreleri toplar; legato bağı çalış biçimini gösterir.', 'A tie adds the values together; a slur shows the manner of playing.']],
+      [['Sekizlik üçlemede üç nota hangi sürede çalınır?', 'In an eighth-note triplet, the three notes fill the time of what?'], [['Bir dörtlük (iki sekizlik)', 'One quarter (two eighths)'], ['Üç dörtlük', 'Three quarters'], ['Bir sekizlik', 'One eighth'], ['Bir ikilik', 'One half']], 0, ['Üçleme iki notalık süreye üç nota yerleştirir.', 'A triplet fits three notes into the time of two.']]
+    ],
+    terms: [['birlik nota', 'whole note'], ['ikilik', 'half note'], ['dörtlük', 'quarter note'], ['sekizlik', 'eighth note'], ['sus', 'rest'], ['nokta', 'dot'], ['uzatma bağı', 'tie'], ['legato bağı', 'slur'], ['üçleme', 'triplet']],
+    r: ['gould2011', 'taylor1989', 'clendinning2016', 'saygun1958', 'onlu2023'] },
+
+  { id: 'olcu', u: 'n', t: ['Ölçü, vuruş ve tartım', 'Metre, beat and accent'],
+    s: ['Basit ve bileşik ölçüler, ölçü sayısının okunuşu, güçlü ve zayıf zamanlar, eksik ölçü, senkop, hemiola ve aksak ölçüler.', 'Simple and compound metres, reading time signatures, strong and weak beats, anacrusis, syncopation, hemiola and asymmetrical (aksak) metres.'],
+    b: [
+      ['p', 'Müzikte düzenli aralıklarla yinelenen nabza <b>vuruş</b> denir. Vuruşlar güçlü ve zayıf olarak kümelenir ve <b>ölçü</b> oluşturur; ölçüler ölçü çizgileriyle ayrılır. <b>Ölçü sayısı</b> basit ölçülerde üstte ölçüdeki vuruş sayısını, altta vuruşun nota değerini gösterir (3/4: üç dörtlük vuruş). Bileşik ölçülerde vuruş noktalı bir değerdir ve üstteki sayı vuruşun üçe bölünmüş parçalarını sayar (6/8: iki noktalı dörtlük vuruş).',
+        'The regular pulse of music is the <b>beat</b>. Beats group into strong and weak and form <b>bars</b> (measures), separated by barlines. In simple metres the <b>time signature</b> shows the number of beats per bar above and the beat’s note value below (3/4: three quarter-note beats). In compound metres the beat is a dotted value and the upper number counts its three-part subdivisions (6/8: two dotted-quarter beats).'],
+      ['tbl', [['Tür', 'Basit', 'Bileşik'], ['Type', 'Simple', 'Compound']], [
+        [['İkili (2 vuruş)', 'Duple (2 beats)'], '2/4, 2/2', '6/8'], [['Üçlü (3 vuruş)', 'Triple (3 beats)'], '3/4, 3/8', '9/8'], [['Dörtlü (4 vuruş)', 'Quadruple (4 beats)'], '4/4', '12/8']]],
+      ['rh', { time: '3/4', d: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1, 1, 1], cap: ['3/4: altı sekizlik ikişerli kümelenir, üç vuruş.', '3/4: six eighths grouped in pairs, three beats.'] }],
+      ['rh', { time: '6/8', d: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1.5, 1.5], cap: ['6/8: aynı altı sekizlik üçerli kümelenir, iki vuruş. Süre aynı, tartım farklıdır.', '6/8: the same six eighths grouped in threes, two beats. Same total length, different accent.'] }],
+      ['h', 'Eksik ölçü, senkop ve hemiola', 'Anacrusis, syncopation and hemiola'],
+      ['ul', [
+        ['<b>Eksik ölçü</b> (anakruz): ilk güçlü zamandan önce gelen ön notalar; parçanın son ölçüsü çoğu kez eksik kalan süreyi tamamlar.', '<b>Anacrusis</b> (upbeat): notes before the first strong beat; the final bar often completes the missing time.'],
+        ['<b>Senkop</b>: vurgunun zayıf zamana kayması; zayıf zamanda başlayıp güçlü zamana uzanan nota.', '<b>Syncopation</b>: shifting the accent onto a weak beat; a note starting on a weak beat and held across a strong one.'],
+        ['<b>Hemiola</b>: iki 3/4 ölçünün sanki tek bir 3/2 ölçüsüymüş gibi üç büyük vuruşla duyulması; Barok kadanslarında sık görülür.', '<b>Hemiola</b>: two bars of 3/4 heard as one bar of 3/2 with three broad beats; common at Baroque cadences.']]],
+      ['h', 'Aksak ölçüler', 'Aksak (asymmetrical) metres'],
+      ['p', '5/8, 7/8 ve 2 + 2 + 2 + 3 biçimindeki 9/8 gibi ölçülerde vuruşlar eşit değildir: iki ve üç sekizlikten oluşan kısa ve uzun vuruşlar birleşir. Türk ve Balkan halk müziğinde çok yaygın olan bu ölçülere <b>aksak</b> denir; Türk müziğinde usullerle ilişkilidir (Türk Müziği bölümündeki usul derslerine bakınız).',
+        'In metres such as 5/8, 7/8 and 9/8 divided 2 + 2 + 2 + 3, the beats are unequal: short and long beats of two and three eighths combine. These metres, very common in Turkish and Balkan folk music, are called <b>aksak</b> (“limping”); in Turkish music they relate to the usul system (see the usul lessons in the Turkish Music section).'],
+      ['rh', { time: '7/8', d: [1, 1, 1.5, 1, 1, 1.5], cap: ['7/8 = 2 + 2 + 3: iki kısa, bir uzun vuruş.', '7/8 = 2 + 2 + 3: two short beats and one long beat.'] }]
+    ],
+    q: [
+      [['6/8 hangi ölçü türüdür?', 'What kind of metre is 6/8?'], [['Bileşik ikili', 'Compound duple'], ['Basit üçlü', 'Simple triple'], ['Basit altılı', 'Simple sextuple'], ['Aksak', 'Aksak']], 0, ['İki noktalı dörtlük vuruş; her vuruş üç sekizliğe bölünür.', 'Two dotted-quarter beats, each divided into three eighths.']],
+      [['3/4’te vuruş hangi nota değeridir?', 'In 3/4, which note value is the beat?'], [['Dörtlük', 'Quarter'], ['Sekizlik', 'Eighth'], ['İkilik', 'Half'], ['Noktalı dörtlük', 'Dotted quarter']], 0, ['Basit ölçüde alttaki sayı vuruşun değerini gösterir: 4 = dörtlük.', 'In simple metre the lower number gives the beat value: 4 = quarter.']],
+      [['İki 3/4 ölçünün tek 3/2 gibi duyulmasına ne denir?', 'What is it called when two bars of 3/4 are heard as one bar of 3/2?'], [['Hemiola', 'Hemiola'], ['Senkop', 'Syncopation'], ['Eksik ölçü', 'Anacrusis'], ['Aksak', 'Aksak']], 0, ['Hemiola: altı dörtlüğün ikişerli değil üçer kez ikili kümelenmesi.', 'Hemiola: six quarters regrouped as three pairs instead of two threes.']],
+      [['7/8 = 2 + 2 + 3 ölçüsünde kaç vuruş vardır?', 'How many beats are in 7/8 = 2 + 2 + 3?'], ['3', '7', '2', '4'], 0, ['İki kısa ve bir uzun, toplam üç (eşit olmayan) vuruş.', 'Two short and one long: three unequal beats.']]
+    ],
+    terms: [['vuruş', 'beat'], ['ölçü', 'bar, measure; metre'], ['ölçü sayısı', 'time signature'], ['basit ölçü', 'simple metre'], ['bileşik ölçü', 'compound metre'], ['eksik ölçü', 'anacrusis, upbeat'], ['senkop', 'syncopation'], ['aksak ölçü', 'asymmetrical metre']],
+    r: ['london2012', 'kostka', 'clendinning2016', 'gould2011', 'saygun1958', 'onlu2023'] },
+
+  { id: 'terim', u: 'n', t: ['Tempo, nüans, artikülasyon ve yineleme işaretleri', 'Tempo, dynamics, articulation and repeat signs'],
+    s: ['İtalyanca tempo terimleri ve metronom, nüans işaretleri, artikülasyon, temel süslemeler; yineleme, D.C., D.S. ve Coda.', 'Italian tempo terms and the metronome, dynamic markings, articulation, basic ornaments; repeats, D.C., D.S. and Coda.'],
+    b: [
+      ['p', 'Avrupa müziğinde tempo ve ifade terimleri 17. ve 18. yüzyıldan beri çoğunlukla İtalyancadır. Tempo ayrıca metronomla dakikadaki vuruş sayısı olarak gösterilir (ör. ♩ = 72). Johann Nepomuk Maelzel metronomun patentini 1815’te almış, Beethoven da metronom işaretlerini kullanan ilk bestecilerden olmuştur.',
+        'In European music, tempo and expression terms have been largely Italian since the seventeenth and eighteenth centuries. Tempo is also shown by the metronome as beats per minute (e.g. ♩ = 72). Johann Nepomuk Maelzel patented the metronome in 1815, and Beethoven was among the first composers to use metronome marks.'],
+      ['tbl', [['Ağırdan çabuğa', 'Anlamı'], ['From slow to fast', 'Meaning']], [
+        ['Grave · Largo', ['ağır ve ciddi · geniş, çok ağır', 'grave, solemn · broad, very slow']], ['Lento · Adagio', ['ağır · ağır, rahat', 'slow · slow, at ease']], ['Andante', ['yürür gibi', 'at a walking pace']], ['Moderato', ['orta hızda', 'moderate']],
+        ['Allegretto · Allegro', ['biraz çabuk · çabuk, canlı', 'fairly quick · quick, lively']], ['Vivace · Presto', ['canlı · çok çabuk', 'lively · very fast']], ['accelerando · ritardando', ['hızlanarak · yavaşlayarak', 'speeding up · slowing down']]]],
+      ['h', 'Nüans', 'Dynamics'],
+      ['p', 'Gürlük derecelendirmesi: <i>pp</i> (çok hafif), <i>p</i> (hafif), <i>mp</i> (yarı hafif), <i>mf</i> (yarı kuvvetli), <i>f</i> (kuvvetli), <i>ff</i> (çok kuvvetli). <i>Crescendo</i> giderek kuvvetlenmeyi, <i>diminuendo</i> giderek hafiflemeyi; <i>sforzando</i> (<i>sfz</i>) ani vurguyu, <i>fp</i> kuvvetli başlayıp hemen hafiflemeyi gösterir.',
+        'Loudness levels: <i>pp</i> (very soft), <i>p</i> (soft), <i>mp</i> (moderately soft), <i>mf</i> (moderately loud), <i>f</i> (loud), <i>ff</i> (very loud). <i>Crescendo</i> means growing louder, <i>diminuendo</i> growing softer; <i>sforzando</i> (<i>sfz</i>) is a sudden accent and <i>fp</i> loud then immediately soft.'],
+      ['h', 'Artikülasyon ve süslemeler', 'Articulation and ornaments'],
+      ['ul', [
+        ['<b>Staccato</b> (nota üstünde nokta): kısa, kesik; <b>tenuto</b> (çizgi): tam değerinde; <b>aksan</b> (&gt;) ve <b>marcato</b> (^): vurgulu; <b>legato</b> bağı: bağlı.', '<b>Staccato</b> (dot): short, detached; <b>tenuto</b> (line): full value; <b>accent</b> (&gt;) and <b>marcato</b> (^): stressed; <b>slur</b>: legato.'],
+        ['<b>Fermata</b> (𝄐): nota ya da sus istenildiği kadar uzatılır.', '<b>Fermata</b> (𝄐): the note or rest is held at will.'],
+        ['<b>Tril</b> (tr): üst komşu sesle hızlı gidip gelme; <b>mordan</b>: komşu sese hızlı bir kez gidip dönme; <b>grupetto</b>: üst ve alt komşuyu dolaşan süsleme; <b>apoggiatura</b> ve <b>akaçyatura</b>: vurgulu ve çok kısa ön çarpmalar.', '<b>Trill</b> (tr): rapid alternation with the upper neighbour; <b>mordent</b>: one quick move to a neighbour and back; <b>turn</b>: an ornament circling the upper and lower neighbours; <b>appoggiatura</b> and <b>acciaccatura</b>: stressed and very short grace notes.']]],
+      ['h', 'Yineleme işaretleri', 'Repeat signs'],
+      ['ul', [
+        ['İki noktalı çift çizgi arasındaki bölüm yinelenir; <b>1. ve 2. son</b> (volta) parantezleri yinelemede farklı bitişleri gösterir.', 'The passage between dotted double bars is repeated; <b>1st and 2nd endings</b> (volta brackets) show different endings on the repeat.'],
+        ['<b>D.C. al Fine</b>: baştan al, <i>Fine</i>’da bitir. <b>D.S. al Coda</b>: işaretten (𝄋) al, “to Coda”da <b>Coda</b>’ya (𝄌) atla.', '<b>D.C. al Fine</b>: from the beginning to <i>Fine</i>. <b>D.S. al Coda</b>: from the sign (𝄋), jump to the <b>Coda</b> (𝄌) at “to Coda”.']]],
+      ['note', 'Bütün terimleri “Terimler” eğitiminde çalışabilir, sözlükte arayabilirsin.', 'Practise all terms in the “Terms” drill and look them up in the glossary.']
+    ],
+    q: [
+      [['Hangisi en ağır tempodur?', 'Which is the slowest tempo?'], ['Largo', 'Andante', 'Allegro', 'Presto'], 0, ['Sıra: Largo (çok ağır) < Andante < Allegro < Presto.', 'Order: Largo (very slow) < Andante < Allegro < Presto.']],
+      [['<i>mf</i> ne demektir?', 'What does <i>mf</i> mean?'], [['Yarı kuvvetli', 'Moderately loud'], ['Çok hafif', 'Very soft'], ['Çok kuvvetli', 'Very loud'], ['Giderek hafifleyerek', 'Gradually softer']], 0, ['mezzo forte: yarı kuvvetli.', 'mezzo forte: moderately loud.']],
+      [['D.C. al Fine nasıl çalınır?', 'How is D.C. al Fine performed?'], [['Baştan alınır, Fine’da bitirilir', 'From the beginning to Fine'], ['İşaretten alınır, Coda’ya geçilir', 'From the sign to the Coda'], ['Yalnız son ölçü yinelenir', 'Only the last bar is repeated'], ['Parça hızlanarak biter', 'The piece ends speeding up']], 0, ['Da Capo = baştan; al Fine = Fine yazan yere kadar.', 'Da Capo = from the head; al Fine = up to the word Fine.']],
+      [['Fermata işareti ne anlatır?', 'What does a fermata mean?'], [['Nota ya da sus istenildiği kadar uzatılır', 'The note or rest is held at will'], ['Nota kısa çalınır', 'The note is played short'], ['Bir oktav tiz çalınır', 'Play an octave higher'], ['Tempo iki katına çıkar', 'The tempo doubles']], 0, ['Fermata (durak): süre esnek biçimde uzatılır.', 'Fermata (pause): the duration is extended freely.']]
+    ],
+    terms: [['tempo', 'tempo'], ['metronom', 'metronome'], ['nüans', 'dynamics'], ['artikülasyon', 'articulation'], ['süsleme', 'ornament'], ['yineleme işareti', 'repeat sign'], ['fermata (durak)', 'fermata']],
+    r: ['randel2003', 'gould2011', 'say2002', 'gazimihal1961', 'sozer1996'] },
+
+  /* ================= DİZİLER VE ARALIKLAR ================= */
+  { id: 'majordizi', u: 'd', t: ['Majör dizi ve derece adları', 'The major scale and scale-degree names'],
+    s: ['T–T–Y–T–T–T–Y düzeni, iki dörtlü, derecelerin adları ve tonalite kavramı.', 'The W–W–H–W–W–W–H pattern, the two tetrachords, the names of the degrees and the idea of tonality.'],
+    b: [
+      ['p', 'Majör dizi yedi farklı sesten oluşan bir <b>diyatonik</b> dizidir: tam ve yarım seslerin düzeni <b>T – T – Y – T – T – T – Y</b>’dir (T tam ses, Y yarım ses). Dizi, aralarında bir tam ses bulunan iki özdeş dörtlüden kurulur: Do–Re–Mi–Fa ve Sol–La–Si–Do (her biri T–T–Y).',
+        'The major scale is a <b>diatonic</b> scale of seven different notes: its pattern of whole and half steps is <b>W – W – H – W – W – W – H</b>. It is built from two identical tetrachords a whole step apart: C–D–E–F and G–A–B–C (each W–W–H).'],
+      ['sc', { t: 'C4', type: 'major', lab: 'step', cap: ['Do majör: adımlar T T Y T T T Y.', 'C major: steps W W H W W W H.'] }],
+      ['kb', { lo: 60, hi: 72, m: [60, 62, 64, 65, 67, 69, 71, 72], t: ['1', '2', '3', '4', '5', '6', '7', '8'], cap: ['Do majör yalnız beyaz tuşlardan oluşur.', 'C major uses only the white keys.'] }],
+      ['h', 'Derece adları', 'Scale-degree names'],
+      ['tbl', [['Derece', 'Adı', 'Not'], ['Degree', 'Name', 'Note']], [
+        ['1', ['tonik', 'tonic'], ['ton merkezi, durak', 'the tonal centre, home']], ['2', ['süpertonik (üst tonik)', 'supertonic'], ['toniğin bir üstü', 'just above the tonic']], ['3', ['medyant', 'mediant'], ['tonik ile dominantın ortası', 'midway between tonic and dominant']],
+        ['4', ['subdominant (alt dominant)', 'subdominant'], ['toniğin beşli altı', 'a fifth below the tonic']], ['5', ['dominant', 'dominant'], ['toniğin beşli üstü; tonikten sonra en önemli derece', 'a fifth above the tonic; second in importance']],
+        ['6', ['submedyant (alt medyant)', 'submediant'], ['tonik ile subdominantın ortası (aşağıdan)', 'midway between tonic and subdominant (below)']], ['7', ['yeden (duyarlı ses)', 'leading tone'], ['toniğe yarım ses; ona çekilir', 'a half step below the tonic, pulling towards it']]]],
+      ['sc', { t: 'G4', type: 'major', lab: 'deg', cap: ['Sol majör: aynı düzen için 7. derece Fa♯ olmalıdır; donanımda tek diyez.', 'G major: the same pattern needs F♯ as degree 7; one sharp in the signature.'] }],
+      ['sc', { t: 'F4', type: 'major', lab: 'deg', cap: ['Fa majör: 4. derece Si♭; donanımda tek bemol.', 'F major: degree 4 is B♭; one flat in the signature.'] }],
+      ['p', '<b>Tonalite</b>, seslerin bir merkez (tonik) çevresinde hiyerarşik olarak düzenlenmesidir: tonik en kararlı ses, dominant ve subdominant ona en yakın dayanaklardır, yeden ses toniğe çözülme eğilimi taşır.',
+        '<b>Tonality</b> is the hierarchical organization of pitches around a centre (the tonic): the tonic is the most stable note, the dominant and subdominant its closest pillars, and the leading tone tends to resolve to it.']
+    ],
+    q: [
+      [['Majör dizinin adım düzeni hangisidir?', 'What is the step pattern of the major scale?'], ['T T Y T T T Y', 'T Y T T Y T T', 'T T T Y T T Y', 'Y T T T Y T T'], 0, ['Majör: T T Y T T T Y. İkincisi doğal minördür.', 'Major: W W H W W W H. The second is natural minor.']],
+      [['Re majörde dominant hangi sestir?', 'What is the dominant of D major?'], [['La', 'A'], ['Sol', 'G'], ['Fa♯', 'F♯'], ['Do♯', 'C♯']], 0, ['Dominant beşinci derecedir: Re – Mi – Fa♯ – Sol – La.', 'The dominant is degree 5: D – E – F♯ – G – A.']],
+      [['Yeden ses tonikle hangi aralıktadır?', 'What interval separates the leading tone from the tonic?'], [['Yarım ses (küçük ikili)', 'A half step (minor second)'], ['Tam ses', 'A whole step'], ['Küçük üçlü', 'A minor third'], ['Tam dörtlü', 'A perfect fourth']], 0, ['Majörde 7. derece toniğin yarım ses altıdır ve ona çekilir.', 'In major, degree 7 lies a half step below the tonic and leans into it.']],
+      [['Majör dizide yarım sesler hangi dereceler arasındadır?', 'Between which degrees are the half steps in a major scale?'], [['3–4 ve 7–8', '3–4 and 7–8'], ['2–3 ve 5–6', '2–3 and 5–6'], ['1–2 ve 4–5', '1–2 and 4–5'], ['4–5 ve 6–7', '4–5 and 6–7']], 0, ['Do majörde Mi–Fa (3–4) ve Si–Do (7–8).', 'In C major, E–F (3–4) and B–C (7–8).']]
+    ],
+    terms: [['diyatonik dizi', 'diatonic scale'], ['dörtlü (tetrakord)', 'tetrachord'], ['tonik', 'tonic'], ['dominant', 'dominant'], ['subdominant', 'subdominant'], ['yeden', 'leading tone'], ['tonalite', 'tonality']],
+    r: ['kostka', 'clendinning2016', 'laitz2016', 'saygun1958', 'onlu2023'] },
+
+  { id: 'donanim', u: 'd', t: ['Donanım ve beşli çemberi', 'Key signatures and the circle of fifths'],
+    s: ['Diyezlerin ve bemollerin sırası, donanımdan tonu bulma, beşli çemberi, ilgili ve aynı adlı tonlar, enarmonik tonlar.', 'The order of sharps and flats, finding the key from the signature, the circle of fifths, relative and parallel keys, enharmonic keys.'],
+    b: [
+      ['p', 'Her majör dizinin kendine özgü değiştiricileri <b>donanım</b> olarak anahtarın yanına yazılır. Diyezler her zaman aynı sırayla eklenir: <b>Fa – Do – Sol – Re – La – Mi – Si</b>; bemoller bunun tersiyle: <b>Si – Mi – La – Re – Sol – Do – Fa</b>.',
+        'The accidentals of each major scale are written next to the clef as its <b>key signature</b>. Sharps are always added in the same order: <b>F – C – G – D – A – E – B</b>; flats in the reverse order: <b>B – E – A – D – G – C – F</b>.'],
+      ['sig', { keys: 'G D A E B', cap: ['Diyezli majör tonlar: her yeni ton bir tam beşli yukarıdadır ve bir diyez ekler.', 'Sharp major keys: each new key is a perfect fifth higher and adds a sharp.'] }],
+      ['sig', { keys: 'F Bb Eb Ab Db', cap: ['Bemollü majör tonlar: her yeni ton bir tam beşli aşağıdadır ve bir bemol ekler.', 'Flat major keys: each new key is a perfect fifth lower and adds a flat.'] }],
+      ['ul', [
+        ['Diyezli donanımda majör tonik, <b>son diyezin yarım ses üstüdür</b> (son diyez Do♯ ise Re majör).', 'With sharps, the major tonic is <b>a half step above the last sharp</b> (last sharp C♯ → D major).'],
+        ['Bemollü donanımda majör tonik, <b>sondan bir önceki bemoldür</b> (Si♭, Mi♭, La♭ → Mi♭ majör); tek bemol Fa majördür.', 'With flats, the major tonic is <b>the second-to-last flat</b> (B♭, E♭, A♭ → E♭ major); one flat is F major.']]],
+      ['h', 'Beşli çemberi', 'The circle of fifths'],
+      ['circ', { cap: ['Saat yönünde her adım bir tam beşli yukarıdır. Altı diyez ile altı bemol (Fa♯ = Sol♭) aynı perdelerdedir; Si = Do♭ ve Do♯ = Re♭ de enarmonik eşdeğer tonlardır. Bir tona dokununca dizisi çalar.', 'Each clockwise step is a perfect fifth up. Six sharps and six flats (F♯ = G♭) share pitches; B = C♭ and C♯ = D♭ are enharmonic keys too. Tap a key to hear its scale.'] }],
+      ['h', 'İlgili ve aynı adlı tonlar', 'Relative and parallel keys'],
+      ['p', 'Aynı donanımı paylaşan majör ve minör tonlar <b>ilgili tonlardır</b>: Do majör – la minör, Sol majör – mi minör. Minör tonik, majör toniğin üç yarım ses (küçük üçlü) altındadır. Aynı toniği paylaşan tonlar ise <b>aynı adlı tonlardır</b>: Do majör – do minör; minör, majörden üç bemol (ya da üç diyez eksik) fazladır.',
+        'Major and minor keys that share a signature are <b>relative keys</b>: C major – A minor, G major – E minor. The minor tonic lies three half steps (a minor third) below the major tonic. Keys that share a tonic are <b>parallel keys</b>: C major – C minor; the minor has three more flats (or three fewer sharps).'],
+      ['note', 'Terim uyarısı: Türkçe kaynaklarda “paralel ton” bazen ilgili ton anlamında da kullanılır. Bu uygulamada <b>ilgili ton</b> = relative (Do – la), <b>aynı adlı ton</b> = parallel (Do – do) anlamındadır.', 'Terminology: Turkish sources sometimes use “paralel ton” for the relative key. In this app <b>ilgili ton</b> means relative (C – a) and <b>aynı adlı ton</b> means parallel (C – c).']
+    ],
+    q: [
+      [['Dört diyezli majör ton hangisidir?', 'Which major key has four sharps?'], [['Mi majör', 'E major'], ['La majör', 'A major'], ['Si majör', 'B major'], ['Re majör', 'D major']], 0, ['Diyezler Fa, Do, Sol, Re; son diyez Re♯’in yarım ses üstü Mi.', 'Sharps F, C, G, D; a half step above the last sharp D♯ is E.']],
+      [['Üç bemollü donanımın majör tonu hangisidir?', 'Which major key has three flats?'], [['Mi♭ majör', 'E♭ major'], ['Si♭ majör', 'B♭ major'], ['La♭ majör', 'A♭ major'], ['Fa majör', 'F major']], 0, ['Si♭, Mi♭, La♭: sondan bir önceki bemol Mi♭.', 'B♭, E♭, A♭: the second-to-last flat is E♭.']],
+      [['Sol majörün ilgili minörü hangisidir?', 'What is the relative minor of G major?'], [['mi minör', 'E minor'], ['sol minör', 'G minor'], ['si minör', 'B minor'], ['re minör', 'D minor']], 0, ['Majör toniğin küçük üçlü altı: Sol → Mi; ikisi de tek diyezli.', 'A minor third below the major tonic: G → E; both have one sharp.']],
+      [['Do♯ majörün enarmonik eşdeğeri hangisidir?', 'What is the enharmonic equivalent of C♯ major?'], [['Re♭ majör', 'D♭ major'], ['Do majör', 'C major'], ['Si majör', 'B major'], ['Re majör', 'D major']], 0, ['Yedi diyezli Do♯ majör, beş bemollü Re♭ majörle aynı perdelerdedir.', 'C♯ major (seven sharps) sounds the same as D♭ major (five flats).']]
+    ],
+    terms: [['donanım', 'key signature'], ['beşli çemberi', 'circle of fifths'], ['ilgili ton', 'relative key'], ['aynı adlı ton', 'parallel key'], ['enarmonik ton', 'enharmonic key']],
+    r: ['kostka', 'clendinning2016', 'taylor1989', 'laitz2016', 'onlu2023', 'cologlu2016'] },
+
+  { id: 'minor', u: 'd', t: ['Minör diziler', 'Minor scales'],
+    s: ['Doğal, armonik ve melodik minör; artık ikili, yükseltilmiş 6. ve 7. dereceler, ilgili ve aynı adlı minör.', 'Natural, harmonic and melodic minor; the augmented second, raised 6th and 7th degrees, relative and parallel minor.'],
+    b: [
+      ['p', '<b>Doğal minör</b> dizinin adım düzeni <b>T – Y – T – T – Y – T – T</b>’dir. İlgili majörün sesleriyle aynıdır, yalnızca altıncı dereceden başlar: la minör, Do majörün beyaz tuşlarını kullanır.',
+        'The <b>natural minor</b> scale has the pattern <b>W – H – W – W – H – W – W</b>. It uses the same notes as its relative major, starting from the sixth degree: A minor uses the white keys of C major.'],
+      ['sc', { t: 'A3', type: 'nat', lab: 'step', cap: ['La doğal minör.', 'A natural minor.'] }],
+      ['p', 'Doğal minörün 7. derecesi toniğe tam ses uzaklıktadır ve yeden ses gibi çekmez. Tonal müzikte dominant akorunda yedenin bulunması için 7. derece yükseltilir: <b>armonik minör</b>. Bu kez 6. ile 7. derece arasında bir <b>artık ikili</b> (üç yarım ses) oluşur.',
+        'The 7th degree of natural minor lies a whole step below the tonic and does not pull like a leading tone. Tonal music raises the 7th so that the dominant chord contains a leading tone: <b>harmonic minor</b>. This creates an <b>augmented second</b> (three half steps) between degrees 6 and 7.'],
+      ['sc', { t: 'A3', type: 'harm', lab: 'step', cap: ['La armonik minör: Sol♯ yeden sestir; Fa–Sol♯ artık ikilidir (A).', 'A harmonic minor: G♯ is the leading tone; F–G♯ is an augmented second (A).'] }],
+      ['p', 'Ezgilerde artık ikiliden kaçınmak için çıkarken 6. derece de yükseltilir: <b>melodik minör</b>. Klasik kullanımda inerken iki derece yeniden doğal minöre döner. Caz kuramında ise melodik minör iki yönde de aynı biçimde kullanılır.',
+        'To avoid the augmented second in melodies, the 6th degree is raised too when ascending: <b>melodic minor</b>. In classical usage both degrees return to natural minor on the way down. Jazz theory uses melodic minor in the same form in both directions.'],
+      ['sc', { t: 'A3', type: 'mel', lab: 'step', cap: ['La melodik minör (çıkıcı): Fa♯ ve Sol♯.', 'A melodic minor (ascending): F♯ and G♯.'] }],
+      ['mel', { n: 'A4 G4 F4 E4 D4 C4 B3 A3', lab: 'nn', cap: ['İnerken doğal minör: Sol ve Fa natürel.', 'Descending as natural minor: G and F natural.'] }],
+      ['p', 'Bir minörün donanımı ilgili majörününkiyle aynıdır (la minör – Do majör: işaretsiz). Armonik ve melodik minörün yükseltilmiş sesleri donanıma değil, notaların önüne değiştirici olarak yazılır.',
+        'A minor key shares the signature of its relative major (A minor – C major: none). The raised notes of harmonic and melodic minor are written as accidentals before the notes, not in the signature.']
+    ],
+    q: [
+      [['Armonik minörde hangi derece yükseltilir?', 'Which degree is raised in harmonic minor?'], [['7.', '7th'], ['6.', '6th'], ['3.', '3rd'], ['6. ve 7.', '6th and 7th']], 0, ['Yalnız 7. derece: yeden ses elde edilir.', 'Only the 7th: it becomes a leading tone.']],
+      [['Artık ikili hangi minör dizide görülür?', 'Which minor scale contains an augmented second?'], [['Armonik minör', 'Harmonic minor'], ['Doğal minör', 'Natural minor'], ['Melodik minör (çıkıcı)', 'Melodic minor (ascending)'], ['Hiçbiri', 'None']], 0, ['6. derece doğal, 7. derece yükseltilmiş olduğundan aralarında üç yarım ses kalır.', 'The natural 6th and raised 7th lie three half steps apart.']],
+      [['Re minörün donanımı nedir?', 'What is the key signature of D minor?'], [['Tek bemol', 'One flat'], ['İşaretsiz', 'None'], ['Tek diyez', 'One sharp'], ['İki bemol', 'Two flats']], 0, ['İlgili majörü Fa majör: tek bemol (Si♭).', 'Its relative major is F major: one flat (B♭).']],
+      [['Klasik kullanımda melodik minör inerken nasıldır?', 'In classical usage, how does melodic minor descend?'], [['Doğal minör gibi', 'As natural minor'], ['Çıkarkenki gibi', 'As when ascending'], ['Armonik minör gibi', 'As harmonic minor'], ['Majör gibi', 'As major']], 0, ['Çıkarken yükseltilen 6. ve 7. derece inerken natürel olur.', 'The 6th and 7th raised on the way up become natural on the way down.']]
+    ],
+    terms: [['doğal minör', 'natural minor'], ['armonik minör', 'harmonic minor'], ['melodik minör', 'melodic minor'], ['artık ikili', 'augmented second'], ['ilgili minör', 'relative minor']],
+    r: ['kostka', 'aldwell', 'clendinning2016', 'saygun1958', 'onlu2023'] },
+
+  { id: 'aralik', u: 'd', t: ['Aralıklar', 'Intervals'],
+    s: ['Ezgisel ve armonik aralık, büyüklük ve nitelik, yarım ses sayıları, çevrim (9 kuralı), bileşik aralıklar, uyum ve uyumsuzluk.', 'Melodic and harmonic intervals, size and quality, semitone counts, inversion (the rule of nine), compound intervals, consonance and dissonance.'],
+    b: [
+      ['p', 'İki ses arasındaki uzaklığa <b>aralık</b> denir. Sesler art arda geliyorsa <b>ezgisel</b>, birlikte duyuluyorsa <b>armonik</b> aralıktır. Aralığın <b>büyüklüğü</b> iki sesin harf adlarıyla, iki uç dahil sayılarak bulunur: Do–Mi bir üçlüdür (Do, Re, Mi). <b>Niteliği</b> ise yarım ses sayısıyla belirlenir: Do–Mi (4 yarım ses) büyük, Do–Mi♭ (3) küçük üçlüdür.',
+        'The distance between two notes is an <b>interval</b>. Successive notes form a <b>melodic</b> interval, simultaneous notes a <b>harmonic</b> one. The interval’s <b>size</b> is found by counting letter names, both ends included: C–E is a third (C, D, E). Its <b>quality</b> depends on the number of half steps: C–E (4) is a major third, C–E♭ (3) a minor third.'],
+      ['iv', { r: 'C4', list: ['m2', 'M2', 'm3', 'M3', 'P4', 'A4', 'd5', 'P5', 'm6', 'M6', 'm7', 'M7', 'P8'], abbr: true, cap: ['Do4’ten oktav içindeki aralıklar (m küçük, M büyük, P tam, A artık, d eksik).', 'Intervals above C4 within the octave (m minor, M major, P perfect, A augmented, d diminished).'] }],
+      ['tbl', [['Aralık', 'Yarım ses', 'Aralık', 'Yarım ses'], ['Interval', 'Half steps', 'Interval', 'Half steps']], [
+        [['küçük ikili', 'minor 2nd'], '1', ['tam beşli', 'perfect 5th'], '7'], [['büyük ikili', 'major 2nd'], '2', ['küçük altılı', 'minor 6th'], '8'], [['küçük üçlü', 'minor 3rd'], '3', ['büyük altılı', 'major 6th'], '9'],
+        [['büyük üçlü', 'major 3rd'], '4', ['küçük yedili', 'minor 7th'], '10'], [['tam dörtlü', 'perfect 4th'], '5', ['büyük yedili', 'major 7th'], '11'], [['artık dörtlü / eksik beşli', 'aug. 4th / dim. 5th'], '6', ['tam sekizli', 'perfect octave'], '12']]],
+      ['p', 'Birli, dörtlü, beşli ve sekizli <b>tam</b> aralıklardır; tam, artık ya da eksik olabilirler. İkili, üçlü, altılı ve yedili ise <b>büyük</b> ya da <b>küçük</b> olur; büyük aralık bir yarım ses genişlerse artık, küçük aralık bir yarım ses daralırsa eksik olur. Artık dörtlü ile eksik beşli aynı perdeye varır ama farklı yazılır: Do–Fa♯ ve Do–Sol♭ (<b>triton</b>).',
+        'Unisons, fourths, fifths and octaves are <b>perfect</b> intervals; they can be perfect, augmented or diminished. Seconds, thirds, sixths and sevenths are <b>major</b> or <b>minor</b>; a major interval widened by a half step becomes augmented, a minor one narrowed by a half step diminished. The augmented fourth and diminished fifth reach the same pitch but are spelled differently: C–F♯ and C–G♭ (the <b>tritone</b>).'],
+      ['h', 'Çevrim ve bileşik aralıklar', 'Inversion and compound intervals'],
+      ['p', 'Bir aralığın alt sesi bir oktav yukarı taşınınca aralık <b>çevrilir</b>. Büyüklükler toplamı 9’dur (üçlü ↔ altılı, ikili ↔ yedili, dörtlü ↔ beşli); büyük ↔ küçük, artık ↔ eksik yer değiştirir, tam aralık tam kalır. Oktavı aşan aralıklar <b>bileşik</b> aralıklardır: dokuzlu = oktav + ikili, onlu = oktav + üçlü.',
+        'Moving the lower note of an interval up an octave <b>inverts</b> it. The sizes add up to 9 (third ↔ sixth, second ↔ seventh, fourth ↔ fifth); major ↔ minor and augmented ↔ diminished swap, while perfect stays perfect. Intervals larger than an octave are <b>compound</b>: a ninth = octave + second, a tenth = octave + third.'],
+      ['h', 'Uyum ve uyumsuzluk', 'Consonance and dissonance'],
+      ['p', 'Tonal kuramda tam birli, beşli ve sekizli <b>tam uyumlu</b>, üçlüler ve altılılar <b>yarı uyumlu</b>; ikililer, yedililer ve bütün artık ve eksik aralıklar <b>uyumsuzdur</b>. Tam dörtlü iki sesli yazıda basın üstünde uyumsuz sayılır (Kontrpuan bölümüne bakınız).',
+        'In tonal theory the perfect unison, fifth and octave are <b>perfect consonances</b>, thirds and sixths <b>imperfect consonances</b>; seconds, sevenths and all augmented and diminished intervals are <b>dissonances</b>. The perfect fourth counts as a dissonance above the bass in two-voice writing (see the Counterpoint section).'],
+      ['iv', { r: 'C4', list: ['A4', 'd5', 'M3', 'm6'], cap: ['Do–Fa♯ (A4) ve Do–Sol♭ (d5) enarmoniktir; Do–Mi (M3) ile Mi–Do (m6) birbirinin çevrimidir.', 'C–F♯ (A4) and C–G♭ (d5) are enharmonic; C–E (M3) and E–C (m6) invert each other.'] }]
+    ],
+    q: [
+      [['Re–Fa hangi aralıktır?', 'What interval is D–F?'], [['Küçük üçlü', 'Minor third'], ['Büyük üçlü', 'Major third'], ['Tam dörtlü', 'Perfect fourth'], ['Büyük ikili', 'Major second']], 0, ['Üç harf (Re, Mi, Fa) ve üç yarım ses: küçük üçlü.', 'Three letters (D, E, F) and three half steps: a minor third.']],
+      [['Büyük altılının çevrimi nedir?', 'What is the inversion of a major sixth?'], [['Küçük üçlü', 'Minor third'], ['Büyük üçlü', 'Major third'], ['Küçük altılı', 'Minor sixth'], ['Tam dörtlü', 'Perfect fourth']], 0, ['6 + 3 = 9; büyük → küçük.', '6 + 3 = 9; major → minor.']],
+      [['Do–Fa♯ ile Do–Sol♭ arasındaki fark nedir?', 'How do C–F♯ and C–G♭ differ?'], [['Aynı perde, farklı aralık: artık dörtlü ve eksik beşli', 'Same pitch, different interval: augmented fourth and diminished fifth'], ['İkisi de tam beşlidir', 'Both are perfect fifths'], ['Do–Fa♯ daha geniştir', 'C–F♯ is wider'], ['Fark yoktur', 'No difference']], 0, ['Harf sayısı farklı (4 ve 5), yarım ses sayısı aynı (6).', 'Different letter counts (4 and 5), same half steps (6).']],
+      [['Hangisi yarı uyumlu aralıktır?', 'Which is an imperfect consonance?'], [['Büyük altılı', 'Major sixth'], ['Tam beşli', 'Perfect fifth'], ['Küçük yedili', 'Minor seventh'], ['Artık dörtlü', 'Augmented fourth']], 0, ['Üçlüler ve altılılar yarı uyumludur.', 'Thirds and sixths are imperfect consonances.']]
+    ],
+    terms: [['aralık', 'interval'], ['ezgisel aralık', 'melodic interval'], ['armonik aralık', 'harmonic interval'], ['tam aralık', 'perfect interval'], ['artık', 'augmented'], ['eksik', 'diminished'], ['çevrim', 'inversion'], ['bileşik aralık', 'compound interval'], ['triton', 'tritone'], ['uyumsuzluk', 'dissonance']],
+    r: ['kostka', 'aldwell', 'clendinning2016', 'benward2015', 'saygun1958', 'onlu2023'] },
+
+  { id: 'modlar', u: 'd', t: ['Diğer diziler: kromatik, pentatonik, tam ses ve modlar', 'Other scales: chromatic, pentatonic, whole-tone and modes'],
+    s: ['Kromatik dizi ve yazımı, majör ve minör pentatonik, tam ses dizisi, yedi kilise modu ve özellikli dereceleri.', 'The chromatic scale and its spelling, major and minor pentatonic, the whole-tone scale, the seven church modes and their characteristic degrees.'],
+    b: [
+      ['p', '<b>Kromatik dizi</b> oktavın on iki yarım sesinin hepsini kullanır. Genellikle çıkarken diyezle, inerken bemolle yazılır; tonal bağlamda ise yazım tonaliteye göre değişir.',
+        'The <b>chromatic scale</b> uses all twelve half steps of the octave. It is usually written with sharps ascending and flats descending, though in tonal contexts the spelling follows the key.'],
+      ['sc', { t: 'C4', type: 'krom', cap: ['Çıkıcı kromatik dizi.', 'Ascending chromatic scale.'] }],
+      ['p', '<b>Pentatonik</b> diziler beş seslidir. Yarım ses içermeyen (anhemitonik) pentatonik, dünyanın pek çok halk müziğinde görülür: majör pentatonik majör dizinin 4. ve 7. derecesini, minör pentatonik doğal minörün 2. ve 6. derecesini dışarıda bırakır.',
+        '<b>Pentatonic</b> scales have five notes. The pentatonic without half steps (anhemitonic) appears in many folk musics around the world: major pentatonic omits degrees 4 and 7 of major, minor pentatonic degrees 2 and 6 of natural minor.'],
+      ['sc', { t: 'C4', type: 'penM', cap: ['Do majör pentatonik.', 'C major pentatonic.'] }],
+      ['sc', { t: 'A3', type: 'penm', cap: ['La minör pentatonik.', 'A minor pentatonic.'] }],
+      ['p', '<b>Tam ses dizisi</b> yalnız tam seslerden oluşan altı seslik simetrik bir dizidir; yalnızca iki farklı tam ses dizisi vardır. Debussy’nin müziğinde belirgin biçimde kullanılır (20. Yüzyıl Armonisi bölümüne bakınız).',
+        'The <b>whole-tone scale</b> is a symmetrical six-note scale of whole steps only; there are just two distinct whole-tone collections. It features prominently in Debussy’s music (see the 20th-Century Harmony section).'],
+      ['sc', { t: 'C4', type: 'tam', cap: ['Do’dan tam ses dizisi.', 'The whole-tone scale on C.'] }],
+      ['h', 'Kilise modları', 'The church modes'],
+      ['p', 'Kilise modları, Orta Çağ ve Rönesans müziğinin dizileridir; bugün çoğunlukla majör dizinin yedi derecesinden başlayan sıralamalar olarak öğretilir. Tarihsel modlarda bitiş sesi (finalis) ve ses alanı (ambitus) da modu belirler (Powers 2001).',
+        'The church modes are the scales of medieval and Renaissance music; today they are usually taught as rotations of the major scale starting on each of its seven degrees. In the historical modes the final and the range (ambitus) also define the mode (Powers 2001).'],
+      ['tbl', [['Mod', 'Beyaz tuşlarda', 'Özelliği'], ['Mode', 'On the white keys', 'Characteristic']], [
+        [['İyon', 'Ionian'], 'Do–Do', ['majör dizi', 'the major scale']], [['Dor', 'Dorian'], 'Re–Re', ['minör, yükseltilmiş 6.', 'minor with a raised 6th']], [['Frig', 'Phrygian'], 'Mi–Mi', ['minör, pesleştirilmiş 2.', 'minor with a lowered 2nd']],
+        [['Lidya', 'Lydian'], 'Fa–Fa', ['majör, yükseltilmiş 4.', 'major with a raised 4th']], [['Miksolidya', 'Mixolydian'], 'Sol–Sol', ['majör, pesleştirilmiş 7.', 'major with a lowered 7th']], [['Eol', 'Aeolian'], 'La–La', ['doğal minör', 'natural minor']], [['Lokriya', 'Locrian'], 'Si–Si', ['pes 2. ve eksik 5.', 'lowered 2nd and diminished 5th']]]],
+      ['sc', { t: 'D4', type: 'dor', lab: 'step', cap: ['Re Dor: doğal minörden farkı Si (yükseltilmiş 6. derece).', 'D Dorian: differs from natural minor by B (raised 6th).'] }],
+      ['sc', { t: 'F4', type: 'lid', lab: 'step', cap: ['Fa Lidya: majörden farkı Si (yükseltilmiş 4. derece).', 'F Lydian: differs from major by B (raised 4th).'] }]
+    ],
+    q: [
+      [['Majör pentatonik majör dizinin hangi derecelerini dışarıda bırakır?', 'Which degrees of major does major pentatonic omit?'], [['4. ve 7.', '4th and 7th'], ['2. ve 6.', '2nd and 6th'], ['3. ve 7.', '3rd and 7th'], ['1. ve 5.', '1st and 5th']], 0, ['Do–Re–Mi–Sol–La: Fa ve Si yoktur, böylece yarım ses kalmaz.', 'C–D–E–G–A: no F or B, so no half steps remain.']],
+      [['Hangi mod doğal minörden yalnız 6. derecesiyle ayrılır?', 'Which mode differs from natural minor only in its 6th degree?'], [['Dor', 'Dorian'], ['Frig', 'Phrygian'], ['Lokriya', 'Locrian'], ['Miksolidya', 'Mixolydian']], 0, ['Dor modunun 6. derecesi büyük altılıdır.', 'The Dorian 6th is a major sixth above the tonic.']],
+      [['Kaç farklı tam ses dizisi vardır?', 'How many distinct whole-tone scales are there?'], ['2', '6', '12', '1'], 0, ['Do’dan ve Do♯’den başlayan iki dizi; ötekiler bunların yinelemesidir.', 'Those on C and C♯; all others repeat them.']],
+      [['Fa’dan Fa’ya beyaz tuşlar hangi modu verir?', 'Which mode do the white keys from F to F give?'], [['Lidya', 'Lydian'], ['İyon', 'Ionian'], ['Miksolidya', 'Mixolydian'], ['Eol', 'Aeolian']], 0, ['Fa Lidya: Fa–Si artık dörtlüdür.', 'F Lydian: F–B is an augmented fourth.']]
+    ],
+    terms: [['kromatik dizi', 'chromatic scale'], ['pentatonik', 'pentatonic'], ['tam ses dizisi', 'whole-tone scale'], ['kilise modu', 'church mode'], ['finalis (bitiş sesi)', 'final'], ['ambitus (ses alanı)', 'ambitus, range']],
+    r: ['powers2001', 'kostka', 'clendinning2016', 'benward2015', 'saygun1958'] },
+
+  /* ================= AKORLAR VE TEMEL ARMONİ ================= */
+  { id: 'ucsesli', u: 'a', t: ['Üç sesli akorlar ve çevrimleri', 'Triads and their inversions'],
+    s: ['Üçlülerle kurulan akor, majör, minör, eksik ve artık üç sesliler, kök durumu ve çevrimler, şifreler, kapalı ve açık yerleşim.', 'Chords built in thirds, major, minor, diminished and augmented triads, root position and inversions, figures, close and open position.'],
+    b: [
+      ['p', '<b>Üç sesli akor</b>, bir kök sesin üstüne üst üste iki üçlü konarak kurulur: kök, üçlü ve beşli. Üçlülerin türüne göre dört akor türü vardır.',
+        'A <b>triad</b> is built by stacking two thirds above a root: root, third and fifth. The kinds of thirds give four qualities.'],
+      ['tbl', [['Tür', 'Alttaki üçlü', 'Üstteki üçlü', 'Beşli'], ['Quality', 'Lower third', 'Upper third', 'Fifth']], [
+        [['majör', 'major'], ['büyük', 'major'], ['küçük', 'minor'], ['tam', 'perfect']], [['minör', 'minor'], ['küçük', 'minor'], ['büyük', 'major'], ['tam', 'perfect']],
+        [['eksik', 'diminished'], ['küçük', 'minor'], ['küçük', 'minor'], ['eksik', 'diminished']], [['artık', 'augmented'], ['büyük', 'major'], ['büyük', 'major'], ['artık', 'augmented']]]],
+      ['ch', { r: 'C4', types: ['M', 'm', 'd', 'A'], arp: true, cap: ['Do üzerinde dört tür: Do–Mi–Sol, Do–Mi♭–Sol, Do–Mi♭–Sol♭, Do–Mi–Sol♯.', 'Four qualities on C: C–E–G, C–E♭–G, C–E♭–G♭, C–E–G♯.'] }],
+      ['h', 'Çevrimler ve şifreler', 'Inversions and figures'],
+      ['p', 'Akorun durumu en pesteki sese (basa) göre belirlenir: kök basta ise <b>kök durumu</b>, üçlü basta ise <b>birinci çevrim</b>, beşli basta ise <b>ikinci çevrim</b>. Şifreli bas geleneğinde bu durumlar bastan yukarı aralıklarla gösterilir: 5/3 (genellikle yazılmaz), 6 (6/3) ve 6/4.',
+        'A chord’s position depends on its lowest note (the bass): with the root in the bass it is in <b>root position</b>, with the third in the bass in <b>first inversion</b>, with the fifth in the bass in <b>second inversion</b>. Figured bass shows these by intervals above the bass: 5/3 (usually omitted), 6 (6/3) and 6/4.'],
+      ['ch', { r: 'C4', types: ['M', 'M', 'M'], inv: [0, 1, 2], cap: ['Do majör: kök durumu (5/3), birinci çevrim (6), ikinci çevrim (6/4).', 'C major: root position (5/3), first inversion (6), second inversion (6/4).'] }],
+      ['p', 'Dört sesli yazıda akorun üst sesleri <b>kapalı</b> (sopranoyla tenor arası bir oktavdan az) ya da <b>açık</b> (bir oktavdan fazla) yerleştirilebilir; kök durumundaki majör ve minör akorlarda genellikle kök katlanır (Armoni bölümüne bakınız).',
+        'In four-part writing the upper voices can be in <b>close</b> position (soprano to tenor within an octave) or <b>open</b> position (more than an octave); in root-position major and minor triads the root is usually doubled (see the Harmony section).'],
+      ['chd', { c: ['C3 C4 E4 G4', 'C3 G3 E4 C5'], lab: [['kapalı', 'close'], ['açık', 'open']], cap: ['Do majör: kapalı ve açık yerleşim, kök katlı.', 'C major in close and open position, root doubled.'] }]
+    ],
+    q: [
+      [['Re–Fa–La hangi akordur?', 'What triad is D–F–A?'], [['re minör', 'D minor'], ['Re majör', 'D major'], ['re eksik', 'D diminished'], ['Fa majör', 'F major']], 0, ['Re–Fa küçük, Fa–La büyük üçlü: minör.', 'D–F minor third, F–A major third: minor.']],
+      [['Si–Re–Fa hangi türdür?', 'What quality is B–D–F?'], [['Eksik', 'Diminished'], ['Minör', 'Minor'], ['Artık', 'Augmented'], ['Majör', 'Major']], 0, ['İki küçük üçlü; Si–Fa eksik beşli.', 'Two minor thirds; B–F is a diminished fifth.']],
+      [['Mi–Sol–Do yerleşimi Do majörün hangi durumudur?', 'Which position of C major is E–G–C?'], [['Birinci çevrim (6)', 'First inversion (6)'], ['Kök durumu', 'Root position'], ['İkinci çevrim (6/4)', 'Second inversion (6/4)'], ['Üçüncü çevrim', 'Third inversion']], 0, ['Basta üçlü (Mi): birinci çevrim.', 'The third (E) in the bass: first inversion.']],
+      [['6/4 şifresi neyi gösterir?', 'What does the figure 6/4 indicate?'], [['Basta beşli olan ikinci çevrim', 'Second inversion, fifth in the bass'], ['Basta üçlü', 'Third in the bass'], ['Yedili akor', 'A seventh chord'], ['Kök durumu', 'Root position']], 0, ['Bastan yukarı altılı ve dörtlü: Sol–Do–Mi.', 'A sixth and a fourth above the bass: G–C–E.']]
+    ],
+    terms: [['üç sesli akor', 'triad'], ['kök', 'root'], ['kök durumu', 'root position'], ['birinci çevrim', 'first inversion'], ['ikinci çevrim', 'second inversion'], ['şifre', 'figure'], ['kapalı yerleşim', 'close position'], ['açık yerleşim', 'open position']],
+    r: ['kostka', 'aldwell', 'laitz2016', 'clendinning2016', 'saygun1958', 'onlu2023'] },
+
+  { id: 'yedili', u: 'a', t: ['Yedili akorlar', 'Seventh chords'],
+    s: ['Beş yedili akor türü, akor sembolleri, tonda nerede bulundukları ve çevrimleri (7, 6/5, 4/3, 4/2).', 'The five seventh-chord qualities, chord symbols, where they occur in a key and their inversions (7, 6/5, 4/3, 4/2).'],
+    b: [
+      ['p', 'Üç sesli akora kökten bir yedili eklenince <b>yedili akor</b> oluşur. Üç sesli akorun türü ve yedilinin büyüklüğü birlikte beş yaygın türü belirler.',
+        'Adding a seventh above the root of a triad makes a <b>seventh chord</b>. The quality of the triad and the size of the seventh together define five common types.'],
+      ['ch', { r: 'C4', types: ['Mm7', 'MM7', 'mm7', 'hd7', 'dd7'], arp: true, cap: ['Do üzerinde beş tür (soldan sağa): dominant yedili, majör yedili, minör yedili, yarı eksik yedili, eksik yedili.', 'Five types on C (left to right): dominant, major, minor, half-diminished and diminished seventh.'] }],
+      ['tbl', [['Tür', 'Yapı', 'Sembol', 'Tonda'], ['Type', 'Structure', 'Symbol', 'In a key']], [
+        [['dominant yedili', 'dominant seventh'], ['majör + küçük 7li', 'major + minor 7th'], 'C7', 'V7'], [['majör yedili', 'major seventh'], ['majör + büyük 7li', 'major + major 7th'], 'Cmaj7', 'IM7, IVM7'],
+        [['minör yedili', 'minor seventh'], ['minör + küçük 7li', 'minor + minor 7th'], 'Cm7', 'ii7, iii7, vi7'], [['yarı eksik yedili', 'half-diminished seventh'], ['eksik + küçük 7li', 'diminished + minor 7th'], 'Cø7 (Cm7♭5)', ['viiø7 (majör), iiø7 (minör)', 'viiø7 (major), iiø7 (minor)']],
+        [['eksik yedili', 'diminished seventh'], ['eksik + eksik 7li', 'diminished + diminished 7th'], 'C°7', ['vii°7 (minör)', 'vii°7 (minor)']]]],
+      ['h', 'Çevrimler', 'Inversions'],
+      ['p', 'Yedili akorun dört durumu vardır: kök durumu (7), birinci çevrim (6/5), ikinci çevrim (4/3) ve üçüncü çevrim (4/2; yedili basta). Üçüncü çevrimdeki dominant yedili, basın yedilisi inerek çözüldüğünden çoğunlukla toniğin birinci çevrimine gider (V4/2 – I6).',
+        'A seventh chord has four positions: root position (7), first inversion (6/5), second inversion (4/3) and third inversion (4/2, seventh in the bass). Since the bass seventh resolves down, a dominant seventh in third inversion usually moves to the tonic’s first inversion (V4/2 – I6).'],
+      ['ch', { r: 'G3', types: ['Mm7', 'Mm7', 'Mm7', 'Mm7'], inv: [0, 1, 2, 3], cap: ['Sol7 (Do majörün V7’si): 7, 6/5, 4/3, 4/2.', 'G7 (V7 of C major): 7, 6/5, 4/3, 4/2.'] }]
+    ],
+    q: [
+      [['Sol–Si–Re–Fa hangi yedili türdür?', 'What type is G–B–D–F?'], [['Dominant yedili', 'Dominant seventh'], ['Majör yedili', 'Major seventh'], ['Minör yedili', 'Minor seventh'], ['Yarı eksik yedili', 'Half-diminished seventh']], 0, ['Majör üç sesli + küçük yedili (Sol–Fa).', 'A major triad plus a minor seventh (G–F).']],
+      [['Si–Re–Fa–La hangi türdür?', 'What type is B–D–F–A?'], [['Yarı eksik yedili', 'Half-diminished seventh'], ['Eksik yedili', 'Diminished seventh'], ['Minör yedili', 'Minor seventh'], ['Dominant yedili', 'Dominant seventh']], 0, ['Eksik üç sesli (Si–Re–Fa) + küçük yedili (Si–La).', 'A diminished triad (B–D–F) plus a minor seventh (B–A).']],
+      [['4/2 şifresi hangi çevrimdir?', 'Which inversion is figured 4/2?'], [['Üçüncü çevrim (yedili basta)', 'Third inversion (seventh in the bass)'], ['Birinci çevrim', 'First inversion'], ['İkinci çevrim', 'Second inversion'], ['Kök durumu', 'Root position']], 0, ['Bastan yukarı ikili (4/2 içindeki 2): yedili ile kök yan yanadır.', 'A second above the bass (the 2 in 4/2): seventh and root are adjacent.']],
+      [['Eksik yedili akorun yedilisi hangi aralıktır?', 'What is the seventh of a diminished seventh chord?'], [['Eksik yedili', 'Diminished seventh'], ['Küçük yedili', 'Minor seventh'], ['Büyük yedili', 'Major seventh'], ['Artık altılı', 'Augmented sixth']], 0, ['Üst üste üç küçük üçlü: kökle yedili arası eksik yedili (9 yarım ses).', 'Three stacked minor thirds: root to seventh is a diminished seventh (9 half steps).']]
+    ],
+    terms: [['yedili akor', 'seventh chord'], ['dominant yedili', 'dominant seventh'], ['majör yedili', 'major seventh'], ['minör yedili', 'minor seventh'], ['yarı eksik yedili', 'half-diminished seventh'], ['eksik yedili', 'diminished seventh']],
+    r: ['kostka', 'aldwell', 'laitz2016', 'benward2015', 'onlu2023'] },
+
+  { id: 'diyatonik', u: 'a', t: ['Diyatonik akorlar, Romen rakamları ve işlevler', 'Diatonic chords, Roman numerals and functions'],
+    s: ['Majör ve minör tonda her derecenin akoru, Romen rakamı yazımı, tonik, ön dominant ve dominant işlevleri.', 'The chord on each degree in major and minor, Roman-numeral notation, tonic, predominant and dominant functions.'],
+    b: [
+      ['p', 'Bir dizinin her derecesi üzerine yalnız o dizinin sesleriyle üç sesli kurulabilir. Bu <b>diyatonik akorlar</b> Romen rakamlarıyla gösterilir: rakam kökün derecesini, büyük harf majör, küçük harf minör akoru, ° eksik ve + artık akoru belirtir.',
+        'A triad can be built on each degree of a scale using only its notes. These <b>diatonic chords</b> are labelled with Roman numerals: the numeral gives the degree of the root, upper case a major chord, lower case a minor one, ° diminished and + augmented.'],
+      ['chd', { c: ['C4 E4 G4', 'D4 F4 A4', 'E4 G4 B4', 'F4 A4 C5', 'G4 B4 D5', 'A4 C5 E5', 'B4 D5 F5'], lab: ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'], cap: ['Do majörde diyatonik üç sesliler: üç majör (I, IV, V), üç minör (ii, iii, vi), bir eksik (vii°).', 'Diatonic triads in C major: three major (I, IV, V), three minor (ii, iii, vi), one diminished (vii°).'] }],
+      ['p', 'Minörde V ve vii° akorları yükseltilmiş 7. dereceyle (armonik minör) kurulur; böylece dominant majör olur ve yeden ses toniğe çekilir: i, ii°, III, iv, V, VI, vii°.',
+        'In minor, V and vii° use the raised 7th degree (harmonic minor), so the dominant is major and the leading tone pulls to the tonic: i, ii°, III, iv, V, VI, vii°.'],
+      ['chd', { c: ['A3 C4 E4', 'B3 D4 F4', 'C4 E4 G4', 'D4 F4 A4', 'E4 G#4 B4', 'F4 A4 C5', 'G#4 B4 D5'], lab: ['i', 'ii°', 'III', 'iv', 'V', 'VI', 'vii°'], cap: ['La minörde diyatonik akorlar; V ve vii° Sol♯ ile.', 'Diatonic chords in A minor; V and vii° with G♯.'] }],
+      ['h', 'Armonik işlevler', 'Harmonic functions'],
+      ['ul', [
+        ['<b>Tonik (T)</b>: dinlenme ve varış: I (ve vi).', '<b>Tonic (T)</b>: rest and arrival: I (and vi).'],
+        ['<b>Ön dominant / subdominant (S)</b>: tonikten uzaklaşma, dominantı hazırlama: IV ve ii.', '<b>Predominant / subdominant (S)</b>: moving away and preparing the dominant: IV and ii.'],
+        ['<b>Dominant (D)</b>: gerilim ve toniğe çekim: V (V7) ve vii°.', '<b>Dominant (D)</b>: tension and pull to the tonic: V (V7) and vii°.']]],
+      ['p', 'Tonal ilerlemelerin temel düzeni <b>T → S → D → T</b>’dir (ör. I – IV – V – I, I – ii – V – I). Köklerin beşli inişleri (vi – ii – V – I) en güçlü bağlantılar sayılır; bu fikir Rameau’nun temel bas kuramına dayanır.',
+        'The basic pattern of tonal progressions is <b>T → S → D → T</b> (e.g. I – IV – V – I, I – ii – V – I). Root motion by descending fifth (vi – ii – V – I) is considered the strongest connection, an idea going back to Rameau’s fundamental bass.']
+    ],
+    q: [
+      [['Majörde hangi derecenin üç seslisi eksiktir?', 'Which degree carries the diminished triad in major?'], [['7. (vii°)', '7th (vii°)'], ['2. (ii)', '2nd (ii)'], ['3. (iii)', '3rd (iii)'], ['6. (vi)', '6th (vi)']], 0, ['Si–Re–Fa: eksik beşli.', 'B–D–F: a diminished fifth.']],
+      [['Sol majörde IV akoru hangi seslerdir?', 'What notes form IV in G major?'], [['Do–Mi–Sol', 'C–E–G'], ['Re–Fa♯–La', 'D–F♯–A'], ['La–Do–Mi', 'A–C–E'], ['Fa♯–La–Do', 'F♯–A–C']], 0, ['4. derece Do: Do majör.', 'Degree 4 is C: C major.']],
+      [['Minörde dominant akoru neden majördür?', 'Why is the dominant major in minor keys?'], [['7. derece yükseltildiği için (yeden ses)', 'Because the 7th degree is raised (leading tone)'], ['Donanım gereği', 'Because of the key signature'], ['Doğal minör kullanıldığı için', 'Because natural minor is used'], ['Beşlisi pesleştiği için', 'Because its fifth is lowered']], 0, ['La minörde Mi–Sol♯–Si: Sol♯ toniğe çekilir.', 'In A minor, E–G♯–B: G♯ pulls to the tonic.']],
+      [['ii akoru hangi işlevi taşır?', 'Which function does ii carry?'], [['Ön dominant (S)', 'Predominant (S)'], ['Tonik', 'Tonic'], ['Dominant', 'Dominant'], ['Hiçbiri', 'None']], 0, ['ii ve IV dominantı hazırlar.', 'ii and IV prepare the dominant.']]
+    ],
+    terms: [['diyatonik akor', 'diatonic chord'], ['Romen rakamı', 'Roman numeral'], ['tonik işlev', 'tonic function'], ['ön dominant', 'predominant'], ['dominant işlev', 'dominant function'], ['temel bas', 'fundamental bass']],
+    r: ['kostka', 'aldwell', 'laitz2016', 'clendinning2016', 'saygun1958', 'cologlu2016'] },
+
+  { id: 'kadans', u: 'a', t: ['Kadanslar ve cümle', 'Cadences and the phrase'],
+    s: ['Tam ve yarım kadans, plagal ve aldatıcı kadans; cümle, soru–cevap ve periyot kavramlarına giriş.', 'Authentic and half cadences, plagal and deceptive cadences; an introduction to the phrase, antecedent–consequent and the period.'],
+    b: [
+      ['p', 'Bir müzik cümlesinin sonundaki duraklama noktasına <b>kadans</b> denir. Kadanslar, cümlenin ne kadar “kapandığını” belirler.',
+        'The point of rest at the end of a musical phrase is a <b>cadence</b>. Cadences determine how “closed” a phrase sounds.'],
+      ['tbl', [['Kadans', 'Akorlar', 'Etkisi'], ['Cadence', 'Chords', 'Effect']], [
+        [['tam (otantik) kadans', 'authentic cadence'], 'V – I', ['kesin kapanış; mükemmel tam kadansta ikisi de kök durumunda, soprano tonikte', 'firm close; in a perfect authentic cadence both in root position, soprano on the tonic']],
+        [['yarım kadans', 'half cadence'], '… – V', ['dominantta askıda kalma; soru gibi', 'suspended on the dominant; like a question']],
+        [['plagal kadans', 'plagal cadence'], 'IV – I', ['yumuşak kapanış (“amin” kadansı)', 'soft close (the “amen” cadence)']],
+        [['aldatıcı kadans', 'deceptive cadence'], 'V – vi', ['beklenen tonik yerine vi; cümle uzar', 'vi instead of the expected tonic; the phrase continues']]]],
+      ['chd', { c: ['G2 D4 G4 B4', 'C3 C4 E4 C5'], lab: ['V', 'I'], cap: ['Do majörde tam kadans: yeden ses (Si) Do’ya çıkar.', 'Authentic cadence in C major: the leading tone (B) rises to C.'] }],
+      ['chd', { c: ['C3 G3 E4 C5', 'G2 G3 D4 B4'], lab: ['I', 'V'], cap: ['Yarım kadans: cümle dominantta durur.', 'Half cadence: the phrase stops on the dominant.'] }],
+      ['chd', { c: ['F2 A3 F4 C5', 'C3 G3 E4 C5'], lab: ['IV', 'I'], cap: ['Plagal kadans: ortak ses Do sopranoda kalır.', 'Plagal cadence: the common tone C holds in the soprano.'] }],
+      ['chd', { c: ['G2 D4 G4 B4', 'A2 C4 E4 C5'], lab: ['V', 'vi'], cap: ['Aldatıcı kadans: bas La’ya çıkar, vi’de üçlü (Do) katlanır.', 'Deceptive cadence: the bass rises to A; vi doubles its third (C).'] }],
+      ['h', 'Cümle ve periyot', 'Phrase and period'],
+      ['p', 'Bir kadansla biten müzikal birime <b>cümle</b> denir. Yarım kadansla biten bir <b>soru</b> cümlesini, aynı malzemeyle başlayıp tam kadansla biten bir <b>cevap</b> cümlesi izlerse ikisi birlikte bir <b>periyot</b> oluşturur. Klasik biçimin bu ve benzeri yapıları Form Bilgisi bölümünde ayrıntılı işlenir (Caplin 1998).',
+        'A musical unit ending with a cadence is a <b>phrase</b>. When an <b>antecedent</b> ending with a half cadence is followed by a <b>consequent</b> that begins with the same material and ends with an authentic cadence, the two form a <b>period</b>. These and related classical structures are treated in detail in the Form section (Caplin 1998).']
+    ],
+    q: [
+      [['V – vi hangi kadanstır?', 'Which cadence is V – vi?'], [['Aldatıcı', 'Deceptive'], ['Plagal', 'Plagal'], ['Yarım', 'Half'], ['Tam', 'Authentic']], 0, ['Beklenen I yerine vi gelir.', 'vi replaces the expected I.']],
+      [['Yarım kadans hangi akorda biter?', 'On which chord does a half cadence end?'], [['V', 'V'], ['I', 'I'], ['IV', 'IV'], ['vi', 'vi']], 0, ['Cümle dominantta askıda kalır.', 'The phrase is suspended on the dominant.']],
+      [['Mükemmel tam kadansın koşulları nelerdir?', 'What defines a perfect authentic cadence?'], [['V ve I kök durumunda, soprano tonikte', 'V and I in root position, soprano on the tonic'], ['IV – I, soprano dominantta', 'IV – I, soprano on the dominant'], ['V – vi', 'V – vi'], ['I – V, bas tonikte', 'I – V, bass on the tonic']], 0, ['İki akor da kök durumunda ve ezgi tonikte biter.', 'Both chords in root position and the melody ends on the tonic.']],
+      [['Soru ve cevap cümlelerinin oluşturduğu yapı nedir?', 'What do an antecedent and a consequent form?'], [['Periyot', 'A period'], ['Kadans', 'A cadence'], ['Sekans', 'A sequence'], ['Rondo', 'A rondo']], 0, ['Soru (yarım kadans) + cevap (tam kadans) = periyot.', 'Antecedent (half cadence) + consequent (authentic cadence) = period.']]
+    ],
+    terms: [['kadans', 'cadence'], ['tam kadans', 'authentic cadence'], ['yarım kadans', 'half cadence'], ['plagal kadans', 'plagal cadence'], ['aldatıcı kadans', 'deceptive cadence'], ['cümle', 'phrase'], ['periyot', 'period']],
+    r: ['caplin1998', 'kostka', 'aldwell', 'laitz2016', 'cologlu2016'] },
+
+  { id: 'aktarim', u: 'a', t: ['Aktarım, aktarımlı çalgılar ve ses alanları', 'Transposition, transposing instruments and ranges'],
+    s: ['Bir ezgiyi başka tona aktarma, yazılışıyla duyuluşu farklı çalgılar, dört ses (SATB) alanları ve partisyon sırası.', 'Moving a melody to another key, instruments that sound differently from how they are written, the four voice (SATB) ranges and score order.'],
+    b: [
+      ['p', '<b>Aktarım</b>, bir müziği bütün seslerini aynı aralık kadar kaydırarak başka bir perdeye taşımaktır. Tonal bir ezgi aktarılırken yeni tonun donanımı yazılır ve her ses aynı aralıkla, doğru harf adıyla taşınır: Do majördeki ezgi büyük ikili yukarı aktarılırsa Re majöre geçer.',
+        '<b>Transposition</b> moves music to another pitch level by shifting every note by the same interval. When a tonal melody is transposed, the new key signature is written and each note moves by the same interval with the correct letter name: a C-major melody transposed up a major second moves to D major.'],
+      ['mel', { n: 'C4 E4 G4 F4 E4 D4 C4', lab: 'nn', cap: ['Do majörde kısa bir ezgi.', 'A short melody in C major.'] }],
+      ['mel', { n: 'D4 F#4 A4 G4 F#4 E4 D4', key: 'D', lab: 'nn', cap: ['Aynı ezgi büyük ikili yukarıda, Re majörde (donanımda Fa♯ ve Do♯).', 'The same melody a major second higher, in D major (F♯ and C♯ in the signature).'] }],
+      ['h', 'Aktarımlı çalgılar', 'Transposing instruments'],
+      ['p', 'Bazı çalgılar yazıldıklarından farklı bir perdede duyulur. Si♭ klarnet için yazılan Do, Si♭ olarak (büyük ikili pes) duyulur; bu yüzden Do majörde duyulması istenen bir parça klarnete Re majörde yazılır.',
+        'Some instruments sound at a different pitch from the written one. A written C on the B♭ clarinet sounds as B♭ (a major second lower); a passage meant to sound in C major is therefore written in D major for the clarinet.'],
+      ['tbl', [['Çalgı', 'Yazılı Do duyulur', 'Aralık'], ['Instrument', 'Written C sounds', 'Interval']], [
+        [['Si♭ klarnet, Si♭ trompet', 'B♭ clarinet, B♭ trumpet'], 'Si♭', ['büyük ikili pes', 'major 2nd lower']], [['La klarnet', 'A clarinet'], 'La', ['küçük üçlü pes', 'minor 3rd lower']],
+        [['Fa korno, İngiliz kornosu', 'horn in F, English horn'], 'Fa', ['tam beşli pes', 'perfect 5th lower']], [['Mi♭ alto saksafon', 'E♭ alto saxophone'], 'Mi♭', ['büyük altılı pes', 'major 6th lower']],
+        [['Si♭ tenor saksafon', 'B♭ tenor saxophone'], 'Si♭', ['büyük dokuzlu pes', 'major 9th lower']], [['gitar, kontrbas', 'guitar, double bass'], 'Do', ['bir oktav pes', 'an octave lower']], [['pikolo flüt', 'piccolo'], 'Do', ['bir oktav tiz', 'an octave higher']]]],
+      ['h', 'Ses alanları ve partisyon', 'Ranges and the score'],
+      ['p', 'Dört sesli koro yazısında genel kabul gören ses alanları: <b>soprano</b> Do4–Sol5, <b>alto</b> Sol3–Re5, <b>tenor</b> Do3–Sol4, <b>bas</b> Mi2–Do4. Tenor partisi çoğunlukla bir oktav pes okunan sol anahtarında yazılır. Orkestra partisyonunda çalgılar yukarıdan aşağı tahta üflemeliler, bakır üflemeliler, vurmalılar (ve arp, klavyeli çalgılar, sesler) ve yaylılar sırasıyla dizilir.',
+        'Commonly accepted ranges in four-part choral writing: <b>soprano</b> C4–G5, <b>alto</b> G3–D5, <b>tenor</b> C3–G4, <b>bass</b> E2–C4. The tenor part is usually written in a treble clef read an octave lower. In an orchestral score the instruments appear from top to bottom as woodwinds, brass, percussion (then harp, keyboards and voices) and strings.'],
+      ['chd', { c: ['C4', 'G5', 'G3', 'D5', 'C3', 'G4', 'E2', 'C4'], lab: ['S ↓', 'S ↑', 'A ↓', 'A ↑', 'T ↓', 'T ↑', 'B ↓', 'B ↑'], cap: ['Dört sesin alt ve üst sınırları (bu uygulamanın Armoni bölümünde de kullanılır).', 'Lower and upper limits of the four voices (also used in this app’s Harmony section).'] }]
+    ],
+    q: [
+      [['Si♭ klarnette yazılı Re hangi ses olarak duyulur?', 'On the B♭ clarinet, how does a written D sound?'], [['Do', 'C'], ['Mi', 'E'], ['Re', 'D'], ['Si♭', 'B♭']], 0, ['Büyük ikili pes: Re → Do.', 'A major second lower: D → C.']],
+      [['Fa kornoda duyulması istenen Do için ne yazılır?', 'For a sounding C on the horn in F, what is written?'], [['Sol', 'G'], ['Fa', 'F'], ['Re', 'D'], ['Do', 'C']], 0, ['Korno tam beşli pes duyulur; yazılı ses tam beşli tiz olmalı: Sol.', 'The horn sounds a perfect fifth lower, so write a fifth higher: G.']],
+      [['Do majördeki bir ezgi küçük üçlü yukarı aktarılırsa hangi tona geçer?', 'A C-major melody transposed up a minor third is in which key?'], [['Mi♭ majör', 'E♭ major'], ['Mi majör', 'E major'], ['La majör', 'A major'], ['Re♯ majör', 'D♯ major']], 0, ['Do’nun küçük üçlü üstü Mi♭; Re♯ yazımı yanlış harf olur.', 'A minor third above C is E♭; D♯ would be the wrong letter.']],
+      [['Partisyonda en altta hangi çalgı grubu yer alır?', 'Which family appears at the bottom of an orchestral score?'], [['Yaylılar', 'Strings'], ['Bakır üflemeliler', 'Brass'], ['Tahta üflemeliler', 'Woodwinds'], ['Vurmalılar', 'Percussion']], 0, ['Sıra: tahta, bakır, vurmalı, (arp, klavye, ses), yaylılar.', 'Order: woodwinds, brass, percussion, (harp, keyboard, voices), strings.']]
+    ],
+    terms: [['aktarım', 'transposition'], ['aktarımlı çalgı', 'transposing instrument'], ['duyulan ses', 'concert (sounding) pitch'], ['ses alanı', 'range'], ['partisyon', 'full score']],
+    r: ['adler2016', 'gould2011', 'kostka', 'taylor1989', 'onlu2023'] }
+];
+TTD.GL = [
+  ['perde', 'pitch', ['Sesin inceliği ya da kalınlığı; titreşimin frekansına bağlıdır.', 'How high or low a sound is; it depends on frequency.']],
+  ['frekans', 'frequency', ['Saniyedeki titreşim sayısı (Hz). İki katına çıkan frekans bir oktav tizdir.', 'Vibrations per second (Hz). Doubling the frequency raises the pitch an octave.']],
+  ['tını', 'timbre', ['Bir sesi aynı perde ve gürlükteki başka bir sesten ayıran renk; doğuşkanların dağılımından doğar.', 'The colour distinguishing two sounds of equal pitch and loudness; it arises from the partials.']],
+  ['doğuşkan', 'overtone, partial', ['Temel sesle birlikte, onun tam katı frekanslarda titreşen üst sesler (harmonik dizi).', 'Upper tones vibrating at whole-number multiples of the fundamental (the harmonic series).']],
+  ['porte (dizek)', 'staff', ['Notaların yazıldığı beş çizgi ve dört aralık.', 'The five lines and four spaces on which notes are written.']],
+  ['ek çizgi', 'ledger line', ['Portenin üstüne ya da altına taşan sesler için kısa çizgi.', 'A short line extending the staff above or below.']],
+  ['anahtar', 'clef', ['Portedeki bir çizginin hangi sesi gösterdiğini belirleyen işaret (sol, fa, do anahtarları).', 'A sign fixing which pitch a line of the staff shows (G, F and C clefs).']],
+  ['orta Do (Do4)', 'middle C (C4)', ['Piyanonun ortasındaki Do, yaklaşık 261,6 Hz; bilimsel gösterimde Do4.', 'The C in the middle of the piano, about 261.6 Hz; C4 in scientific notation.']],
+  ['yarım ses', 'half step, semitone', ['Eşit düzende oktavın on ikide biri; piyanoda yan yana iki tuş.', 'One twelfth of an octave in equal temperament; two adjacent piano keys.']],
+  ['tam ses', 'whole step, tone', ['İki yarım ses.', 'Two half steps.']],
+  ['değiştirici', 'accidental', ['Sesi tizleştiren ya da pesleştiren işaret: ♯, ♭, ♮, 𝄪, 𝄫.', 'A sign that raises or lowers a note: ♯, ♭, ♮, 𝄪, 𝄫.']],
+  ['enarmonik', 'enharmonic', ['Aynı perdenin farklı adları (Fa♯ = Sol♭).', 'Different names for the same pitch (F♯ = G♭).']],
+  ['nokta', 'dot', ['Notanın değerine yarısını ekleyen işaret.', 'A sign adding half the note’s value.']],
+  ['uzatma bağı', 'tie', ['Aynı perdedeki iki notayı tek ses olarak birleştiren eğri.', 'A curve joining two notes of the same pitch into one sound.']],
+  ['üçleme', 'triplet', ['İki notalık sürenin üç eşit parçaya bölünmesi.', 'Three notes in the time of two.']],
+  ['ölçü sayısı', 'time signature', ['Ölçüdeki vuruş sayısını ve vuruşun değerini gösteren kesir biçimli işaret.', 'The fraction-like sign showing beats per bar and the beat value.']],
+  ['basit ölçü', 'simple metre', ['Vuruşun ikiye bölündüğü ölçü (2/4, 3/4, 4/4).', 'A metre whose beat divides into two (2/4, 3/4, 4/4).']],
+  ['bileşik ölçü', 'compound metre', ['Vuruşun üçe bölündüğü ölçü; vuruş noktalı değerdir (6/8, 9/8, 12/8).', 'A metre whose beat divides into three; the beat is dotted (6/8, 9/8, 12/8).']],
+  ['aksak ölçü', 'asymmetrical (aksak) metre', ['İki ve üç birimlik vuruşların birleştiği ölçü (5/8, 7/8, 2+2+2+3’lük 9/8).', 'A metre combining beats of two and three units (5/8, 7/8, 9/8 as 2+2+2+3).']],
+  ['senkop', 'syncopation', ['Vurgunun zayıf zamana kayması.', 'Displacement of accent onto a weak beat.']],
+  ['hemiola', 'hemiola', ['İki üçlü ölçünün tek bir büyük üçlü ölçü gibi duyulması.', 'Two bars of triple metre heard as one broad triple bar.']],
+  ['eksik ölçü (anakruz)', 'anacrusis, upbeat', ['İlk güçlü zamandan önce gelen ön notalar.', 'Notes preceding the first strong beat.']],
+  ['tempo', 'tempo', ['Müziğin hızı; terimlerle ya da metronom değeriyle gösterilir.', 'The speed of the music, shown by terms or metronome marks.']],
+  ['nüans', 'dynamics', ['Gürlük derecesi ve değişimi (p, f, crescendo …).', 'Levels and changes of loudness (p, f, crescendo …).']],
+  ['artikülasyon', 'articulation', ['Seslerin bağlanma ya da ayrılma biçimi (legato, staccato …).', 'How notes are joined or separated (legato, staccato …).']],
+  ['diyatonik dizi', 'diatonic scale', ['Beş tam ve iki yarım sesten oluşan yedi sesli dizi (majör, doğal minör, modlar).', 'A seven-note scale of five whole and two half steps (major, natural minor, modes).']],
+  ['derece', 'scale degree', ['Dizideki sesin sırası (1–7) ve adı: tonik, süpertonik, medyant, subdominant, dominant, submedyant, yeden.', 'A note’s position in the scale (1–7) and its name: tonic, supertonic, mediant, subdominant, dominant, submediant, leading tone.']],
+  ['tonik', 'tonic', ['Tonun merkez sesi ve akoru.', 'The central note and chord of a key.']],
+  ['dominant', 'dominant', ['Toniğin tam beşli üstündeki derece ve akoru.', 'The degree a perfect fifth above the tonic, and its chord.']],
+  ['yeden', 'leading tone', ['Toniğin yarım ses altındaki 7. derece.', 'The 7th degree, a half step below the tonic.']],
+  ['donanım', 'key signature', ['Tonun değiştiricilerinin anahtarın yanında toplu yazılışı.', 'The accidentals of a key written together after the clef.']],
+  ['beşli çemberi', 'circle of fifths', ['Tonların tam beşlilerle sıralandığı çember; her adım bir diyez ekler ya da bir bemol çıkarır.', 'Keys arranged by perfect fifths; each step adds a sharp or removes a flat.']],
+  ['ilgili ton', 'relative key', ['Aynı donanımı paylaşan majör ve minör (Do – la).', 'A major and minor key sharing a signature (C – a).']],
+  ['aynı adlı ton', 'parallel key', ['Aynı toniği paylaşan majör ve minör (Do – do).', 'A major and minor key sharing a tonic (C – c).']],
+  ['armonik minör', 'harmonic minor', ['7. derecesi yükseltilmiş minör; 6–7 arası artık ikili.', 'Minor with a raised 7th; an augmented second between 6 and 7.']],
+  ['melodik minör', 'melodic minor', ['Çıkarken 6. ve 7. derecesi yükseltilen minör.', 'Minor with raised 6th and 7th when ascending.']],
+  ['aralık', 'interval', ['İki ses arasındaki uzaklık; büyüklük (harf sayısı) ve nitelikle adlandırılır.', 'The distance between two notes, named by size (letter count) and quality.']],
+  ['tam aralık', 'perfect interval', ['Birli, dörtlü, beşli, sekizli; tam, artık ya da eksik olabilir.', 'Unison, fourth, fifth, octave; may be perfect, augmented or diminished.']],
+  ['triton', 'tritone', ['Üç tam seslik aralık: artık dörtlü ya da eksik beşli.', 'The interval of three whole steps: augmented fourth or diminished fifth.']],
+  ['aralık çevrimi', 'interval inversion', ['Alt sesin oktav yukarı taşınması; büyüklükler toplamı 9.', 'Moving the lower note up an octave; sizes add to 9.']],
+  ['pentatonik', 'pentatonic', ['Beş sesli dizi; yaygın biçimi yarım ses içermez.', 'A five-note scale; its common form has no half steps.']],
+  ['kilise modu', 'church mode', ['Orta Çağ ve Rönesans dizileri: Dor, Frig, Lidya, Miksolidya, Eol, İyon, Lokriya.', 'Medieval and Renaissance scales: Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Ionian, Locrian.']],
+  ['üç sesli akor', 'triad', ['Kök, üçlü ve beşliden oluşan akor (majör, minör, eksik, artık).', 'A chord of root, third and fifth (major, minor, diminished, augmented).']],
+  ['çevrim (akor)', 'inversion (chord)', ['Akorun kökü dışında bir sesinin basta olması (6, 6/4; 6/5, 4/3, 4/2).', 'A chord with a note other than the root in the bass (6, 6/4; 6/5, 4/3, 4/2).']],
+  ['yedili akor', 'seventh chord', ['Üç sesliye kökten yedili eklenerek kurulan dört sesli akor.', 'A four-note chord adding a seventh above the root of a triad.']],
+  ['Romen rakamı', 'Roman numeral', ['Akorun tondaki derecesini ve türünü gösteren rakam (I, ii, V7 …).', 'A numeral showing a chord’s degree and quality in the key (I, ii, V7 …).']],
+  ['kadans', 'cadence', ['Cümle sonundaki duraklama: tam, yarım, plagal, aldatıcı.', 'The point of rest ending a phrase: authentic, half, plagal, deceptive.']],
+  ['periyot', 'period', ['Soru (yarım kadans) ve cevap (tam kadans) cümlelerinden oluşan yapı.', 'An antecedent (half cadence) and a consequent (authentic cadence) together.']],
+  ['aktarım', 'transposition', ['Müziği bütün sesleri aynı aralıkla kaydırarak başka perdeye taşıma.', 'Moving music to another pitch level by shifting all notes by one interval.']],
+  ['aktarımlı çalgı', 'transposing instrument', ['Yazılışından farklı perdede duyulan çalgı (Si♭ klarnet, Fa korno …).', 'An instrument sounding at a pitch different from the written one (B♭ clarinet, horn in F …).']]
+];
+TTD.REF = {
+  saygun1958: ['Saygun, A. Adnan. <i>Musıki Temel Bilgisi (Musıki Nazariyatı)</i>, Kitap I–IV. 1958–1966.', 'Saygun, A. Adnan. <i>Musıki Temel Bilgisi (Musıki Nazariyatı)</i> [Fundamentals of music], books I–IV. 1958–1966.'],
+  onlu2023: ['Önlü, Abdullah. <i>Batı Müziği Teorisi Temel Bilgiler</i>. 2. bs. Ankara: Akademisyen Kitabevi, 2023.', 'Önlü, Abdullah. <i>Batı Müziği Teorisi Temel Bilgiler</i> [Fundamentals of Western music theory]. 2nd ed. Ankara: Akademisyen Kitabevi, 2023.'],
+  cologlu2016: ['Çöloğlu, Erdem ve Deniz Arat. <i>Alıştırmalı Müzik Teorisi 1: Terminolojiden Analize</i>. İstanbul: Pan Yayıncılık, 2016.', 'Çöloğlu, Erdem, and Deniz Arat. <i>Alıştırmalı Müzik Teorisi 1: Terminolojiden Analize</i> [Music theory with exercises 1]. Istanbul: Pan Yayıncılık, 2016.'],
+  say2002: ['Say, Ahmet. <i>Müzik Sözlüğü</i>. Ankara: Müzik Ansiklopedisi Yayınları, 2002.', 'Say, Ahmet. <i>Müzik Sözlüğü</i> [Music dictionary]. Ankara: Müzik Ansiklopedisi Yayınları, 2002.'],
+  gazimihal1961: ['Gazimihal, Mahmut Ragıp. <i>Musiki Sözlüğü</i>. 1961.', 'Gazimihal, Mahmut Ragıp. <i>Musiki Sözlüğü</i> [Music dictionary]. 1961.'],
+  sozer1996: ['Sözer, Vural. <i>Müzik: Ansiklopedik Sözlük</i>. İstanbul: Remzi Kitabevi, 1996.', 'Sözer, Vural. <i>Müzik: Ansiklopedik Sözlük</i> [Music: an encyclopedic dictionary]. Istanbul: Remzi Kitabevi, 1996.'],
+  kostka: ['Kostka, Stefan, Dorothy Payne ve Byron Almén. <i>Tonal Harmony</i>. 8. bs. New York: McGraw-Hill, 2018.', 'Kostka, Stefan, Dorothy Payne, and Byron Almén. <i>Tonal Harmony</i>. 8th ed. New York: McGraw-Hill, 2018.'],
+  aldwell: ['Aldwell, Edward, Carl Schachter ve Allen Cadwallader. <i>Harmony and Voice Leading</i>. 5. bs. Boston: Cengage, 2019.', 'Aldwell, Edward, Carl Schachter, and Allen Cadwallader. <i>Harmony and Voice Leading</i>. 5th ed. Boston: Cengage, 2019.'],
+  clendinning2016: ['Clendinning, Jane Piper ve Elizabeth West Marvin. <i>The Musician’s Guide to Theory and Analysis</i>. 3. bs. New York: W. W. Norton, 2016.', 'Clendinning, Jane Piper, and Elizabeth West Marvin. <i>The Musician’s Guide to Theory and Analysis</i>. 3rd ed. New York: W. W. Norton, 2016.'],
+  laitz2016: ['Laitz, Steven G. <i>The Complete Musician</i>. 4. bs. New York: Oxford University Press, 2016.', 'Laitz, Steven G. <i>The Complete Musician</i>. 4th ed. New York: Oxford University Press, 2016.'],
+  benward2015: ['Benward, Bruce ve Marilyn Saker. <i>Music in Theory and Practice</i>, cilt I. 9. bs. New York: McGraw-Hill, 2015.', 'Benward, Bruce, and Marilyn Saker. <i>Music in Theory and Practice</i>, vol. I. 9th ed. New York: McGraw-Hill, 2015.'],
+  gould2011: 'Gould, Elaine. <i>Behind Bars: The Definitive Guide to Music Notation</i>. London: Faber Music, 2011.',
+  taylor1989: 'Taylor, Eric. <i>The AB Guide to Music Theory</i>, Part I. London: ABRSM, 1989.',
+  randel2003: ['Randel, Don Michael (ed.). <i>The Harvard Dictionary of Music</i>. 4. bs. Cambridge, MA: Belknap Press, 2003.', 'Randel, Don Michael, ed. <i>The Harvard Dictionary of Music</i>. 4th ed. Cambridge, MA: Belknap Press, 2003.'],
+  london2012: ['London, Justin. <i>Hearing in Time: Psychological Aspects of Musical Meter</i>. 2. bs. New York: Oxford University Press, 2012.', 'London, Justin. <i>Hearing in Time: Psychological Aspects of Musical Meter</i>. 2nd ed. New York: Oxford University Press, 2012.'],
+  powers2001: 'Powers, Harold S., et al. “Mode.” <i>Grove Music Online</i>. Oxford University Press, 2001.',
+  caplin1998: 'Caplin, William E. <i>Classical Form: A Theory of Formal Functions for the Instrumental Music of Haydn, Mozart, and Beethoven</i>. New York: Oxford University Press, 1998.',
+  adler2016: ['Adler, Samuel. <i>The Study of Orchestration</i>. 4. bs. New York: W. W. Norton, 2016.', 'Adler, Samuel. <i>The Study of Orchestration</i>. 4th ed. New York: W. W. Norton, 2016.'],
+  helmholtz1863: 'Helmholtz, Hermann von. <i>Die Lehre von den Tonempfindungen als physiologische Grundlage für die Theorie der Musik</i>. Braunschweig: Vieweg, 1863.',
+  young1939: 'Young, Robert W. “Terminology for Logarithmic Frequency Units.” <i>Journal of the Acoustical Society of America</i> 11/1 (1939): 134–139.',
+  iso16: 'ISO 16:1975. <i>Acoustics — Standard Tuning Frequency (Standard Musical Pitch)</i>. Geneva: International Organization for Standardization, 1975.'
+};
+TTD.REFG = [
+  [['Türkçe kaynaklar', 'Turkish sources'], ['saygun1958', 'onlu2023', 'cologlu2016', 'say2002', 'gazimihal1961', 'sozer1996']],
+  [['Ders kitapları', 'Textbooks'], ['kostka', 'aldwell', 'clendinning2016', 'laitz2016', 'benward2015', 'taylor1989', 'caplin1998']],
+  [['Yazım, terimler ve çalgılar', 'Notation, terms and instruments'], ['gould2011', 'randel2003', 'powers2001', 'adler2016', 'london2012']],
+  [['Akustik ve standartlar', 'Acoustics and standards'], ['helmholtz1863', 'young1939', 'iso16']]
+];
+
+/* ------------------------------------------------------------------ */
+/* Temel müzik teorisi — görünümler: ana sayfa, dersler (bloklarla),     */
+/* eğitimler, yazma çalışmaları, beşli çemberi, sözlük ve kaynaklar.     */
+/* ------------------------------------------------------------------ */
+const ttStore = () => crsStore('tt');
+const ttStat = (mode, grp) => crsStat('tt', mode, grp);
+const TT_C = { key: 'tt', base: '#/temel', get D() { return TTD; }, block: (b, ctx) => ttBlock(b, ctx), keyBlocks: [] };
+function ttPlayBtn(fn, txt) { return advPlayBtn(fn, txt); }
+const ttParseList = s => String(s).split(/\s+/).filter(Boolean).map(ttP);
+// ders blokları
+function ttBlock(b, ctx) {
+  const k = b[0], o = b[1] || {};
+  const cap = o.cap ? `<p class="adv-cap">${JL(o.cap)}</p>` : '';
+  if (k === 'mel' || k === 'sc') {
+    let ps, lab;
+    if (k === 'sc') { ps = ttScale(ttP(o.t), o.type); lab = o.lab === 'deg' ? ps.map((p, i) => i < 7 || ps.length < 8 ? String(i + 1) : '8') : o.lab === 'step' ? ps.map((p, i) => i ? ttStepTxt(ps[i - 1], p) : '') : ps.map(p => ttNm(p)); }
+    else { ps = ttParseList(o.n); lab = o.lab === 'nn' ? ps.map(p => ttNm(p, o.oct)) : o.lab || null; }
+    const box = el('div', { class: 'adv-ex tt-ex' }, `<div class="ear-svg fit">${ttStaff(ps, { clef: o.clef, key: o.key, lab: lab, d: o.d })}</div>` + cap);
+    box.appendChild(ttPlayBtn(() => ttPlaySeq(ps, o.beat)));
+    return box;
+  }
+  if (k === 'chd' || k === 'ch') {
+    let cols, lab;
+    if (k === 'ch') { const r = ttP(o.r); cols = o.types.map((t, i) => ttChord(r, t, o.inv ? o.inv[i] : 0)); lab = o.lab || o.types.map((t, i) => JL(TT_CH[t].n) + (o.inv && o.inv[i] ? ' ' + TT_INV[cols[i].length][o.inv[i]][2] : '')); }
+    else { cols = o.c.map(c => ttParseList(c)); lab = o.lab ? o.lab.map(x => Array.isArray(x) ? JL(x) : x) : null; }
+    const box = el('div', { class: 'adv-ex tt-ex' }, ttChordSvg(cols, o.key || 'C', lab) + cap);
+    const row = el('div', { class: 'row2', style: 'gap:6px;flex-wrap:wrap' });
+    row.appendChild(ttPlayBtn(() => earPlayNotes(cols.map((c, i) => ({ ms: c.map(ttMidi), t: i * 1.1, d: 1 })))));
+    if (o.arp) row.appendChild(ttPlayBtn(() => earPlayNotes(cols.flatMap((c, i) => c.map((p, j) => ({ ms: [ttMidi(p)], t: i * 1.6 + j * 0.3, d: 0.5 })))), J('Ayrı ayrı', 'Broken')));
+    box.appendChild(row);
+    return box;
+  }
+  if (k === 'iv') {
+    const r = ttP(o.r || 'C4'), cols = o.list.map(x => { const m = /^(AA|dd|P|M|m|A|d)(\d+)$/.exec(x); return [r, ttAbove(r, +m[2], m[1])]; });
+    const lab = o.list.map(x => { const m = /^(AA|dd|P|M|m|A|d)(\d+)$/.exec(x); return o.abbr ? x : ttIvName(+m[2], m[1]); });
+    const box = el('div', { class: 'adv-ex tt-ex' }, ttChordSvg(cols, 'C', o.abbr ? lab : lab.map((l, i) => o.list[i])) + (o.abbr ? '' : `<p class="adv-cap">${lab.map((l, i) => `<b>${esc(o.list[i])}</b> ${esc(l)} (${ttMidi(cols[i][1]) - ttMidi(r)} ${J('yarım ses', 'semitones')})`).join(' · ')}</p>`) + cap);
+    box.appendChild(ttPlayBtn(() => earPlayNotes(cols.flatMap((c, i) => [{ ms: [ttMidi(c[0])], t: i * 1.5, d: 0.5 }, { ms: [ttMidi(c[1])], t: i * 1.5 + 0.5, d: 0.5 }, ]))));
+    return box;
+  }
+  if (k === 'kb') {
+    const kb = jzKbd({ lo: o.lo || 48, hi: o.hi || 72, silent: false });
+    const marks = {}; (o.m || []).forEach((m, i) => { marks[m] = { c: 'ok', t: o.t ? o.t[i] : '' }; }); kb.mark(marks);
+    const box = el('div', { class: 'adv-ex tt-ex tt-kb' }); box.appendChild(kb.el);
+    if (cap) box.appendChild(el('div', null, cap));
+    if (o.m && o.m.length) box.appendChild(ttPlayBtn(() => earPlayNotes(o.m.map((m, i) => ({ ms: [m], t: i * 0.4, d: 0.38 })))));
+    return box;
+  }
+  if (k === 'clefs') {
+    // aynı ses (Do4) dört anahtarda
+    const p = ttP(o.n || 'C4');
+    const box = el('div', { class: 'adv-ex tt-ex tt-sigs' }, ['T', 'B', 'A', 'Te'].map(c => `<div class="tt-sig"><div class="ear-svg fit">${ttStaff([p], { clef: c, minStep: 40 })}</div><b>${esc(JL(SF_CLEF[c]))}</b></div>`).join('') + cap);
+    box.appendChild(ttPlayBtn(() => ttPlaySeq([p])));
+    return box;
+  }
+  if (k === 'circ') { const box = el('div', { class: 'adv-ex tt-ex' }); box.appendChild(ttCircle({ small: true })); if (cap) box.appendChild(el('div', null, cap)); return box; }
+  if (k === 'rh') {
+    const tm = H.parseTime(o.time), voice = o.d.map(d => ({ p: d < 0 ? null : ttP('B4'), d: Math.abs(d) }));
+    const box = el('div', { class: 'adv-ex tt-ex' }, `<div class="ear-svg fit">${nzRender(voice, { time: o.time, clef: 'P', scale: store.set.zoom || 1, noTime: !!o.noTime }).svg}</div>` + cap);
+    box.appendChild(ttPlayBtn(() => ttPlayRhythm(o.d, tm)));
+    return box;
+  }
+  if (k === 'sig') {
+    const keys = o.keys.split(' ');
+    const box = el('div', { class: 'adv-ex tt-ex tt-sigs' }, keys.map(x => { const K = H.parseKey(x); return `<div class="tt-sig"><div class="ear-svg fit">${ttSigSvg(x, o.clef)}</div><b>${esc(H.keyName(K))}</b><span>${esc(ttSigTxt(H.keyFifths(K)))}</span></div>`; }).join('') + cap);
+    return box;
+  }
+  return jzBlock(b, ctx);
+}
+function ttStepTxt(a, b) { const d = ttMidi(b) - ttMidi(a); return d === 1 ? J('Y', 'H') : d === 2 ? J('T', 'W') : d === 3 ? J('A', 'A') : String(d); }
+// ritmi tek perdede çal; ölçünün ilk vuruşu vurgulu (daha tiz)
+function ttPlayRhythm(ds, tm) {
+  const out = []; let t = 0; const spq = 0.5;
+  ds.forEach(d => { const meas = tm.measure, inBar = ((t % meas) + meas) % meas; if (d > 0) out.push({ ms: [inBar < 1e-6 ? 84 : 79], t: t * spq, d: Math.max(0.12, Math.abs(d) * spq * 0.85) }); t += Math.abs(d); });
+  earPlayNotes(out);
+}
+
+/* ---------- beşli çemberi ---------- */
+const TT_CIRC = [['C', 'a'], ['G', 'e'], ['D', 'b'], ['A', 'f#'], ['E', 'c#'], ['B', 'g#'], ['F#', 'd#'], ['Db', 'bb'], ['Ab', 'f'], ['Eb', 'c'], ['Bb', 'g'], ['F', 'd']];
+function ttCircle(o) {
+  o = o || {};
+  const S = 300, C = 150, R1 = 128, R2 = 88, R3 = 52;
+  const wrap = el('div', { class: 'tt-circ' });
+  let s = `<svg viewBox="0 0 ${S} ${S}" class="tt-circsvg" role="img" aria-label="${esc(J('Beşli çemberi', 'Circle of fifths'))}">`;
+  s += `<circle cx="${C}" cy="${C}" r="${R1 + 16}" fill="var(--panel)" stroke="var(--line)"/><circle cx="${C}" cy="${C}" r="${(R1 + R2) / 2 - 3}" fill="none" stroke="var(--line)"/><circle cx="${C}" cy="${C}" r="${R3 + 12}" fill="none" stroke="var(--line)"/>`;
+  TT_CIRC.forEach(([M, m], i) => {
+    const a = i * Math.PI / 6, X = r => C + r * Math.sin(a), Y = r => C - r * Math.cos(a);
+    const KM = H.parseKey(M), Km = H.parseKey(m), n = H.keyFifths(KM);
+    const nm = x => H.nn({ s: x.t.s, a: x.t.a });
+    s += `<g class="tt-ck" data-k="${M}"><circle cx="${X(R1).toFixed(1)}" cy="${Y(R1).toFixed(1)}" r="17" fill="${o.sel === M ? '#e3b95f' : 'var(--panel2)'}" stroke="rgba(150,150,150,.6)"/><text x="${X(R1).toFixed(1)}" y="${(Y(R1) + 4.5).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:${o.sel === M ? '#120c02' : 'var(--text)'}">${esc(nm(KM))}</text></g>`;
+    s += `<g class="tt-ck" data-k="${m}"><circle cx="${X(R2).toFixed(1)}" cy="${Y(R2).toFixed(1)}" r="14" fill="${o.sel === m ? '#e3b95f' : 'var(--bg)'}" stroke="rgba(150,150,150,.5)"/><text x="${X(R2).toFixed(1)}" y="${(Y(R2) + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" style="fill:${o.sel === m ? '#120c02' : 'var(--muted)'}">${esc(nm(Km).charAt(0).toLowerCase() + nm(Km).slice(1))}</text></g>`;
+    s += `<text x="${X(R3).toFixed(1)}" y="${(Y(R3) + 4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" style="fill:var(--gold2)">${n === 0 ? '0' : n > 0 ? n + '♯' : (-n) + '♭'}</text>`;
+  });
+  s += '</svg>';
+  wrap.innerHTML = s;
+  wrap.querySelectorAll('.tt-ck').forEach(g => g.addEventListener('click', () => { const K = H.parseKey(g.getAttribute('data-k')); if (o.onPick) o.onPick(g.getAttribute('data-k')); else ttPlaySeq(ttScale(ttKeyTonic(K, 60), K.m === 'M' ? 'major' : 'nat'), 0.3); }));
+  return wrap;
+}
+function viewTtCircle() {
+  const S = ttStore();
+  app.appendChild(topbar(J('Beşli çemberi', 'Circle of fifths'), { backTo: '#/temel' }));
+  const pg = el('div', { class: 'page' }); app.appendChild(pg);
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, J('Dışta majör, içte ilgili minör tonlar; ortada donanımdaki diyez ya da bemol sayısı. Saat yönünde her adım bir tam beşli yukarıdır ve bir diyez ekler (ya da bir bemol çıkarır). Bir tona dokun.', 'Major keys outside, relative minors inside, the number of sharps or flats in the middle. Each clockwise step is a perfect fifth up and adds a sharp (or removes a flat). Tap a key.')));
+  const holder = el('div'); pg.appendChild(holder);
+  const info = el('div', { class: 'box' }); pg.appendChild(info);
+  function pick(k) {
+    S.circ = k; save();
+    const K = H.parseKey(k), n = H.keyFifths(K), maj = K.m === 'M', rel = maj ? H.parseKey(TT_CIRC.find(x => x[0] === k)[1]) : H.parseKey(TT_CIRC.find(x => x[1] === k)[0]);
+    const parId = maj ? k.toLowerCase() : k.charAt(0).toUpperCase() + k.slice(1), par = H.parseKey(parId);
+    const PAR_ENH = { db: 'c#', gb: 'f#', cb: 'b', 'D#': 'Eb', 'G#': 'Ab', 'A#': 'Bb' };
+    const parTxt = H.keyName(par) + (PAR_ENH[parId] ? ` (= ${H.keyName(H.parseKey(PAR_ENH[parId]))})` : '');
+    const t = ttKeyTonic(K, 60), sc = ttScale(t, maj ? 'major' : 'nat');
+    holder.innerHTML = ''; holder.appendChild(ttCircle({ sel: k, onPick: pick }));
+    info.innerHTML = `<h3>${esc(H.keyName(K))}</h3><p style="margin:0 0 6px">${J('Donanım', 'Key signature')}: <b>${esc(ttSigTxt(n))}</b> · ${J('İlgili ton', 'Relative key')}: <b>${esc(H.keyName(rel))}</b> · ${J('Aynı adlı ton', 'Parallel key')}: <b>${esc(parTxt)}</b>${Math.abs(n) >= 5 ? ` · ${J('Enarmonik eşdeğeri', 'Enharmonic equivalent')}: <b>${esc(ttEnhKey(K))}</b>` : ''}</p>` +
+      `<div class="ear-svg fit">${ttStaff(sc, { key: k, lab: sc.map(p => ttNm(p)) })}</div>`;
+    const row = el('div', { class: 'row2', style: 'gap:6px;flex-wrap:wrap;margin-top:6px' });
+    row.appendChild(ttPlayBtn(() => ttPlaySeq(sc, 0.3), J('Diziyi dinle', 'Hear the scale')));
+    row.appendChild(ttPlayBtn(() => { const T = ttChord(t, maj ? 'M' : 'm', 0); const V = ttChord(ttAbove(t, 5, 'P'), 'M', 0); earPlayNotes([{ ms: T.map(ttMidi), t: 0, d: 0.9 }, { ms: V.map(ttMidi), t: 1, d: 0.9 }, { ms: T.map(ttMidi), t: 2, d: 1.2 }]); }, J('I – V – I', 'I – V – I')));
+    info.appendChild(row);
+  }
+  pick(S.circ || 'C');
+}
+function ttEnhKey(K) {
+  const map = { 'B': 'Cb', 'F#': 'Gb', 'C#': 'Db', 'Cb': 'B', 'Gb': 'F#', 'Db': 'C#', 'g#': 'ab', 'd#': 'eb', 'a#': 'bb', 'ab': 'g#', 'eb': 'd#', 'bb': 'a#' };
+  const id = (K.m === 'M' ? 'CDEFGAB'[K.t.s] : 'cdefgab'[K.t.s]) + (K.t.a > 0 ? '#' : K.t.a < 0 ? 'b' : '');
+  return map[id] ? H.keyName(H.parseKey(map[id])) : '—';
+}
+
+/* ---------- ana sayfa ---------- */
+function ttHomeBody(pg) {
+  const S = ttStore(), L = TTD.L, nRead = L.filter(x => S.read[x.id]).length;
+  pg.appendChild(el('div', { class: 'prog' }, `<div class="row"><span>${J('Okunan dersler', 'Lessons read')}: <b style="color:var(--text)">${nRead} / ${L.length}</b></span><span>${Object.keys(TT_TRN).length} ${J('eğitim', 'drills')}</span></div><div class="bar"><i style="width:${Math.round(100 * nRead / L.length)}%"></i></div>`));
+  if (S.last) {
+    const x = L.find(l => l.id === S.last);
+    if (x) { const c = el('button', { class: 'cont', onclick: () => go('#/temel/ders/' + x.id) }, `${ic('book')}<div><small>${J('Kaldığın ders', 'Continue reading')}</small><b>${esc(JL(x.t))}</b></div>`); c.querySelector('svg').style.cssText = 'width:22px;height:22px;color:var(--gold);flex:none'; pg.appendChild(c); }
+  }
+  const cnt = u => L.filter(x => x.u === u).length;
+  crsSection(pg, J('Dersler', 'Lessons'), [
+    ['book', JL(TTD.UNITS.n[0]), J(`${cnt('n')} ders · ses, porte, değerler, ölçü, terimler`, `${cnt('n')} lessons · sound, staff, values, metre, terms`), '#/temel/dersler/n'],
+    ['book', JL(TTD.UNITS.d[0]), J(`${cnt('d')} ders · diziler, donanım, aralıklar, modlar`, `${cnt('d')} lessons · scales, key signatures, intervals, modes`), '#/temel/dersler/d'],
+    ['book', JL(TTD.UNITS.a[0]), J(`${cnt('a')} ders · akorlar, Romen rakamları, kadanslar, aktarım`, `${cnt('a')} lessons · chords, Roman numerals, cadences, transposition`), '#/temel/dersler/a']]);
+  crsSection(pg, J('Eğitim', 'Drills'), Object.keys(TT_TRN).map(m => [TT_TRN[m].ic || 'sigma', JL(TT_TRN[m].t), JL(TT_TRN[m].s), '#/temel/egitim/' + m]));
+  crsSection(pg, J('Çalışmalar', 'Exercises'), [
+    ['pen', J('Dizi Yaz', 'Write Scales'), J('Majör, minör ve modlar; doğru yazımla', 'Major, minor and modes, correctly spelled'), '#/temel/yaz/dizi'],
+    ['pen', J('Aralık Yaz', 'Write Intervals'), J('Verilen sesin üstüne ya da altına', 'Above or below a given note'), '#/temel/yaz/aralik'],
+    ['pen', J('Akor Yaz', 'Write Chords'), J('Üç sesliler, çevrimler, yedililer', 'Triads, inversions, sevenths'), '#/temel/yaz/akor'],
+    ['play', J('Deşifre', 'Note Reading'), J('Dört anahtarda hızlı okuma', 'Fast reading in four clefs'), '#/kl/desifre'],
+    ['metro', J('Ritim Okuma', 'Rhythm Reading'), J('Vurarak ritim okuma', 'Read rhythms by tapping'), '#/kl/ritim'],
+    ['note', J('Çalışma Kâğıtları', 'Worksheets'), J('Yazdırılabilir, cevap anahtarlı', 'Printable, with answer keys'), '#/kagit']]);
+  crsSection(pg, J('Araçlar ve başvuru', 'Tools and reference'), [
+    ['sigma', J('Beşli Çemberi', 'Circle of Fifths'), J('Donanım, ilgili ve aynı adlı tonlar', 'Key signatures, relative and parallel keys'), '#/temel/cember'],
+    ['book', J('Sözlük', 'Glossary'), J('Temel terimler ve karşılıkları', 'Basic terms and equivalents'), '#/temel/sozluk'],
+    ['lib', J('Kaynaklar', 'References'), J('Türkçe ve uluslararası ders kitapları', 'Turkish and international textbooks'), '#/temel/kaynak']]);
+}
+function ttHome() { const pg = el('div', { class: 'tt-home' }); ttHomeBody(pg); app.appendChild(pg); }
+function viewTtHub() { store.homeTab = 'temel'; save(); go('#/'); }
+function viewTtLessons(u) { crsLessons(TT_C, u); }
+function viewTtLesson(id) { crsLesson(TT_C, id); }
+function viewTtGloss() { crsGloss(TT_C, ['Temel Teori Sözlüğü', 'Fundamentals Glossary'], ['Ara: ör. aralık, donanım, ölçü', 'Search: e.g. interval, key signature, metre']); }
+function viewTtRefs() { crsRefs(TT_C, ['Temel Teori Kaynakları', 'Fundamentals References']); }
+
+/* ---------- eğitimler ---------- */
+const TT_TRN = {
+  nota: { t: ['Nota adları', 'Note names'], s: ['Sol, fa, alto ve tenor anahtarları', 'Treble, bass, alto and tenor clefs'], ic: 'note', d: ['Portedeki notanın adını bul.', 'Name the note on the staff.'], lv: [['Sol anahtarı', 'Treble clef'], ['Sol ve fa, ek çizgiler', 'Treble and bass, ledger lines'], ['Dört anahtar, değiştiriciler', 'Four clefs, accidentals']] },
+  aralik: { t: ['Aralık adlandırma', 'Naming intervals'], s: ['Büyüklük ve nitelik', 'Size and quality'], ic: 'sigma', d: ['İki sesin arasındaki aralığı adlandır.', 'Name the interval between the two notes.'], lv: [['Doğal sesler', 'Natural notes'], ['Değiştiricili, triton', 'With accidentals, tritone'], ['Artık, eksik, bileşik', 'Augmented, diminished, compound']] },
+  aralikkur: { t: ['Aralık kurma', 'Building intervals'], s: ['Doğru yazımla üst ve alt ses', 'Upper and lower notes, correctly spelled'], ic: 'pen', d: ['İstenen aralığı kuran sesi seç; enarmonik yazımlar yanlış sayılır.', 'Choose the note that forms the interval; enharmonic spellings count as wrong.'], lv: [['Üstte, M / m / T', 'Above, M / m / P'], ['Üstte ve altta', 'Above and below'], ['Artık ve eksik', 'Augmented and diminished']] },
+  dizi: { t: ['Dizi tanıma', 'Scale recognition'], s: ['Majör, minörler, pentatonik, modlar', 'Major, minors, pentatonic, modes'], ic: 'note', d: ['Portedeki dizinin türünü bul.', 'Identify the scale on the staff.'], lv: [['Majör ve minörler', 'Major and minors'], ['+ pentatonik, tam ses, kromatik', '+ pentatonic, whole-tone, chromatic'], ['+ kilise modları', '+ church modes']] },
+  donanim: { t: ['Donanım ve ton', 'Key signatures'], s: ['İşaretten tona, tondan işarete', 'From signature to key and back'], ic: 'sigma', d: ['Donanımı oku ya da tonun donanımını bul.', 'Read the key signature, or find the signature of a key.'], lv: [['Majör tonlar', 'Major keys'], ['Minör tonlar', 'Minor keys'], ['Tondan donanıma', 'From key to signature']] },
+  derece: { t: ['Derece adları', 'Scale degrees'], s: ['Tonik, dominant, yeden…', 'Tonic, dominant, leading tone…'], ic: 'list', d: ['Tonun istenen derecesini bul.', 'Find the requested degree of the key.'], lv: [['Majörde sayıyla', 'Major, by number'], ['Majörde adıyla', 'Major, by name'], ['Minör ve tersine', 'Minor and reverse']] },
+  akor: { t: ['Akor türleri', 'Chord qualities'], s: ['Üç sesliler, çevrimler, yedililer', 'Triads, inversions, sevenths'], ic: 'note', d: ['Portedeki akorun türünü bul.', 'Identify the chord on the staff.'], lv: [['Üç sesliler', 'Triads'], ['Üç sesliler ve çevrimler', 'Triads and inversions'], ['Yedili akorlar', 'Seventh chords']] },
+  romen: { t: ['Romen rakamları', 'Roman numerals'], s: ['Tondaki akorun derecesi', 'The degree of a chord in a key'], ic: 'sigma', d: ['Akor verilen tonda hangi Romen rakamıdır? Üçüncü seviyede akorun seslerini bul.', 'Which Roman numeral is the chord in the given key? At level 3, find the chord’s notes.'], lv: [['Majör', 'Major'], ['Minör', 'Minor'], ['Rakamdan seslere', 'From numeral to notes']] },
+  olcu: { t: ['Ölçü sayısı', 'Time signatures'], s: ['Basit ve bileşik ölçüler', 'Simple and compound metres'], ic: 'metro', d: ['Ölçü sayısı gizlenmiş iki ölçüyü oku (ve dinle): hangi ölçü?', 'Read (and hear) two bars with the time signature hidden: which metre?'], lv: [['2/4, 3/4, 4/4', '2/4, 3/4, 4/4'], ['+ 6/8, 9/8, 12/8', '+ 6/8, 9/8, 12/8'], ['+ 3/8, 5/8, 7/8', '+ 3/8, 5/8, 7/8']] },
+  terim: { t: ['Terimler', 'Terms'], s: ['Tempo, nüans, artikülasyon', 'Tempo, dynamics, articulation'], ic: 'book', d: ['Terimin anlamını seç.', 'Choose the meaning of the term.'], lv: [['Tempo', 'Tempo'], ['+ nüans ve artikülasyon', '+ dynamics and articulation'], ['Hepsi', 'All']] },
+  aktarim: { t: ['Aktarım', 'Transposition'], s: ['Aktarımlı çalgılar', 'Transposing instruments'], ic: 'list', d: ['Duyulan sesten yazılı notayı ya da yazılı notadan duyulan sesi bul (oktav numaralı).', 'Find the written note from the sounding pitch, or the sounding pitch from the written note (with octave numbers).'], lv: [['Si♭ ve Fa çalgılar', 'B♭ and F instruments'], ['+ La klarnet, alto saksafon', '+ A clarinet, alto sax'], ['+ tenor saksafon, gitar, pikolo', '+ tenor sax, guitar, piccolo']] }
+};
+const TT_NATS = 'CDEFGAB'.split('');
+function ttRandKey(maxAcc, minor) { for (let g = 0; g < 50; g++) { const k = ttRand(minor ? TT_KEYS_m : TT_KEYS_M), K = H.parseKey(k); if (Math.abs(H.keyFifths(K)) <= maxAcc) return k; } return minor ? 'a' : 'C'; }
+function ttNoteOpts(ans, extra, n) {
+  const key = p => p.s + ':' + p.a, out = [ans], seen = new Set([key(ans)]);
+  for (const p of ttShuffle(extra.slice())) { if (out.length >= (n || 5)) break; if (!p || Math.abs(p.a) > 2 || seen.has(key(p))) continue; seen.add(key(p)); out.push(p); }
+  return ttShuffle(out).map(p => [key(p), ttNm(p)]);
+}
+const TT_Q = {
+  nota(S) {
+    const lv = S.lv || 1, clef = lv === 1 ? 'T' : lv === 2 ? ttRand(['T', 'B']) : ttRand(['T', 'B', 'A', 'Te']);
+    const lo = KP_LO[clef], rng = lv === 1 ? [lo - 1, lo + 9] : [lo - 4, lo + 12], d = rng[0] + Math.floor(Math.random() * (rng[1] - rng[0] + 1));
+    const p = { s: ((d % 7) + 7) % 7, a: lv === 3 ? ttRand([0, 0, 1, -1]) : 0, o: Math.floor(d / 7) };
+    const opts = lv < 3 ? TT_NATS.map((x, i) => [i + ':0', ttNm({ s: i, a: 0 })]) : ttNoteOpts(p, [{ s: p.s, a: p.a ? 0 : 1 }, { s: p.s, a: -1 }, { s: (p.s + 1) % 7, a: p.a }, { s: (p.s + 6) % 7, a: p.a }, { s: (p.s + 2) % 7, a: 0 }], 6);
+    return { prompt: `<div class="ear-svg fit">${ttStaff([p], { clef: clef, minStep: 40 })}</div><div class="muted">${esc(JL(SF_CLEF[clef]))}</div>`, opts: opts, answer: p.s + ':' + p.a, sm: true,
+      play: () => ttPlaySeq([p]), playAfter: true, reveal: `<b>${esc(ttNm(p))}</b> (${esc(ttNm(p, true))}) — ${J('bilimsel gösterimde Do4 orta Do’dur', 'in scientific notation C4 is middle C')}.` };
+  },
+  aralik(S) {
+    const lv = S.lv || 1;
+    const pool = lv === 1 ? ['m2', 'M2', 'm3', 'M3', 'P4', 'P5', 'm6', 'M6', 'm7', 'M7', 'P8'] : lv === 2 ? ['m2', 'M2', 'm3', 'M3', 'P4', 'A4', 'd5', 'P5', 'm6', 'M6', 'm7', 'M7', 'P8'] : ['A2', 'd3', 'A4', 'd5', 'A5', 'd7', 'A6', 'd4', 'm9', 'M9', 'm10', 'M10', 'P11', 'P12'];
+    let p1, p2, iv;
+    for (let g = 0; g < 80; g++) {
+      iv = ttRand(pool); const m = /^(AA|dd|P|M|m|A|d)(\d+)$/.exec(iv);
+      p1 = { s: Math.floor(Math.random() * 7), a: lv === 1 ? 0 : ttRand([0, 0, 0, 1, -1]), o: 4 };
+      p2 = ttAbove(p1, +m[2], m[1]);
+      if (lv === 1 && p2.a !== 0) continue;
+      if (Math.abs(p2.a) > 1 && lv < 3) continue;
+      if (Math.abs(p2.a) <= 2) break;
+    }
+    const I = ttIv(p1, p2), name = ttIvName(I.num, I.q);
+    const alts = new Set([I.q + I.num]);
+    const qs = ttPerf(I.num) ? ['P', 'A', 'd'] : ['M', 'm', 'A', 'd'];
+    qs.forEach(q => alts.add(q + I.num));
+    [I.num - 1, I.num + 1].filter(n => n >= 2 && n <= 13).forEach(n => alts.add((ttPerf(n) ? 'P' : ttRand(['M', 'm'])) + n));
+    const opts = ttShuffle(Array.from(alts).slice(0, 6)).map(x => { const m = /^(AA|dd|P|M|m|A|d)(\d+)$/.exec(x); return [x, ttIvName(+m[2], m[1])]; });
+    if (!opts.some(o => o[0] === I.q + I.num)) opts[0] = [I.q + I.num, name];
+    const harm = Math.random() < 0.5;
+    return { prompt: harm ? ttChordSvg([[p1, p2]], 'C') : `<div class="ear-svg fit">${ttStaff([p1, p2], { clef: ttClefFor(p1), minStep: 44 })}</div>`, opts: opts, answer: I.q + I.num,
+      play: () => harm ? ttPlayChord([p1, p2]) : ttPlaySeq([p1, p2], 0.6), reveal: `${esc(ttNm(p1, true))} → ${esc(ttNm(p2, true))}: <b>${esc(name)}</b> · ${I.semis} ${J('yarım ses', 'semitones')} · ${J('büyüklük', 'size')}: ${J(`${I.num} harf adı sayılır`, `${I.num} letter names are counted`)}.` };
+  },
+  aralikkur(S) {
+    const lv = S.lv || 1;
+    const pool = lv === 3 ? ['A2', 'd3', 'A4', 'd5', 'A5', 'd7', 'A6', 'd4', 'A1'] : ['m2', 'M2', 'm3', 'M3', 'P4', 'P5', 'm6', 'M6', 'm7', 'M7'];
+    let p, iv, ans, up = true;
+    for (let g = 0; g < 80; g++) {
+      iv = ttRand(pool); const m = /^(AA|dd|P|M|m|A|d)(\d+)$/.exec(iv);
+      p = { s: Math.floor(Math.random() * 7), a: ttRand([0, 0, 1, -1]), o: 4 };
+      up = lv === 1 ? true : Math.random() < 0.6;
+      ans = up ? ttAbove(p, +m[2], m[1]) : ttBelow(p, +m[2], m[1]);
+      if (Math.abs(ans.a) <= (lv === 3 ? 2 : 1)) break;
+    }
+    const m = /^(AA|dd|P|M|m|A|d)(\d+)$/.exec(iv), num = +m[2];
+    const enh = []; for (const ds of [-1, 1]) { const s = (ans.s + ds + 7) % 7, idx = ttDia(ans) + ds, o = Math.floor(idx / 7); const q = { s: s, a: ttMidi(ans) - (12 * (o + 1) + TT_SEMI[s]), o: o }; if (Math.abs(q.a) <= 2) enh.push(q); }
+    const extra = enh.concat([{ s: ans.s, a: ans.a + 1, o: ans.o }, { s: ans.s, a: ans.a - 1, o: ans.o }, { s: (ans.s + 1) % 7, a: ans.a, o: ans.o }, { s: (ans.s + 6) % 7, a: ans.a, o: ans.o }]);
+    const name = ttIvName(num, m[1]);
+    return { prompt: `<div class="adv-big">${esc(ttNm(p))}</div><div>${up ? J(`üstündeki <b>${esc(name)}</b>`, `the <b>${esc(name)}</b> above`) : J(`altındaki <b>${esc(name)}</b>`, `the <b>${esc(name)}</b> below`)}</div>`,
+      opts: ttNoteOpts(ans, extra, 5), answer: ans.s + ':' + ans.a, sm: true, play: () => ttPlaySeq(up ? [p, ans] : [p, ans], 0.6),
+      reveal: `${esc(ttNm(p))} ${up ? '↑' : '↓'} ${esc(name)} = <b>${esc(ttNm(ans))}</b>. ${J(`Önce harf sayılır (${num} harf), sonra yarım sesler ayarlanır; enarmonik eşdeğer (aynı perde, başka harf) farklı bir aralıktır.`, `Count letters first (${num} letters), then adjust the half steps; an enharmonic equivalent (same pitch, other letter) is a different interval.`)}`,
+      svg: `<div class="ear-svg fit">${ttStaff(up ? [p, ans] : [ans, p], { clef: 'T', minStep: 44 })}</div>` };
+  },
+  dizi(S) {
+    const lv = S.lv || 1, pool = lv === 1 ? ['major', 'nat', 'harm', 'mel'] : lv === 2 ? ['major', 'nat', 'harm', 'mel', 'penM', 'penm', 'tam', 'krom'] : ['major', 'nat', 'harm', 'mel', 'dor', 'fri', 'lid', 'mik', 'lok', 'penM', 'penm'];
+    const type = ttRand(pool), t = { s: Math.floor(Math.random() * 7), a: ttRand([0, 0, 0, 1, -1]), o: 4 };
+    if (t.s >= 4) t.o = 3;
+    const ps = ttScale(t, type);
+    if (ps.some(p => Math.abs(p.a) > 1)) return TT_Q.dizi(S);
+    const opts = ttShuffle([type].concat(ttShuffle(pool.filter(x => x !== type)).slice(0, lv === 1 ? 3 : 5))).map(x => [x, JL(TT_SC[x].n)]);
+    return { prompt: `<div class="ear-svg fit">${ttStaff(ps, { minStep: 26 })}</div>`, opts: opts, answer: type, play: () => ttPlaySeq(ps, 0.3), playAfter: true,
+      reveal: `<b>${esc(ttNm(t))} ${esc(JL(TT_SC[type].n))}</b>: ${esc(ps.map((p, i) => i ? ttStepTxt(ps[i - 1], p) : '').filter(Boolean).join(' – '))} <span class="muted">(${J('T tam ses, Y yarım ses, A artık ikili', 'W whole step, H half step, A augmented second')})</span>` };
+  },
+  donanim(S) {
+    const lv = S.lv || 1, minor = lv === 2 || (lv === 3 && Math.random() < 0.4), k = ttRandKey(lv === 3 ? 7 : 6, minor), K = H.parseKey(k), n = H.keyFifths(K);
+    if (lv === 3) {
+      // yakın değerlerden dört çeldirici (uçlarda da her zaman yeterli seçenek kalır)
+      const near = []; for (let x = -7; x <= 7; x++) if (x !== n) near.push(x); near.sort((x, y) => Math.abs(x - n) - Math.abs(y - n) || Math.random() - 0.5);
+      const opts = [n].concat(ttShuffle(near.slice(0, 6)).slice(0, 4));
+      return { prompt: `<div class="adv-big">${esc(H.keyName(K))}</div><div class="muted">${J('Donanımı nedir?', 'What is its key signature?')}</div>`, opts: ttShuffle(opts).map(x => [String(x), ttSigTxt(x)]), answer: String(n), sm: true,
+        reveal: `${esc(H.keyName(K))}: <b>${esc(ttSigTxt(n))}</b>.`, svg: `<div class="ear-svg fit">${ttSigSvg(k)}</div>` };
+    }
+    const cands = (minor ? TT_KEYS_m : TT_KEYS_M).filter(x => x !== k && Math.abs(H.keyFifths(H.parseKey(x)) - n) <= 3);
+    const opts = ttShuffle([k].concat(ttShuffle(cands).slice(0, 4))).map(x => [x, H.keyName(H.parseKey(x))]);
+    return { prompt: `<div class="ear-svg fit">${ttSigSvg(k, Math.random() < 0.3 ? 'B' : 'T')}</div><div class="muted">${minor ? J('Hangi minör ton?', 'Which minor key?') : J('Hangi majör ton?', 'Which major key?')}</div>`, opts: opts, answer: k, sm: true,
+      reveal: `<b>${esc(H.keyName(K))}</b> (${esc(ttSigTxt(n))}). ${n > 0 ? J('Majörde son diyezin yarım ses üstü toniktir.', 'In major, the tonic is a half step above the last sharp.') : n < -1 ? J('Majörde sondan bir önceki bemol toniktir.', 'In major, the second-to-last flat is the tonic.') : ''}${minor ? ' ' + J('Minör ton, ilgili majörün üç yarım ses altındadır.', 'The minor key lies three half steps below its relative major.') : ''}` };
+  },
+  derece(S) {
+    const lv = S.lv || 1, minor = lv === 3 && Math.random() < 0.6, k = ttRandKey(lv === 1 ? 3 : 5, minor), K = H.parseKey(k), d = Math.floor(Math.random() * 7), ans = ttDegP(K, d);
+    const extra = [0, 1, 2, 3, 4, 5, 6].filter(x => x !== d).map(x => ttDegP(K, x)).concat([{ s: ans.s, a: ans.a + (ans.a < 1 ? 1 : -1) }]);
+    if (lv === 3 && Math.random() < 0.4) {
+      // tersine: bu ses hangi derece?
+      const opts = ttShuffle([0, 1, 2, 3, 4, 5, 6]).slice(0, 5); if (opts.indexOf(d) < 0) opts[0] = d;
+      return { prompt: `<div class="muted">${esc(H.keyName(K))}</div><div class="adv-big">${esc(ttNm(ans))}</div><div>${J('hangi derecedir?', 'is which degree?')}</div>`, opts: ttShuffle(opts).map(x => [String(x), (x + 1) + '. ' + JL(TT_DEG[x])]), answer: String(d),
+        reveal: `${esc(H.keyName(K))}: ${esc(ttNm(ans))} = <b>${d + 1}. ${esc(JL(TT_DEG[d]))}</b>${minor && d === 6 ? ' ' + J('(armonik minörde yükseltilmiş 7. derece)', '(the raised 7th of harmonic minor)') : ''}.` };
+    }
+    const q = lv === 1 ? J(`${d + 1}. derece`, `degree ${d + 1}`) : JL(TT_DEG[d]);
+    return { prompt: `<div class="muted">${esc(H.keyName(K))}</div><div class="adv-big">${esc(q)}</div>`, opts: ttNoteOpts(ans, extra, 5), answer: ans.s + ':' + ans.a, sm: true, play: () => ttPlaySeq([ttDegP(K, 0), ans], 0.5),
+      reveal: `${esc(H.keyName(K))}: ${d + 1}. ${J('derece', 'degree')} (${esc(JL(TT_DEG[d]))}) = <b>${esc(ttNm(ans))}</b>${minor && d === 6 ? ' ' + J('(armonik minörde yükseltilir)', '(raised in harmonic minor)') : ''}.`,
+      svg: `<div class="ear-svg fit">${ttStaff(ttScale(ttKeyTonic(K, 60), minor ? 'harm' : 'major'), { key: k, lab: [1, 2, 3, 4, 5, 6, 7, 8].map(String), minStep: 26 })}</div>` };
+  },
+  akor(S) {
+    const lv = S.lv || 1, types = lv === 3 ? ['Mm7', 'MM7', 'mm7', 'hd7', 'dd7'] : ['M', 'm', 'd', 'A'];
+    let r, type, ps, inv = 0;
+    for (let g = 0; g < 60; g++) {
+      type = ttRand(types); r = { s: Math.floor(Math.random() * 7), a: ttRand([0, 0, 1, -1]), o: 4 };
+      inv = lv === 2 ? Math.floor(Math.random() * 3) : 0; ps = ttChord(r, type, inv);
+      if (ps.every(p => Math.abs(p.a) <= 1) && ttMidi(ps[ps.length - 1]) <= 84) break;
+    }
+    const name = JL(TT_CH[type].n), invT = TT_INV[ps.length][inv];
+    let opts, ans;
+    if (lv === 2) {
+      ans = type + inv; opts = [];
+      types.forEach(t => [0, 1, 2].forEach(i => opts.push([t + i, JL(TT_CH[t].n) + ', ' + JL(TT_INV[3][i])])));
+      const near = opts.filter(o => o[0] !== ans && (o[0].charAt(0) === type.charAt(0) || +o[0].slice(-1) === inv));
+      opts = ttShuffle(opts.filter(o => o[0] === ans).concat(ttShuffle(near).slice(0, 5)));
+    }
+    else { ans = type; opts = ttShuffle(types.map(t => [t, JL(TT_CH[t].n)])); }
+    return { prompt: ttChordSvg([ps], 'C'), opts: opts, answer: ans, play: () => ttPlayChord(ps), playAlt: () => ttPlaySeq(ps, 0.35), altLabel: J('Ayrı ayrı', 'Broken'),
+      reveal: `${esc(ttNm(r))} ${esc(name)}${inv ? ', ' + esc(JL(invT)) + ' (' + invT[2] + ')' : ''}: <b>${esc(ps.map(p => ttNm(p)).join(' – '))}</b>. ${J('Kökten aralıklar', 'Intervals from the root')}: ${esc(TT_CH[type].iv.map(([k, st]) => st).join(', '))} ${J('yarım ses', 'semitones')}.` };
+  },
+  romen(S) {
+    const lv = S.lv || 1, minor = lv === 2 || (lv === 3 && Math.random() < 0.4), k = ttRandKey(lv === 1 ? 4 : 5, minor), K = H.parseKey(k), d = Math.floor(Math.random() * 7);
+    const t = ttKeyTonic(K, 55), root = ttDegP(K, d, t.o + Math.floor((t.s + d) / 7));
+    const q = TT_RNQ[K.m][d], ps = ttChord(root, q, 0), rn = TT_RN[K.m][d];
+    if (lv === 3) {
+      const ansKey = ps.map(p => p.s + ':' + p.a).join(' ');
+      const wrongs = [0, 1, 2, 3, 4, 5, 6].filter(x => x !== d).map(x => { const rr = ttDegP(K, x, 4); rr.s = (t.s + x) % 7; return ttChord(rr, TT_RNQ[K.m][x], 0); });
+      const alt = ttChord(root, q === 'M' ? 'm' : 'M', 0);
+      const opts = ttShuffle([[ansKey, ps.map(p => ttNm(p)).join(' – ')], [alt.map(p => p.s + ':' + p.a).join(' '), alt.map(p => ttNm(p)).join(' – ')]].concat(ttShuffle(wrongs).slice(0, 3).map(c => [c.map(p => p.s + ':' + p.a).join(' '), c.map(p => ttNm(p)).join(' – ')])));
+      return { prompt: `<div class="muted">${esc(H.keyName(K))}</div><div class="adv-big">${esc(rn)}</div><div>${J('akorunun sesleri?', 'consists of which notes?')}</div>`, opts: opts, answer: ansKey, play: () => ttPlayChord(ps),
+        reveal: `${esc(H.keyName(K))}: <b>${esc(rn)}</b> = ${esc(ps.map(p => ttNm(p)).join(' – '))} (${esc(JL(TT_CH[q].n))}).`, svg: ttChordSvg([ps], k) };
+    }
+    const opts = ttShuffle(TT_RN[K.m].map(x => [x, x]));
+    return { prompt: `<div class="muted">${esc(H.keyName(K))}</div>` + ttChordSvg([ps], k), opts: opts, answer: rn, sm: true, play: () => ttPlayChord(ps),
+      reveal: `${esc(ps.map(p => ttNm(p)).join(' – '))}: ${d + 1}. ${J('derece üzerinde', 'built on degree')} ${esc(JL(TT_CH[q].n))} → <b>${esc(rn)}</b>. ${J('Büyük harf majör, küçük harf minör; ° eksik akor.', 'Upper case major, lower case minor; ° diminished.')}${minor && (d === 4 || d === 6) ? ' ' + J('Minörde V ve vii°, yükseltilmiş yeden sesle kurulur.', 'In minor, V and vii° use the raised leading tone.') : ''}` };
+  },
+  olcu(S) {
+    const lv = S.lv || 1, pool = lv === 1 ? ['2/4', '3/4', '4/4'] : lv === 2 ? ['2/4', '3/4', '4/4', '6/8', '9/8', '12/8'] : ['3/4', '4/4', '6/8', '9/8', '12/8', '3/8', '5/8', '7/8'];
+    const time = ttRand(pool), P = TT_RHY[time], bars = [ttRand(P), ttRand(P)], ds = bars[0].concat(bars[1]);
+    const voice = ds.map(d => ({ p: ttP('B4'), d: d }));
+    const opts = ttShuffle([time].concat(ttShuffle(pool.filter(x => x !== time)).slice(0, 4))).map(x => [x, x]);
+    const tm = H.parseTime(time);
+    return { prompt: `<div class="ear-svg fit">${nzRender(voice, { time: time, clef: 'P', noTime: true, scale: store.set.zoom || 1 }).svg}</div>`, opts: opts, answer: time, sm: true, play: () => ttPlayRhythm(ds, tm), playAfter: true,
+      reveal: `<b>${time}</b>: ${esc(TT_METER[time] ? JL(TT_METER[time]) : '')}` };
+  },
+  terim(S) {
+    const lv = S.lv || 1, pool = TT_TERMS.filter(x => lv === 1 ? x[1] === 'tempo' : lv === 2 ? ['tempo', 'nüans', 'artikülasyon'].indexOf(x[1]) >= 0 : true);
+    const T = ttRand(pool), same = pool.filter(x => x !== T && x[1] === T[1]), other = pool.filter(x => x !== T && x[1] !== T[1]);
+    const opts = ttShuffle([T].concat(ttShuffle(same).slice(0, 3).concat(ttShuffle(other)).slice(0, 3))).map(x => [x[0], JL(x[2])]);
+    return { prompt: `<div class="muted">${esc(JL(TT_TCAT[T[1]]))}</div><div class="adv-big"><i>${esc(T[0])}</i></div>`, opts: opts, answer: T[0], reveal: `<i>${esc(T[0])}</i>: <b>${esc(JL(T[2]))}</b>.` };
+  },
+  aktarim(S) {
+    const lv = S.lv || 1, ids = lv === 1 ? ['bbcl', 'bbtp', 'fhn'] : lv === 2 ? ['bbcl', 'bbtp', 'fhn', 'acl', 'asax', 'eh'] : TT_TR.map(x => x.id);
+    const pick = ttRand(ids), I = TT_TR.find(x => x.id === pick), toWritten = Math.random() < 0.6;
+    let w, snd;
+    for (let g = 0; g < 50; g++) { w = { s: Math.floor(Math.random() * 7), a: ttRand([0, 0, 1, -1]), o: 4 + (Math.random() < 0.3 ? 1 : 0) }; snd = ttTranspose(w, I.st, I.dn); if (Math.abs(snd.a) <= 1) break; }
+    const ans = toWritten ? w : snd, given = toWritten ? snd : w;
+    const extra = [ttTranspose(ans, 12, 7), ttTranspose(ans, -12, -7), given, ttTranspose(ans, 2, 1), ttTranspose(ans, -2, -1), ttTranspose(ans, 1, 0)];
+    const key = p => p.s + ':' + p.a + ':' + p.o, out = [ans], seen = new Set([key(ans)]);
+    for (const p of ttShuffle(extra)) { if (out.length >= 5) break; if (Math.abs(p.a) > 1 || seen.has(key(p))) continue; seen.add(key(p)); out.push(p); }
+    const ivTxt = I.st < 0 ? J(`yazıldığından ${Math.abs(I.st)} yarım ses pes`, `${Math.abs(I.st)} semitones lower than written`) : J(`yazıldığından ${I.st} yarım ses tiz`, `${I.st} semitones higher than written`);
+    return { prompt: `<div class="muted">${esc(JL(I.n))} · ${J('duyulan ses', 'sounds')} ${esc(ivTxt)}</div><div class="adv-big">${toWritten ? J('Duyulan', 'Sounding') : J('Yazılı', 'Written')}: ${esc(ttNm(given, true))}</div><div>${toWritten ? J('Yazılı nota hangisi?', 'Which is the written note?') : J('Duyulan ses hangisi?', 'Which pitch sounds?')}</div>`,
+      opts: ttShuffle(out).map(p => [key(p), ttNm(p, true)]), answer: key(ans), sm: true, play: () => ttPlaySeq([snd], 0.8),
+      reveal: `${esc(JL(I.n))}: ${J('yazılı', 'written')} <b>${esc(ttNm(w, true))}</b> → ${J('duyulan', 'sounding')} <b>${esc(ttNm(snd, true))}</b>.` };
+  }
+};
+const TT_RHY = {
+  '2/4': [[1, 1], [0.5, 0.5, 1], [1, 0.5, 0.5], [2], [0.5, 0.5, 0.5, 0.5]], '3/4': [[1, 1, 1], [2, 1], [1, 2], [0.5, 0.5, 1, 1], [0.5, 0.5, 0.5, 0.5, 0.5, 0.5], [3]],
+  '4/4': [[1, 1, 1, 1], [2, 2], [2, 1, 1], [1, 1, 2], [4], [0.5, 0.5, 1, 1, 1]], '6/8': [[1.5, 1.5], [1, 0.5, 1, 0.5], [0.5, 0.5, 0.5, 1.5], [3], [1.5, 1, 0.5], [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]],
+  '9/8': [[1.5, 1.5, 1.5], [1, 0.5, 1.5, 1, 0.5], [0.5, 0.5, 0.5, 1.5, 1.5], [3, 1.5]], '12/8': [[1.5, 1.5, 1.5, 1.5], [3, 3], [1, 0.5, 1, 0.5, 3], [0.5, 0.5, 0.5, 1.5, 3]],
+  '3/8': [[1.5], [0.5, 0.5, 0.5], [1, 0.5]], '5/8': [[1, 1.5], [1.5, 1], [0.5, 0.5, 0.5, 0.5, 0.5]], '7/8': [[1, 1, 1.5], [1.5, 1, 1], [1, 1.5, 1]]
+};
+const TT_METER = {
+  '2/4': ['basit ikili ölçü: iki dörtlük vuruş', 'simple duple: two quarter-note beats'], '3/4': ['basit üçlü ölçü: üç dörtlük vuruş', 'simple triple: three quarter-note beats'], '4/4': ['basit dörtlü ölçü: dört dörtlük vuruş', 'simple quadruple: four quarter-note beats'],
+  '6/8': ['bileşik ikili ölçü: iki noktalı dörtlük vuruş, sekizlikler üçerli kümelenir', 'compound duple: two dotted-quarter beats; eighths group in threes'], '9/8': ['bileşik üçlü ölçü: üç noktalı dörtlük vuruş', 'compound triple: three dotted-quarter beats'],
+  '12/8': ['bileşik dörtlü ölçü: dört noktalı dörtlük vuruş', 'compound quadruple: four dotted-quarter beats'], '3/8': ['tek vuruşlu (hızlı tempoda) ya da üç sekizlik vuruşlu ölçü', 'one beat (at fast tempos) or three eighth-note beats'],
+  '5/8': ['aksak ölçü: 2 + 3 ya da 3 + 2 sekizlik', 'asymmetrical (aksak) metre: 2 + 3 or 3 + 2 eighths'], '7/8': ['aksak ölçü: 2 + 2 + 3 gibi kısa ve uzun vuruşlar', 'asymmetrical (aksak) metre: short and long beats such as 2 + 2 + 3']
+};
+function viewTtTrain(mode) {
+  const M = TT_TRN[mode]; if (!M) return go('#/temel');
+  crsTrain({ title: M.t, desc: M.d, backTo: '#/temel', stat: ttStat(mode), sel: null, levels: M.lv, gen: S => TT_Q[mode](S) });
+}
+
+/* ---------- yazma çalışmaları: doğru yazımla nota girişi ---------- */
+const TT_WR = {
+  dizi: { t: ['Dizi yaz', 'Write scales'], lv: [['Majör', 'Major'], ['+ doğal ve armonik minör', '+ natural and harmonic minor'], ['+ melodik minör ve modlar', '+ melodic minor and modes']] },
+  aralik: { t: ['Aralık yaz', 'Write intervals'], lv: [['Üstte M / m / T', 'Above, M / m / P'], ['Üstte ve altta', 'Above and below'], ['Artık ve eksik', 'Augmented and diminished']] },
+  akor: { t: ['Akor yaz', 'Write chords'], lv: [['Majör ve minör', 'Major and minor'], ['+ eksik, artık', '+ diminished, augmented'], ['Yedili akorlar', 'Seventh chords']] }
+};
+function ttWrTask(mode, lv) {
+  if (mode === 'dizi') {
+    const types = lv === 1 ? ['major'] : lv === 2 ? ['major', 'nat', 'harm'] : ['major', 'nat', 'harm', 'mel', 'dor', 'fri', 'lid', 'mik'];
+    for (let g = 0; g < 60; g++) {
+      const type = ttRand(types), t = { s: Math.floor(Math.random() * 7), a: ttRand([0, 0, 1, -1]), o: 4 }; if (t.s >= 4) t.o = 3;
+      const ps = ttScale(t, type); if (ps.some(p => Math.abs(p.a) > 1)) continue;
+      return { start: [t], ans: ps, txt: J(`<b>${esc(ttNm(t))} ${esc(JL(TT_SC[type].n))}</b> dizisini çıkıcı yaz (ilk nota verildi, 8 nota).`, `Write the <b>${esc(ttNm(t))} ${esc(JL(TT_SC[type].n))}</b> scale ascending (first note given, 8 notes).`), dir: 1 };
+    }
+  }
+  if (mode === 'aralik') {
+    const pool = lv === 3 ? ['A2', 'd3', 'A4', 'd5', 'A5', 'd7', 'A6', 'd4'] : ['m2', 'M2', 'm3', 'M3', 'P4', 'P5', 'm6', 'M6', 'm7', 'M7', 'P8'];
+    for (let g = 0; g < 60; g++) {
+      const iv = ttRand(pool), m = /^(AA|dd|P|M|m|A|d)(\d+)$/.exec(iv), p = { s: Math.floor(Math.random() * 7), a: ttRand([0, 0, 1, -1]), o: 4 }, up = lv === 1 || Math.random() < 0.6;
+      const a = up ? ttAbove(p, +m[2], m[1]) : ttBelow(p, +m[2], m[1]); if (Math.abs(a.a) > 1) continue;
+      return { start: [p], ans: up ? [p, a] : [p, a], txt: up ? J(`${esc(ttNm(p))} üstüne <b>${esc(ttIvName(+m[2], m[1]))}</b> yaz.`, `Write the <b>${esc(ttIvName(+m[2], m[1]))}</b> above ${esc(ttNm(p))}.`) : J(`${esc(ttNm(p))} altına <b>${esc(ttIvName(+m[2], m[1]))}</b> yaz.`, `Write the <b>${esc(ttIvName(+m[2], m[1]))}</b> below ${esc(ttNm(p))}.`), dir: up ? 1 : -1 };
+    }
+  }
+  const types = lv === 1 ? ['M', 'm'] : lv === 2 ? ['M', 'm', 'd', 'A'] : ['Mm7', 'MM7', 'mm7', 'hd7', 'dd7'];
+  for (let g = 0; g < 60; g++) {
+    const type = ttRand(types), r = { s: Math.floor(Math.random() * 7), a: ttRand([0, 0, 1, -1]), o: 4 }, ps = ttChord(r, type, 0);
+    if (ps.some(p => Math.abs(p.a) > 1)) continue;
+    return { start: [r], ans: ps, txt: J(`<b>${esc(ttNm(r))} ${esc(JL(TT_CH[type].n))}</b> akorunu kök durumunda, kökten yukarı yaz.`, `Write <b>${esc(ttNm(r))} ${esc(JL(TT_CH[type].n))}</b> in root position, upward from the root.`), dir: 1 };
+  }
+}
+function viewTtWrite(mode) {
+  const W = TT_WR[mode]; if (!W) return go('#/temel');
+  const S = ttStat('yaz-' + mode, 'wk');
+  app.appendChild(topbar(JL(W.t), { backTo: '#/temel' }));
+  const pg = el('div', { class: 'page ear' }); app.appendChild(pg);
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, J('Harf düğmesine dokunmadan önce değiştiriciyi seç; nota bir öncekinin hemen üstüne (aşağı yönlü görevlerde altına) yazılır. Her harf doğru yazılmalı: Fa♯ ile Sol♭ aynı perde olsa da farklı notalardır.', 'Choose the accidental before tapping a letter; each note is placed just above the previous one (below it in downward tasks). Spelling counts: F♯ and G♭ sound the same but are different notes.')));
+  const lvr = el('div', { class: 'seg', style: 'margin:0 0 8px' });
+  W.lv.forEach((t, i) => lvr.appendChild(el('button', { class: (S.lv || 1) === i + 1 ? 'on' : '', onclick: () => { S.lv = i + 1; save(); lvr.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i)); next(); } }, esc(JL(t)))));
+  pg.appendChild(lvr);
+  const sc = el('div', { class: 'ear-score' }); pg.appendChild(sc);
+  const task = el('div', { class: 'quiz-p' }); pg.appendChild(task);
+  const staff = el('div', { class: 'ear-svg fit' }); pg.appendChild(staff);
+  const accRow = el('div', { class: 'seg tt-acc' }); pg.appendChild(accRow);
+  const letRow = el('div', { class: 'tt-let' }); pg.appendChild(letRow);
+  const act = el('div', { class: 'row2', style: 'gap:6px;flex-wrap:wrap;margin:8px 0' }); pg.appendChild(act);
+  const fb = el('div'); pg.appendChild(fb);
+  const st = { T: null, notes: [], acc: 0, done: false, sess: 0, ok: 0 };
+  window.__pxTtW = st;
+  const drawSc = () => { sc.innerHTML = `<span>${J('Bu oturum', 'This session')}: <b>${st.ok} / ${st.sess}</b></span><span>${J('Toplam', 'Total')}: <b>${J('%' + (S.n ? Math.round(100 * S.ok / S.n) : 0), (S.n ? Math.round(100 * S.ok / S.n) : 0) + '%')}</b> (${S.n})</span>`; };
+  [[-2, '𝄫'], [-1, '♭'], [0, '♮'], [1, '♯'], [2, '𝄪']].forEach(([a, t]) => accRow.appendChild(el('button', { class: a === 0 ? 'on' : '', 'data-a': a, onclick: () => { st.acc = a; accRow.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.a === a)); } }, t)));
+  TT_NATS.forEach((x, s) => letRow.appendChild(el('button', { class: 'btn', 'data-s': s, onclick: () => add(s) }, esc(ttNm({ s: s, a: 0 })))));
+  function place(s) {
+    const prev = st.notes[st.notes.length - 1], dir = st.T.dir;
+    let o = prev.o; const cand = { s: s, a: st.acc, o: o };
+    if (dir > 0) { while (ttDia(cand) <= ttDia(prev)) cand.o++; while (ttDia(cand) - ttDia(prev) > 7) cand.o--; if (ttDia(cand) <= ttDia(prev)) cand.o++; }
+    else { while (ttDia(cand) >= ttDia(prev)) cand.o--; while (ttDia(prev) - ttDia(cand) > 7) cand.o++; if (ttDia(cand) >= ttDia(prev)) cand.o--; }
+    return cand;
+  }
+  function add(s) {
+    if (st.done || st.notes.length >= st.T.ans.length) return;
+    const p = place(s); st.notes.push(p); playChord([ttMidi(p)], 0.6);
+    st.acc = 0; accRow.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.a === 0));
+    draw();
+  }
+  function check() {
+    if (st.done) return;
+    const A = st.T.ans, N = st.notes, ok = N.length === A.length && A.every((p, i) => N[i] && N[i].s === p.s && N[i].a === p.a && ttMidi(N[i]) === ttMidi(p));
+    st.done = true; S.n++; st.sess++; if (ok) { S.ok++; st.ok++; } save(); drawSc();
+    const col = A.map((p, i) => N[i] && N[i].s === p.s && N[i].a === p.a ? '#1e8a4c' : '#c0392b');
+    draw(col);
+    fb.innerHTML = `<div class="box ear-fb ${ok ? 'ok' : 'bad'}"><p><b>${ok ? J('Doğru!', 'Correct!') : J('Olmadı.', 'Not quite.')}</b> ${J('Doğru yazım', 'Correct spelling')}: <b>${esc(A.map(p => ttNm(p)).join(' – '))}</b></p>${ok ? '' : `<div class="ear-svg fit">${ttStaff(st.T.dir < 0 ? A.slice().reverse() : A, { lab: (st.T.dir < 0 ? A.slice().reverse() : A).map(p => ttNm(p)), minStep: 28 })}</div>`}</div>`;
+  }
+  function draw(col) {
+    const ns = st.T.dir < 0 ? st.notes.slice().reverse() : st.notes;
+    const cc = col ? (st.T.dir < 0 ? col.slice(0, ns.length).reverse() : col.slice(0, ns.length)) : ns.map((p, i) => (st.T.dir < 0 ? i === ns.length - 1 : i === 0) ? '#7a5a12' : '#1b1b1b');
+    staff.innerHTML = ttStaff(ns, { col: cc, lab: ns.map(p => ttNm(p)), minStep: 30 });
+    act.innerHTML = '';
+    act.appendChild(el('button', { class: 'btn', onclick: () => { if (st.done || st.notes.length <= 1) return; st.notes.pop(); draw(); } }, ic('undo') + ' ' + J('Geri al', 'Undo')));
+    act.appendChild(ttPlayBtn(() => ttPlaySeq(st.T.dir < 0 ? st.notes.slice().reverse() : st.notes, 0.4), J('Dinle', 'Listen')));
+    if (!st.done) act.appendChild(el('button', { class: 'btn gold', onclick: check }, esc(J(`Denetle (${st.notes.length}/${st.T.ans.length})`, `Check (${st.notes.length}/${st.T.ans.length})`))));
+    else act.appendChild(el('button', { class: 'btn gold', onclick: next }, esc(J('Sonraki ›', 'Next ›'))));
+    act.querySelectorAll('svg').forEach(x => { x.style.cssText = 'width:16px;height:16px'; });
+  }
+  function next() { stopAudio(); st.T = ttWrTask(mode, S.lv || 1); st.notes = st.T.start.slice(); st.done = false; fb.innerHTML = ''; task.innerHTML = st.T.txt; draw(); }
+  drawSc(); next();
+}
+if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { TTD: TTD, TT_Q: TT_Q, ttIv: ttIv, ttAbove: ttAbove, ttBelow: ttBelow, ttScale: ttScale, ttChord: ttChord, ttWrTask: ttWrTask, ttTranspose: ttTranspose });
+
+/* ------------------------------------------------------------------ */
 /* Aralıklı tekrar kartları (SM-2 benzeri): sözlükler, kurallar, kulak    */
 /* kartları. Kayıt: store.srs = { on: {deste: true}, c: {kart: [n, ef,     */
 /* aralık (gün), vade (dk), hata]}, np: günlük yeni kart, day: {d, nw} }   */
@@ -23912,6 +25034,9 @@ function pxDrills() {
   const T = store.tm || {};
   for (const m in (T.tr || {})) add('tm', 'tm:' + m, TM_TR[m] ? JL(TM_TR[m].title) : m === 'koma' ? J('Perde söyleme', 'Pitch singing') : m, T.tr[m], TM_TR[m] ? '#/tm/egitim/' + m : m === 'koma' ? '#/tm/koma' : '#/tm');
   for (const m in (T.wk || {})) add('tm', 'tmw:' + m, J('Usul yazma', 'Usul writing'), T.wk[m], '#/tm/yazma');
+  const TT = store.tt || {};
+  for (const m in (TT.tr || {})) if (TT_TRN[m]) add('temel', 'tt:' + m, JL(TT_TRN[m].t), TT.tr[m], '#/temel/egitim/' + m);
+  for (const m in (TT.wk || {})) if (/^yaz-/.test(m) && TT_WR[m.slice(4)]) add('temel', 'ttw:' + m, JL(TT_WR[m.slice(4)].t), TT.wk[m], '#/temel/yaz/' + m.slice(4));
   const A = store.adv || {};
   for (const m in (A.tr || {})) if (AD_TR[m]) add('ileri', 'adv:' + m, JL(AD_TR[m].t), A.tr[m], '#/ileri/egitim/' + m);
   const Y = store.yy20 || {};
@@ -23919,6 +25044,7 @@ function pxDrills() {
   return out;
 }
 const PX_SEC = [
+  { id: 'temel', n: ['Temel teori', 'Fundamentals'], h: '#/temel', les: () => [TTD.L.length, Object.keys((store.tt || {}).read || {}).length] },
   { id: 'armoni', n: ['Armoni', 'Harmony'], h: '#/list' },
   { id: 'kp', n: ['Kontrpuan', 'Counterpoint'], h: '#/kp' },
   { id: 'kulak', n: ['Kulak', 'Ear'], h: '#/kulak' },
@@ -24050,6 +25176,7 @@ if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, 
 /* öğretmen sonuçları sınıf tablosunda toplar (CSV). Sunucu yoktur.      */
 /* ------------------------------------------------------------------ */
 const PXC_SEC = {
+  tt: { n: ['Temel teori', 'Fundamentals'], list: () => Object.keys(TT_TRN).map(m => [m, JL(TT_TRN[m].t)]), stat: m => ((store.tt || {}).tr || {})[m], h: m => '#/temel/egitim/' + m, les: () => TTD.L.map(l => [l.id, JL(l.t)]), read: id => !!((store.tt || {}).read || {})[id], lh: id => '#/temel/ders/' + id },
   ear: { n: ['Kulak', 'Ear'], list: () => Object.keys(EAR_MODES).map(m => [m, EAR_MODES[m].t]), stat: m => (store.ear || {})[m], h: m => '#/kulak/' + m },
   kl: { n: ['Kulak (ileri)', 'Ear (advanced)'], list: () => Object.keys(KL_TR).map(m => [m, JL(KL_TR[m].title)]).concat([['solfej', J('Solfej (prima vista)', 'Sight-singing')]]), stat: m => m === 'solfej' ? (store.ear || {}).solfej : ((store.kl || {}).tr || {})[m], h: m => '#/kl/' + m },
   form: { n: ['Form', 'Form'], list: () => Object.keys(FM_MODES).map(m => [m, FM_MODES[m].t]), stat: m => ((store.form || {}).tr || {})[m], h: m => '#/form/egitim/' + m, les: () => FORM_LESSONS.map(l => [l.id, l.t]), read: id => ((store.form || {}).read || {})[id], lh: id => '#/form/ders/' + id },

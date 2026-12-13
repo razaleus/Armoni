@@ -1,6 +1,8 @@
 # ProjectX Müzik Topluluğu Armoni Rehberi
 
-Armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 7.5).
+Temel müzik teorisi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 7.6).
+
+Sürüm 7.6’da yeni: ana sayfada yeni **Temel Teori** sekmesi: 16 ders (ses ve porte, anahtarlar, nota değerleri, ölçüler, tempo ve nüans terimleri; majör ve minör diziler, donanım ve beşli çemberi, aralıklar, modlar; üç sesli ve yedili akorlar, Romen rakamları, kadanslar, aktarım), 11 eğitim, doğru yazımı denetleyen **dizi, aralık ve akor yazma** çalışmaları, etkileşimli **beşli çemberi**, sözlük ve kaynakça.
 
 Sürüm 7.5’te yeni: İleri Armoni’de **Tonnetz laboratuvarı** (keşif: P, L, R ve S, N, H, en kısa yol, ses yürütme, diyatonik / heksatonik / oktatonik / Weitzmann bölgeleri, ikili ağ; bul; hedef; animasyonlu döngüler; Beethoven, Schubert, film ve pop örnekleri), üç yeni Tonnetz dersi, **dönüşüm kulağı** ve **zincir çözümleme** eğitimleri; solfejde **ton seçimi**.
 
