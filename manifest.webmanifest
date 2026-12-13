@@ -8,7 +8,12 @@
  "background_color": "#000000",
  "theme_color": "#000000",
  "orientation": "any",
- "description": "Dört sesli armoni, kontrpuan, kulak eğitimi ve Bach koralleri — internetsiz çalışır.",
+ "id": "./",
+ "categories": [
+  "education",
+  "music"
+ ],
+ "description": "Armoni, kontrpuan, form bilgisi, kulak eğitimi, caz ve Türk müziği: dersler, eğitimler ve kural denetimi — internetsiz çalışır.",
  "icons": [
   {
    "src": "icon-192.png",

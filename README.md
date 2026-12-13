@@ -1,6 +1,8 @@
 # ProjectX Müzik Topluluğu Armoni Rehberi
 
-Armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 6.6).
+Armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 7.0).
+
+Sürüm 7.0’da yeni: **Tekrar Kartları** (aralıklı tekrar: kurallar, terimler ve kulak kartları; günlük yeni kart sınırı), **Çalışma Kâğıtları** (aralık adlandırma ve yazma, akor tanıma, Romen rakamından akor, donanım ve ton, Türk müziği perde adları; cevap anahtarıyla yazdırılır), cazda **akorlar üzerine ezgi** yazma ve denetimi (kılavuz sesler, 7–3 çözülmesi, kaçınılacak sesler, örnek çizgi), eşlikte daha dengeli ses düzeyleri, [gizlilik politikası](https://razaleus.github.io/Armoni/privacy.html) ve Google Play hazırlığı.
 
 Sürüm 6.5 ve 6.6’da yeni: **kulak eğitimi**nde ritim okuma (vurarak), iki sesli dikte, hata bulma, çevrim ve modülasyon tanıma; **caz eşlik (play-along)**: yürüyen bas, piyano ve davulla swing, iki vuruş ve bossa nova; **kontrpuan**da envansiyon ve üç sesli füg sergisi konuları ve alıştırmaları.
 
@@ -14,7 +16,7 @@ Sürüm 6.1’de yeni: **güncelleme uyarısı** (yeni sürüm çıkınca uygula
 
 Sürüm 6.0’da yeni: **Caz** sekmesi (armoni ve form dersleri, 26 caz türü, sözlük, eğitim ve ton seçilebilen çalışmalar) ve **İngilizce** dil seçeneği.
 
-*English:* a practice app for harmony, counterpoint, musical form, ear training and jazz harmony. Open <https://razaleus.github.io/Armoni/?lang=en> or use the TR/EN button on the home page.
+*English:* a practice app for harmony, counterpoint, musical form, ear training, jazz harmony and Turkish music, with spaced-repetition cards and printable worksheets. Open <https://razaleus.github.io/Armoni/?lang=en> or use the TR/EN button on the home page.
 
 **Uygulamayı aç:** <https://razaleus.github.io/Armoni/>
 
@@ -34,6 +36,10 @@ Not: HTML dosyasını iPhone'da doğrudan (Dosyalar uygulamasından ya da bir so
 ## Bilgisayar
 
 Adresi Chrome, Edge, Firefox ya da Safari ile açın.
+
+## Gizlilik
+
+Uygulama hesap istemez, kişisel veri toplamaz ve reklam göstermez; ilerleme yalnızca cihazda saklanır. Ayrıntı: [privacy.html](https://razaleus.github.io/Armoni/privacy.html).
 
 ## İlerleme ve yedek
 
