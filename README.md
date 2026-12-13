@@ -1,6 +1,8 @@
 # ProjectX Müzik Topluluğu Armoni Rehberi
 
-Armoni, kontrpuan, form bilgisi, kulak eğitimi ve caz armonisi için alıştırma uygulaması (sürüm 6.3).
+Armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 6.4).
+
+Sürüm 6.4’te yeni: **Türk Müziği** sekmesi: Arel-Ezgi-Uzdilek ses sistemi ve koma aralıkları, dörtlü ve beşliler, 16 makam, 10 usul, saz ve söz formları, halk müziği, Kemal İlerici’nin dörtlü armonisi ve çok sesli Türk müziği (8 ders); perdeler koma değerleriyle çalınır; çeşni, makam ve usul eğitimleri, usul yazma, usul çalar ve makam gezgini.
 
 Sürüm 6.3’te yeni: **20. Yüzyıl Armonisi** (Armoni sekmesi): modlar ve simetrik diziler, dörtlü ve küme akorları, çok tonluluk, aksak ritimler; küme kuramı (normal ve asal biçim, Forte adları, aralık vektörü) ve on iki ton tekniği (8 ders); küme hesaplayıcı ve 12 ton matrisi.
 
