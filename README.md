@@ -1,6 +1,8 @@
 # ProjectX Müzik Topluluğu Armoni Rehberi
 
-Armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 7.3).
+Armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 7.4).
+
+Sürüm 7.4’te yeni: **İlerleme** panosu (bölümlere göre doğruluk, son 14 günün çalışması, bölüm tablosu, “bugün ne çalışayım?” önerileri); **Sınıf ve Ödevler** (öğretmen hazır alıştırmalardan, soru hedefli eğitimlerden ve derslerden ödev hazırlar, kodu ya da QR’ı gönderir; öğrenci tek bir sonuç kodu yollar; sınıf tablosu ve CSV); MusicXML’in yanında **MIDI dışa aktarma**; makam seyirleri **AEU koma işaretli MusicXML** ve perde bükmeli MIDI olarak kaydedilebilir.
 
 Sürüm 7.3’te yeni: cazda **klavyede dizilim** eğitimi (kabuk, köksüz A/B, drop 2 ve So What dizilimleri; ekran ya da MIDI klavye; ii–V–I’de ses yürütmesi denetimi), **ton merkezleri** kulağı (bir ii–V–I’nin hangi tona gittiği) ve **soru–cevap doğaçlama** (trading fours; mikrofonla değerlendirme); kulakta **solfej (prima vista)** (dört seviye; sol, fa ve alto anahtarları; tempoda mikrofonla nota nota değerlendirme) ve **deşifre** (sol, fa, alto ve tenor anahtarlarında hızlı nota okuma).
 
