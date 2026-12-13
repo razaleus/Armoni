@@ -577,6 +577,26 @@ html.light .hero img,html.light .topbar .tb-logo{filter:brightness(.72) saturate
 .adv-chip.bad{border-color:var(--err)}
 .adv-errs{margin:6px 0 0;padding-left:18px;font-size:calc(13px*var(--fs,1));line-height:1.5}
 .ear-svg.fit svg{max-width:100%;height:auto}
+/* 20. yüzyıl */
+.yy-pcsrow{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.yy-clock{width:132px;height:132px;flex:none}
+.yy-pcsinfo{flex:1;min-width:190px}
+.yy-info{font-size:calc(12.5px*var(--fs,1));width:100%}
+.yy-info th{text-align:left;color:var(--muted);font-weight:600;white-space:nowrap;padding-right:8px;vertical-align:top}
+.yy-keys{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:8px 0}
+.yy-key{display:flex;flex-direction:column;align-items:center;padding:5px 2px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text)}
+.yy-key b{font-size:calc(13px*var(--fs,1))}
+.yy-key small{font-size:calc(10.5px*var(--fs,1));color:var(--muted)}
+.yy-key.on{border-color:var(--gold);background:rgba(227,185,95,.18)}
+.yy-key:disabled{opacity:.55}
+.yy-mxw{overflow-x:auto;margin:6px 0}
+.yy-mx{border-collapse:collapse;font-size:calc(11.5px*var(--fs,1));margin:0 auto}
+.yy-mx td,.yy-mx th{padding:3px 3px;text-align:center;min-width:20px}
+.yy-mx td{border:1px solid var(--line)}
+.yy-mx .yy-l{color:var(--gold2);font-weight:700;cursor:pointer;font-size:calc(10.5px*var(--fs,1))}
+.yy-mx .yy-l.sel{background:rgba(227,185,95,.25);border-radius:5px}
+.yy-mx .yy-d{background:rgba(227,185,95,.12)}
+.yy-q{font-size:calc(14.5px*var(--fs,1));line-height:1.6;margin:4px 0}
 
 </style>
 </head>
@@ -4724,7 +4744,7 @@ window.KontrpuanData.SOL = {"kp1-1":"{\"rh\":[],\"p\":[[\"A4\"],[\"D5\"],[\"C5\"
 (function () {
 'use strict';
 const H = window.Harmony, D = window.ArmoniData, GL = window.GLYPHS, AS = window.ASSETS || {};
-const APP = _T(1133), VERSION = '6.2';
+const APP = _T(1133), VERSION = '6.3';
 const VOICES = H.VOICES, VTR = H.VTR;
 const VCOL = { S: '#c0392b', A: '#1e8449', T: '#1f5fa8', B: '#7d3c98' };
 const INK = '#1b1b1b', SOLCOL = '#0e6f78';
@@ -4858,7 +4878,9 @@ const routes = [
   [/^\/caz$/, viewJzHub], [/^\/caz\/dersler\/(h|f)$/, viewJzLessons], [/^\/caz\/ders\/([\w-]+)$/, viewJzLesson], [/^\/caz\/stiller$/, viewJzStyles], [/^\/caz\/stil\/([\w-]+)$/, viewJzStyle],
   [/^\/caz\/sozluk$/, viewJzGloss], [/^\/caz\/kaynak$/, viewJzRefs], [/^\/caz\/egitim\/(\w+)$/, viewJzTrain], [/^\/caz\/calisma\/(\w+)$/, viewJzWork],
   [/^\/ileri$/, viewAdvHub], [/^\/ileri\/dersler\/(r|g)$/, viewAdvLessons], [/^\/ileri\/ders\/([\w-]+)$/, viewAdvLesson], [/^\/ileri\/egitim\/(\w+)$/, viewAdvTrain], [/^\/ileri\/tonnetz$/, viewAdvTonnetz],
-  [/^\/ileri\/partimento$/, viewAdvPartimento], [/^\/ileri\/semalar$/, viewAdvSchemas], [/^\/ileri\/sozluk$/, viewAdvGloss], [/^\/ileri\/kaynak$/, viewAdvRefs]
+  [/^\/ileri\/partimento$/, viewAdvPartimento], [/^\/ileri\/semalar$/, viewAdvSchemas], [/^\/ileri\/sozluk$/, viewAdvGloss], [/^\/ileri\/kaynak$/, viewAdvRefs],
+  [/^\/yy20$/, viewYyHub], [/^\/yy20\/dersler\/(d|k)$/, viewYyLessons], [/^\/yy20\/ders\/([\w-]+)$/, viewYyLesson], [/^\/yy20\/egitim\/(\w+)$/, viewYyTrain], [/^\/yy20\/kume$/, viewYyKume],
+  [/^\/yy20\/matris$/, viewYyMatris], [/^\/yy20\/sozluk$/, viewYyGloss], [/^\/yy20\/kaynak$/, viewYyRefs]
 ];
 let cleanup = null;
 function route() {
@@ -4949,6 +4971,7 @@ function viewHome() {
     ['note', _T(1180), _T(1181), '#/koral'],
     ['sigma', _T(1182), _T(1183), '#/analiz'],
     ['sigma', J('İleri Armoni', 'Advanced Harmony'), J('Kromatizm, Neo-Riemann, partimento, galant şemalar', 'Chromaticism, Neo-Riemann, partimento, galant schemata'), '#/ileri'],
+    ['sigma', J('20. Yüzyıl Armonisi', '20th-Century Harmony'), J('Diziler, yeni akorlar, küme kuramı, 12 ton', 'Scales, new chords, set theory, twelve-tone'), '#/yy20'],
     ['play', _T(1184), _T(1185), '#/pop'],
     ['lib', _T(1167), _T(1186), '#/refs'],
     ['bulb', _T(1170), _T(1171), '#/zayif?a']
@@ -6459,6 +6482,11 @@ function viewAbout() {
   const pg = el('div', { class: 'page' });
   pg.appendChild(el('div', { class: 'hero', style: 'padding-top:10px' }, (AS.logo ? `<img src="${AS.logo}" alt="ProjectX">` : '') + _F(1484,[esc(APP),VERSION])));
   pg.appendChild(el('div', { class: 'box' }, _T(1485)));
+  pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Sürüm 6.3’te yeni', 'New in version 6.3')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
+    J('<b>20. Yüzyıl Armonisi</b> (Armoni sekmesi): modlar ve simetrik diziler, yeni akor yapıları (dörtlü, küme, çoklu akor), paralel akorlar ve çok tonluluk, toplamalı ritim ve aksak; küme kuramı ve on iki ton tekniği üzerine 8 ders', '<b>20th-Century Harmony</b> (Harmony tab): 8 lessons on modes and symmetrical scales, new chord structures (quartal, cluster, polychord), planing and polytonality, additive rhythm and aksak, set theory and twelve-tone technique'),
+    J('<b>Küme hesaplayıcı</b> (normal ve asal biçim, Forte adı, aralık vektörü, Z eşi, tümleyen) ve <b>12 ton matrisi</b> (48 biçim, dinleme, kombinatoryallik)', 'A <b>set calculator</b> (normal and prime form, Forte name, interval vector, Z partner, complement) and a <b>12-tone matrix</b> (48 forms, playback, combinatoriality)'),
+    J('Eğitimler: dizi tanıma, akor yapıları, küme soruları ve dizi biçimleri', 'Drills: scale recognition, chord structures, set questions and row forms')
+  ].map(x => '<li>' + x + '</li>').join('')}</ul>`));
   pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Sürüm 6.2’de yeni', 'New in version 6.2')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
     J('<b>İleri Armoni</b> (Armoni sekmesi): Romantik kromatik armoni (kromatik medyantlar, Neo-Riemann kuramı, Tristan akoru, doğrusal kromatizm, üçlü ilişkili ton planları) ve partimento geleneği (oktav kuralı, kadanslar, 20 galant şema) üzerine 10 ders', '<b>Advanced Harmony</b> (Harmony tab): 10 lessons on Romantic chromatic harmony (chromatic mediants, Neo-Riemannian theory, the Tristan chord, linear chromaticism, third-related key schemes) and the partimento tradition (rule of the octave, cadences, 20 galant schemata)'),
     J('Eğitimler: P·L·R dönüşümleri, medyant kulağı, şema tanıma ve oktav kuralı; çalışmalar: etkileşimli Tonnetz ve partimento şifreleme (ton seçilebilir)', 'Drills: P·L·R transformations, mediant ear, schema recognition and the rule of the octave; exercises: an interactive Tonnetz and partimento figuring (any key)'),
@@ -10406,7 +10434,7 @@ async function parseCode(code) {
 }
 
 /* ---------- yedekleme ---------- */
-const BK_KEYS = ['ans', 'best', 'custom', 'set', 'kp', 'tkey', 'stats', 'ear', 'koral', 'results', 'packs', 'pop', 'last', 'homeTab', 'form', 'anl', 'plan', 'examHist', 'ptPat', 'jazz', 'adv'];
+const BK_KEYS = ['ans', 'best', 'custom', 'set', 'kp', 'tkey', 'stats', 'ear', 'koral', 'results', 'packs', 'pop', 'last', 'homeTab', 'form', 'anl', 'plan', 'examHist', 'ptPat', 'jazz', 'adv', 'yy20', 'tm'];
 function backupObj() {
   const s = {};
   for (const k of BK_KEYS) if (store[k] !== undefined) s[k] = store[k];
@@ -10466,10 +10494,11 @@ function restoreBackup(obj, mode) {
       for (const k of ['read', 'quiz']) { Z[k] = Z[k] || {}; for (const kk in s.jazz[k] || {}) { const a = Z[k][kk], b = s.jazz[k][kk]; if (a === undefined || (typeof b === 'number' && typeof a === 'number' && b > a)) Z[k][kk] = b; } }
       for (const k of ['tr', 'wk']) { Z[k] = Z[k] || {}; mergeCounts(Z[k], s.jazz[k]); }
     }
-    if (s.adv) {   // ileri armoni: okunan dersler, test puanları, eğitim / çalışma sayaçları
-      const A = store.adv = store.adv || {};
-      for (const k of ['read', 'quiz']) { A[k] = A[k] || {}; for (const kk in s.adv[k] || {}) { const a = A[k][kk], b = s.adv[k][kk]; if (a === undefined || (typeof b === 'number' && typeof a === 'number' && b > a)) A[k][kk] = b; } }
-      for (const k of ['tr', 'wk']) { A[k] = A[k] || {}; mergeCounts(A[k], s.adv[k]); }
+    for (const sk of ['adv', 'yy20', 'tm']) {   // ders modülleri: okunan dersler, test puanları, eğitim / çalışma sayaçları
+      if (!s[sk]) continue;
+      const A = store[sk] = store[sk] || {};
+      for (const k of ['read', 'quiz']) { A[k] = A[k] || {}; for (const kk in s[sk][k] || {}) { const a = A[k][kk], b = s[sk][k][kk]; if (a === undefined || (typeof b === 'number' && typeof a === 'number' && b > a)) A[k][kk] = b; } }
+      for (const k of ['tr', 'wk']) { A[k] = A[k] || {}; mergeCounts(A[k], s[sk][k]); }
     }
     if (s.anl && (!store.anl || (s.anl.n || 0) > (store.anl.n || 0))) store.anl = s.anl;
     if (s.plan) {
@@ -16162,6 +16191,164 @@ function viewJzWork(mode) {
 window.PXT = Object.assign(window.PXT || {}, { JZD: JZD, jzQ: jzQ, JZ_P: JZ_P, JZ_F: JZ_F, JZ_CS: JZ_CS, JZ_Q: JZ_Q, jzProg: jzProg, jzVoice: jzVoice, jzRH: JZ_RH, jzBL: JZ_BL, jzRealize: jzRealize, jzCheckRootless: jzCheckRootless, jzCheckGuide: jzCheckGuide, jzBeats: jzBeats, jzUp: jzUp, JZ_IV: JZ_IV, jzSamePc: jzSamePc, jzKeys: JZ_TON12 });
 
 /* ------------------------------------------------------------------ */
+/* Ortak ders görünümleri: İleri Armoni, 20. yüzyıl, Türk müziği          */
+/* C = { key: store anahtarı, base: '#/ileri', D: veri, block: fn,         */
+/*       keyBlocks: ton seçici gösteren blok türleri, title: [tr, en] }    */
+/* ------------------------------------------------------------------ */
+function crsStore(key) {
+  store[key] = store[key] || {};
+  const S = store[key];
+  S.read = S.read || {}; S.quiz = S.quiz || {}; S.tr = S.tr || {}; S.wk = S.wk || {};
+  return S;
+}
+function crsStat(key, mode, grp) { const S = crsStore(key), T = S[grp || 'tr']; return (T[mode] = Object.assign({ n: 0, ok: 0 }, T[mode] || {})); }
+function crsLessons(C, u) {
+  const S = crsStore(C.key), U = C.D.UNITS[u]; if (!U) return go(C.base);
+  app.appendChild(topbar(JL(U[0]), { backTo: C.base }));
+  const pg = el('div', { class: 'page' });
+  pg.appendChild(el('div', { class: 'box' }, `<p>${JL(U[1])}</p>`));
+  C.D.L.filter(L => L.u === u).forEach((L, i) => {
+    const qs = S.quiz[L.id];
+    pg.appendChild(el('button', { class: 'card', onclick: () => go(C.base + '/ders/' + L.id) }, `<div class="ic">${i + 1}</div><div class="bd"><b>${esc(JL(L.t))}</b><span>${esc(JL(L.s))}</span></div>${S.read[L.id] ? `<span class="badge ok">✓${qs != null ? ' ' + qs + '%' : ''}</span>` : ''}`));
+  });
+  app.appendChild(pg);
+}
+function crsLesson(C, id) {
+  const L = C.D.L.find(x => x.id === id); if (!L) return go(C.base);
+  const S = crsStore(C.key); S.last = id; save();
+  const list = C.D.L.filter(x => x.u === L.u), idx = list.indexOf(L);
+  app.appendChild(topbar(JL(L.t), { backTo: C.base + '/dersler/' + L.u }));
+  const pg = el('div', { class: 'page fm-ders' });
+  pg.appendChild(el('div', { class: 'box fm-sum' }, `<p class="muted" style="margin:0 0 6px;font-size:calc(12.5px*var(--fs,1))">${idx + 1}. ${J('ders', 'lesson')} · ${esc(JL(C.D.UNITS[L.u][0]))}</p><p style="margin:0">${JL(L.s)}</p>`));
+  const ctx = { ton: S.exTon != null ? S.exTon : 0, redraw: [] };
+  if (C.keyBlocks && L.b.some(x => C.keyBlocks.indexOf(x[0]) >= 0)) {
+    const kr = jzSel({ ton: ctx.ton }, () => {}, J('Örneklerin tonu', 'Key of the examples'), 'M');
+    const sel = kr.querySelector('select');
+    sel.querySelector('option[value="rnd"]').remove();
+    sel.value = String(ctx.ton);
+    sel.addEventListener('change', () => { ctx.ton = +sel.value; S.exTon = ctx.ton; save(); ctx.redraw.forEach(f => f()); });
+    pg.appendChild(kr);
+  }
+  let box = null;
+  for (const b of L.b) {
+    if (b[0] === 'h2' || !box) { box = el('div', { class: 'box' }); pg.appendChild(box); if (b[0] === 'h2') { box.appendChild(el('h3', null, esc(JL([b[1], b[2]])))); continue; } }
+    box.appendChild(C.block(b, ctx));
+  }
+  if (L.terms && L.terms.length) pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Terimler', 'Terms')}</h3><table class="t fm-terms"><tr><th>${J('Türkçe', 'Turkish')}</th><th>${J('İngilizce', 'English')}</th></tr>${L.terms.map(t => `<tr><td><b>${esc(t[0])}</b></td><td>${esc(t[1])}</td></tr>`).join('')}</table>`));
+  if (L.q && L.q.length) {
+    const qb = el('div', { class: 'box' }, `<h3>${J('Kendini dene', 'Check yourself')}</h3>`);
+    const ans = {};
+    L.q.forEach((q, i) => {
+      const w = el('div', { class: 'fm-q' }, `<p><b>${i + 1}.</b> ${JL(q[0])}</p>`);
+      const g = el('div', { class: 'ear-opts col1' });
+      jzShuffle(q[1].map((o, j) => j)).forEach(j => {
+        const b = el('button', { class: 'ear-opt' }, JL(q[1][j]));
+        b.dataset.j = j;
+        b.addEventListener('click', () => {
+          if (ans[i] != null) return;
+          ans[i] = j;
+          g.querySelectorAll('button').forEach(bb => { const jj = +bb.dataset.j; if (jj === q[2]) bb.classList.add('ok'); else if (jj === j) bb.classList.add('bad'); });
+          w.appendChild(el('p', { class: 'fm-why ' + (j === q[2] ? 'ok' : 'bad') }, `<b>${j === q[2] ? J('Doğru.', 'Correct.') : J('Olmadı.', 'Not quite.')}</b> ${JL(q[3])}`));
+          if (Object.keys(ans).length === L.q.length) {
+            const good = L.q.filter((qq, k) => ans[k] === qq[2]).length;
+            S.quiz[id] = Math.round(100 * good / L.q.length); S.read[id] = true; save();
+            qb.appendChild(el('p', { class: 'fm-res' }, J(`Sonuç: <b>${good} / ${L.q.length}</b>. Ders tamamlandı olarak işaretlendi.`, `Result: <b>${good} / ${L.q.length}</b>. Lesson marked as completed.`)));
+          }
+        });
+        g.appendChild(b);
+      });
+      w.appendChild(g); qb.appendChild(w);
+    });
+    pg.appendChild(qb);
+  }
+  if (L.listen && L.listen.length) pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Dinleme önerileri', 'Listening')}</h3><ul>${L.listen.map(x => `<li>${JL(x)}</li>`).join('')}</ul>`));
+  if (L.r && L.r.length) pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Kaynaklar', 'References')}</h3><ul class="fm-refs">${L.r.map(r => `<li>${C.D.REF[r] ? JL(C.D.REF[r]) : esc(r)}</li>`).join('')}</ul>`));
+  const nav = el('div', { class: 'row2', style: 'margin:10px 0 18px' });
+  if (idx > 0) nav.appendChild(el('button', { class: 'btn', onclick: () => go(C.base + '/ders/' + list[idx - 1].id) }, J('‹ Önceki ders', '‹ Previous')));
+  nav.appendChild(el('button', { class: 'btn gold', onclick: () => { S.read[id] = true; save(true); if (idx + 1 < list.length) go(C.base + '/ders/' + list[idx + 1].id); else go(C.base + '/dersler/' + L.u); } }, S.read[id] ? J('Sonraki ders ›', 'Next lesson ›') : J('Okudum, sonraki ›', 'Done, next ›')));
+  pg.appendChild(nav);
+  app.appendChild(pg);
+}
+function crsGloss(C, title, ph) {
+  app.appendChild(topbar(JL(title), { backTo: C.base }));
+  const pg = el('div', { class: 'page' });
+  const inp = el('input', { class: 'inp', placeholder: JL(ph) });
+  pg.appendChild(inp);
+  const list = el('div'); pg.appendChild(list);
+  const loc = _L === 'en' ? 'en' : 'tr';
+  const rows = C.D.GL.slice().sort((a, b) => (_L === 'en' ? a[1].localeCompare(b[1], 'en') : a[0].localeCompare(b[0], 'tr')));
+  function draw() {
+    const q = inp.value.trim().toLocaleLowerCase(loc);
+    list.innerHTML = rows.filter(r => !q || (r[0] + ' ' + r[1] + ' ' + JL(r[2])).toLocaleLowerCase(loc).indexOf(q) >= 0)
+      .map(r => `<div class="box jz-gl"><b>${esc(_L === 'en' ? r[1] : r[0])}</b> <span class="muted">${esc(_L === 'en' ? r[0] : r[1])}</span><p>${JL(r[2])}</p></div>`).join('') || `<p class="muted">${J('Sonuç yok.', 'No results.')}</p>`;
+  }
+  inp.addEventListener('input', draw); draw();
+  app.appendChild(pg);
+}
+function crsRefs(C, title) {
+  app.appendChild(topbar(JL(title), { backTo: C.base }));
+  const pg = el('div', { class: 'page' });
+  pg.appendChild(el('div', { class: 'box' }, `<p>${JL(C.D.REFINTRO)}</p>`));
+  for (const [g, ids] of C.D.REFG) pg.appendChild(el('div', { class: 'box' }, `<h3>${esc(JL(g))}</h3><ul class="fm-refs">${ids.map(r => `<li>${JL(C.D.REF[r])}</li>`).join('')}</ul>`));
+  app.appendChild(pg);
+}
+// ana sayfa döşeme bölümü
+function crsSection(pg, title, tiles) {
+  pg.appendChild(el('h3', { class: 'fm-unit' }, esc(title)));
+  const g = el('div', { class: 'grid' });
+  for (const [icn, t, sub, h] of tiles) g.appendChild(el('button', { class: 'tile', onclick: () => go(h) }, `${ic(icn)}<b>${esc(t)}</b><span>${esc(sub)}</span>`));
+  pg.appendChild(g);
+}
+// ortak çoktan seçmeli eğitim görünümü
+// o = { title, desc, backTo, stat, sel: [tr,en] | null, selMode, levels: [[tr,en],...], extra(ctrl, S, next), gen(S) → soru }
+function crsTrain(o) {
+  const S = o.stat;
+  app.appendChild(topbar(JL(o.title), { backTo: o.backTo }));
+  const pg = el('div', { class: 'page ear' }); app.appendChild(pg);
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, esc(JL(o.desc))));
+  const ctrl = el('div', { class: 'jz-ctrl' }); pg.appendChild(ctrl);
+  if (o.sel) ctrl.appendChild(jzSel(S, () => next(), JL(o.sel), o.selMode));
+  if (o.levels) {
+    const lvr = el('div', { class: 'seg', style: 'margin:6px 0 0' });
+    o.levels.forEach((t, i) => lvr.appendChild(el('button', { class: (S.lv || 1) === i + 1 ? 'on' : '', onclick: () => { S.lv = i + 1; save(); lvr.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i)); next(); } }, esc(JL(t)))));
+    ctrl.appendChild(lvr);
+  }
+  if (o.extra) o.extra(ctrl, S, () => next());
+  const sc = el('div', { class: 'ear-score' }); pg.appendChild(sc);
+  const area = el('div'); pg.appendChild(area);
+  const st = { q: null, done: false, picked: null, sess: 0, ok: 0 };
+  const drawSc = () => { sc.innerHTML = `<span>${J('Bu oturum', 'This session')}: <b>${st.ok} / ${st.sess}</b></span><span>${J('Toplam', 'Total')}: <b>%${S.n ? Math.round(100 * S.ok / S.n) : 0}</b> (${S.n})</span>`; };
+  const grade = ok => { S.n++; st.sess++; if (ok) { S.ok++; st.ok++; } save(); drawSc(); };
+  function next() { stopAudio(); st.done = false; st.picked = null; st.q = o.gen(S); draw(); if (st.q && st.q.auto) st.q.play(); }
+  function draw() {
+    area.innerHTML = '';
+    const q = st.q; if (!q) return;
+    area.appendChild(el('div', { class: 'quiz-p' }, q.prompt));
+    if (q.play) {
+      const pl = el('div', { class: 'row2', style: 'margin:4px 0 10px' });
+      pl.appendChild(el('button', { class: 'btn' + (q.auto ? ' gold' : ''), style: 'flex:1', onclick: () => q.play() }, ic('play') + ' ' + esc(q.playLabel || J('Dinle', 'Listen'))));
+      if (q.playAlt) pl.appendChild(el('button', { class: 'btn', style: 'flex:1', onclick: () => q.playAlt() }, esc(q.altLabel)));
+      pl.querySelectorAll('svg').forEach(x => { x.style.cssText = 'width:18px;height:18px'; });
+      area.appendChild(pl);
+    }
+    const g = el('div', { class: 'ear-opts' + (q.sm ? ' sm' : '') + (q.opts.some(x => String(x[1]).length > 24) ? ' col1' : '') });
+    for (const [v, t] of q.opts) {
+      const b = el('button', { class: 'ear-opt' }, esc(t));
+      if (st.done) { if (v === q.answer) b.classList.add('ok'); else if (v === st.picked) b.classList.add('bad'); }
+      b.addEventListener('click', () => { if (st.done) return; st.done = true; st.picked = v; grade(v === q.answer); if (q.play && !q.auto && q.playAfter !== false) q.play(); draw(); });
+      g.appendChild(b);
+    }
+    area.appendChild(g);
+    if (st.done) {
+      const ok = st.picked === q.answer;
+      area.appendChild(el('div', { class: 'box ear-fb ' + (ok ? 'ok' : 'bad') }, `<p><b>${ok ? J('Doğru!', 'Correct!') : J('Olmadı.', 'Not quite.')}</b> ${q.reveal}</p>${q.svg || ''}`));
+      area.appendChild(el('button', { class: 'btn gold', style: 'width:100%;margin-top:6px', onclick: next }, J('Sonraki ›', 'Next ›')));
+    }
+  }
+  drawSc(); next();
+}
+
+/* ------------------------------------------------------------------ */
 /* İleri armoni — kuram çekirdeği (iki dilli; görünümden bağımsız)        */
 /* Neo-Riemann P/L/R dönüşümleri, üçlü ilişkileri, galant şemalar,        */
 /* oktav kuralı ve partimento basları                                     */
@@ -16891,13 +17078,8 @@ ADVD.REFG = [
 /* İleri armoni — görünümler (dersler, eğitim, Tonnetz, partimento)      */
 /* Bütün metinler iki dillidir: J(tr, en) / JL([tr, en])                 */
 /* ------------------------------------------------------------------ */
-function advStore() {
-  store.adv = store.adv || {};
-  const S = store.adv;
-  S.read = S.read || {}; S.quiz = S.quiz || {}; S.tr = S.tr || {}; S.wk = S.wk || {};
-  return S;
-}
-function advStat(mode, grp) { const S = advStore(), T = S[grp || 'tr']; return (T[mode] = Object.assign({ n: 0, ok: 0 }, T[mode] || {})); }
+const advStore = () => crsStore('adv');
+const advStat = (mode, grp) => crsStat('adv', mode, grp);
 const advRoot = n => { const p = H.parsePitch(n + '4'); return { s: p.s, a: p.a }; };
 const advTriKey = T => adPc(T.r) + T.q;
 const advDeg = (d, a) => (a > 0 ? '♯' : a < 0 ? '♭' : '') + d;
@@ -17120,12 +17302,7 @@ function viewAdvHub() {
       pg.appendChild(c);
     }
   }
-  const sec = (title, tiles) => {
-    pg.appendChild(el('h3', { class: 'fm-unit' }, esc(title)));
-    const g = el('div', { class: 'grid' });
-    for (const [icn, t, sub, h] of tiles) g.appendChild(el('button', { class: 'tile', onclick: () => go(h) }, `${ic(icn)}<b>${esc(t)}</b><span>${esc(sub)}</span>`));
-    pg.appendChild(g);
-  };
+  const sec = (title, tiles) => crsSection(pg, title, tiles);
   const nr = L.filter(x => x.u === 'r').length, ng = L.filter(x => x.u === 'g').length;
   sec(J('Dersler', 'Lessons'), [
     ['book', J('Romantik Kromatik Armoni', 'Romantic Chromatic Harmony'), J(`${nr} ders · medyantlar, Neo-Riemann, Tristan`, `${nr} lessons · mediants, Neo-Riemann, Tristan`), '#/ileri/dersler/r'],
@@ -17144,73 +17321,9 @@ function viewAdvHub() {
     ['lib', J('Kaynaklar', 'References'), J('Türkçe ve uluslararası akademik kaynaklar', 'Turkish and international scholarship'), '#/ileri/kaynak']]);
   app.appendChild(pg);
 }
-function viewAdvLessons(u) {
-  const S = advStore(), U = ADVD.UNITS[u]; if (!U) return go('#/ileri');
-  app.appendChild(topbar(JL(U[0]), { backTo: '#/ileri' }));
-  const pg = el('div', { class: 'page' });
-  pg.appendChild(el('div', { class: 'box' }, `<p>${JL(U[1])}</p>`));
-  ADVD.L.filter(L => L.u === u).forEach((L, i) => {
-    const qs = S.quiz[L.id];
-    pg.appendChild(el('button', { class: 'card', onclick: () => go('#/ileri/ders/' + L.id) }, `<div class="ic">${i + 1}</div><div class="bd"><b>${esc(JL(L.t))}</b><span>${esc(JL(L.s))}</span></div>${S.read[L.id] ? `<span class="badge ok">✓${qs != null ? ' ' + qs + '%' : ''}</span>` : ''}`));
-  });
-  app.appendChild(pg);
-}
-function viewAdvLesson(id) {
-  const L = ADVD.L.find(x => x.id === id); if (!L) return go('#/ileri');
-  const S = advStore(); S.last = id; save();
-  const list = ADVD.L.filter(x => x.u === L.u), idx = list.indexOf(L);
-  app.appendChild(topbar(JL(L.t), { backTo: '#/ileri/dersler/' + L.u }));
-  const pg = el('div', { class: 'page fm-ders' });
-  pg.appendChild(el('div', { class: 'box fm-sum' }, `<p class="muted" style="margin:0 0 6px;font-size:calc(12.5px*var(--fs,1))">${idx + 1}. ${J('ders', 'lesson')} · ${esc(JL(ADVD.UNITS[L.u][0]))}</p><p style="margin:0">${JL(L.s)}</p>`));
-  const ctx = { ton: S.exTon != null ? S.exTon : 0, redraw: [] };
-  if (L.b.some(x => x[0] === 'sch' || x[0] === 'seq')) {
-    const kr = jzSel({ ton: ctx.ton }, () => {}, J('Örneklerin tonu', 'Key of the examples'), 'M');
-    const sel = kr.querySelector('select');
-    sel.querySelector('option[value="rnd"]').remove();
-    sel.value = String(ctx.ton);
-    sel.addEventListener('change', () => { ctx.ton = +sel.value; S.exTon = ctx.ton; save(); ctx.redraw.forEach(f => f()); });
-    pg.appendChild(kr);
-  }
-  let box = null;
-  for (const b of L.b) {
-    if (b[0] === 'h2' || !box) { box = el('div', { class: 'box' }); pg.appendChild(box); if (b[0] === 'h2') { box.appendChild(el('h3', null, esc(JL([b[1], b[2]])))); continue; } }
-    box.appendChild(advBlock(b, ctx));
-  }
-  if (L.terms && L.terms.length) pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Terimler', 'Terms')}</h3><table class="t fm-terms"><tr><th>${J('Türkçe', 'Turkish')}</th><th>${J('İngilizce', 'English')}</th></tr>${L.terms.map(t => `<tr><td><b>${esc(t[0])}</b></td><td>${esc(t[1])}</td></tr>`).join('')}</table>`));
-  if (L.q && L.q.length) {
-    const qb = el('div', { class: 'box' }, `<h3>${J('Kendini dene', 'Check yourself')}</h3>`);
-    const ans = {};
-    L.q.forEach((q, i) => {
-      const w = el('div', { class: 'fm-q' }, `<p><b>${i + 1}.</b> ${JL(q[0])}</p>`);
-      const g = el('div', { class: 'ear-opts col1' });
-      jzShuffle(q[1].map((o, j) => j)).forEach(j => {
-        const b = el('button', { class: 'ear-opt' }, JL(q[1][j]));
-        b.dataset.j = j;
-        b.addEventListener('click', () => {
-          if (ans[i] != null) return;
-          ans[i] = j;
-          g.querySelectorAll('button').forEach(bb => { const jj = +bb.dataset.j; if (jj === q[2]) bb.classList.add('ok'); else if (jj === j) bb.classList.add('bad'); });
-          w.appendChild(el('p', { class: 'fm-why ' + (j === q[2] ? 'ok' : 'bad') }, `<b>${j === q[2] ? J('Doğru.', 'Correct.') : J('Olmadı.', 'Not quite.')}</b> ${JL(q[3])}`));
-          if (Object.keys(ans).length === L.q.length) {
-            const good = L.q.filter((qq, k) => ans[k] === qq[2]).length;
-            S.quiz[id] = Math.round(100 * good / L.q.length); S.read[id] = true; save();
-            qb.appendChild(el('p', { class: 'fm-res' }, J(`Sonuç: <b>${good} / ${L.q.length}</b>. Ders tamamlandı olarak işaretlendi.`, `Result: <b>${good} / ${L.q.length}</b>. Lesson marked as completed.`)));
-          }
-        });
-        g.appendChild(b);
-      });
-      w.appendChild(g); qb.appendChild(w);
-    });
-    pg.appendChild(qb);
-  }
-  if (L.listen && L.listen.length) pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Dinleme önerileri', 'Listening')}</h3><ul>${L.listen.map(x => `<li>${JL(x)}</li>`).join('')}</ul>`));
-  if (L.r && L.r.length) pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Kaynaklar', 'References')}</h3><ul class="fm-refs">${L.r.map(r => `<li>${ADVD.REF[r] ? JL(ADVD.REF[r]) : esc(r)}</li>`).join('')}</ul>`));
-  const nav = el('div', { class: 'row2', style: 'margin:10px 0 18px' });
-  if (idx > 0) nav.appendChild(el('button', { class: 'btn', onclick: () => go('#/ileri/ders/' + list[idx - 1].id) }, J('‹ Önceki ders', '‹ Previous')));
-  nav.appendChild(el('button', { class: 'btn gold', onclick: () => { S.read[id] = true; save(true); if (idx + 1 < list.length) go('#/ileri/ders/' + list[idx + 1].id); else go('#/ileri/dersler/' + L.u); } }, S.read[id] ? J('Sonraki ders ›', 'Next lesson ›') : J('Okudum, sonraki ›', 'Done, next ›')));
-  pg.appendChild(nav);
-  app.appendChild(pg);
-}
+const ADV_C = { key: 'adv', base: '#/ileri', get D() { return ADVD; }, block: (b, ctx) => advBlock(b, ctx), keyBlocks: ['sch', 'seq'] };
+function viewAdvLessons(u) { crsLessons(ADV_C, u); }
+function viewAdvLesson(id) { crsLesson(ADV_C, id); }
 function viewAdvSchemas() {
   const S = advStore();
   app.appendChild(topbar(J('Şema Kataloğu', 'Schema Catalogue'), { backTo: '#/ileri' }));
@@ -17229,29 +17342,8 @@ function viewAdvSchemas() {
   }
   app.appendChild(pg);
 }
-function viewAdvGloss() {
-  app.appendChild(topbar(J('İleri Armoni Sözlüğü', 'Advanced Harmony Glossary'), { backTo: '#/ileri' }));
-  const pg = el('div', { class: 'page' });
-  const inp = el('input', { class: 'inp', placeholder: J('Ara: ör. medyant, Prinner, Tonnetz', 'Search: e.g. mediant, Prinner, Tonnetz') });
-  pg.appendChild(inp);
-  const list = el('div'); pg.appendChild(list);
-  const loc = _L === 'en' ? 'en' : 'tr';
-  const rows = ADVD.GL.slice().sort((a, b) => (_L === 'en' ? a[1].localeCompare(b[1], 'en') : a[0].localeCompare(b[0], 'tr')));
-  function draw() {
-    const q = inp.value.trim().toLocaleLowerCase(loc);
-    list.innerHTML = rows.filter(r => !q || (r[0] + ' ' + r[1] + ' ' + JL(r[2])).toLocaleLowerCase(loc).indexOf(q) >= 0)
-      .map(r => `<div class="box jz-gl"><b>${esc(_L === 'en' ? r[1] : r[0])}</b> <span class="muted">${esc(_L === 'en' ? r[0] : r[1])}</span><p>${JL(r[2])}</p></div>`).join('') || `<p class="muted">${J('Sonuç yok.', 'No results.')}</p>`;
-  }
-  inp.addEventListener('input', draw); draw();
-  app.appendChild(pg);
-}
-function viewAdvRefs() {
-  app.appendChild(topbar(J('İleri Armoni Kaynakları', 'Advanced Harmony References'), { backTo: '#/ileri' }));
-  const pg = el('div', { class: 'page' });
-  pg.appendChild(el('div', { class: 'box' }, `<p>${JL(ADVD.REFINTRO)}</p>`));
-  for (const [g, ids] of ADVD.REFG) pg.appendChild(el('div', { class: 'box' }, `<h3>${esc(JL(g))}</h3><ul class="fm-refs">${ids.map(r => `<li>${JL(ADVD.REF[r])}</li>`).join('')}</ul>`));
-  app.appendChild(pg);
-}
+function viewAdvGloss() { crsGloss(ADV_C, ['İleri Armoni Sözlüğü', 'Advanced Harmony Glossary'], ['Ara: ör. medyant, Prinner, Tonnetz', 'Search: e.g. mediant, Prinner, Tonnetz']); }
+function viewAdvRefs() { crsRefs(ADV_C, ['İleri Armoni Kaynakları', 'Advanced Harmony References']); }
 
 /* ---------- çoktan seçmeli eğitimler ---------- */
 const AD_TR = {
@@ -17558,6 +17650,792 @@ function viewAdvPartimento() {
   fresh();
 }
 window.PXT = Object.assign(window.PXT || {}, { ADVD: ADVD, AD_SCH: AD_SCH, advQ: advQ, adApply: adApply, adFind: adFind, adPartimentoFigs: adPartimentoFigs });
+
+/* ------------------------------------------------------------------ */
+/* 20. yüzyıl — kuram çekirdeği: perde sınıfı kümeleri (Forte/Rahn),    */
+/* aralık vektörü, Tn/TnI, Z ilişkisi, on iki ton matrisi, diziler      */
+/* ------------------------------------------------------------------ */
+const PT_MOD = x => ((x % 12) + 12) % 12;
+function ptSet(a) { const s = []; a.forEach(x => { const v = PT_MOD(x); if (s.indexOf(v) < 0) s.push(v); }); return s.sort((x, y) => x - y); }
+const ptT = (a, n) => a.map(x => PT_MOD(x + n));
+const ptI = (a, n) => a.map(x => PT_MOD(n - x));
+// Rahn: en dar çevrim; eşitlikte ilk sesten sondan bir önceki, sonra sondan iki önceki sese aralık en küçük olan
+function ptRotations(s) { const out = []; for (let i = 0; i < s.length; i++) out.push(s.slice(i).concat(s.slice(0, i))); return out; }
+function ptCmpRahn(a, b) {
+  const n = a.length, ia = x => PT_MOD(a[x] - a[0]), ib = x => PT_MOD(b[x] - b[0]);
+  for (let k = n - 1; k >= 1; k--) { const d = ia(k) - ib(k); if (d) return d; }
+  return a[0] - b[0];
+}
+function ptCmpForte(a, b) {
+  const n = a.length, ia = x => PT_MOD(a[x] - a[0]), ib = x => PT_MOD(b[x] - b[0]);
+  const d0 = ia(n - 1) - ib(n - 1); if (d0) return d0;
+  for (let k = 1; k < n - 1; k++) { const d = ia(k) - ib(k); if (d) return d; }
+  return a[0] - b[0];
+}
+function ptNormal(a, forte) {
+  const s = ptSet(a); if (s.length < 2) return s;
+  return ptRotations(s).sort(forte ? ptCmpForte : ptCmpRahn)[0];
+}
+function ptPrime(a, forte) {
+  const s = ptSet(a); if (!s.length) return [];
+  const n1 = ptNormal(s, forte), n2 = ptNormal(ptI(s, 0), forte);
+  const z1 = n1.map(x => PT_MOD(x - n1[0])), z2 = n2.map(x => PT_MOD(x - n2[0]));
+  return (forte ? ptCmpForte : ptCmpRahn)(z1, z2) <= 0 ? z1 : z2;
+}
+function ptVector(a) {
+  const s = ptSet(a), v = [0, 0, 0, 0, 0, 0];
+  for (let i = 0; i < s.length; i++) for (let j = i + 1; j < s.length; j++) { let d = PT_MOD(s[j] - s[i]); if (d > 6) d = 12 - d; v[d - 1]++; }
+  return v;
+}
+const ptStr = a => a.map(x => x === 10 ? 'T' : x === 11 ? 'E' : String(x)).join('');
+const ptKey = a => ptStr(ptPrime(a));
+// Forte adları: her büyüklükte aralık vektörüne göre azalan sıra; Z eşlerinin ikincileri listenin sonunda (Forte 1973)
+const PT_ZSECOND = ['0137', '01247', '03458', '01258', '012347', '012348', '012378', '023458', '012358', '012368', '012369', '012568', '012569', '023469', '012469', '012479', '012579', '013479', '014679'];
+let PT_TABLE = null;
+function ptTable() {
+  if (PT_TABLE) return PT_TABLE;
+  const byCard = {};
+  for (let m = 0; m < 4096; m++) {
+    const s = []; for (let k = 0; k < 12; k++) if (m & (1 << k)) s.push(k);
+    if (s.length < 3 || s.length > 6) continue;
+    const key = ptKey(s); (byCard[s.length] = byCard[s.length] || {})[key] = 1;
+  }
+  const T = {};   // anahtar (Rahn asal biçimi) → { n: 'n-k', z, card }
+  const vecNum = v => v.reduce((m, x) => m * 16 + x, 0);
+  for (const c of [3, 4, 5, 6]) {
+    const keys = Object.keys(byCard[c]);
+    const fr = keys.map(k => ({ k: k, pf: k.split('').map(ch => ch === 'T' ? 10 : ch === 'E' ? 11 : +ch) }));
+    fr.forEach(x => { x.v = ptVector(x.pf); x.fk = ptStr(ptPrime(x.pf, true)); });
+    const second = fr.filter(x => PT_ZSECOND.indexOf(x.fk) >= 0 || PT_ZSECOND.indexOf(x.k) >= 0);
+    const main = fr.filter(x => second.indexOf(x) < 0).sort((a, b) => vecNum(b.v) - vecNum(a.v));
+    main.forEach((x, i) => { x.num = i + 1; });
+    second.forEach(x => { const p = main.find(y => vecNum(y.v) === vecNum(x.v)); x.partner = p; });
+    second.sort((a, b) => a.partner.num - b.partner.num).forEach((x, i) => { x.num = main.length + i + 1; });
+    for (const x of main.concat(second)) {
+      const z = fr.some(y => y !== x && vecNum(y.v) === vecNum(x.v));
+      T[x.k] = { n: c + '-' + (z ? 'Z' : '') + x.num, card: c, z: z, v: x.v, pf: x.pf, fpf: x.fk };
+    }
+  }
+  // 1, 2, 7–9 ve 10–12: tümleyenden (n-k ↔ (12−n)-k)
+  const add = (pf, name) => { T[ptStr(pf)] = { n: name, card: pf.length, z: /Z/.test(name), v: ptVector(pf), pf: pf, fpf: ptStr(ptPrime(pf, true)) }; };
+  add([], '0-1'); add([0], '1-1');
+  for (let d = 1; d <= 6; d++) add([0, d], '2-' + d);
+  const base = Object.keys(T).map(k => T[k]).filter(x => x.card >= 3 && x.card <= 5);
+  base.forEach(x => { const comp = []; for (let k = 0; k < 12; k++) if (x.pf.indexOf(k) < 0) comp.push(k); add(ptPrime(comp), (12 - x.card) + '-' + x.n.split('-')[1]); });
+  for (let d = 1; d <= 6; d++) { const comp = []; for (let k = 0; k < 12; k++) if ([0, d].indexOf(k) < 0) comp.push(k); add(ptPrime(comp), '10-' + d); }
+  add(ptPrime([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), '11-1'); add([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], '12-1');
+  PT_TABLE = T;
+  return T;
+}
+function ptInfo(a) {
+  const s = ptSet(a), T = ptTable(), pf = ptPrime(s), e = T[ptStr(pf)] || {};
+  const comp = []; for (let k = 0; k < 12; k++) if (s.indexOf(k) < 0) comp.push(k);
+  let zp = null;
+  if (e.z) { const vv = ptVector(pf).join(); zp = Object.keys(T).map(k => T[k]).find(x => x.card === s.length && x !== e && x.v.join() === vv) || null; }
+  return { set: s, normal: ptNormal(s), prime: pf, primeForte: ptPrime(s, true), forte: e.n || '', vector: ptVector(s), comp: comp, compForte: comp.length ? (T[ptStr(ptPrime(comp))] || {}).n : '', z: zp ? zp.n : null };
+}
+// iki küme arasındaki Tn / TnI ilişkileri
+function ptRelations(a, b) {
+  const A = ptSet(a), B = ptSet(b), out = [];
+  if (A.length !== B.length) return out;
+  const eq = (x, y) => x.join() === y.join();
+  for (let n = 0; n < 12; n++) { if (eq(ptSet(ptT(A, n)), B)) out.push('T' + n); if (eq(ptSet(ptI(A, n)), B)) out.push('T' + n + 'I'); }
+  return out;
+}
+// adlandırılmış kümeler (asal biçim → [tr, en])
+const PT_NAMES = {
+  '037': ['majör / minör üç sesli (3-11)', 'major / minor triad (3-11)'], '036': ['eksik üç sesli (3-10)', 'diminished triad (3-10)'], '048': ['artık üç sesli (3-12)', 'augmented triad (3-12)'],
+  '016': ['“Viyana” üç seslisi (3-5)', '“Viennese” trichord (3-5)'], '014': ['3-3: majör-minör üçlü hücresi', '3-3: major-minor third cell'], '027': ['dörtlü / beşli üç seslisi (3-9)', 'quartal / quintal trichord (3-9)'], '012': ['kromatik küme (3-1)', 'chromatic cluster (3-1)'],
+  '0258': ['dominant yedili / yarı eksik yedili (4-27)', 'dominant seventh / half-diminished seventh (4-27)'], '0369': ['eksik yedili (4-28)', 'diminished seventh (4-28)'], '0358': ['minör yedili (4-26)', 'minor seventh (4-26)'], '0158': ['majör yedili (4-20)', 'major seventh (4-20)'],
+  '0268': ['Fransız artık altılısı (4-25)', 'French augmented sixth (4-25)'], '0257': ['dörtlü akor (4-23)', 'quartal tetrachord (4-23)'], '0146': ['tüm aralıklı dörtlü (4-Z15)', 'all-interval tetrachord (4-Z15)'], '0137': ['tüm aralıklı dörtlü (4-Z29)', 'all-interval tetrachord (4-Z29)'], '0148': ['minör-majör yedili (4-19)', 'minor-major seventh (4-19)'],
+  '02479': ['pentatonik (5-35)', 'pentatonic (5-35)'], '02468': ['tam ses beşlisi (5-33)', 'whole-tone pentachord (5-33)'],
+  '02468T': ['tam ses dizisi (6-35)', 'whole-tone scale (6-35)'], '014589': ['heksatonik dizi (6-20)', 'hexatonic scale (6-20)'], '013679': ['Petruşka akoru (6-30)', 'Petrushka chord (6-30)'], '024579': ['diyatonik altılı (6-32)', 'diatonic hexachord (6-32)'],
+  '013579': ['mistik akor, Skryabin (6-34)', 'mystic chord, Scriabin (6-34)'], '012478': ['tüm üç seslileri içeren altılı (6-Z17)', 'all-trichord hexachord (6-Z17)'], '012678': ['Messiaen 5. mod (6-7)', 'Messiaen mode 5 (6-7)'],
+  '013568T': ['diyatonik dizi (7-35)', 'diatonic scale (7-35)'], '0134689': ['armonik minör (7-32)', 'harmonic minor (7-32)'], '013468T': ['akustik dizi / melodik minör (7-34)', 'acoustic scale / melodic minor (7-34)'],
+  '0134679T': ['oktatonik dizi, Messiaen 2. mod (8-28)', 'octatonic scale, Messiaen mode 2 (8-28)'], '01236789': ['Messiaen 4. mod (8-9)', 'Messiaen mode 4 (8-9)'], '0124678T': ['Messiaen 6. mod (8-25)', 'Messiaen mode 6 (8-25)'],
+  '01245689T': ['Messiaen 3. mod (9-12)', 'Messiaen mode 3 (9-12)'], '012346789T': ['Messiaen 7. mod (10-6)', 'Messiaen mode 7 (10-6)']
+};
+/* ---------- on iki ton dizisi ---------- */
+// P0: verilen dizi; I: ilk sese göre çevirme. Etiket (Straus): Pn, n = dizinin ilk perde sınıfı (Do = 0)
+function ptMatrix(row) {
+  const r = row.map(PT_MOD), inv = r.map(x => PT_MOD(2 * r[0] - x));
+  return inv.map(s => r.map(x => PT_MOD(x - r[0] + s)));
+}
+function ptRowForms(row) {
+  const M = ptMatrix(row), out = [];
+  M.forEach(rw => { out.push({ f: 'P', n: rw[0], r: rw }); out.push({ f: 'R', n: rw[0], r: rw.slice().reverse() }); });
+  for (let j = 0; j < 12; j++) { const col = M.map(rw => rw[j]); out.push({ f: 'I', n: col[0], r: col }); out.push({ f: 'RI', n: col[0], r: col.slice().reverse() }); }
+  return out;
+}
+// altılı kombinatoryallik: P0’ın ilk altılısının tümleyeni hangi biçimlerin ilk altılısı?
+function ptCombinatorial(row) {
+  const h = ptSet(row.slice(0, 6)), out = [];
+  for (const f of ptRowForms(row)) {
+    const g = ptSet(f.r.slice(0, 6));
+    if (g.every(x => h.indexOf(x) < 0) && !(f.f === 'R' && f.n === PT_MOD(row[0]))) out.push(f.f + f.n);
+  }
+  return out;
+}
+function ptIsRow(r) { return r.length === 12 && ptSet(r).length === 12; }
+// bilinen diziler
+const PT_ROWS = {
+  op25: { n: ['Schoenberg, Piyano Süiti Op. 25', 'Schoenberg, Suite for Piano Op. 25'], r: [4, 5, 7, 1, 6, 3, 8, 2, 11, 0, 9, 10] },
+  berg: { n: ['Berg, Keman Konçertosu', 'Berg, Violin Concerto'], r: [7, 10, 2, 6, 9, 0, 4, 8, 11, 1, 3, 5] },
+  op21: { n: ['Webern, Senfoni Op. 21', 'Webern, Symphony Op. 21'], r: [9, 6, 7, 8, 4, 5, 11, 10, 2, 1, 0, 3] },
+  op24: { n: ['Webern, Konçerto Op. 24', 'Webern, Concerto Op. 24'], r: [11, 10, 2, 3, 7, 6, 8, 4, 5, 0, 1, 9] }
+};
+/* ---------- diziler (dizi tanıma için) ---------- */
+const PT_SCALES = {
+  ion: { n: ['majör (İyon)', 'major (Ionian)'], s: [0, 2, 4, 5, 7, 9, 11], lv: 1 }, aeo: { n: ['doğal minör (Eol)', 'natural minor (Aeolian)'], s: [0, 2, 3, 5, 7, 8, 10], lv: 1 },
+  dor: { n: ['Dor', 'Dorian'], s: [0, 2, 3, 5, 7, 9, 10], lv: 1 }, fri: { n: ['Frig', 'Phrygian'], s: [0, 1, 3, 5, 7, 8, 10], lv: 2 },
+  lid: { n: ['Lidya', 'Lydian'], s: [0, 2, 4, 6, 7, 9, 11], lv: 1 }, mik: { n: ['Miksolidya', 'Mixolydian'], s: [0, 2, 4, 5, 7, 9, 10], lv: 1 },
+  lok: { n: ['Lokriya', 'Locrian'], s: [0, 1, 3, 5, 6, 8, 10], lv: 3 }, pen: { n: ['pentatonik', 'pentatonic'], s: [0, 2, 4, 7, 9], lv: 1 },
+  tam: { n: ['tam ses', 'whole-tone'], s: [0, 2, 4, 6, 8, 10], lv: 1 }, okt: { n: ['oktatonik (yarım–tam)', 'octatonic (half–whole)'], s: [0, 1, 3, 4, 6, 7, 9, 10], lv: 2 },
+  akus: { n: ['akustik (Lidya ♭7)', 'acoustic (Lydian ♭7)'], s: [0, 2, 4, 6, 7, 9, 10], lv: 2 }, arm: { n: ['armonik minör', 'harmonic minor'], s: [0, 2, 3, 5, 7, 8, 11], lv: 2 },
+  heks: { n: ['heksatonik (artık dizi)', 'hexatonic (augmented scale)'], s: [0, 1, 4, 5, 8, 9], lv: 3 }, mes3: { n: ['Messiaen 3. mod', 'Messiaen mode 3'], s: [0, 2, 3, 4, 6, 7, 8, 10, 11], lv: 3 }
+};
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { ptSet, ptT, ptI, ptNormal, ptPrime, ptVector, ptStr, ptTable, ptInfo, ptRelations, ptMatrix, ptRowForms, ptCombinatorial, ptIsRow, PT_ROWS, PT_SCALES, PT_NAMES };
+}
+
+/* ------------------------------------------------------------------ */
+/* 20. yüzyıl armonisi — dersler, sözlük, kaynakça (iki dilli)          */
+/* ------------------------------------------------------------------ */
+const YYD = {};
+YYD.UNITS = {
+  d: [['Diziler, Akorlar ve Ritim', 'Scales, Chords and Rhythm'],
+    ['Tonal sistemin ötesinde, ama hâlâ “ses merkezli” müzik: modlar ve simetrik diziler, dörtlü ve küme akorları, paralel akorlar, pandiyatonizm ve çok tonluluk, toplamalı ritim ve metrik modülasyon.',
+      'Beyond the tonal system but still centred on pitch: modes and symmetrical scales, quartal chords and clusters, planing, pandiatonicism and polytonality, additive rhythm and metric modulation.']],
+  k: [['Küme Kuramı ve On İki Ton', 'Set Theory and Twelve-Tone Music'],
+    ['Atonal ve dizisel müziği çözümleme araçları: perde sınıfları, normal ve asal biçim, Forte adları, aralık vektörü, on iki ton dizisi ve matrisi, kombinatoryallik; Türkiye’den örnekler.',
+      'Tools for analysing atonal and serial music: pitch classes, normal and prime form, Forte names, interval vectors, the twelve-tone row and matrix, combinatoriality; examples from Turkey.']]
+};
+YYD.L = [
+  /* ---------- d1 ---------- */
+  { id: 'diziler', u: 'd', t: ['Modlar ve simetrik diziler', 'Modes and symmetrical scales'],
+    s: ['Kilise modlarının dönüşü, pentatonik, tam ses ve oktatonik diziler, akustik dizi ve Messiaen’in sınırlı aktarım modları.', 'The return of the church modes; pentatonic, whole-tone and octatonic scales; the acoustic scale and Messiaen’s modes of limited transposition.'],
+    b: [
+      ['p', '19. yüzyılın sonunda majör–minör sistemin yanında başka diziler de bestecilerin temel malzemesi oldu. Debussy, Ravel ve Vaughan Williams kilise modlarını; Bartók ve Kodály halk müziği dizilerini; Rus besteciler (Rimski-Korsakov, Stravinski) simetrik dizileri kullandı. Bu dizilerin ortak özelliği, tonal sistemin yeden sesi ve dominant–tonik çekimi yerine kendi aralık yapılarından doğan renklerdir.',
+        'Around 1900 other scales joined major and minor as basic material. Debussy, Ravel and Vaughan Williams used the church modes; Bartók and Kodály the scales of folk music; Russian composers (Rimsky-Korsakov, Stravinsky) symmetrical scales. What they share is colour born of their own interval structure instead of the leading tone and the dominant–tonic pull.'],
+      ['sc', 'pen'], ['sc', 'tam'], ['sc', 'okt'], ['sc', 'akus'],
+      ['h', 'Simetrik diziler', 'Symmetrical scales'],
+      ['ul', [
+        ['<b>Tam ses dizisi</b> yalnız tam seslerden oluşur; yalnızca iki farklı aktarımı vardır. Debussy’nin “Voiles” prelüdü (1909–10) orta bölüm dışında bu diziye dayanır.', 'The <b>whole-tone scale</b> consists only of whole steps and has just two distinct transpositions. Debussy’s prelude “Voiles” (1909–10) rests on it except for its middle section.'],
+        ['<b>Oktatonik dizi</b> yarım ve tam sesleri sırayla dizer; üç aktarımı vardır. Rus geleneğinde “Rimski-Korsakov dizisi” diye bilinir; Stravinski’nin <i>Petruşka</i> ve <i>Bahar Ayini</i> yapıtlarında temeldir (van den Toorn 1983; Taruskin 1985).', 'The <b>octatonic scale</b> alternates half and whole steps and has three transpositions. Known in Russian tradition as the “Rimsky-Korsakov scale”, it is basic to Stravinsky’s <i>Petrushka</i> and <i>The Rite of Spring</i> (van den Toorn 1983; Taruskin 1985).'],
+        ['<b>Akustik dizi</b> (Lidya ♭7) doğal armonik dizinin ilk seslerine benzer; Lendvai (1971) Bartók’ta bu diziyi “akustik” diye adlandırır.', 'The <b>acoustic scale</b> (Lydian ♭7) resembles the lower partials of the harmonic series; Lendvai (1971) calls it “acoustic” in Bartók.'],
+        ['<b>Messiaen’in sınırlı aktarım modları</b> (<i>Technique de mon langage musical</i>, 1944): aktarıldığında kısa sürede kendini yineleyen yedi dizi. 1. mod tam ses dizisi, 2. mod oktatonik dizidir.', '<b>Messiaen’s modes of limited transposition</b> (<i>Technique de mon langage musical</i>, 1944): seven scales that reproduce themselves after only a few transpositions. Mode 1 is the whole-tone scale, mode 2 the octatonic.']]],
+      ['note', 'Bağlantı: Bartók 1936’da Ahmet Adnan Saygun’la birlikte Adana yöresinde halk ezgisi derledi. Halk müziğinin modlarına ve ritimlerine dayanan bu yaklaşım, Türk Beşleri’nin çok sesli müziğini de derinden etkiledi.', 'Connection: in 1936 Bartók collected folk songs around Adana together with Ahmet Adnan Saygun. This folk-based approach to mode and rhythm deeply influenced the polyphonic music of the Turkish Five.']
+    ],
+    q: [
+      [['Tam ses dizisinin kaç farklı aktarımı vardır?', 'How many distinct transpositions does the whole-tone scale have?'], ['2', '3', '6', '12'], 0, ['Bir yarım ses aktarınca öteki tam ses dizisi elde edilir; iki yarım ses aktarınca dizi kendini yineler.', 'Transposing by a half step gives the other whole-tone scale; by two half steps the scale reproduces itself.']],
+      [['Oktatonik dizi hangi aralıkların sırayla dizilmesinden oluşur?', 'Which intervals alternate in the octatonic scale?'], [['Yarım ses ve tam ses', 'Half step and whole step'], ['Tam ses ve küçük üçlü', 'Whole step and minor third'], ['Yarım ses ve artık ikili', 'Half step and augmented second'], ['Yalnız tam ses', 'Whole steps only']], 0, ['Yarım–tam (ya da tam–yarım) dizilişiyle sekiz ses elde edilir.', 'Half–whole (or whole–half) alternation yields eight notes.']],
+      [['Messiaen’in 2. sınırlı aktarım modu hangisidir?', 'Which is Messiaen’s second mode of limited transposition?'], [['Oktatonik dizi', 'The octatonic scale'], ['Tam ses dizisi', 'The whole-tone scale'], ['Pentatonik', 'The pentatonic scale'], ['Akustik dizi', 'The acoustic scale']], 0, ['1. mod tam ses, 2. mod oktatonik dizidir.', 'Mode 1 is whole-tone, mode 2 octatonic.']]
+    ],
+    listen: [['Debussy: “Voiles” (Prelüdler I)', 'Debussy: “Voiles” (Préludes I)'], ['Stravinski: Petruşka, 2. tablo', 'Stravinsky: Petrushka, second tableau'], ['Messiaen: Quatuor pour la fin du temps', 'Messiaen: Quatuor pour la fin du temps']],
+    r: ['messiaen1944', 'vandentoorn1983', 'taruskin1985', 'lendvai1971', 'kostka20', 'straus2016', 'tymoczko2011y'] },
+
+  /* ---------- d2 ---------- */
+  { id: 'akorlar20', u: 'd', t: ['Yeni akor yapıları', 'New chord structures'],
+    s: ['Genişletilmiş üçlü yapılar, eklenmiş sesli akorlar, dörtlü ve beşli akorlar, küme akorları, çoklu akorlar ve “mistik” akor.', 'Extended tertian chords, added-note chords, quartal and quintal chords, clusters, polychords and the “mystic” chord.'],
+    b: [
+      ['p', 'Tonal armonide akorlar üst üste üçlülerle kurulur. 20. yüzyılda besteciler, akoru oluşturan aralığın kendisini değiştirdi: dörtlülerle, beşlilerle ya da ikililerle kurulan akorlar ortaya çıktı. Schoenberg <i>Harmonielehre</i> (1911) kitabında dörtlü akorlara ayrı bir bölüm ayırır ve onları Oda Senfonisi Op. 9’daki (1906) korno çağrısıyla örnekler. Hindemith <i>Unterweisung im Tonsatz</i> (1937) adlı kitabında akorları kök ve gerilim derecelerine göre sınıflandıran yeni bir kuram önerir.',
+        'In tonal harmony chords are stacked in thirds. In the twentieth century composers changed the generating interval itself: chords built in fourths, fifths or seconds appeared. Schoenberg’s <i>Harmonielehre</i> (1911) devotes a chapter to chords in fourths, citing the horn call of his Chamber Symphony Op. 9 (1906). Hindemith’s <i>Unterweisung im Tonsatz</i> (1937) proposes a new theory classifying chords by root and degree of tension.'],
+      ['stf', { c: [['C3', 'F3', 'Bb3', 'Eb4'], ['C3', 'G3', 'D4', 'A4'], ['C4', 'Db4', 'D4', 'Eb4'], ['C4', 'E4', 'G4', 'F#4', 'A#4', 'C#5'], ['C3', 'F#3', 'Bb3', 'E4', 'A4', 'D5']], lab: [['dörtlü', 'quartal'], ['beşli', 'quintal'], ['küme', 'cluster'], ['Petruşka', 'Petrushka'], ['mistik', 'mystic']], key: 'C',
+        cap: ['Dörtlü (Do–Fa–Si♭–Mi♭) ve beşli (Do–Sol–Re–La) akorlar; küme akoru (Do–Re♭–Re–Mi♭); Stravinski’nin Petruşka akoru (Do majör + Fa♯ majör); Skryabin’in “mistik” akoru (Do–Fa♯–Si♭–Mi–La–Re).', 'Quartal (C–F–B♭–E♭) and quintal (C–G–D–A) chords; a cluster (C–D♭–D–E♭); Stravinsky’s Petrushka chord (C major + F♯ major); Scriabin’s “mystic” chord (C–F♯–B♭–E–A–D).'] }],
+      ['ul', [
+        ['<b>Genişletilmiş ve eklenmiş sesli akorlar:</b> dokuzlu, on birli, on üçlü akorlar ve “eklenmiş altılı” (sixte ajoutée) Debussy ve Ravel’de bağımsız renkler olarak kullanılır; çözülme zorunluluğu kalkar.', '<b>Extended and added-note chords:</b> ninths, elevenths, thirteenths and the “added sixth” (sixte ajoutée) serve as independent colours in Debussy and Ravel, free of any obligation to resolve.'],
+        ['<b>Dörtlü ve beşli akorlar:</b> kökü belirsizdir; her çevrim benzer duyulur. Türk Beşleri’nin bazı yapıtlarında ve Kemal İlerici’nin makamsal dörtlü armonisinde de temel yapı taşıdır (Yengi 2017).', '<b>Quartal and quintal chords:</b> their root is ambiguous and every inversion sounds alike. They are also basic to some works of the Turkish Five and to Kemal İlerici’s makam-based quartal harmony (Yengi 2017).'],
+        ['<b>Küme akorları</b> (cluster): Henry Cowell <i>New Musical Resources</i> (1930) kitabında bitişik seslerden kurulan bu akorları kuramsal olarak açıklar.', '<b>Tone clusters:</b> Henry Cowell explains these chords of adjacent pitches theoretically in <i>New Musical Resources</i> (1930).'],
+        ['<b>Çoklu akorlar</b> (polychord): iki ayrı akorun üst üste konması. Petruşka akoru (1911) triton uzaklıktaki iki majör akordan oluşur ve oktatonik dizinin içindedir.', '<b>Polychords:</b> two chords superimposed. The Petrushka chord (1911) joins two major triads a tritone apart and lies within the octatonic scale.'],
+        ['<b>Mistik akor:</b> Skryabin’in <i>Prometheus</i> (1910) yapıtının merkezi akoru; dörtlü aralıklarla dizilir ve akustik diziyle akrabadır.', '<b>The mystic chord:</b> the central sonority of Scriabin’s <i>Prometheus</i> (1910), voiced in fourths and related to the acoustic scale.']]]
+    ],
+    q: [
+      [['Dörtlü akorların kökü neden belirsizdir?', 'Why is the root of a quartal chord ambiguous?'], [['Bütün aralıklar eşit olduğundan hiçbir ses doğal kök gibi duyulmaz', 'All intervals are equal, so no note sounds like a natural root'], ['Akor her zaman çevrimdedir', 'The chord is always inverted'], ['İçinde triton vardır', 'It contains a tritone'], ['Yalnız piyanoda çalınır', 'It is only played on piano']], 0, ['Üçlü yapıda kökü belirleyen aralık düzeni, eşit dörtlülerde yoktur.', 'The interval pattern that defines a root in tertian chords is absent from equal fourths.']],
+      [['Petruşka akoru hangi iki akorun birleşimidir?', 'Which two triads form the Petrushka chord?'], [['Do majör ve Fa♯ majör', 'C major and F♯ major'], ['Do majör ve Sol majör', 'C major and G major'], ['do minör ve Fa minör', 'C minor and F minor'], ['Do majör ve La♭ majör', 'C major and A♭ major']], 0, ['Kökleri triton uzaklıkta olan iki majör akor; ikisi de aynı oktatonik dizide bulunur.', 'Two major triads a tritone apart, both within one octatonic scale.']],
+      [['Küme akorlarını kuramsal olarak ilk açıklayanlardan biri kimdir?', 'Who was among the first to explain tone clusters theoretically?'], ['Henry Cowell', 'Paul Hindemith', 'Joseph Riepel', 'Jean-Philippe Rameau'], 0, ['Cowell, <i>New Musical Resources</i> (1930).', 'Cowell, <i>New Musical Resources</i> (1930).']]
+    ],
+    r: ['schoenberg1911', 'hindemith1937', 'cowell1930', 'persichetti1961', 'kostka20', 'yengi2017'] },
+
+  /* ---------- d3 ---------- */
+  { id: 'paralel', u: 'd', t: ['Paralel akorlar, pandiyatonizm ve çok tonluluk', 'Planing, pandiatonicism and polytonality'],
+    s: ['Akorların bir ezgiyi paralel izlemesi (planing), diyatonik seslerin işlevsiz kullanımı ve aynı anda birden fazla ton.', 'Chords shadowing a melody in parallel (planing), functionless use of diatonic notes, and more than one key at once.'],
+    b: [
+      ['p', '<b>Paralel akorlar</b> (planing): bir akor yapısı bir ezgiyi paralel olarak izler; geleneksel ses yürütme kurallarının (paralel beşli ve sekizli yasağı) bilinçli olarak askıya alınmasıdır. Akorların aralık yapısı birebir korunursa <i>gerçek</i> (kromatik), dizi içinde kalırsa <i>diyatonik</i> paralellik oluşur. Debussy’nin “La cathédrale engloutie” prelüdü (1910) bilinen örneklerdendir.',
+        '<b>Planing</b>: a chord shape shadows a melody in parallel motion, deliberately suspending the traditional ban on parallel fifths and octaves. If the interval structure is kept exactly the planing is <i>real</i> (chromatic); if it stays within the scale it is <i>diatonic</i>. Debussy’s prelude “La cathédrale engloutie” (1910) is a familiar example.'],
+      ['stf', { c: [['D3', 'A3', 'D4', 'F#4'], ['E3', 'B3', 'E4', 'G#4'], ['F#3', 'C#4', 'F#4', 'A#4'], ['D3', 'A3', 'D4', 'F#4']], lab: ['D', 'E', 'F♯', 'D'], key: 'C', cap: ['Gerçek (kromatik) paralellik: majör akor yapısı aynen kaydırılır.', 'Real (chromatic) planing: the major-triad shape is shifted exactly.'] }],
+      ['p', '<b>Pandiyatonizm</b>: terimi Nicolas Slonimsky ortaya atmıştır. Diyatonik dizinin sesleri, tonal işlev ve çözülme kaygısı olmadan özgürce birleştirilir; Stravinski’nin yeni klasik yapıtları ve Copland’ın <i>Appalachian Spring</i> (1944) bestesi tipik örneklerdir.',
+        '<b>Pandiatonicism</b>: a term coined by Nicolas Slonimsky. The notes of a diatonic scale combine freely without tonal function or the need to resolve; Stravinsky’s neoclassical works and Copland’s <i>Appalachian Spring</i> (1944) are typical.'],
+      ['p', '<b>Çok tonluluk</b> (politonalite, iki tonluluk): iki ya da daha fazla tonun aynı anda duyulması. Milhaud bu tekniği sistemli olarak kullanmış ve kuramsal olarak savunmuştur; Ives ve Stravinski’de de önemlidir. Dinleyici çoğu zaman tonları ayrı ayrı değil, birleşik bir “renk” olarak duyar.',
+        '<b>Polytonality</b> (bitonality): two or more keys sounding at once. Milhaud used the technique systematically and argued for it theoretically; it is important in Ives and Stravinsky as well. Listeners often hear not separate keys but a single composite “colour”.'],
+      ['note', 'Uygulama: Bir ezgiyi önce diyatonik, sonra gerçek paralel akorlarla eşleyin ve farkı dinleyin; ardından sağ elde Do majör, sol elde Fa♯ majör akorlarıyla iki tonlu bir eşlik deneyin.', 'Practice: harmonize a melody first with diatonic, then with real planing and compare; then try a bitonal accompaniment with C major in the right hand and F♯ major in the left.']
+    ],
+    q: [
+      [['Akor yapısı aralık aralık aynen kaydırılırsa bu hangi paralelliktir?', 'If a chord shape is shifted interval for interval, which planing is it?'], [['Gerçek (kromatik) paralellik', 'Real (chromatic) planing'], ['Diyatonik paralellik', 'Diatonic planing'], ['Pandiyatonizm', 'Pandiatonicism'], ['Politonalite', 'Polytonality']], 0, ['Diyatonik paralellikte akor türleri dizi içinde değişir; gerçek paralellikte aynen korunur.', 'In diatonic planing chord qualities change within the scale; in real planing they are kept exactly.']],
+      [['“Pandiyatonizm” terimini kim ortaya atmıştır?', 'Who coined the term “pandiatonicism”?'], ['Nicolas Slonimsky', 'Arnold Schoenberg', 'Allen Forte', 'Olivier Messiaen'], 0, ['Slonimsky, diyatonik seslerin işlevsiz birleşimini adlandırmak için kullanmıştır.', 'Slonimsky used it to name the functionless combination of diatonic notes.']]
+    ],
+    r: ['slonimsky1937', 'kostka20', 'persichetti1961', 'straus2016'] },
+
+  /* ---------- d4 ---------- */
+  { id: 'ritim20', u: 'd', t: ['Ritim ve zaman', 'Rhythm and time'],
+    s: ['Toplamalı ritim ve aksak, değişken ölçüler, Messiaen’in eklenen değerleri ve tersinmez ritimleri, metrik modülasyon ve çoklu ritim.', 'Additive rhythm and aksak, changing meters, Messiaen’s added values and non-retrogradable rhythms, metric modulation and polyrhythm.'],
+    b: [
+      ['p', 'Klasik ölçü, eşit vuruşların bölünmesine (ikili ya da üçlü) dayanır. 20. yüzyılda pek çok besteci zamanı <b>toplamalı</b> olarak düşündü: ölçü, farklı uzunluktaki birimlerin (2 + 2 + 3 gibi) art arda eklenmesiyle oluşur. Bartók bu ritimleri “Bulgar ritimleri” diye adlandırdı (<i>Mikrokosmos</i>, 148–153 numaralı Altı Bulgar Ritminde Dans).',
+        'Classical meter divides equal beats (in two or three). Many twentieth-century composers thought of time <b>additively</b>: a bar is built by adding units of different length (2 + 2 + 3 and so on). Bartók called such rhythms “Bulgarian rhythms” (<i>Mikrokosmos</i>, nos. 148–153, Six Dances in Bulgarian Rhythm).'],
+      ['p', 'Romen etnomüzikolog Constantin Brăiloiu bu ritim ailesine Türkçe bir sözcükle <b>aksak</b> (topal) adını verdi. Türk müziğinde aksak usuller (ör. 5/8, 7/8, 9/8 = 2 + 2 + 2 + 3) halk ve sanat müziğinin temel ritimleridir; Türk Beşleri bu ritimleri çok sesli yapıtlarında yoğun olarak kullandı.',
+        'The Romanian ethnomusicologist Constantin Brăiloiu named this family of rhythms with a Turkish word, <b>aksak</b> (“limping”). In Turkish music aksak usuls (e.g. 5/8, 7/8, 9/8 = 2 + 2 + 2 + 3) are basic to both folk and art music; the Turkish Five used them extensively in their polyphonic works.'],
+      ['ul', [
+        ['<b>Değişken ölçüler:</b> Stravinski’nin <i>Bahar Ayini</i> (1913), özellikle “Kurban Dansı”, ölçü rakamlarını sürekli değiştirerek vurgu düzenini kırar.', '<b>Changing meters:</b> Stravinsky’s <i>Rite of Spring</i> (1913), especially the “Sacrificial Dance”, keeps changing the time signature to break the accent pattern.'],
+        ['<b>Messiaen:</b> bir ritme kısa bir değer eklemek (<i>valeur ajoutée</i>) ve geriye doğru okunduğunda aynı kalan <b>tersinmez ritimler</b> (rythmes non rétrogradables) onun ritim dilinin temelidir (Messiaen 1944).', '<b>Messiaen:</b> adding a short value to a rhythm (<i>valeur ajoutée</i>) and <b>non-retrogradable rhythms</b>, which read the same backwards, are the basis of his rhythmic language (Messiaen 1944).'],
+        ['<b>Metrik modülasyon:</b> Elliott Carter’ın (ör. Viyolonsel Sonatı, 1948) tekniği; eski tempodaki bir nota değeri yeni tempodaki başka bir değere eşitlenir ve tempo kesintisiz değişir.', '<b>Metric modulation:</b> Elliott Carter’s technique (e.g. Cello Sonata, 1948); a note value in the old tempo is equated with a different value in the new tempo, changing tempo seamlessly.'],
+        ['<b>Çoklu ritim ve çoklu ölçü:</b> farklı bölünmelerin (3’e karşı 4 gibi) ya da farklı ölçülerin aynı anda kullanılması; Ives ve Nancarrow’un otomatik piyano etütleri uç örneklerdir.', '<b>Polyrhythm and polymeter:</b> different divisions (3 against 4) or different meters at once; Ives and Nancarrow’s player-piano studies are extreme cases.']]],
+      ['note', 'Uygulamada: Kulak bölümündeki ritim diktesi ve Türk müziği bölümündeki usul çalışmaları bu dersin pratik karşılığıdır.', 'In this app: the rhythm dictation in the Ear section and the usul exercises in the Turkish music section put this lesson into practice.']
+    ],
+    q: [
+      [['“Aksak” terimini bu ritim ailesi için kullanan etnomüzikolog kimdir?', 'Which ethnomusicologist used the term “aksak” for this family of rhythms?'], ['Constantin Brăiloiu', 'Béla Bartók', 'Olivier Messiaen', 'Elliott Carter'], 0, ['Brăiloiu, Türkçe “aksak” sözcüğünü uluslararası terminolojiye taşıdı.', 'Brăiloiu brought the Turkish word “aksak” into international terminology.']],
+      [['Geriye doğru okunduğunda aynı kalan ritimlere Messiaen ne ad verir?', 'What does Messiaen call rhythms that read the same backwards?'], [['Tersinmez ritimler', 'Non-retrogradable rhythms'], ['Eklenen değerler', 'Added values'], ['Metrik modülasyon', 'Metric modulation'], ['Aksak ritim', 'Aksak rhythm']], 0, ['Palindrom ritimler geriye okunamaz, çünkü aynı kalırlar: rythmes non rétrogradables.', 'Palindromic rhythms cannot be retrograded because they stay the same: rythmes non rétrogradables.']],
+      [['9/8’lik bir aksak usulde vuruşlar en yaygın olarak nasıl gruplanır?', 'How are the beats of a 9/8 aksak usul most often grouped?'], ['2 + 2 + 2 + 3', '3 + 3 + 3', '4 + 5', '1 + 8'], 0, ['Türk müziğinde aksak 9/8 genellikle 2 + 2 + 2 + 3 biçimindedir.', 'In Turkish music aksak 9/8 is usually 2 + 2 + 2 + 3.']]
+    ],
+    r: ['brailoiu1951', 'messiaen1944', 'kostka20', 'straus2016'] },
+
+  /* ---------- k1 ---------- */
+  { id: 'kume1', u: 'k', t: ['Küme kuramı I: perde sınıfı ve asal biçim', 'Set theory I: pitch classes and prime form'],
+    s: ['Perde sınıfı ve tam sayı gösterimi, aralık sınıfı, normal biçim, aktarım ve çevirme, asal biçim ve Forte adları.', 'Pitch classes and integer notation, interval classes, normal form, transposition and inversion, prime form and Forte names.'],
+    b: [
+      ['p', 'Atonal müzikte akorları ve motifleri tonal işlevle adlandıramayız. <b>Perde sınıfı kümesi kuramı</b> (pitch-class set theory), Milton Babbitt’in fikirlerine dayanır ve Allen Forte’nin <i>The Structure of Atonal Music</i> (1973) kitabıyla yaygınlaştı. Kuram, sesleri oktavdan ve enarmonik yazımdan bağımsız <b>perde sınıfları</b> olarak ele alır ve 0–11 arası tam sayılarla gösterir (Do = 0, Do♯/Re♭ = 1 … Si = 11; 10 ve 11 için çoğu zaman T ve E yazılır).',
+        'In atonal music chords and motives cannot be named by tonal function. <b>Pitch-class set theory</b> builds on Milton Babbitt’s ideas and was popularized by Allen Forte’s <i>The Structure of Atonal Music</i> (1973). It treats notes as <b>pitch classes</b>, independent of octave and enharmonic spelling, written as integers 0–11 (C = 0, C♯/D♭ = 1 … B = 11; T and E often stand for 10 and 11).'],
+      ['pcs', [0, 4, 7]],
+      ['ul', [
+        ['<b>Aralık sınıfı:</b> iki perde sınıfı arasındaki en kısa uzaklık (1–6). Küçük üçlü ile büyük altılı aynı aralık sınıfıdır (3).', '<b>Interval class:</b> the shortest distance between two pitch classes (1–6). A minor third and a major sixth are the same interval class (3).'],
+        ['<b>Normal biçim:</b> kümenin en sıkışık, en dar sıralanışı (ilk ve son ses arasındaki uzaklık en küçük).', '<b>Normal form:</b> the most compact ordering of the set (smallest span from first to last).'],
+        ['<b>Aktarım (Tn) ve çevirme (TnI):</b> her sese n eklemek ya da her sesi n’den çıkarmak. Do majör akoru {0, 4, 7} T4I ile la minör akoruna {9, 0, 4} dönüşür.', '<b>Transposition (Tn) and inversion (TnI):</b> adding n to every note, or subtracting every note from n. The C-major triad {0, 4, 7} becomes the A-minor triad {9, 0, 4} under T4I.'],
+        ['<b>Küme sınıfı ve asal biçim:</b> birbirine Tn ya da TnI ile dönüşebilen kümeler aynı küme sınıfıdır. Sınıfın temsilcisi, 0 ile başlayan en sıkışık biçimdir: <b>asal biçim</b>. Majör ve minör üç seslilerin ikisi de (037) sınıfındadır.', '<b>Set class and prime form:</b> sets related by Tn or TnI belong to one set class, represented by the most compact form starting on 0: the <b>prime form</b>. Major and minor triads both belong to (037).'],
+        ['<b>Forte adları:</b> Forte her küme sınıfına “büyüklük–sıra” biçiminde bir ad verdi: (037) = 3-11, (0258) = 4-27. Sıralama, aralık vektörlerinin azalan düzenine dayanır.', '<b>Forte names:</b> Forte labelled every set class as “cardinality–ordinal”: (037) = 3-11, (0258) = 4-27. The ordering follows the descending order of interval vectors.']]],
+      ['p', 'Örnek: Schoenberg’in Op. 11 No. 1 piyano parçasının açılışındaki Si–Sol♯–Sol motifi {11, 8, 7} normal biçimde [7, 8, 11], asal biçimde (014) = 3-3’tür. Bu küme sınıfı parçanın başka yerlerinde farklı aktarım ve çevirmelerle yeniden duyulur.',
+        'Example: the motive B–G♯–G that opens Schoenberg’s piano piece Op. 11 No. 1 is {11, 8, 7}: normal form [7, 8, 11], prime form (014) = 3-3. The set class returns elsewhere in the piece under other transpositions and inversions.'],
+      ['note', 'Uygulamadaki <b>Küme hesaplayıcı</b> herhangi bir kümenin normal ve asal biçimini, Forte adını, aralık vektörünü, tümleyenini ve Z eşini verir.', 'The app’s <b>Set calculator</b> gives the normal and prime form, Forte name, interval vector, complement and Z partner of any set.']
+    ],
+    q: [
+      [['{0, 4, 7} kümesinin asal biçimi nedir?', 'What is the prime form of {0, 4, 7}?'], ['(037)', '(047)', '(035)', '(048)'], 0, ['Majör üç sesli çevrilince (037) biçimine daha sıkışık olarak yazılır; majör ve minör aynı sınıftadır.', 'Inverted, the major triad packs more tightly as (037); major and minor share one class.']],
+      [['Do = 0 kabul edilirse Fa♯ hangi tam sayıdır?', 'With C = 0, which integer is F♯?'], ['6', '5', '7', '8'], 0, ['Do’dan Fa♯’ye altı yarım ses vardır.', 'There are six half steps from C to F♯.']],
+      [['Si–Sol♯–Sol motifinin asal biçimi nedir?', 'What is the prime form of the motive B–G♯–G?'], ['(014)', '(013)', '(015)', '(037)'], 0, ['{7, 8, 11} → 0, 1, 4: (014) = 3-3.', '{7, 8, 11} → 0, 1, 4: (014) = 3-3.']]
+    ],
+    terms: [['perde sınıfı', 'pitch class'], ['aralık sınıfı', 'interval class'], ['normal biçim', 'normal form'], ['asal biçim', 'prime form'], ['küme sınıfı', 'set class'], ['aktarım / çevirme', 'transposition / inversion']],
+    r: ['forte1973y', 'rahn1980', 'straus2016', 'morris1987', 'alpaydin2022', 'yakartepe2024'] },
+
+  /* ---------- k2 ---------- */
+  { id: 'kume2', u: 'k', t: ['Küme kuramı II: vektör, Z ilişkisi, tümleyen', 'Set theory II: vectors, the Z-relation, complements'],
+    s: ['Aralık vektörü, Z ilişkisi, tümleyen kümeler, simetri, Forte ve Rahn asal biçimleri; Türkiye’den bir çözümleme örneği.', 'The interval vector, the Z-relation, complementary sets, symmetry, Forte and Rahn prime forms; an analytical example from Turkey.'],
+    b: [
+      ['p', '<b>Aralık vektörü</b>, bir kümedeki bütün ses çiftlerinin aralık sınıflarını sayar: altı basamaklı bir “aralık parmak izi”. Majör üç sesli ⟨001110⟩: birer küçük üçlü, büyük üçlü ve tam dörtlü/beşli. Vektör kümenin “sesini” özetler: çok sayıda 1 ve 2 sınıfı yoğun ve kromatik, çok sayıda 5 sınıfı açık ve dörtlü bir renk verir.',
+        'The <b>interval vector</b> counts the interval classes of all pairs in a set: a six-digit “interval fingerprint”. The major triad is ⟨001110⟩: one minor third, one major third, one perfect fourth/fifth. The vector summarizes a set’s sound: many 1s and 2s mean dense, chromatic colour; many 5s an open, quartal one.'],
+      ['pcs', [0, 1, 4, 6]],
+      ['ul', [
+        ['<b>Z ilişkisi:</b> aralık vektörü aynı olan ama Tn ya da TnI ile birbirine dönüşmeyen iki küme sınıfı. En bilinen örnek, her aralık sınıfını birer kez içeren iki “tüm aralıklı” dörtlü küme: 4-Z15 (0146) ve 4-Z29 (0137).', '<b>The Z-relation:</b> two set classes with the same interval vector that are not related by Tn or TnI. The best-known pair is the two “all-interval” tetrachords, each containing every interval class once: 4-Z15 (0146) and 4-Z29 (0137).'],
+        ['<b>Tümleyen:</b> bir kümenin dışında kalan perde sınıfları. Forte adlarında n-k kümesinin tümleyeni (12 − n)-k’dir: diyatonik dizi 7-35, pentatonik 5-35. Babbitt’in altılı kuramına göre tümleyen iki altılı aynı aralık vektörüne sahiptir.', '<b>Complement:</b> the pitch classes outside a set. In Forte names the complement of n-k is (12 − n)-k: the diatonic scale is 7-35, the pentatonic 5-35. By Babbitt’s hexachord theorem, complementary hexachords share the same interval vector.'],
+        ['<b>Simetri:</b> bazı kümeler kendilerine aktarımla (eksik yedili, tam ses dizisi) ya da çevirmeyle (Petruşka akoru) dönüşür; bu kümelerin daha az farklı biçimi vardır.', '<b>Symmetry:</b> some sets map onto themselves under transposition (diminished seventh, whole-tone scale) or inversion (the Petrushka chord); such sets have fewer distinct forms.'],
+        ['<b>Forte ve Rahn:</b> asal biçimi bulmanın iki yöntemi, birkaç küme sınıfında farklı sonuç verir (ör. 5-20: Forte (01378), Rahn (01568)). Uzun süre beş sanılan bu farklı kümelerin altıncısını 2017’de Ian Ring fark etti. Uygulama Rahn biçimini gösterir, Forte biçimini de yanına yazar.', '<b>Forte and Rahn:</b> the two algorithms for prime form disagree for a few set classes (e.g. 5-20: Forte (01378), Rahn (01568)). Long thought to number five, a sixth such class was noticed by Ian Ring in 2017. The app shows the Rahn form and adds the Forte form.']]],
+      ['p', 'Türkiye’den örnekler: Topuz (2025), İlhan Usmanbaş’ın “Morton’a (Feldman) Göndermeler” (1999) yaylı dörtlüsünü küme kuramıyla çözümleyerek 36 kısa bölümün sekiz temel bölüm çevresinde kümelendiğini gösterir. Yakartepe (2024) ise Kaija Saariaho’nun “New Gates” yapıtında alt küme–üst küme ilişkilerini inceler.',
+        'Examples from Turkey: Topuz (2025) analyses İlhan Usmanbaş’s string quartet “Morton’a (Feldman) Göndermeler” (1999) with set theory, showing how its 36 short sections cluster around eight basic ones. Yakartepe (2024) studies subset–superset relations in Kaija Saariaho’s “New Gates”.']
+    ],
+    q: [
+      [['Majör üç seslinin aralık vektörü hangisidir?', 'What is the interval vector of the major triad?'], ['⟨001110⟩', '⟨010101⟩', '⟨002001⟩', '⟨000300⟩'], 0, ['Küçük üçlü (3), büyük üçlü (4) ve tam dörtlü/beşli (5) birer kez.', 'One minor third (3), one major third (4), one perfect fourth/fifth (5).']],
+      [['Aralık vektörü aynı olup Tn/TnI ile birbirine dönüşmeyen kümelere ne denir?', 'What are sets with the same vector but not related by Tn/TnI called?'], [['Z ilişkili kümeler', 'Z-related sets'], ['Tümleyen kümeler', 'Complementary sets'], ['Simetrik kümeler', 'Symmetrical sets'], ['Alt kümeler', 'Subsets']], 0, ['Forte bu ilişkiye Z (zygotic) ilişkisi dedi.', 'Forte called this the Z (zygotic) relation.']],
+      [['Diyatonik dizinin Forte adı 7-35 ise pentatonik dizininki nedir?', 'If the diatonic scale is 7-35, what is the pentatonic scale?'], ['5-35', '5-33', '7-34', '6-35'], 0, ['Pentatonik, diyatonik dizinin tümleyenidir: (12 − 7)-35 = 5-35.', 'The pentatonic is the complement of the diatonic: (12 − 7)-35 = 5-35.']]
+    ],
+    r: ['forte1973y', 'rahn1980', 'straus2016', 'babbitt1955', 'topuz2025', 'yakartepe2024'] },
+
+  /* ---------- k3 ---------- */
+  { id: 'onikiton', u: 'k', t: ['On iki ton tekniği', 'Twelve-tone technique'],
+    s: ['Dizi, dört biçim ve 48 sıra, matris ve etiketleme; Schoenberg, Berg ve Webern’den örnekler.', 'The row, its four forms and 48 orderings, the matrix and labelling; examples from Schoenberg, Berg and Webern.'],
+    b: [
+      ['p', 'Schoenberg 1920’lerin başında, atonal dönemin özgürlüğüne bir düzen getirmek için <b>on iki ton tekniğini</b> geliştirdi (Josef Matthias Hauer da benzer bir yöntem üzerinde çalışıyordu). Op. 25 Piyano Süiti’nin 1921’de bestelenen Prelüd’ü tekniğin ilk tam uygulamalarındandır. Yapıt, on iki perde sınıfının her birini bir kez içeren bir <b>diziye</b> (seri) dayanır.',
+        'In the early 1920s Schoenberg developed the <b>twelve-tone technique</b> to bring order to the freedom of the atonal period (Josef Matthias Hauer was working on a similar method). The Prelude of the Piano Suite Op. 25, composed in 1921, is among its first complete applications. A work rests on a <b>row</b> (series) containing each of the twelve pitch classes once.'],
+      ['ul', [
+        ['<b>Dört biçim:</b> asıl (P), çevirme (I), geriye (R) ve geriye çevirme (RI). Her biri 12 aktarımda kullanılabildiği için 48 sıra elde edilir.', '<b>Four forms:</b> prime (P), inversion (I), retrograde (R) and retrograde inversion (RI). Each can be transposed twelve ways, giving 48 orderings.'],
+        ['<b>Matris:</b> ilk satır P, ilk sütun I biçimidir; satırlar soldan sağa P, sağdan sola R; sütunlar yukarıdan aşağı I, aşağıdan yukarı RI okunur.', '<b>Matrix:</b> the top row is P, the left column I; rows read left to right as P and right to left as R; columns read down as I and up as RI.'],
+        ['<b>Etiketleme:</b> bu uygulama Straus’un (2016) yaygın gösterimini kullanır: Pn, dizinin n perde sınıfıyla başlayan biçimidir (Do = 0). Bazı kaynaklar ise dizinin ilk biçimini her zaman P0 kabul eder.', '<b>Labelling:</b> this app follows Straus’s (2016) common convention: Pn is the form beginning on pitch class n (C = 0). Some sources instead always call the first form P0.']]],
+      ['row', 'op25'],
+      ['p', 'Berg’in Keman Konçertosu’nun (1935) dizisi Sol–Si♭–Re–Fa♯–La–Do–Mi–Sol♯–Si–Do♯–Mi♭–Fa’dır: üst üste dizilen üç sesliler ve sonda bir tam ses dörtlüsü (Si–Do♯–Mi♭–Fa). Bu dört sesin tam sesli dizilişi, konçertonun sonunda alıntılanan Bach korali “Es ist genug”un açılışındaki dört sesle aynı aralık yapısındadır; dizi tonal çağrışımları bilinçli olarak taşır.',
+        'The row of Berg’s Violin Concerto (1935) is G–B♭–D–F♯–A–C–E–G♯–B–C♯–E♭–F: stacked triads and a closing whole-tone tetrachord (B–C♯–E♭–F). These four notes rise by whole steps like the first four notes of the Bach chorale “Es ist genug”, which is quoted near the end; the row deliberately carries tonal associations.'],
+      ['row', 'berg'],
+      ['p', 'Webern’in dizileri yoğun iç simetri taşır. Senfoni Op. 21’in dizisinde ikinci altılı, birincinin triton uzaklıktaki geriyesidir; bu yüzden dizinin geriyesi kendi aktarımlarından biridir. Konçerto Op. 24’ün dizisi ise dört adet (014) üç seslisinden türetilir.',
+        'Webern’s rows are full of internal symmetry. In the row of the Symphony Op. 21 the second hexachord is the retrograde of the first a tritone away, so the row’s retrograde is one of its own transpositions. The row of the Concerto Op. 24 is derived from four (014) trichords.'],
+      ['row', 'op21'],
+      ['p', 'Türkçe kaynaklar: Özçelik (2001) tekniğin temel kavramlarını, Kuterdem (2015) ise dizinin biçimlerini, sıra numaralarını ve matrisi kompozisyon eğitimi açısından anlatır.', 'Turkish sources: Özçelik (2001) introduces the technique’s basic concepts; Kuterdem (2015) explains row forms, order numbers and the matrix for composition teaching.']
+    ],
+    q: [
+      [['On iki ton dizisinin kaç farklı sıralanışı (biçim × aktarım) vardır?', 'How many orderings (forms × transpositions) does a twelve-tone row have?'], ['48', '12', '24', '96'], 0, ['Dört biçim × 12 aktarım = 48.', 'Four forms × 12 transpositions = 48.']],
+      [['Matriste bir sütun aşağıdan yukarı okunduğunda hangi biçim elde edilir?', 'Reading a matrix column from bottom to top gives which form?'], [['Geriye çevirme (RI)', 'Retrograde inversion (RI)'], ['Asıl (P)', 'Prime (P)'], ['Geriye (R)', 'Retrograde (R)'], ['Çevirme (I)', 'Inversion (I)']], 0, ['Sütunlar yukarıdan aşağı I, aşağıdan yukarı RI’dır.', 'Columns read down are I, read up RI.']],
+      [['Berg’in Keman Konçertosu dizisinin son dört sesi neyi oluşturur?', 'What do the last four notes of the row of Berg’s Violin Concerto form?'], [['Bir tam ses dörtlüsü (Bach korali “Es ist genug”un açılışıyla aynı yapıda)', 'A whole-tone tetrachord (shaped like the opening of the chorale “Es ist genug”)'], ['Bir eksik yedili', 'A diminished seventh'], ['Bir kromatik küme', 'A chromatic cluster'], ['Bir pentatonik dizi', 'A pentatonic scale']], 0, ['Si–Do♯–Mi♭–Fa tam seslerle çıkar; koralin ilk dört sesi de aynı biçimde tam seslerle yükselir.', 'B–C♯–E♭–F rises by whole steps, as do the chorale’s first four notes.']]
+    ],
+    listen: [['Schoenberg: Piyano Süiti Op. 25', 'Schoenberg: Suite for Piano Op. 25'], ['Berg: Keman Konçertosu', 'Berg: Violin Concerto'], ['Webern: Senfoni Op. 21', 'Webern: Symphony Op. 21']],
+    r: ['straus2016', 'perle1991', 'babbitt1955', 'ozcelik2001', 'kuterdem2015', 'kostka20'] },
+
+  /* ---------- k4 ---------- */
+  { id: 'kombinatoryal', u: 'k', t: ['Kombinatoryallik ve Türkiye’de çağdaş müzik', 'Combinatoriality and contemporary music in Turkey'],
+    s: ['Altılı kombinatoryallik, değişmezlik ve türetilmiş diziler; Türk Beşleri’nden Usmanbaş’a 20. yüzyıl teknikleri.', 'Hexachordal combinatoriality, invariance and derived rows; twentieth-century techniques from the Turkish Five to Usmanbaş.'],
+    b: [
+      ['p', '<b>Altılı kombinatoryallik</b> (Babbitt): bir dizi biçiminin ilk altılısı, başka bir biçimin ilk altılısıyla birlikte on iki sesin hepsini veriyorsa iki biçim üst üste kullanılabilir ve her yarıda tam bir kromatik toplam oluşur. Schoenberg’in olgunluk dönemi dizilerinin çoğu, asıl biçim ile bir çevirme biçimi arasında bu özelliği taşır.',
+        '<b>Hexachordal combinatoriality</b> (Babbitt): if the first hexachord of one row form together with the first hexachord of another gives all twelve notes, the two forms can be combined so that each half forms a complete chromatic aggregate. Most of Schoenberg’s mature rows have this property between a prime form and an inversion.'],
+      ['p', '<b>Değişmezlik</b> (invariance): bir dizinin farklı biçimlerinde aynı kalan ses grupları. Webern’in Op. 24 dizisi tek bir (014) üç seslisinden türetildiği için, birçok biçim aynı üç sesli içeriklerini paylaşır; uygulamanın matris aracı bu kombinatoryal biçimleri otomatik olarak bulur.',
+        '<b>Invariance:</b> groups of notes that stay the same across different row forms. Because Webern’s Op. 24 row is derived from a single (014) trichord, many forms share the same trichordal content; the app’s matrix tool finds such combinatorial forms automatically.'],
+      ['row', 'op24'],
+      ['h2', 'Türkiye’de 20. yüzyıl teknikleri', 'Twentieth-century techniques in Turkey'],
+      ['p', 'Cumhuriyet’in ilk kuşak bestecileri, <b>Türk Beşleri</b> (Cemal Reşit Rey, Hasan Ferit Alnar, Ulvi Cemal Erkin, Ahmet Adnan Saygun, Necil Kazım Akses), halk ve makam müziğinin dizilerini ve aksak ritimlerini Batı çok sesliliğiyle birleştirdi. Bu yapıtlarda dörtlü ve beşli akorlar, modal armoni ve ostinato sık görülür (Yengi 2017). Gül ve Baysal (2024), bu bestecilerin bazı yapıtlarını Neo-Riemann dönüşümleriyle çözümler.',
+        'The first generation of the Republic, the <b>Turkish Five</b> (Cemal Reşit Rey, Hasan Ferit Alnar, Ulvi Cemal Erkin, Ahmet Adnan Saygun, Necil Kazım Akses), joined the scales of folk and makam music and aksak rhythms with Western polyphony. Quartal and quintal chords, modal harmony and ostinato are frequent in these works (Yengi 2017). Gül and Baysal (2024) analyse some of them with Neo-Riemannian transformations.'],
+      ['p', 'Sonraki kuşakta İlhan Usmanbaş on iki ton ve dizisel tekniklerin Türkiye’deki öncülerindendir; Topuz (2025) onun geç dönem yaylı dörtlüsünü küme kuramıyla çözümler. Bülent Arel elektronik müziğin öncülerinden biri olarak uluslararası alanda çalıştı. Kemal İlerici ise makam dizilerine dayanan dörtlü armoni sistemini geliştirdi (bu konu Türk müziği bölümünde ayrıntılı olarak işlenir).',
+        'In the next generation İlhan Usmanbaş was among the pioneers of twelve-tone and serial techniques in Turkey; Topuz (2025) analyses his late string quartet with set theory. Bülent Arel worked internationally as a pioneer of electronic music. Kemal İlerici developed a quartal harmony system based on makam scales (treated in detail in the Turkish music section).']
+    ],
+    q: [
+      [['Altılı kombinatoryallikte iki dizi biçiminin ilk altılıları birlikte neyi oluşturur?', 'In hexachordal combinatoriality, what do the first hexachords of two row forms make together?'], [['On iki sesin tamamını (kromatik toplam)', 'All twelve notes (an aggregate)'], ['Bir tam ses dizisini', 'A whole-tone scale'], ['Bir diyatonik diziyi', 'A diatonic scale'], ['Aynı altı sesi', 'The same six notes']], 0, ['İki altılı birbirinin tümleyenidir.', 'The two hexachords are complements of each other.']],
+      [['Türk Beşleri’nin yapıtlarında hangi armonik yapılar sık görülür?', 'Which harmonic structures are frequent in the works of the Turkish Five?'], [['Dörtlü ve beşli akorlar, modal armoni', 'Quartal and quintal chords, modal harmony'], ['Yalnız on iki ton dizileri', 'Only twelve-tone rows'], ['Yalnız dominant yedili zincirleri', 'Only chains of dominant sevenths'], ['Hiç akor kullanılmaz', 'No chords at all']], 0, ['Halk ve makam dizilerinden doğan dörtlü ve beşli yapılar bu kuşağın armoni dilinin parçasıdır.', 'Quartal and quintal structures arising from folk and makam scales are part of this generation’s harmonic language.']]
+    ],
+    r: ['babbitt1955', 'straus2016', 'perle1991', 'yengi2017', 'gul2024y', 'topuz2025', 'ilerici1970'] }
+];
+YYD.GL = [
+  ['perde sınıfı', 'pitch class', ['Oktav ve enarmonik yazımdan bağımsız ses; 0–11 arası tam sayıyla gösterilir (Do = 0).', 'A note independent of octave and enharmonic spelling, written as an integer 0–11 (C = 0).']],
+  ['aralık sınıfı', 'interval class', ['İki perde sınıfı arasındaki en kısa uzaklık (1–6).', 'The shortest distance between two pitch classes (1–6).']],
+  ['normal biçim', 'normal form', ['Bir kümenin en sıkışık sıralanışı.', 'The most compact ordering of a set.']],
+  ['asal biçim', 'prime form', ['Küme sınıfının 0’la başlayan en sıkışık temsilcisi.', 'The most compact representative of a set class, starting on 0.']],
+  ['küme sınıfı', 'set class', ['Tn ve TnI ile birbirine dönüşebilen kümelerin ailesi.', 'The family of sets related by Tn and TnI.']],
+  ['Forte adı', 'Forte name', ['Forte’nin her küme sınıfına verdiği “büyüklük–sıra” adı (ör. 4-27).', 'Forte’s “cardinality–ordinal” label for each set class (e.g. 4-27).']],
+  ['aralık vektörü', 'interval vector', ['Bir kümedeki aralık sınıflarının altı basamaklı sayımı.', 'A six-place count of the interval classes in a set.']],
+  ['Z ilişkisi', 'Z-relation', ['Aynı aralık vektörüne sahip ama Tn/TnI ile dönüşmeyen iki küme sınıfının ilişkisi.', 'The relation of two set classes with the same interval vector not related by Tn/TnI.']],
+  ['tümleyen', 'complement', ['Bir kümenin dışında kalan perde sınıfları.', 'The pitch classes not in a set.']],
+  ['aktarım (Tn)', 'transposition (Tn)', ['Her perde sınıfına n eklemek.', 'Adding n to every pitch class.']],
+  ['çevirme (TnI)', 'inversion (TnI)', ['Her perde sınıfını n’den çıkarmak.', 'Subtracting every pitch class from n.']],
+  ['on iki ton dizisi', 'twelve-tone row', ['On iki perde sınıfının her birini bir kez içeren sıralama.', 'An ordering containing each of the twelve pitch classes once.']],
+  ['matris', 'matrix', ['Bir dizinin 48 biçimini gösteren 12 × 12 tablo.', 'A 12 × 12 table showing all 48 forms of a row.']],
+  ['altılı kombinatoryallik', 'hexachordal combinatoriality', ['İki dizi biçiminin altılılarının birlikte on iki sesi vermesi.', 'Two row forms whose hexachords together give all twelve notes.']],
+  ['tam ses dizisi', 'whole-tone scale', ['Yalnız tam seslerden oluşan altı sesli dizi (6-35).', 'The six-note scale of whole steps only (6-35).']],
+  ['oktatonik dizi', 'octatonic scale', ['Yarım ve tam seslerin sırayla dizildiği sekiz sesli dizi (8-28).', 'The eight-note scale alternating half and whole steps (8-28).']],
+  ['akustik dizi', 'acoustic scale', ['Lidya ♭7 dizisi; doğal armonik dizinin alt seslerine benzer (7-34).', 'The Lydian ♭7 scale, resembling the lower harmonics (7-34).']],
+  ['sınırlı aktarım modları', 'modes of limited transposition', ['Messiaen’in, az sayıda aktarımdan sonra kendini yineleyen yedi dizisi.', 'Messiaen’s seven scales that repeat themselves after few transpositions.']],
+  ['dörtlü akor', 'quartal chord', ['Üst üste dörtlülerle kurulan akor.', 'A chord built in stacked fourths.']],
+  ['küme akoru', 'tone cluster', ['Bitişik seslerden (ikililerden) oluşan akor.', 'A chord of adjacent notes (seconds).']],
+  ['çoklu akor', 'polychord', ['İki ayrı akorun üst üste konması (ör. Petruşka akoru).', 'Two chords superimposed (e.g. the Petrushka chord).']],
+  ['paralel akorlar', 'planing', ['Bir akor yapısının ezgiyi paralel olarak izlemesi.', 'A chord shape following a melody in parallel.']],
+  ['pandiyatonizm', 'pandiatonicism', ['Diyatonik seslerin işlevsiz, özgür birleşimi (Slonimsky).', 'The free, functionless combination of diatonic notes (Slonimsky).']],
+  ['çok tonluluk', 'polytonality', ['İki ya da daha fazla tonun aynı anda duyulması.', 'Two or more keys sounding at once.']],
+  ['aksak', 'aksak', ['Farklı uzunlukta birimlerden oluşan “topal” ritim (2 + 2 + 3 gibi); terim Brăiloiu’nun.', '“Limping” rhythm made of unequal units (2 + 2 + 3); Brăiloiu’s term.']],
+  ['tersinmez ritim', 'non-retrogradable rhythm', ['Geriye okunduğunda aynı kalan ritim (Messiaen).', 'A rhythm that reads the same backwards (Messiaen).']],
+  ['metrik modülasyon', 'metric modulation', ['Bir nota değerinin yeni tempoda başka bir değere eşitlenmesi (Carter).', 'Equating a note value with a different value in a new tempo (Carter).']]
+];
+YYD.REFINTRO = ['Bu bölümdeki dersler ve araçlar aşağıdaki kaynaklara dayanır; Türkçe kaynaklar ve Türkiye’de yapılan çalışmalar ayrıca gösterilmiştir.', 'The lessons and tools in this section draw on the sources below; Turkish-language sources and work done in Turkey are listed separately.'];
+YYD.REF = {
+  ozcelik2001: ['Özçelik, Sadık. “On İki Ton Besteleme Tekniği.” <i>Gazi Eğitim Fakültesi Dergisi</i> 21/3 (2001): 173–186.', 'Özçelik, Sadık. “On İki Ton Besteleme Tekniği” [Twelve-tone composition technique]. <i>Gazi Eğitim Fakültesi Dergisi</i> 21/3 (2001): 173–186.'],
+  kuterdem2015: ['Kuterdem, Halil Levent. “Kompozisyon Eğitiminde Stil Yaklaşımları: On İki Ton Tekniği ve Analizi.” <i>Eğitim ve Gelecek Dergisi</i> 8 (2015): 117–132.', 'Kuterdem, Halil Levent. “Style Approaches in Composition Education: Twelve Tone Technique and Analysis.” <i>Journal of Education and Future</i> 8 (2015): 117–132.'],
+  topuz2025: ['Topuz, Ahmet Tamer. “İlhan Usmanbaş’ın ‘Morton’a (Feldman) Göndermeler’ Eserinin Set Teori Yaklaşımıyla Analizi.” <i>Pamukkale Üniversitesi Sosyal Bilimler Enstitüsü Dergisi</i> 68 (2025): 21–42.', 'Topuz, Ahmet Tamer. “İlhan Usmanbaş’ın ‘Morton’a (Feldman) Göndermeler’ Eserinin Set Teori Yaklaşımıyla Analizi” [A set-theoretical analysis of Usmanbaş’s “Morton’a (Feldman) Göndermeler”]. <i>Pamukkale University Journal of Social Sciences Institute</i> 68 (2025): 21–42.'],
+  yakartepe2024: ['Yakartepe, Güneş. “Saariaho’nun ‘New Gates’ Adlı Eserinde Küme Yapıları, Organizasyonu ve Dönüşümleri.” Yüksek lisans tezi, İstanbul Teknik Üniversitesi, 2024.', 'Yakartepe, Güneş. “Saariaho’nun ‘New Gates’ Adlı Eserinde Küme Yapıları…” [Set structures, organization and transformations in Saariaho’s “New Gates”]. MA thesis, Istanbul Technical University, 2024.'],
+  alpaydin2022: ['Alpaydın, Ruhan. “Hesaplamalı Müzik Teorisi / Computational Music Theory.” <i>Porte Akademik: Müzik ve Dans Araştırmaları Dergisi</i> 22 (2022): 7–22.', 'Alpaydın, Ruhan. “Computational Music Theory.” <i>Porte Akademik: Journal of Music and Dance Studies</i> 22 (2022): 7–22.'],
+  yengi2017: ['Yengi, M. Revnak. “Çağdaş Modern Türk Müziği Bestecisi Açısından Kemal İlerici’nin Türk Müziği için ‘Dörtlü Armoni’ Yaklaşımının Değerlendirilmesi.” <i>İnsan ve Toplum Bilimleri Araştırmaları Dergisi</i> 6/2 (2017): 741–749.', 'Yengi, M. Revnak. “Çağdaş Modern Türk Müziği Bestecisi Açısından Kemal İlerici’nin… ‘Dörtlü Armoni’ Yaklaşımının Değerlendirilmesi” [Kemal İlerici’s quartal harmony from the composer’s viewpoint]. <i>Journal of the Human and Social Sciences Researches</i> 6/2 (2017): 741–749.'],
+  gul2024y: ['Gül, Recep ve Ozan Baysal. “Blended Operations, Flavored Transformations: A Neo-Riemannian Case from the Turkish Five.” <i>Transformational Analysis in Practice</i> içinde, ed. Bozhidar Chapkanov, 119 vd. Wilmington: Vernon Press, 2024.', 'Gül, Recep, and Ozan Baysal. “Blended Operations, Flavored Transformations: A Neo-Riemannian Case from the Turkish Five.” In <i>Transformational Analysis in Practice</i>, ed. Bozhidar Chapkanov, 119 ff. Wilmington: Vernon Press, 2024.'],
+  ilerici1970: ['İlerici, Kemal. <i>Bestecilik Bakımından Türk Müziği ve Armonisi</i>. İstanbul: Milli Eğitim Basımevi, 1970.', 'İlerici, Kemal. <i>Bestecilik Bakımından Türk Müziği ve Armonisi</i> [Turkish music and its harmony from the standpoint of composition]. Istanbul: Milli Eğitim Basımevi, 1970.'],
+  forte1973y: 'Forte, Allen. <i>The Structure of Atonal Music</i>. New Haven: Yale University Press, 1973.',
+  rahn1980: 'Rahn, John. <i>Basic Atonal Theory</i>. New York: Longman, 1980.',
+  straus2016: ['Straus, Joseph N. <i>Introduction to Post-Tonal Theory</i>. 4. bs. New York: W. W. Norton, 2016.', 'Straus, Joseph N. <i>Introduction to Post-Tonal Theory</i>. 4th ed. New York: W. W. Norton, 2016.'],
+  morris1987: 'Morris, Robert D. <i>Composition with Pitch-Classes: A Theory of Compositional Design</i>. New Haven: Yale University Press, 1987.',
+  babbitt1955: 'Babbitt, Milton. “Some Aspects of Twelve-Tone Composition.” <i>The Score and I.M.A. Magazine</i> 12 (1955): 53–61.',
+  perle1991: ['Perle, George. <i>Serial Composition and Atonality</i>. 6. bs. Berkeley: University of California Press, 1991.', 'Perle, George. <i>Serial Composition and Atonality</i>. 6th ed. Berkeley: University of California Press, 1991.'],
+  kostka20: ['Kostka, Stefan ve Matthew Santa. <i>Materials and Techniques of Post-Tonal Music</i>. 5. bs. New York: Routledge, 2018.', 'Kostka, Stefan, and Matthew Santa. <i>Materials and Techniques of Post-Tonal Music</i>. 5th ed. New York: Routledge, 2018.'],
+  persichetti1961: 'Persichetti, Vincent. <i>Twentieth-Century Harmony: Creative Aspects and Practice</i>. New York: W. W. Norton, 1961.',
+  messiaen1944: 'Messiaen, Olivier. <i>Technique de mon langage musical</i>. Paris: Leduc, 1944.',
+  vandentoorn1983: 'van den Toorn, Pieter C. <i>The Music of Igor Stravinsky</i>. New Haven: Yale University Press, 1983.',
+  taruskin1985: 'Taruskin, Richard. “Chernomor to Kashchei: Harmonic Sorcery; or, Stravinsky’s ‘Angle’.” <i>Journal of the American Musicological Society</i> 38/1 (1985): 72–142.',
+  lendvai1971: 'Lendvai, Ernő. <i>Béla Bartók: An Analysis of His Music</i>. London: Kahn & Averill, 1971.',
+  schoenberg1911: 'Schoenberg, Arnold. <i>Harmonielehre</i>. Wien: Universal Edition, 1911.',
+  hindemith1937: 'Hindemith, Paul. <i>Unterweisung im Tonsatz</i>, I. Mainz: Schott, 1937.',
+  cowell1930: 'Cowell, Henry. <i>New Musical Resources</i>. New York: Knopf, 1930.',
+  slonimsky1937: 'Slonimsky, Nicolas. <i>Music since 1900</i>. New York: W. W. Norton, 1937.',
+  brailoiu1951: 'Brăiloiu, Constantin. “Le rythme aksak.” <i>Revue de musicologie</i> 33 (1951): 71–108.',
+  tymoczko2011y: 'Tymoczko, Dmitri. <i>A Geometry of Music: Harmony and Counterpoint in the Extended Common Practice</i>. New York: Oxford University Press, 2011.'
+};
+YYD.REFG = [
+  [['Türkçe ve Türkiye’de yapılan çalışmalar', 'Turkish-language and Turkey-based work'], ['ozcelik2001', 'kuterdem2015', 'topuz2025', 'yakartepe2024', 'alpaydin2022', 'yengi2017', 'gul2024y', 'ilerici1970']],
+  [['Ders kitapları', 'Textbooks'], ['straus2016', 'kostka20', 'persichetti1961']],
+  [['Küme kuramı ve dizisel müzik', 'Set theory and serial music'], ['forte1973y', 'rahn1980', 'morris1987', 'babbitt1955', 'perle1991']],
+  [['Diziler, akorlar, ritim', 'Scales, chords, rhythm'], ['messiaen1944', 'vandentoorn1983', 'taruskin1985', 'lendvai1971', 'schoenberg1911', 'hindemith1937', 'cowell1930', 'slonimsky1937', 'brailoiu1951', 'tymoczko2011y']]
+];
+
+/* ------------------------------------------------------------------ */
+/* 20. yüzyıl armonisi — görünümler (dersler, eğitim, küme hesaplayıcı,   */
+/* on iki ton matrisi). Metinler iki dilli: J / JL                        */
+/* ------------------------------------------------------------------ */
+const yyStore = () => crsStore('yy20');
+const yyStat = (mode, grp) => crsStat('yy20', mode, grp);
+// perde sınıfı → yazım (karışık: Do♯, Mi♭, Fa♯, La♭, Si♭)
+const PT_SPELL = [[0, 0], [0, 1], [1, 0], [2, -1], [2, 0], [3, 0], [3, 1], [4, 0], [5, -1], [5, 0], [6, -1], [6, 0]];
+const YY_SEMI = [0, 2, 4, 5, 7, 9, 11];
+function yyPitch(m, sp) { sp = sp || { s: PT_SPELL[PT_MOD(m)][0], a: PT_SPELL[PT_MOD(m)][1] }; return { s: sp.s, a: sp.a, o: Math.round((m - YY_SEMI[sp.s] - sp.a) / 12) - 1 }; }
+const yyPcName = pc => H.nn({ s: PT_SPELL[PT_MOD(pc)][0], a: PT_SPELL[PT_MOD(pc)][1] });
+const yyInt = pc => pc === 10 ? 'T' : pc === 11 ? 'E' : String(pc);
+const yySetTxt = a => '{' + a.map(yyPcName).join(', ') + '}';
+const yyIntTxt = a => '{' + a.map(String).join(', ') + '}';
+const yyPf = a => '(' + ptStr(a) + ')';
+// dizi yazımı: yedi seslilerde her harf bir kez; ötekilerde karışık yazım
+function yySpellScale(pcs, root) {
+  const r0 = YY_SEMI[root.s] + root.a, out = [];
+  if (pcs.length === 7) {
+    let o = 4;
+    pcs.forEach((iv, k) => {
+      const s = (root.s + k) % 7; if (k > 0 && s < (root.s + k - 1) % 7) o++;
+      const target = r0 + iv; let a = PT_MOD(target) - YY_SEMI[s]; if (a > 6) a -= 12; if (a < -6) a += 12;
+      out.push({ s: s, a: a, o: o });
+    });
+    const top = Object.assign({}, out[0]); top.o = out[0].o + 1; out.push(top);
+  } else {
+    const base = 60 + PT_MOD(r0) - (PT_MOD(r0) > 6 ? 12 : 0);
+    pcs.forEach(iv => out.push(yyPitch(base + iv)));
+    out.push(yyPitch(base + 12));
+  }
+  return out;
+}
+function yyPlayScale(ps) {
+  const ms = ps.map(H.midi), seq = ms.concat(ms.slice(0, -1).reverse());
+  earPlayNotes(seq.map((m, i) => ({ ms: [m], t: i * 0.27, d: 0.25 })));
+}
+function yyPlaySet(set, chord) {
+  const nf = ptNormal(set), base = 60 + nf[0] - (nf[0] > 6 ? 12 : 0);
+  const ms = nf.map(x => base + PT_MOD(x - nf[0]));
+  if (chord) playChord(ms, 1.4);
+  else earPlayNotes(ms.map((m, i) => ({ ms: [m], t: i * 0.32, d: 0.3 })).concat([{ ms: ms, t: ms.length * 0.32 + 0.1, d: 1.2 }]));
+}
+/* ---------- perde sınıfı saati ---------- */
+function yyClock(set, o) {
+  o = o || {};
+  const R = 48, C = 66, S = 132, on = new Set(set.map(PT_MOD));
+  const P = (k, r) => [C + r * Math.sin(k * Math.PI / 6), C - r * Math.cos(k * Math.PI / 6)];
+  let s = `<svg viewBox="0 0 ${S} ${S}" class="yy-clock" role="img" aria-label="${esc(J('Perde sınıfı saati', 'Pitch-class clock'))}">`;
+  s += `<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="rgba(150,150,150,.45)"/>`;
+  const nf = ptNormal(set);
+  if (nf.length > 1) s += `<polygon points="${nf.map(k => P(k, R).map(v => v.toFixed(1)).join(',')).join(' ')}" fill="rgba(227,185,95,.22)" stroke="#e3b95f" stroke-width="1.6"/>`;
+  for (let k = 0; k < 12; k++) {
+    const [x, y] = P(k, R), [lx, ly] = P(k, R + 12), m = on.has(k);
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${m ? 7 : 3.4}" style="fill:${m ? '#e3b95f' : 'var(--muted)'}" ${o.tap ? `data-pc="${k}"` : ''}/>`;
+    s += `<text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="${m ? 800 : 500}" style="fill:${m ? 'var(--gold2)' : 'var(--muted)'}" font-family="system-ui,sans-serif" ${o.tap ? `data-pc="${k}"` : ''}>${yyInt(k)}</text>`;
+  }
+  return s + '</svg>';
+}
+function yyInfoHtml(set) {
+  if (!set.length) return `<p class="muted">${J('Henüz ses seçilmedi.', 'No notes selected yet.')}</p>`;
+  const I = ptInfo(set), nm = PT_NAMES[ptStr(I.prime)];
+  const sym = []; for (let n = 0; n < 12; n++) { if (ptSet(ptT(I.set, n)).join() === I.set.join()) sym.push('T' + n); if (ptSet(ptI(I.set, n)).join() === I.set.join()) sym.push('T' + n + 'I'); }
+  const rows = [
+    [J('Küme', 'Set'), `${esc(yySetTxt(I.set))} = ${yyIntTxt(I.set)}`],
+    [J('Normal biçim', 'Normal form'), '[' + I.normal.join(', ') + ']'],
+    [J('Asal biçim', 'Prime form'), yyPf(I.prime) + (ptStr(I.prime) !== ptStr(I.primeForte) ? ` <span class="muted">(Forte: ${yyPf(I.primeForte)})</span>` : '')],
+    [J('Forte adı', 'Forte name'), `<b>${esc(I.forte || '—')}</b>` + (nm ? ` · ${esc(JL(nm))}` : '')],
+    [J('Aralık vektörü', 'Interval vector'), '⟨' + I.vector.join('') + '⟩'],
+    [J('Tümleyen', 'Complement'), I.comp.length ? `${yyIntTxt(I.comp)} · ${esc(I.compForte || '')}` : '—'],
+    [J('Z eşi', 'Z partner'), esc(I.z || '—')],
+    [J('Simetri', 'Symmetry'), sym.length > 1 ? esc(sym.join(', ')) : J('yok (yalnız T0)', 'none (only T0)')]
+  ];
+  return `<table class="t yy-info">${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>`;
+}
+// metinden ses okuma: "0 4 7", "C E G", "Do Mi Sol", "C# Eb"; T/A = 10, E/B = 11 yalnız sayı kipinde
+function yyParseSeq(txt) {
+  const toks = String(txt || '').trim().split(/[\s,;{}()\[\]]+/).filter(Boolean);
+  if (!toks.length) return [];
+  const intMode = toks.every(t => /^(\d{1,2}|t|e)$/i.test(t)) || (toks.every(t => /^(\d{1,2}|t|e|a|b)$/i.test(t)) && toks.some(t => /^\d/.test(t)));
+  const NM = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11, do: 0, re: 2, mi: 4, fa: 5, sol: 7, la: 9, si: 11 };
+  const out = [];
+  for (const t0 of toks) {
+    const t = t0.toLowerCase();
+    if (intMode) { const v = /^(t|a)$/.test(t) ? 10 : /^(e|b)$/.test(t) ? 11 : parseInt(t, 10); if (isNaN(v)) return null; out.push(PT_MOD(v)); continue; }
+    const m = /^(do|re|mi|fa|sol|la|si|[a-g])((?:#|♯|b|♭|x|is|es|s)*)$/i.exec(t);
+    if (!m) return null;
+    let v = NM[m[1]];
+    for (const ch of (m[2] || '').replace(/is/g, '#').replace(/es/g, 'b').replace(/^s$/, 'b')) v += (ch === '#' || ch === '♯') ? 1 : (ch === 'x') ? 2 : -1;
+    out.push(PT_MOD(v));
+  }
+  return out;
+}
+function yyParse(txt) { const a = yyParseSeq(txt); return a ? ptSet(a) : null; }
+
+/* ---------- ders blokları ---------- */
+function yyBlock(b, ctx) {
+  const k = b[0];
+  if (k === 'stf') return advStfBox(Object.assign({}, b[1], { lab: b[1].lab && b[1].lab.map(x => JL(x)) }));
+  if (k === 'sc') return yyScaleBox(b[1]);
+  if (k === 'pcs') return yyPcsBox(b[1]);
+  if (k === 'row') return yyRowBox(b[1]);
+  return jzBlock(b, ctx);
+}
+function yyScaleBox(id) {
+  const sc = PT_SCALES[id], ps = yySpellScale(sc.s, { s: 0, a: 0 }), I = ptInfo(sc.s), nm = PT_NAMES[ptStr(I.prime)];
+  const box = el('div', { class: 'adv-ex' }, `<div class="adv-sh"><b>${esc(JL(sc.n))}</b><span class="adv-tag">${esc(I.forte)} ${yyPf(I.prime)}</span></div>` +
+    `<div class="ear-svg fit">${earStaffSvg(ps.map(p => [p]), H.parseKey('C'), null, 40)}</div><p class="muted adv-deg">${J('Aralıklar', 'Steps')}: ${sc.s.concat([12]).slice(1).map((x, i) => x - sc.s[i]).join('–')} ${J('yarım ses', 'semitones')} · ${J('vektör', 'vector')} ⟨${I.vector.join('')}⟩${nm ? ' · ' + esc(JL(nm)) : ''}</p>`);
+  box.appendChild(advPlayBtn(() => yyPlayScale(ps)));
+  return box;
+}
+function yyPcsBox(set) {
+  const box = el('div', { class: 'adv-ex yy-pcs' }, `<div class="yy-pcsrow">${yyClock(set)}<div class="yy-pcsinfo">${yyInfoHtml(ptSet(set))}</div></div>`);
+  box.appendChild(advPlayBtn(() => yyPlaySet(set)));
+  return box;
+}
+function yyMatrixHtml(row, o) {
+  o = o || {};
+  const M = ptMatrix(row), f = o.names ? yyPcName : yyInt;
+  let h = `<div class="yy-mxw"><table class="yy-mx"><tr><th></th>${M[0].map(x => `<th class="yy-l" data-f="I${x}">I${x}</th>`).join('')}<th></th></tr>`;
+  M.forEach(r => { h += `<tr><th class="yy-l" data-f="P${r[0]}">P${r[0]}</th>${r.map((x, j) => `<td class="${x === r[0] && j === 0 ? 'yy-d' : ''}${o.hl && o.hl(r, j) ? ' yy-h' : ''}">${esc(f(x))}</td>`).join('')}<th class="yy-l" data-f="R${r[0]}">R${r[0]}</th></tr>`; });
+  h += `<tr><th></th>${M[0].map(x => `<th class="yy-l" data-f="RI${x}">RI${x}</th>`).join('')}<th></th></tr></table></div>`;
+  return h;
+}
+function yyRowBox(id) {
+  const R = PT_ROWS[id], box = el('div', { class: 'adv-ex' });
+  const comb = ptCombinatorial(R.r), h1 = ptInfo(R.r.slice(0, 6)).forte, h2 = ptInfo(R.r.slice(6)).forte;
+  box.innerHTML = `<div class="adv-sh"><b>${esc(JL(R.n))}</b><span class="adv-tag">P${R.r[0]}</span></div><p class="adv-cap">${R.r.map(yyPcName).join(' – ')}</p>` + yyMatrixHtml(R.r) +
+    `<p class="muted adv-deg">${J('Altılılar', 'Hexachords')}: ${esc(h1)} / ${esc(h2)} · ${J('kombinatoryal biçimler', 'combinatorial forms')}: ${comb.length ? esc(comb.join(', ')) : J('yok', 'none')}</p>`;
+  box.querySelectorAll('.yy-l').forEach(c => c.addEventListener('click', () => yyPlayForm(R.r, c.getAttribute('data-f'))));
+  box.appendChild(advPlayBtn(() => yyPlayForm(R.r, 'P' + R.r[0]), J('Diziyi dinle', 'Play the row')));
+  return box;
+}
+function yyForm(row, lab) {
+  const f = ptRowForms(row).find(x => x.f + x.n === lab);
+  return f ? f.r : row;
+}
+function yyPlayForm(row, lab) {
+  const r = yyForm(row, lab); let prev = 64; const ms = [];
+  r.forEach(pc => { let m = 60 + pc; while (m - prev > 6) m -= 12; while (prev - m > 6) m += 12; if (m < 55) m += 12; if (m > 81) m -= 12; ms.push(m); prev = m; });
+  earPlayNotes(ms.map((m, i) => ({ ms: [m], t: i * 0.3, d: 0.28 })));
+}
+
+/* ---------- ana sayfa ve ders sayfaları ---------- */
+const YY_C = { key: 'yy20', base: '#/yy20', get D() { return YYD; }, block: (b, ctx) => yyBlock(b, ctx) };
+function viewYyHub() {
+  const S = yyStore(), L = YYD.L, nRead = L.filter(x => S.read[x.id]).length;
+  app.appendChild(topbar(J('20. Yüzyıl Armonisi', '20th-Century Harmony'), { backTo: '#/' }));
+  const pg = el('div', { class: 'page' });
+  pg.appendChild(el('div', { class: 'box' }, `<p style="margin:0 0 8px">${J('Tonal sistemin ötesindeki teknikler: modlar ve simetrik diziler, yeni akor yapıları, çok tonluluk ve yeni ritimler; atonal ve dizisel müziğin çözümlenmesi için küme kuramı ve on iki ton tekniği. Küme hesaplayıcı ve matris aracı her tür kümeyi ve diziyi incelemenizi sağlar.', 'Techniques beyond the tonal system: modes and symmetrical scales, new chord structures, polytonality and new rhythms; set theory and twelve-tone technique for analysing atonal and serial music. The set calculator and matrix tool let you examine any set or row.')}</p><div class="prog" style="margin:0"><div class="row"><span>${J('Okunan dersler', 'Lessons read')}: <b style="color:var(--text)">${nRead} / ${L.length}</b></span></div><div class="bar"><i style="width:${Math.round(100 * nRead / L.length)}%"></i></div></div>`));
+  if (S.last) {
+    const x = L.find(l => l.id === S.last);
+    if (x) { const c = el('button', { class: 'cont', onclick: () => go('#/yy20/ders/' + x.id) }, `${ic('book')}<div><small>${J('Kaldığın ders', 'Continue reading')}</small><b>${esc(JL(x.t))}</b></div>`); c.querySelector('svg').style.cssText = 'width:22px;height:22px;color:var(--gold);flex:none'; pg.appendChild(c); }
+  }
+  const nd = L.filter(x => x.u === 'd').length, nk = L.filter(x => x.u === 'k').length;
+  crsSection(pg, J('Dersler', 'Lessons'), [
+    ['book', J('Diziler, Akorlar ve Ritim', 'Scales, Chords and Rhythm'), J(`${nd} ders · modlar, dörtlü akorlar, aksak`, `${nd} lessons · modes, quartal chords, aksak`), '#/yy20/dersler/d'],
+    ['book', J('Küme Kuramı ve On İki Ton', 'Set Theory & Twelve-Tone'), J(`${nk} ders · asal biçim, Forte, matris`, `${nk} lessons · prime form, Forte, matrix`), '#/yy20/dersler/k']]);
+  crsSection(pg, J('Eğitim', 'Drills'), [
+    ['play', J('Dizi Tanıma', 'Scale Recognition'), J('Modlar ve simetrik diziler (kulak)', 'Modes and symmetrical scales (ear)'), '#/yy20/egitim/dizi'],
+    ['note', J('Akor Yapıları', 'Chord Structures'), J('Dörtlü, küme, çoklu akor…', 'Quartal, cluster, polychord…'), '#/yy20/egitim/akor'],
+    ['sigma', J('Küme Soruları', 'Set Questions'), J('Normal ve asal biçim, Forte, vektör', 'Normal and prime form, Forte, vector'), '#/yy20/egitim/kume'],
+    ['sigma', J('Dizi Biçimleri', 'Row Forms'), J('P, I, R, RI ve aktarım', 'P, I, R, RI and transposition'), '#/yy20/egitim/sira']]);
+  crsSection(pg, J('Araçlar', 'Tools'), [
+    ['pen', J('Küme Hesaplayıcı', 'Set Calculator'), J('Asal biçim, Forte adı, vektör, Z eşi', 'Prime form, Forte name, vector, Z partner'), '#/yy20/kume'],
+    ['list', J('12 Ton Matrisi', '12-Tone Matrix'), J('48 biçim, dinleme, kombinatoryallik', '48 forms, playback, combinatoriality'), '#/yy20/matris']]);
+  crsSection(pg, J('Başvuru', 'Reference'), [
+    ['book', J('Sözlük', 'Glossary'), J('Terimler ve karşılıkları', 'Terms and equivalents'), '#/yy20/sozluk'],
+    ['lib', J('Kaynaklar', 'References'), J('Türkçe ve uluslararası kaynaklar', 'Turkish and international sources'), '#/yy20/kaynak']]);
+  app.appendChild(pg);
+}
+function viewYyLessons(u) { crsLessons(YY_C, u); }
+function viewYyLesson(id) { crsLesson(YY_C, id); }
+function viewYyGloss() { crsGloss(YY_C, ['20. Yüzyıl Sözlüğü', '20th-Century Glossary'], ['Ara: ör. asal biçim, oktatonik, aksak', 'Search: e.g. prime form, octatonic, aksak']); }
+function viewYyRefs() { crsRefs(YY_C, ['20. Yüzyıl Kaynakları', '20th-Century References']); }
+
+/* ---------- eğitimler ---------- */
+const YY_CH = {
+  quartal: { n: ['dörtlü akor', 'quartal chord'], iv: [0, 5, 10, 15], lv: 1 },
+  cluster: { n: ['küme akoru', 'tone cluster'], iv: [0, 1, 2, 3], lv: 1 },
+  petrushka: { n: ['Petruşka akoru', 'Petrushka chord'], iv: [0, 4, 7, 18, 22, 25], lv: 1 },
+  added6: { n: ['eklenmiş altılı', 'added sixth'], iv: [0, 4, 7, 9], lv: 1 },
+  quintal: { n: ['beşli akor', 'quintal chord'], iv: [0, 7, 14, 21], lv: 2 },
+  wholetone: { n: ['tam ses akoru', 'whole-tone chord'], iv: [0, 4, 10, 14, 18], lv: 2 },
+  eleventh: { n: ['on birli akor', 'eleventh chord'], iv: [0, 4, 7, 10, 14, 17], lv: 2 },
+  mystic: { n: ['mistik akor (Skryabin)', 'mystic chord (Scriabin)'], iv: [0, 6, 10, 16, 21, 26], lv: 3 },
+  bitonal: { n: ['iki tonlu akor (Do + Re)', 'bitonal chord (C + D)'], iv: [0, 4, 7, 14, 18, 21], lv: 3 }
+};
+const YY_TR = {
+  dizi: { title: ['Dizi tanıma', 'Scale recognition'], desc: ['Dizi çıkıp iner; adını bul. Üst seviyelerde simetrik diziler ve modlar eklenir.', 'The scale rises and falls; name it. Higher levels add symmetrical scales and modes.'], sel: ['Başlangıç sesi', 'Starting note'], selMode: 'M', levels: [['Temel', 'Basic'], ['Orta', 'Intermediate'], ['Tümü', 'All']] },
+  akor: { title: ['Akor yapıları', 'Chord structures'], desc: ['Akor önce arpej, sonra birlikte çalınır; yapısını tanı.', 'The chord is played arpeggiated, then together; identify its structure.'], levels: [['Temel', 'Basic'], ['Orta', 'Intermediate'], ['Tümü', 'All']] },
+  kume: { title: ['Küme soruları', 'Set questions'], desc: ['Verilen kümenin normal ve asal biçimini, Forte adını, aralık vektörünü ya da iki küme arasındaki ilişkiyi bul.', 'Find the normal and prime form, Forte name or interval vector of a set, or the relation between two sets.'], levels: [['Üç sesli', 'Trichords'], ['Dört sesli', 'Tetrachords'], ['Beş sesli ve ilişkiler', 'Pentachords & relations']] },
+  sira: { title: ['Dizi biçimleri', 'Row forms'], desc: ['Asıl dizi verilir; ikinci dizinin hangi biçim ve aktarım olduğunu bul (Straus gösterimi, Do = 0).', 'The prime row is given; name the form and transposition of the second row (Straus labels, C = 0).'], levels: [['P ve R', 'P and R'], ['P ve I', 'P and I'], ['P, I, R, RI', 'P, I, R, RI']] }
+};
+function yyRandSet(c) { const s = []; while (s.length < c) { const v = Math.floor(Math.random() * 12); if (s.indexOf(v) < 0) s.push(v); } return s; }
+function yyQ(mode, S) {
+  const lv = S.lv || 1;
+  if (mode === 'dizi') {
+    const pool = Object.keys(PT_SCALES).filter(k => PT_SCALES[k].lv <= lv), id = jzRand(pool), sc = PT_SCALES[id], key = jzKeyOf(S, 'M');
+    const ps = yySpellScale(sc.s, key.t), I = ptInfo(sc.s);
+    const opts = jzShuffle([id].concat(jzShuffle(pool.filter(x => x !== id)).slice(0, 5)));
+    return { prompt: `<div class="muted">${J('Dizi çıkıp iniyor. Hangisi?', 'The scale rises and falls. Which is it?')}</div>`, opts: opts.map(x => [x, JL(PT_SCALES[x].n)]), answer: id, auto: true,
+      play: () => yyPlayScale(ps), reveal: `<b>${esc(JL(sc.n))}</b> · ${esc(I.forte)} ${yyPf(I.prime)} · ${J('aralıklar', 'steps')} ${sc.s.concat([12]).slice(1).map((x, i) => x - sc.s[i]).join('–')}`,
+      svg: `<div class="ear-svg fit">${earStaffSvg(ps.map(p => [p]), H.parseKey('C'), null, 40)}</div>` };
+  }
+  if (mode === 'akor') {
+    const pool = Object.keys(YY_CH).filter(k => YY_CH[k].lv <= lv), id = jzRand(pool), ch = YY_CH[id];
+    const base = 48 + Math.floor(Math.random() * 10), ms = ch.iv.map(x => base + x), ps = ms.map(m => yyPitch(m));
+    const opts = jzShuffle([id].concat(jzShuffle(pool.filter(x => x !== id)).slice(0, 5)));
+    const I = ptInfo(ms);
+    return { prompt: `<div class="muted">${J('Akor önce arpej, sonra birlikte çalınır.', 'Arpeggiated, then as a block.')}</div>`, opts: opts.map(x => [x, JL(YY_CH[x].n)]), answer: id, auto: true,
+      play: () => earPlayNotes(ms.map((m, i) => ({ ms: [m], t: i * 0.22, d: 0.5 })).concat([{ ms: ms, t: ms.length * 0.22 + 0.15, d: 1.4 }])),
+      reveal: `<b>${esc(JL(ch.n))}</b>: ${esc(ps.map(p => H.nn(p)).join(' – '))} · ${esc(I.forte)} ${yyPf(I.prime)}`,
+      svg: `<div class="ear-svg fit">${earStaffSvg([ps], H.parseKey('C'))}</div>` };
+  }
+  if (mode === 'kume') {
+    const card = lv === 1 ? 3 : lv === 2 ? 4 : (Math.random() < 0.5 ? 4 : 5);
+    const types = lv === 1 ? ['prime', 'normal'] : lv === 2 ? ['prime', 'normal', 'forte', 'vector'] : ['prime', 'forte', 'vector', 'rel'];
+    const ty = jzRand(types);
+    let A = yyRandSet(card);
+    if (ty === 'rel') {
+      let B, lab;
+      for (let g = 0; g < 60; g++) {
+        A = yyRandSet(card); const n = Math.floor(Math.random() * 12), inv = Math.random() < 0.5;
+        B = inv ? ptI(A, n) : ptT(A, n); const rel = ptRelations(A, B);
+        if (rel.length === 1) { lab = rel[0]; break; }
+      }
+      const cand = new Set([lab]); while (cand.size < 4) { const n = Math.floor(Math.random() * 12); cand.add('T' + n + (Math.random() < 0.5 ? 'I' : '')); }
+      return { prompt: `<div class="yy-q">A = ${esc(yySetTxt(ptSet(A)))} = ${yyIntTxt(ptSet(A))}<br>B = ${esc(yySetTxt(ptSet(B)))} = ${yyIntTxt(ptSet(B))}</div><div class="muted">${J('B, A’nın hangi dönüşümüdür?', 'B is which transformation of A?')}</div>`,
+        opts: jzShuffle(Array.from(cand)).map(x => [x, x]), answer: lab, sm: true, play: () => { yyPlaySet(A); setTimeout(() => yyPlaySet(B), (card * 0.32 + 1.4) * 1000); }, playAfter: false,
+        reveal: `B = <b>${esc(lab)}</b>(A). ${lab.endsWith('I') ? J(`Çevirme: her ses ${lab.slice(1, -1)}’den çıkarılır (${lab.slice(1, -1)} − x).`, `Inversion: each note is subtracted from ${lab.slice(1, -1)} (${lab.slice(1, -1)} − x).`) : J(`Aktarım: her sese ${lab.slice(1)} eklenir.`, `Transposition: ${lab.slice(1)} is added to each note.`)}` };
+    }
+    const I = ptInfo(A), setTxt = `<div class="yy-q">${esc(yySetTxt(I.set))} = ${yyIntTxt(I.set)}</div>`;
+    let q, opts, ans;
+    if (ty === 'prime') {
+      ans = ptStr(I.prime);
+      const c = new Set([ans]);
+      const n1 = I.normal.map(x => PT_MOD(x - I.normal[0])), ni = ptNormal(ptI(I.set, 0)), n2 = ni.map(x => PT_MOD(x - ni[0]));
+      [n1, n2].forEach(x => c.add(ptStr(x)));
+      const T = ptTable(); const same = Object.keys(T).filter(k => T[k].card === card && /^\d+-/.test(T[k].n) && k.length === card);
+      while (c.size < 4) c.add(jzRand(same));
+      opts = jzShuffle(Array.from(c)).map(x => [x, '(' + x + ')']); q = J('Asal biçim hangisi?', 'Which is the prime form?');
+    } else if (ty === 'normal') {
+      ans = I.normal.join(',');
+      const rots = ptSet(I.set); const c = new Set([ans]);
+      for (let i = 0; i < rots.length; i++) c.add(rots.slice(i).concat(rots.slice(0, i)).join(','));
+      opts = jzShuffle(Array.from(c)).slice(0, 4); if (opts.indexOf(ans) < 0) opts[0] = ans; opts = jzShuffle(opts).map(x => [x, '[' + x.split(',').join(', ') + ']']); q = J('Normal biçim hangisi?', 'Which is the normal form?');
+    } else if (ty === 'forte') {
+      ans = I.forte; const T = ptTable(), names = Object.keys(T).map(k => T[k]).filter(x => x.card === card).map(x => x.n);
+      const c = new Set([ans]); while (c.size < 4) c.add(jzRand(names));
+      opts = jzShuffle(Array.from(c)).map(x => [x, x]); q = J('Forte adı hangisi?', 'Which is the Forte name?');
+    } else {
+      ans = I.vector.join(''); const T = ptTable(), vs = Object.keys(T).map(k => T[k]).filter(x => x.card === card).map(x => x.v.join(''));
+      const c = new Set([ans]); while (c.size < 4) c.add(jzRand(vs));
+      opts = jzShuffle(Array.from(c)).map(x => [x, '⟨' + x + '⟩']); q = J('Aralık vektörü hangisi?', 'Which is the interval vector?');
+    }
+    return { prompt: setTxt + `<div class="muted">${q}</div>`, opts: opts, answer: ans, sm: true, play: () => yyPlaySet(A), playAfter: false,
+      reveal: yyInfoHtml(I.set), svg: '' };
+  }
+  if (mode === 'sira') {
+    const fam = Math.random() < 0.5, row = fam ? PT_ROWS[jzRand(Object.keys(PT_ROWS))].r : jzShuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    const allowed = lv === 1 ? ['P', 'R'] : lv === 2 ? ['P', 'I'] : ['P', 'I', 'R', 'RI'];
+    const forms = ptRowForms(row).filter(f => allowed.indexOf(f.f) >= 0 && !(f.f === 'P' && f.n === row[0]));
+    const F = jzRand(forms), ans = F.f + F.n;
+    const c = new Set([ans]); const same = forms.filter(f => f.r.join() !== F.r.join());
+    while (c.size < 4) c.add((x => x.f + x.n)(jzRand(same)));
+    const txt = r => r.map(yyPcName).join(' ');
+    return { prompt: `<div class="yy-q"><b>P${row[0]}</b>: ${esc(txt(row))}<br><span class="muted">${yyIntTxt(row).slice(1, -1)}</span><br><b>?</b>: ${esc(txt(F.r))}<br><span class="muted">${yyIntTxt(F.r).slice(1, -1)}</span></div>`,
+      opts: jzShuffle(Array.from(c)).map(x => [x, x]), answer: ans, sm: true, play: () => yyPlayForm(row, ans), playLabel: J('İkinci diziyi dinle', 'Play the second row'), playAlt: () => yyPlayForm(row, 'P' + row[0]), altLabel: J('Asıl diziyi dinle', 'Play the prime row'), playAfter: false,
+      reveal: `<b>${esc(ans)}</b>: ${F.f === 'P' ? J(`asıl dizi ${PT_MOD(F.n - row[0])} yarım ses aktarılmış (ilk ses ${F.n}).`, `the prime transposed by ${PT_MOD(F.n - row[0])} (first note ${F.n}).`) : F.f === 'I' ? J(`aralıklar ters yönde; ilk ses ${F.n}.`, `intervals inverted; first note ${F.n}.`) : F.f === 'R' ? J(`P${F.n} biçiminin sondan başa okunuşu.`, `P${F.n} read backwards.`) : J(`I${F.n} biçiminin sondan başa okunuşu.`, `I${F.n} read backwards.`)}`, svg: yyMatrixHtml(row, { hl: (r, j) => false }) };
+  }
+  return null;
+}
+function viewYyTrain(mode) {
+  const M = YY_TR[mode]; if (!M) return go('#/yy20');
+  crsTrain({ title: M.title, desc: M.desc, backTo: '#/yy20', stat: yyStat(mode), sel: M.sel, selMode: M.selMode, levels: M.levels, gen: S => yyQ(mode, S) });
+}
+
+/* ---------- küme hesaplayıcı ---------- */
+function viewYyKume() {
+  const S = yyStore();
+  app.appendChild(topbar(J('Küme Hesaplayıcı', 'Set Calculator'), { backTo: '#/yy20' }));
+  const pg = el('div', { class: 'page' }); app.appendChild(pg);
+  const st = { A: S.calcA || [0, 1, 4, 6] };
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, J('Sesleri düğmelerle ya da saat üzerinde seç, veya yaz: “0 4 7”, “C E G”, “Do Mi Sol”, “Fa# La Do”. T = 10, E = 11.', 'Pick notes with the buttons or on the clock, or type: “0 4 7”, “C E G”, “F# A C”. T = 10, E = 11.')));
+  const inp = el('input', { class: 'inp', placeholder: J('ör. 0 1 4 6 ya da Do Re♭ Mi Fa♯', 'e.g. 0 1 4 6 or C Db E F#') });
+  pg.appendChild(inp);
+  const pre = el('select', { class: 'inp', 'aria-label': J('Hazır kümeler', 'Presets') }, `<option value="">${esc(J('Hazır kümeler…', 'Presets…'))}</option>` + Object.keys(PT_NAMES).map(k => `<option value="${k}">${esc(JL(PT_NAMES[k]))}</option>`).join(''));
+  pre.style.marginTop = '6px'; pg.appendChild(pre);
+  const keys = el('div', { class: 'yy-keys' }); pg.appendChild(keys);
+  const out = el('div', { class: 'box yy-calc' }); pg.appendChild(out);
+  const cmp = el('div', { class: 'box' }, `<h3>${J('B kümesiyle karşılaştır', 'Compare with set B')}</h3>`);
+  const inpB = el('input', { class: 'inp', placeholder: J('B kümesi, ör. 9 0 4', 'Set B, e.g. 9 0 4') });
+  const outB = el('div', { class: 'adv-cap' });
+  cmp.appendChild(inpB); cmp.appendChild(outB); pg.appendChild(cmp);
+  function setA(a) { st.A = ptSet(a); S.calcA = st.A; save(); draw(); }
+  function draw() {
+    keys.innerHTML = '';
+    for (let k = 0; k < 12; k++) {
+      const b = el('button', { class: 'yy-key' + (st.A.indexOf(k) >= 0 ? ' on' : '') }, `<b>${esc(yyPcName(k))}</b><small>${yyInt(k)}</small>`);
+      b.addEventListener('click', () => { const i = st.A.indexOf(k); setA(i >= 0 ? st.A.filter(x => x !== k) : st.A.concat([k])); playChord([60 + k], 0.4); });
+      keys.appendChild(b);
+    }
+    out.innerHTML = `<div class="yy-pcsrow">${yyClock(st.A, { tap: true })}<div class="yy-pcsinfo">${yyInfoHtml(st.A)}</div></div>`;
+    out.querySelectorAll('[data-pc]').forEach(c => c.addEventListener('click', () => { const k = +c.getAttribute('data-pc'), i = st.A.indexOf(k); setA(i >= 0 ? st.A.filter(x => x !== k) : st.A.concat([k])); }));
+    const row = el('div', { class: 'row2', style: 'margin-top:8px;gap:6px;flex-wrap:wrap' });
+    const mk = (t, fn) => { const b = el('button', { class: 'btn' }, t); b.addEventListener('click', fn); b.querySelectorAll('svg').forEach(x => { x.style.cssText = 'width:16px;height:16px'; }); row.appendChild(b); };
+    if (st.A.length) {
+      mk(ic('play') + ' ' + J('Ezgi + akor', 'Melody + chord'), () => yyPlaySet(st.A));
+      mk(J('Tersini al (T0I)', 'Invert (T0I)'), () => setA(ptI(st.A, 0)));
+      mk(J('+1 aktar', 'Transpose +1'), () => setA(ptT(st.A, 1)));
+      mk(J('Tümleyen', 'Complement'), () => setA([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter(x => st.A.indexOf(x) < 0)));
+    }
+    mk(J('Temizle', 'Clear'), () => setA([]));
+    out.appendChild(row);
+    drawB();
+  }
+  function drawB() {
+    const B = yyParse(inpB.value);
+    if (!inpB.value.trim()) { outB.innerHTML = ''; return; }
+    if (!B) { outB.innerHTML = J('Okunamadı.', 'Could not read.'); return; }
+    const rel = ptRelations(st.A, B), IA = ptInfo(st.A), IB = ptInfo(B);
+    let h = `B = ${esc(yySetTxt(B))} = ${yyIntTxt(B)} · <b>${esc(IB.forte)}</b> ${yyPf(IB.prime)}<br>`;
+    if (rel.length) h += J('İlişki: ', 'Relation: ') + `<b>${esc(rel.join(', '))}</b>`;
+    else if (IA.forte && IA.forte === IB.forte) h += J('Aynı küme sınıfı.', 'Same set class.');
+    else if (IA.z && IA.z === IB.forte) h += J('Z ilişkili (aynı vektör, farklı sınıf).', 'Z-related (same vector, different class).');
+    else if (IA.comp.length === B.length && ptInfo(IA.comp).forte === IB.forte) h += J('B, A’nın tümleyeninin bir biçimidir.', 'B is a form of A’s complement.');
+    else h += J('Doğrudan Tn/TnI ilişkisi yok.', 'No direct Tn/TnI relation.');
+    outB.innerHTML = h;
+  }
+  inp.addEventListener('change', () => { const a = yyParse(inp.value); if (a) setA(a); else toast(J('Okunamadı: tam sayı ya da nota adı yazın.', 'Could not read: type integers or note names.')); });
+  pre.addEventListener('change', () => { if (pre.value) setA(pre.value.split('').map(ch => ch === 'T' ? 10 : ch === 'E' ? 11 : +ch)); });
+  inpB.addEventListener('input', drawB);
+  draw();
+}
+
+/* ---------- on iki ton matrisi ---------- */
+function viewYyMatris() {
+  const S = yyStore();
+  app.appendChild(topbar(J('12 Ton Matrisi', '12-Tone Matrix'), { backTo: '#/yy20' }));
+  const pg = el('div', { class: 'page' }); app.appendChild(pg);
+  const st = { row: (S.mxRow && S.mxRow.length) ? S.mxRow.slice() : PT_ROWS.op25.r.slice(), names: !!S.mxNames, sel: null };
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, J('Diziyi sırayla notalara dokunarak gir, yaz ya da hazır bir dizi seç. Satır ve sütun adlarına dokunarak o biçimi dinle. Etiketler Straus gösterimindedir: Pn, n perde sınıfıyla başlar (Do = 0).', 'Enter the row by tapping notes in order, type it, or choose a preset. Tap a row or column label to hear that form. Labels follow Straus: Pn begins on pitch class n (C = 0).')));
+  const pre = el('select', { class: 'inp' }, `<option value="">${esc(J('Hazır diziler…', 'Preset rows…'))}</option>` + Object.keys(PT_ROWS).map(k => `<option value="${k}">${esc(JL(PT_ROWS[k].n))}</option>`).join(''));
+  pg.appendChild(pre);
+  const inp = el('input', { class: 'inp', placeholder: J('ör. 4 5 7 1 6 3 8 2 11 0 9 10', 'e.g. 4 5 7 1 6 3 8 2 11 0 9 10') }); inp.style.marginTop = '6px'; pg.appendChild(inp);
+  const keys = el('div', { class: 'yy-keys' }); pg.appendChild(keys);
+  const ctl = el('div', { class: 'row2', style: 'gap:6px;flex-wrap:wrap;margin:6px 0' }); pg.appendChild(ctl);
+  const rowP = el('p', { class: 'adv-cap' }); pg.appendChild(rowP);
+  const mx = el('div', { class: 'box' }); pg.appendChild(mx);
+  function setRow(r) { st.row = r; S.mxRow = r.slice(); save(); draw(); }
+  function draw() {
+    keys.innerHTML = '';
+    for (let k = 0; k < 12; k++) {
+      const used = st.row.indexOf(k) >= 0, b = el('button', { class: 'yy-key' + (used ? ' on' : '') }, `<b>${esc(yyPcName(k))}</b><small>${used ? (st.row.indexOf(k) + 1) + '.' : yyInt(k)}</small>`);
+      b.disabled = used && st.row.length < 12;
+      b.addEventListener('click', () => { if (st.row.length >= 12) setRow([k]); else if (!used) setRow(st.row.concat([k])); playChord([60 + k], 0.4); });
+      keys.appendChild(b);
+    }
+    ctl.innerHTML = '';
+    const mk = (t, fn) => { const b = el('button', { class: 'btn' }, t); b.addEventListener('click', fn); b.querySelectorAll('svg').forEach(x => { x.style.cssText = 'width:16px;height:16px'; }); ctl.appendChild(b); };
+    mk(ic('undo') + ' ' + J('Geri al', 'Undo'), () => setRow(st.row.slice(0, -1)));
+    mk(J('Temizle', 'Clear'), () => setRow([]));
+    mk(J('Rastgele', 'Random'), () => setRow(jzShuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])));
+    mk(st.names ? J('Sayılarla göster', 'Show integers') : J('Nota adlarıyla göster', 'Show note names'), () => { st.names = !st.names; S.mxNames = st.names; save(); draw(); });
+    rowP.innerHTML = st.row.length ? `${J('Dizi', 'Row')} (${st.row.length}/12): ${esc(st.row.map(yyPcName).join(' – '))}` : J('Dizi boş: notalara sırayla dokun.', 'Row is empty: tap notes in order.');
+    if (!ptIsRow(st.row)) { mx.innerHTML = `<p class="muted">${J('Matris için on iki farklı ses gerekiyor.', 'The matrix needs twelve different notes.')}</p>`; return; }
+    const iv = st.row.slice(1).map((x, i) => PT_MOD(x - st.row[i])), allInt = new Set(iv).size === 11;
+    const comb = ptCombinatorial(st.row), h1 = ptInfo(st.row.slice(0, 6)).forte, h2 = ptInfo(st.row.slice(6)).forte;
+    mx.innerHTML = yyMatrixHtml(st.row, { names: st.names }) +
+      `<p class="adv-cap">${J('Altılılar', 'Hexachords')}: <b>${esc(h1)}</b> / <b>${esc(h2)}</b>. ${J('Birinci altılısı P', 'Forms whose first hexachord completes the aggregate with P')}${st.row[0]}${J(' ile kromatik toplamı tamamlayan biçimler', '')}: <b>${comb.length ? esc(comb.join(', ')) : J('yok', 'none')}</b>.${allInt ? ' ' + J('Tüm aralıklı dizi: art arda gelen 11 aralığın hepsi farklı.', 'All-interval row: its 11 successive intervals are all different.') : ''}</p>` +
+      `<p class="muted adv-deg">${J('Ardışık aralıklar', 'Successive intervals')}: ${iv.join(' ')}</p>`;
+    mx.querySelectorAll('.yy-l').forEach(c => c.addEventListener('click', () => { mx.querySelectorAll('.yy-l.sel').forEach(x => x.classList.remove('sel')); c.classList.add('sel'); yyPlayForm(st.row, c.getAttribute('data-f')); }));
+  }
+  pre.addEventListener('change', () => { if (pre.value) setRow(PT_ROWS[pre.value].r.slice()); });
+  inp.addEventListener('change', () => { const r = yyParseSeq(inp.value); if (r && ptIsRow(r)) setRow(r); else toast(J('On iki farklı perde sınıfı yazın.', 'Type twelve different pitch classes.')); });
+  draw();
+}
+window.PXT = Object.assign(window.PXT || {}, { YYD: YYD, ptInfo: ptInfo, ptMatrix: ptMatrix, yyParse: yyParse, yyParseSeq: yyParseSeq });
 
 /* ------------------------------------------------------------------ */
 /* MIDI klavye (Web MIDI): bağlanan klavyeden nota ve akor girişi       */

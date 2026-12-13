@@ -1,6 +1,8 @@
 # ProjectX Müzik Topluluğu Armoni Rehberi
 
-Armoni, kontrpuan, form bilgisi, kulak eğitimi ve caz armonisi için alıştırma uygulaması (sürüm 6.2).
+Armoni, kontrpuan, form bilgisi, kulak eğitimi ve caz armonisi için alıştırma uygulaması (sürüm 6.3).
+
+Sürüm 6.3’te yeni: **20. Yüzyıl Armonisi** (Armoni sekmesi): modlar ve simetrik diziler, dörtlü ve küme akorları, çok tonluluk, aksak ritimler; küme kuramı (normal ve asal biçim, Forte adları, aralık vektörü) ve on iki ton tekniği (8 ders); küme hesaplayıcı ve 12 ton matrisi.
 
 Sürüm 6.2’de yeni: **İleri Armoni** (Armoni sekmesi): Romantik kromatik armoni (kromatik medyantlar, Neo-Riemann kuramı ve etkileşimli Tonnetz, Tristan akoru, doğrusal kromatizm) ve partimento geleneği (oktav kuralı, kadanslar, 20 galant şema); eğitimler, partimento çalışması ve akademik kaynakça.
 
