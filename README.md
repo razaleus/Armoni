@@ -1,6 +1,8 @@
 # ProjectX Müzik Topluluğu Armoni Rehberi
 
-Armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 7.2).
+Armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 7.3).
+
+Sürüm 7.3’te yeni: cazda **klavyede dizilim** eğitimi (kabuk, köksüz A/B, drop 2 ve So What dizilimleri; ekran ya da MIDI klavye; ii–V–I’de ses yürütmesi denetimi), **ton merkezleri** kulağı (bir ii–V–I’nin hangi tona gittiği) ve **soru–cevap doğaçlama** (trading fours; mikrofonla değerlendirme); kulakta **solfej (prima vista)** (dört seviye; sol, fa ve alto anahtarları; tempoda mikrofonla nota nota değerlendirme) ve **deşifre** (sol, fa, alto ve tenor anahtarlarında hızlı nota okuma).
 
 Sürüm 7.2’de yeni: Türk müziğinde **30 makamın çalınabilir seyir örnekleri** (giriş, güçlüde yarım karar, asma kararlar, yedenle tam karar; donanımlı yazım), **Seyir ve kararlar** dersi ve **seyir kulağı** eğitimi; mikrofonla **perde söyleme** (söylenen perdenin kaç koma saptığı) ve **koma ölçer**; **akort sistemleri** dersi (Pisagor, saf ses, ortalama ton, eşit akort, 53 koma) ve **akort karşılaştırıcı**.
 

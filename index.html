@@ -747,6 +747,51 @@ html.light .hero img,html.light .topbar .tb-logo{filter:brightness(.72) saturate
 .tm-akr .c{font-variant-numeric:tabular-nums;font-size:calc(13px*var(--fs,1));word-spacing:4px;margin-top:2px}
 .tm-akr .d{font-variant-numeric:tabular-nums;font-size:calc(12.5px*var(--fs,1));color:var(--muted);word-spacing:4px}
 .tm-akr.ref .h b,.tm-akr.ref .c{color:var(--gold)}
+/* caz: ekran klavyesi ve klavyede dizilim */
+.jzk-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0;border-radius:10px;background:#111;padding:6px 6px 8px}
+.jzk{position:relative;height:132px}
+.jzk-k{position:absolute;top:0;border:1px solid #333;border-radius:0 0 6px 6px;padding:0;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-family:system-ui,sans-serif}
+.jzk-k.w{width:30px;height:130px;background:#f7f3ea;z-index:1}
+.jzk-k.b{width:20px;height:80px;background:#222;z-index:2;border-color:#000}
+.jzk-k i{font-style:normal;font-size:calc(9px*var(--fs,1));color:#8a7a5a;margin-bottom:4px}
+.jzk-k u{text-decoration:none;font-size:calc(11px*var(--fs,1));font-weight:800;color:#fff;margin-bottom:3px;min-height:13px}
+.jzk-k.w u{color:#5b3e00}
+.jzk-k.on.w{background:#e9c46a}
+.jzk-k.on.b{background:#b8862e}
+.jzk-k.on.ok.w{background:#8fd19e}
+.jzk-k.on.ok.b{background:#2e8b4c}
+.jzk-sym{font-size:calc(30px*var(--fs,1));font-weight:800;color:var(--gold2);line-height:1.1}
+.jzk-prog{display:flex;gap:6px;flex-wrap:wrap}
+.jzk-prog span{flex:1;min-width:84px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-weight:800;font-size:calc(18px*var(--fs,1));text-align:center}
+.jzk-prog span small{display:block;font-weight:500;font-size:calc(11.5px*var(--fs,1));color:var(--muted)}
+.jzk-prog span.on{border-color:var(--gold);background:rgba(200,149,44,.12)}
+.jzk-prog span.done{opacity:.65}
+.jzk-staff:empty{display:none}
+/* soru–cevap */
+.jzt-set .inp{margin-bottom:6px}
+.jzt-bpm{min-width:44px;text-align:center;font-weight:800;font-size:calc(18px*var(--fs,1))}
+.jzt-mic{display:flex;gap:8px;align-items:center;font-size:calc(13px*var(--fs,1));margin-top:8px}
+.jzt-mic input{width:20px;height:20px;accent-color:var(--gold)}
+.jzt-stat{margin:10px 0 6px;padding:12px;border-radius:12px;border:1px solid var(--line);text-align:center;font-size:calc(16px*var(--fs,1))}
+.jzt-stat.app{background:rgba(47,111,181,.14)}
+.jzt-stat.you{background:rgba(30,138,76,.18)}
+.jzt-stat b.you{color:#2fa35a;font-size:calc(19px*var(--fs,1))}
+.jzt-r{border-top:1px solid var(--line);padding:8px 0;font-size:calc(13.5px*var(--fs,1))}
+.jzt-ns{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.jzt-ns span{border-radius:8px;padding:2px 6px;font-size:calc(12px*var(--fs,1));font-weight:700;background:rgba(192,57,43,.25)}
+.jzt-ns span.ct{background:rgba(30,138,76,.3)}
+.jzt-ns span.tn{background:rgba(47,111,181,.3)}
+.jzt-ns small{font-weight:500;margin-left:3px;opacity:.85}
+/* solfej ve deşifre */
+.sf-score .scorewrap{margin-bottom:4px}
+.sf-msg{min-height:20px;font-size:calc(14px*var(--fs,1));text-align:center}
+.ds-staff{display:flex;justify-content:center;margin:6px 0 10px}
+.ds-staff svg{width:min(100%,340px);height:auto}
+.ds-btns{display:flex;flex-direction:column;gap:6px}
+.ds-row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.ds-b{padding:12px 0;font-size:calc(14px*var(--fs,1));min-width:0}
+.ds-last{text-align:center;font-size:calc(13px*var(--fs,1));color:#e07b6a;margin:-4px 0 8px}
+.sf-tempo .btn{min-width:48px}
 
 </style>
 </head>
@@ -4928,7 +4973,7 @@ window.KontrpuanData.SOL = {"kp1-1":"{\"rh\":[],\"p\":[[\"A4\"],[\"D5\"],[\"C5\"
 (function () {
 'use strict';
 const H = window.Harmony, D = window.ArmoniData, GL = window.GLYPHS, AS = window.ASSETS || {};
-const APP = _T(1169), VERSION = '7.2';
+const APP = _T(1169), VERSION = '7.3';
 const VOICES = H.VOICES, VTR = H.VTR;
 const VCOL = { S: '#c0392b', A: '#1e8449', T: '#1f5fa8', B: '#7d3c98' };
 const INK = '#1b1b1b', SOLCOL = '#0e6f78';
@@ -5066,7 +5111,7 @@ const routes = [
   [/^\/yy20$/, viewYyHub], [/^\/yy20\/dersler\/(d|k)$/, viewYyLessons], [/^\/yy20\/ders\/([\w-]+)$/, viewYyLesson], [/^\/yy20\/egitim\/(\w+)$/, viewYyTrain], [/^\/yy20\/kume$/, viewYyKume],
   [/^\/yy20\/matris$/, viewYyMatris], [/^\/yy20\/sozluk$/, viewYyGloss], [/^\/yy20\/kaynak$/, viewYyRefs],
   [/^\/tm$/, viewTmHub], [/^\/tm\/dersler\/(m|f)$/, viewTmLessons], [/^\/tm\/ders\/([\w-]+)$/, viewTmLesson], [/^\/tm\/egitim\/(\w+)$/, viewTmTrain], [/^\/tm\/yazma$/, viewTmYazma],
-  [/^\/kl\/(\w+)$/, viewKl], [/^\/caz\/eslik$/, viewJzPlay], [/^\/caz\/ezgi$/, viewJzLine], [/^\/kart$/, viewSrs], [/^\/kart\/calis$/, viewSrsStudy], [/^\/kagit$/, viewWs],
+  [/^\/kl\/(\w+)$/, viewKl], [/^\/caz\/eslik$/, viewJzPlay], [/^\/caz\/ezgi$/, viewJzLine], [/^\/caz\/klavye$/, viewJzKlavye], [/^\/caz\/soru-cevap$/, viewJzTrade], [/^\/kart$/, viewSrs], [/^\/kart\/calis$/, viewSrsStudy], [/^\/kagit$/, viewWs],
   [/^\/tm\/usul$/, viewTmUsul], [/^\/tm\/makam$/, viewTmMakam], [/^\/tm\/koma(?:\/(olcer))?$/, viewTmKoma], [/^\/tm\/akort$/, viewTmAkort], [/^\/tm\/sozluk$/, viewTmGloss], [/^\/tm\/kaynak$/, viewTmRefs]
 ];
 let cleanup = null;
@@ -5190,6 +5235,8 @@ function homeExtra(tab) {
     ['play', _T(1238), _T(1239), '#/kulak/soyle'],
     ['play', _T(1240), _T(1241), '#/pop/kulak'],
     ['metro', J('Ritim Okuma', 'Rhythm Reading'), J('Yazılan ritmi vurarak çal', 'Tap the written rhythm'), '#/kl/ritim'],
+    ['note', J('Solfej (Prima Vista)', 'Sight-Singing'), J('Ezgiyi ilk görüşte, tempoda söyle (mikrofon)', 'Sing a melody at sight, in tempo (microphone)'), '#/kl/solfej'],
+    ['eye', J('Deşifre: Nota Okuma', 'Note Reading'), J('Sol, fa ve do anahtarlarında hızlı okuma', 'Fast reading in treble, bass and C clefs'), '#/kl/desifre'],
     ['pen', J('İki Sesli Dikte', 'Two-Voice Dictation'), J('Soprano ve bası derece derece yaz', 'Write soprano and bass by degree'), '#/kl/iki'],
     ['eye', J('Hata Bulma', 'Error Detection'), J('Notadan farklı çalınan sesi bul', 'Find the note played differently'), '#/kl/hata'],
     ['sigma', J('Çevrim Tanıma', 'Inversion Recognition'), J('Üç sesli ve yedili akor çevrimleri', 'Triad and seventh-chord inversions'), '#/kl/cevrim'],
@@ -6673,6 +6720,13 @@ function viewAbout() {
   pg.appendChild(el('div', { class: 'hero', style: 'padding-top:10px' }, (AS.logo ? `<img src="${AS.logo}" alt="ProjectX">` : '') + _F(1515,[esc(APP),VERSION])));
   pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Uygulama', 'The app')}</h3><p>${J('Bu rehber; armoni, kontrpuan, form bilgisi, kulak eğitimi, caz ve Türk müziği çalışmak için hazırlandı. Armoni bölümünde verilen bas (şifreli bas) ya da verilen soprano üzerine dört sesli yazı yazarsınız; kontrpuan bölümünde Fux’un tür kontrpuanından kanon, envansiyon ve füg sergisine kadar çalışırsınız. Uygulama çözümünüzü konservatuvar kitaplarındaki kurallara göre denetler, her hatayı nedeni ve düzeltme yoluyla açıklar.', 'This guide is for studying harmony, counterpoint, musical form, ear training, jazz and Turkish music. In the harmony section you write four-part harmony over a given bass (figured bass) or a given soprano; in the counterpoint section you work from Fux’s species counterpoint up to canon, invention and fugal exposition. The app checks your solution against the rules of conservatory textbooks and explains each error with its reason and a fix.')}</p><p>${J('Form Bilgisi, İleri Armoni, 20. Yüzyıl Armonisi, Caz ve Türk Müziği bölümlerinde dersler, eğitimler ve çalışmalar bulunur; dersler Türkçe ve uluslararası akademik kaynaklara dayanır ve her bölümün kaynakçası uygulamadadır. Araçlar sekmesinde tekrar kartları, çalışma kâğıtları, sınav modu ve yedekleme yer alır.', 'The Form, Advanced Harmony, 20th-Century Harmony, Jazz and Turkish Music sections contain lessons, drills and exercises; the lessons draw on Turkish and international academic sources, and each section’s bibliography is in the app. The Tools tab holds review cards, worksheets, exam mode and backup.')}</p><p>${J('Tüm içerik cihazınızda çalışır; internet bağlantısı gerekmez.', 'Everything runs on your device; no internet connection is needed.')}</p><p class="muted" style="font-size:calc(12.5px*var(--fs,1))">${J('Bach koralleri', 'Bach chorales')}: J. S. Bach, 371 Vierstimmige Choralgesänge; ${J('dijital kodlama', 'digital encoding')} Craig Stuart Sapp (KernScores, bach-370-chorales). ${J('AEU değiştirme işaretlerinin çizimi', 'AEU accidental outlines')}: Bravura (Steinberg Media Technologies, SIL Open Font License 1.1).</p>`));
   pg.appendChild(el('div', { class: 'box priv' }, `<h3>${J('Gizlilik', 'Privacy')}</h3><p>${J('Uygulama kişisel veri toplamaz; reklam, izleme ya da hesap yoktur. Çalışmalarınız, ayarlarınız ve ilerlemeniz yalnızca bu cihazda saklanır; yedek dosyası yalnızca siz dışa aktardığınızda oluşturulur.', 'The app collects no personal data; there are no ads, no tracking and no accounts. Your work, settings and progress are stored only on this device; a backup file is created only when you export one.')}</p><p>${J('İnternet yalnızca yeni sürüm denetimi için kullanılır: GitHub Pages’teki küçük bir sürüm dosyası (version.json) okunur, isteğe kişisel bilgi eklenmez. Mikrofon yalnızca “Söyle” çalışmasında, izin verdiğinizde, perdeyi cihaz içinde algılamak için kullanılır; ses kaydedilmez ve gönderilmez. MIDI klavye de yalnızca cihaz içinde çalışır.', 'The internet is used only to check for a new version: a small version file (version.json) is read from GitHub Pages, and no personal information is added to the request. The microphone is used only in the “Sing” exercise, with your permission, to detect pitch on the device; nothing is recorded or sent. MIDI keyboard input also stays on the device.')}</p><p><a href="https://razaleus.github.io/Armoni/privacy.html" target="_blank" rel="noopener">${J('Gizlilik politikasının tam metni', 'Full privacy policy')}</a></p>`));
+  pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Sürüm 7.3’te yeni', 'New in version 7.3')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
+    J('<b>Klavyede dizilim</b> (Caz): kabuk, köksüz A/B, drop 2 ve So What dizilimlerini ekran ya da MIDI klavyede kurma ve denetim; ii–V–I’de A ve B tiplerini kısa ses yürütmesiyle bağlama', '<b>Voicings at the keyboard</b> (Jazz): build shell, rootless A/B, drop 2 and So What voicings on the on-screen or a MIDI keyboard and get feedback; connect A and B voicings with smooth voice leading in ii–V–I'),
+    J('<b>Ton merkezleri</b> (Caz kulağı): bir ii–V–I’nin hangi tona gittiğini kulaktan bulma; art arda iki ii–V–I', '<b>Key centres</b> (Jazz ear): hear which key a ii–V–I goes to; two ii–V–Is in a row'),
+    J('<b>Soru–cevap doğaçlama</b> (trading fours): uygulama dört ölçü çalar, ritim grubu sonraki dört ölçüde size eşlik eder; taklit ve serbest kip, mikrofonla değerlendirme', '<b>Trading fours</b>: the app plays four bars, then the rhythm section backs you for four; echo and free modes, evaluation with the microphone'),
+    J('<b>Solfej (prima vista)</b> (Kulak): dört seviyede ezgiyi tempoda okuma; sol, fa ve do (alto) anahtarları, hece adları, metronom; mikrofonla nota nota değerlendirme', '<b>Sight-singing</b> (Ear): read melodies in tempo at four levels; treble, bass and alto clefs, note names, metronome; note-by-note evaluation with the microphone'),
+    J('<b>Deşifre</b>: sol, fa, alto ve tenor anahtarlarında hızlı nota okuma; adıyla ya da klavyede, 20 notalık turlar ve en iyi süre', '<b>Note reading</b>: fast reading in treble, bass, alto and tenor clefs; by name or on the keyboard, 20-note rounds with best times')
+  ].map(x => '<li>' + x + '</li>').join('')}</ul>`));
   pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Sürüm 7.2’de yeni', 'New in version 7.2')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
     J('<b>Seyir örnekleri</b>: 30 makamın her biri için çalınabilir şematik seyir (giriş, güçlüde yarım karar, asma kararlar, yedenle tam karar); donanımlı yazım, çalarken nota vurgulanır', '<b>Seyir examples</b>: a playable schematic seyir for each of the 30 makams (opening, half cadence on the güçlü, temporary cadences, final cadence with the leading tone); written with key signatures, the current note is highlighted during playback'),
     J('<b>Seyir ve kararlar</b> dersi ve <b>Seyir kulağı</b> eğitimi: aynı perdeleri kullanan makamları seyrinden ayırt etme', 'A <b>Seyir and cadences</b> lesson and a <b>Seyir ear</b> drill: telling apart makams that share their pitches by their seyir'),
@@ -6787,6 +6841,9 @@ function nzRest(x, d, st, col) {
   if (Math.abs(d - 0.75) < 1e-6) s += `<circle cx="${x + 8}" cy="${top + 15}" r="1.6" fill="${c}"/>`;
   return s;
 }
+// do anahtarı: Bravura (Steinberg, SIL Open Font License 1.1) U+E05C; ortası alto’da 3., tenorda 4. çizgide
+const NZ_CCLEF = 'M230 482C230 496 223 503 209 503H208C194 503 187 496 187 482V-482C187 -496 194 -503 208 -503H209C223 -503 230 -496 230 -482V-44C230 -36 235 -37 239 -38C265 -45 307 -71 328 -184C331 -200 337 -209 347 -209C358 -209 363 -199 368 -182C381 -138 404 -89 475 -89C540 -89 558 -153 558 -284C558 -415 535 -474 452 -474C430 -474 410 -471 394 -466C377 -461 367 -454 367 -447C367 -442 383 -436 394 -432C414 -425 434 -405 434 -367C434 -323 405 -298 366 -298C323 -298 289 -327 289 -380C289 -443 344 -506 463 -506C627 -506 699 -391 699 -287C699 -149 623 -53 490 -53C461 -53 442 -58 429 -62C424 -64 418 -65 413 -65C409 -65 404 -64 400 -61C386 -52 364 -20 364 0C364 20 386 52 400 61C404 64 409 65 413 65C418 65 424 64 429 62C442 58 461 53 490 53C623 53 699 149 699 287C699 391 627 506 463 506C344 506 289 443 289 380C289 327 323 298 366 298C405 298 434 323 434 367C434 405 414 425 394 432C383 436 367 442 367 447C367 454 377 461 394 466C410 471 430 474 452 474C535 474 558 415 558 284C558 153 540 89 475 89C404 89 381 138 368 182C363 199 358 209 347 209C337 209 331 200 328 184C307 71 265 45 239 38C235 37 230 36 230 44ZM21 503C7 503 0 496 0 482V-482C0 -496 7 -503 21 -503H107C121 -503 128 -496 128 -482V482C128 496 121 503 107 503Z';
+function nzCclef(st) { const y = st.top + (st.clef === 'Te' ? 10 : 20); return `<path d="${NZ_CCLEF}" transform="translate(16,${y}) scale(0.04,-0.04)" fill="${INK}"/>`; }
 function nzRender(voice, o) {
   o = o || {};
   const sig = typeof o.key === 'string' ? H.parseKey(o.key || 'C') : (o.key || H.parseKey('C'));
@@ -6827,6 +6884,7 @@ function nzRender(voice, o) {
     if (st.clef === 'P') { s += `<line x1="12" y1="${st.top}" x2="${W - 8}" y2="${st.top}" stroke="#333" stroke-width="1"/><rect x="20" y="${st.top - 10}" width="3.2" height="20" fill="${INK}"/><rect x="27" y="${st.top - 10}" width="3.2" height="20" fill="${INK}"/>`; continue; }
     for (let i = 0; i < 5; i++) s += `<line x1="12" y1="${st.top + i * 10}" x2="${W - 8}" y2="${st.top + i * 10}" stroke="#333" stroke-width="0.9"/>`;
     if (st.clef === 'T') s += `<path d="${GL.gclef.d}" transform="translate(16,${(st.top + 30 + 190 * KC).toFixed(1)}) scale(${KC.toFixed(4)})" fill="${INK}"/>`;
+    else if (st.clef === 'A' || st.clef === 'Te') s += nzCclef(st);
     else s += `<path d="${GL.fclef.d}" transform="translate(15,${(st.top + 10 + 567 * KC).toFixed(1)}) scale(${KC.toFixed(4)})" fill="${INK}"/>`;
     s += knKeySig({ sig: sig, nks: nks }, st);
   }
@@ -6836,10 +6894,11 @@ function nzRender(voice, o) {
   const tx = (perc ? 34 : 44 + nks * 8.5) + 12;
   for (const st of o.bare ? [] : staves) {
     const y0 = st.clef === 'P' ? st.top - 10 : st.top;
-    s += `<text x="${tx}" y="${y0 + 19 - (st.clef === 'P' ? 4 : 0)}" font-size="20" font-weight="bold" text-anchor="middle" fill="${INK}">${tm.n}</text><text x="${tx}" y="${y0 + 39 - (st.clef === 'P' ? 4 : 0)}" font-size="20" font-weight="bold" text-anchor="middle" fill="${INK}">${tm.d}</text>`;
+    if (!o.noTime) s += `<text x="${tx}" y="${y0 + 19 - (st.clef === 'P' ? 4 : 0)}" font-size="20" font-weight="bold" text-anchor="middle" fill="${INK}">${tm.n}</text><text x="${tx}" y="${y0 + 39 - (st.clef === 'P' ? 4 : 0)}" font-size="20" font-weight="bold" text-anchor="middle" fill="${INK}">${tm.d}</text>`;
   }
   if (!o.bare) for (const b of bars) s += `<line x1="${b.x}" y1="${yTop}" x2="${b.x}" y2="${yBot}" stroke="#333" stroke-width="1"/>`;
-  if (!o.bare) s += `<line x1="${W - 13}" y1="${yTop}" x2="${W - 13}" y2="${yBot}" stroke="#333" stroke-width="1"/><rect x="${W - 10}" y="${yTop}" width="3.4" height="${yBot - yTop}" fill="#333"/>`;
+  if (!o.bare && o.noFinal) s += `<line x1="${W - 10}" y1="${yTop}" x2="${W - 10}" y2="${yBot}" stroke="#333" stroke-width="1"/>`;
+  else if (!o.bare) s += `<line x1="${W - 13}" y1="${yTop}" x2="${W - 13}" y2="${yBot}" stroke="#333" stroke-width="1"/><rect x="${W - 10}" y="${yTop}" width="3.4" height="${yBot - yTop}" fill="#333"/>`;
   const measOf = t => t < pick - 1e-6 ? -1 : Math.floor((t - pick) / m + 1e-6);
   const notesOut = [];
   const draw = (list, st) => {
@@ -8302,9 +8361,11 @@ function kpGeom(C, ans) {
   }
   return { st: st, meas: meas, width: x + 16, height: KS.top + 80 + KS.gap + 52 };
 }
-function kpY(p, staff) { const d = H.dn(p); return staff.clef === 'T' ? staff.top + 40 - (d - 30) * 5 : staff.top + 40 - (d - 18) * 5; }
+// porte en alt çizgisinin diyatonik numarası: sol (Mi4), fa (Sol2), do alto (Fa3), do tenor (Re3)
+const KP_LO = { T: 30, B: 18, A: 24, Te: 22 };
+function kpY(p, staff) { const d = H.dn(p); return staff.top + 40 - (d - (KP_LO[staff.clef] != null ? KP_LO[staff.clef] : 18)) * 5; }
 function kpLedgers(p, staff) {
-  const d = H.dn(p), lo = staff.clef === 'T' ? 30 : 18, hi = lo + 8, out = [];
+  const d = H.dn(p), lo = KP_LO[staff.clef] != null ? KP_LO[staff.clef] : 18, hi = lo + 8, out = [];
   for (let x = hi + 2; x <= d; x += 2) out.push(x);
   for (let x = lo - 2; x >= d; x -= 2) out.push(x);
   return out.map(x => staff.top + 40 - (x - lo) * 5);
@@ -8894,8 +8955,10 @@ function knKeySig(G2, st) {
   let s = '';
   const ks = H.keyFifths(G2.sig);
   for (let i = 0; i < G2.nks; i++) {
-    const d0 = ks > 0 ? SH_DN[i] : FL_DN[i], a = ks > 0 ? 1 : -1, d = st.clef === 'T' ? d0 : d0 - 14;
-    const y = st.clef === 'T' ? st.top + 40 - (d - 30) * 5 : st.top + 40 - (d - 18) * 5;
+    const d0 = ks > 0 ? SH_DN[i] : FL_DN[i], a = ks > 0 ? 1 : -1;
+    // do anahtarlarında işaretler sol anahtarındaki yerlerinin bir sekizli altında; tenorda ilk ve üçüncü diyez (Fa, Sol) bir sekizli daha aşağıda
+    const d = st.clef === 'T' ? d0 : st.clef === 'A' ? d0 - 7 : st.clef === 'Te' ? d0 - (ks > 0 && (i === 0 || i === 2) ? 14 : 7) : d0 - 14;
+    const y = kpY({ s: ((d % 7) + 7) % 7, a: 0, o: Math.floor(d / 7) }, st);
     s += accUse(a, 52 + i * 8.5, y, KA, INK);
   }
   return s;
@@ -16163,13 +16226,15 @@ function jzHome() {
     ['sigma', J('Akor-Dizi', 'Chord-Scale'), J('Akora ve bağlamına uygun dizi', 'The right scale for each chord'), '#/caz/egitim/dizi'],
     ['sigma', J('İşlev Analizi', 'Functional Analysis'), J('ii–V, subV, arka kapı, ödünç akorlar', 'ii–V, subV, backdoor, borrowed chords'), '#/caz/egitim/analiz'],
     ['list', J('Form ve Stil', 'Form & Style'), J('Akor şemasından form, özellikten stil', 'Form from a chart, style from features'), '#/caz/egitim/form'],
-    ['play', J('Caz Kulağı', 'Jazz Ear'), J('Akor renkleri ve yürüyüşler', 'Chord qualities and progressions'), '#/caz/egitim/kakor'],
+    ['play', J('Caz Kulağı', 'Jazz Ear'), J('Akor renkleri, yürüyüşler, ton merkezleri', 'Chord qualities, progressions, key centres'), '#/caz/egitim/kakor'],
+    ['pen', J('Klavyede Dizilim', 'Voicings at the Keyboard'), J('Kabuk, köksüz, drop 2, So What; ii–V–I', 'Shell, rootless, drop 2, So What; ii–V–I'), '#/caz/klavye'],
     ['pen', J('Kılavuz Ses Çizgileri', 'Guide-Tone Lines'), J('3. ve 7. derecelerle ses yürütme', 'Voice leading with 3rds and 7ths'), '#/caz/calisma/kilavuz'],
     ['pen', J('Köksüz Dizilimler', 'Rootless Voicings'), J('A ve B tipi dizilim yaz, denetle', 'Write and check A and B voicings'), '#/caz/calisma/koksuz'],
     ['pen', J('Blues Şeması', 'Blues Changes'), J('12 ölçülük blues’u akorlarla doldur', 'Fill in the 12-bar blues'), '#/caz/calisma/blues'],
     ['pen', J('Yeniden Armonileme', 'Reharmonization'), J('Triton ikamesi, ilgili ii, arka kapı…', 'Tritone sub, related ii, backdoor…'), '#/caz/calisma/reharm'],
     ['metro', J('Eşlik (Play-along)', 'Play-along'), J('Bas, piyano, davul: swing ve bossa', 'Bass, piano, drums: swing and bossa'), '#/caz/eslik'],
     ['pen', J('Akorlar Üzerine Ezgi', 'Line over Changes'), J('Doğaçlama çizgisi yaz, denetle', 'Write an improvised line, get feedback'), '#/caz/ezgi'],
+    ['metro', J('Soru–Cevap (Trading)', 'Trading Fours'), J('Dört ölçü uygulama, dört ölçü siz', 'Four bars the app, four bars you'), '#/caz/soru-cevap'],
     ['book', J('Sözlük', 'Glossary'), J('Caz terimleri ve klasik karşılıkları', 'Jazz terms and classical equivalents'), '#/caz/sozluk'],
     ['lib', J('Kaynaklar', 'References'), J('Türkçe ve uluslararası akademik kaynaklar', 'Turkish and international scholarship'), '#/caz/kaynak']
   ];
@@ -16396,6 +16461,7 @@ const JZ_TR = {
 };
 const JZ_LVQ = { 1: ['maj7', 'm7', '7', 'm7b5', 'dim7', '6', 'm6'], 2: ['maj9', '9', '13', 'm9', 'm11', '69', 'mM7', '7sus4', 'maj7', 'm7', '7'], 3: ['7b9', '7#9', '7#11', '7b13', '7alt', '7#5', 'maj7#11', 'maj7#5', 'm7b5'] };
 function jzQ(mode, S) {
+  if (JZ_QX[mode]) return JZ_QX[mode](S);
   const lv = S.lv || 1;
   if (mode === 'sembol' || mode === 'nota' || mode === 'kakor') {
     const pool = mode === 'kakor' ? { 1: ['maj7', 'm7', '7', 'm7b5', 'dim7'], 2: ['maj7', 'm7', '7', 'm7b5', 'dim7', '6', 'm6', 'mM7', '7sus4'], 3: ['7', '7b9', '7#9', '7#11', '7alt', '7#5', 'maj7#11', '7sus4', 'mM7'] }[lv] : JZ_LVQ[lv];
@@ -16486,8 +16552,8 @@ function viewJzTrain(mode) {
   const pg = el('div', { class: 'page ear' }); app.appendChild(pg);
   pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, esc(JL(M.d))));
   const ctrl = el('div', { class: 'jz-ctrl' }); pg.appendChild(ctrl);
-  const PAIRS = { form: [['form', J('Form', 'Form')], ['stil', J('Stil', 'Style')]], kakor: [['kakor', J('Akorlar', 'Chords')], ['kyuruyus', J('Yürüyüşler', 'Progressions')]], sembol: [['sembol', J('Sembol → nota', 'Symbol → notes')], ['nota', J('Nota → sembol', 'Notes → symbol')]] };
-  const pair = PAIRS[mode] || PAIRS[{ stil: 'form', kyuruyus: 'kakor', nota: 'sembol' }[mode]];
+  const PAIRS = { form: [['form', J('Form', 'Form')], ['stil', J('Stil', 'Style')]], kakor: [['kakor', J('Akorlar', 'Chords')], ['kyuruyus', J('Yürüyüşler', 'Progressions')], ['kiivi', J('Ton merkezleri', 'Key centres')]], sembol: [['sembol', J('Sembol → nota', 'Symbol → notes')], ['nota', J('Nota → sembol', 'Notes → symbol')]] };
+  const pair = PAIRS[mode] || PAIRS[{ stil: 'form', kyuruyus: 'kakor', kiivi: 'kakor', nota: 'sembol' }[mode]];
   if (pair) {
     const sw = el('div', { class: 'seg', style: 'margin:0 0 8px' });
     for (const [m, t] of pair) sw.appendChild(el('button', { class: m === mode ? 'on' : '', onclick: () => go('#/caz/egitim/' + m) }, t));
@@ -16497,7 +16563,7 @@ function viewJzTrain(mode) {
   if (M.lv || mode === 'kyuruyus') {
     const lvr = el('div', { class: 'seg', style: 'margin:6px 0 0' });
     [1, 2, 3].forEach(l => lvr.appendChild(el('button', { class: (S.lv || 1) === l ? 'on' : '', onclick: () => { S.lv = l; save(); lvr.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i + 1 === l)); next(); } }, J(['', 'Temel', 'Genişletilmiş', 'Altere'][l], ['', 'Basic', 'Extended', 'Altered'][l]))));
-    if (mode === 'kyuruyus') lvr.querySelectorAll('button').forEach((b, i) => { b.textContent = J(['Seviye 1', 'Seviye 2', 'Seviye 3'][i], ['Level 1', 'Level 2', 'Level 3'][i]); });
+    if (mode === 'kyuruyus' || mode === 'kiivi') lvr.querySelectorAll('button').forEach((b, i) => { b.textContent = J(['Seviye 1', 'Seviye 2', 'Seviye 3'][i], ['Level 1', 'Level 2', 'Level 3'][i]); });
     ctrl.appendChild(lvr);
   }
   const sc = el('div', { class: 'ear-score' }); pg.appendChild(sc);
@@ -17297,6 +17363,8 @@ function jzsPlayer(spec, hooks) {
   }
   return {
     bars: B, nb: nb, barDur: barBeats * spb, free: !!G.free,
+    // tek ölçü planlama (soru–cevap çalışmasının kendi zamanlayıcısı için)
+    barAt(bi, tb, g) { bar(bi, tb, g); },
     // zamanlayıcısız planlama (çevrimdışı ses düzeyi ölçümü için)
     sched(tS, n) { if (G.free) { freeEvents(tS, n * 4 * spb); return; } for (let g = 0; g < n; g++) bar(g % nb, tS + g * barBeats * spb, g); },
     start() {
@@ -17613,6 +17681,432 @@ function viewJzLine() {
   drawSc(); newTask();
 }
 if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { jzlSlots: jzlSlots, jzlCheck: jzlCheck, jzlModel: jzlModel, jzlKind: jzlKind, jzlBars: (id, key) => jzProg(JZ_P[id].rn, key) });
+
+/* ------------------------------------------------------------------ */
+/* Caz: klavyede dizilim eğitimi ve ton merkezi (ii–V–I) kulağı         */
+/* Dizilim türleri: Levine, The Jazz Piano Book (1989); Dobbins, Jazz   */
+/* Piano Harmony (1994). Ton merkezi: Levine, The Jazz Theory Book.     */
+/* ------------------------------------------------------------------ */
+const JZK_PCN = { tr: ['Do', 'Do♯', 'Re', 'Mi♭', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'Si♭', 'Si'], en: ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'B♭', 'B'] };
+const jzkName = m => JZK_PCN[_L === 'en' ? 'en' : 'tr'][((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
+const JZK_BLACK = [1, 3, 6, 8, 10];
+// ekran klavyesi: dokununca ses seçilir/bırakılır; MIDI klavyeden de girilebilir
+function jzKbd(o) {
+  o = o || {};
+  const lo = o.lo || 36, hi = o.hi || 72, WW = 30, sel = new Set();
+  const wrap = el('div', { class: 'jzk-wrap' }), kb = el('div', { class: 'jzk' }), keys = {};
+  let wi = 0;
+  for (let m = lo; m <= hi; m++) {
+    const black = JZK_BLACK.indexOf(m % 12) >= 0;
+    const k = el('button', { class: 'jzk-k ' + (black ? 'b' : 'w'), 'aria-label': jzkName(m), 'aria-pressed': 'false', 'data-m': m });
+    k.style.left = (black ? wi * WW - 10 : wi * WW) + 'px';
+    if (!black) wi++;
+    k.innerHTML = `<i>${m % 12 === 0 ? esc(jzkName(m)) : ''}</i><u></u>`;
+    k.addEventListener('click', () => api.toggle(m));
+    keys[m] = k; kb.appendChild(k);
+  }
+  kb.style.width = (wi * WW) + 'px';
+  wrap.appendChild(kb);
+  const api = {
+    el: wrap,
+    get: () => Array.from(sel).sort((a, b) => a - b),
+    toggle(m) {
+      if (sel.has(m)) sel.delete(m); else { sel.add(m); const c = audioCtx(); if (c && !o.silent) tone(m, c.currentTime + 0.02, 0.6, 0.26); }
+      api.paint(); if (o.onChange) o.onChange(api.get());
+    },
+    set(ms) { sel.clear(); (ms || []).forEach(m => { if (m >= lo && m <= hi) sel.add(m); }); api.paint(); if (o.onChange) o.onChange(api.get()); },
+    clear() { api.set([]); },
+    marks: {},
+    mark(map) { api.marks = map || {}; api.paint(); },
+    paint() {
+      for (const m in keys) {
+        const on = sel.has(+m), mk = api.marks[m];
+        keys[m].classList.toggle('on', on); keys[m].setAttribute('aria-pressed', on ? 'true' : 'false');
+        keys[m].classList.toggle('ok', !!(mk && mk.c === 'ok')); keys[m].classList.toggle('bad', !!(mk && mk.c === 'bad'));
+        keys[m].querySelector('u').textContent = mk ? mk.t : '';
+      }
+    },
+    scrollTo(m) { requestAnimationFrame(() => { let w = 0; for (let x = lo; x < m; x++) if (JZK_BLACK.indexOf(x % 12) < 0) w++; wrap.scrollLeft = Math.max(0, w * WW - 8); }); }
+  };
+  return api;
+}
+// MIDI numarasını akora göre yaz (jzPadNotes: akorun 12 sesi doğru yazımla)
+// raw: kuramsal yazım (çift bemol olabilir; derece denetimi için), yoksa okunaklı yazım (porte için)
+function jzkSpell(ch, m, raw) {
+  const pc = ((m % 12) + 12) % 12;
+  let p = null;
+  if (raw) for (const d of JZ_PADDEG[JZ_Q[ch.q].fam].split(' ')) { const x = jzUp(ch.root, JZ_IV[d][0], JZ_IV[d][1]); if (jzPc(x) === pc) { p = x; break; } }
+  if (!p) p = jzPadNotes(ch).find(x => jzPc(x) === pc) || { s: 0, a: 0 };
+  return { s: p.s, a: p.a, o: Math.round((m - JZ_SEMI[p.s] - p.a) / 12) - 1 };
+}
+const JZK_T = {
+  guide: { n: ['Kılavuz sesler (3 ve 7)', 'Guide tones (3 and 7)'], h: ['Yalnız üçlüyü ve yedili (6’lı akorda altılıyı) seçin; sıra serbest.', 'Choose only the third and the seventh (the sixth in a 6 chord); any order.'] },
+  shell: { n: ['Kabuk dizilim (kök + 3 + 7)', 'Shell voicing (root + 3 + 7)'], h: ['En altta kök, üstünde üçlü ve yedili (sıra serbest). Bas eşliksiz çalarken sol elin temel dizilimi.', 'Root at the bottom, third and seventh above it (any order). The basic left-hand voicing when no bass player is present.'] },
+  A: { n: ['Köksüz dizilim, A tipi', 'Rootless voicing, type A'], h: ['Dört ses, kök yok; en altta üçlü (3–5–7–9 ya da 3–13–♭7–9).', 'Four notes, no root; the third at the bottom (3–5–7–9 or 3–13–♭7–9).'] },
+  B: { n: ['Köksüz dizilim, B tipi', 'Rootless voicing, type B'], h: ['Dört ses, kök yok; en altta yedili (7–9–3–5 ya da ♭7–9–3–13).', 'Four notes, no root; the seventh at the bottom (7–9–3–5 or ♭7–9–3–13).'] },
+  drop2: { n: ['Drop 2 dizilim', 'Drop 2 voicing'], h: ['Dört akor sesi: sıkı dizilimin üstten ikinci sesi bir sekizli aşağı alınır.', 'Four chord tones: the second voice from the top of a close voicing is dropped an octave.'] },
+  q4: { n: ['Dörtlü dizilim (So What)', 'Quartal voicing (So What)'], h: ['Beş ses: üç tam dörtlü ve en üstte bir büyük üçlü; Dorian dizisinden (Miles Davis, “So What”, 1959).', 'Five notes: three perfect fourths topped by a major third, from the Dorian scale (Miles Davis, “So What”, 1959).'] }
+};
+const JZK_LV = { 1: { t: ['guide', 'shell'], q: ['maj7', '7', 'm7', 'm7b5', '6'] }, 2: { t: ['A', 'B'], q: ['maj7', '7', 'm7', 'm7b5', '9', '13', '7b9', 'm9', '6', 'm6'] }, 3: { t: ['drop2', 'q4'], q: ['maj7', '7', 'm7', 'm7b5', '6'] }, 4: { t: ['iiVI'] } };
+// denetim: ms = artan MIDI numaraları
+function jzkCheck(ch, ms, type) {
+  const notes = ms.map(m => jzkSpell(ch, m, true)), degs = notes.map(p => jzDegreeOf(ch.root, p)), msgs = [], Q = JZ_Q[ch.q];
+  const norm = d => (d === '6' ? '13' : d), g = Q.g.map(norm);
+  const has = d => degs.some(x => norm(x) === d || (d === 'bb7' && x === '13'));
+  let ok = true;
+  const fail = (tr, en) => { ok = false; msgs.push([tr, en]); };
+  const warn = (tr, en) => msgs.push([tr, en, 'w']);
+  if (!ms.length) return { ok: false, msgs: [['Klavyeden ses seçin.', 'Choose notes on the keyboard.']], degs: [] };
+  if (new Set(ms.map(m => m % 12)).size !== ms.length) fail('Aynı ses iki kez seçilmiş; her sesi bir kez kullanın.', 'A pitch is doubled; use each pitch once.');
+  const gName = d => `${jzNmUI(jzUp(ch.root, JZ_IV[d][0], JZ_IV[d][1]))} (${jzDeg(d)})`;
+  if (type === 'guide') {
+    if (ms.length !== 2) fail('Kılavuz seslerde tam iki ses olmalı.', 'Guide tones are exactly two notes.');
+    g.forEach(d => { if (!has(d)) fail(`Eksik kılavuz ses: ${gName(d)}.`, `Missing guide tone: ${gName(d)}.`); });
+  } else if (type === 'shell') {
+    if (ms.length !== 3) fail('Kabuk dizilimde üç ses olur: kök, üçlü, yedili.', 'A shell voicing has three notes: root, third, seventh.');
+    if (degs[0] !== '1') fail('En alttaki ses kök olmalı.', 'The lowest note must be the root.');
+    g.forEach(d => { if (!has(d)) fail(`Eksik kılavuz ses: ${gName(d)}.`, `Missing guide tone: ${gName(d)}.`); });
+    if (ms.length > 1 && ms[1] < 48) warn('Üçlü ve yedili Do3’ün altında bulanık tınlar; bir sekizli yukarı alın.', 'The third and seventh sound muddy below C3; move them up an octave.');
+  } else if (type === 'A' || type === 'B') {
+    if (ms.length !== 4) fail('Köksüz dizilimde dört ses seçin.', 'Choose four notes for a rootless voicing.');
+    const r = jzCheckRootless(ch, notes, type);
+    if (!r.ok) { ok = false; r.msgs.forEach(x => msgs.push(x)); }
+    if (ms[0] < 48 || ms[ms.length - 1] > 74) warn('Köksüz dizilimler genellikle Do3 ile Sol4 arasında çalınır (Levine).', 'Rootless voicings usually lie between C3 and G4 (Levine).');
+  } else if (type === 'drop2') {
+    const tones = jzTones(ch.q).slice(0, 4).map(norm);
+    if (ms.length !== 4) fail('Drop 2 dizilimde dört ses olur.', 'A drop 2 voicing has four notes.');
+    tones.forEach(d => { if (!degs.some(x => norm(x) === d)) fail(`Eksik akor sesi: ${gName(d === '13' ? '6' : d)}.`, `Missing chord tone: ${gName(d === '13' ? '6' : d)}.`); });
+    if (ms.length === 4) {
+      const raised = [ms[1], ms[2], ms[3], ms[0] + 12].sort((a, b) => a - b);
+      if (!(raised[3] - raised[0] < 12 && raised.indexOf(ms[0] + 12) === 2)) fail('Yapı drop 2 değil: en alttaki ses bir sekizli yukarı alınınca sıkı dizilimin üstten ikinci sesi olmalı.', 'Not a drop 2 structure: raised an octave, the lowest note should become the second voice from the top of a close voicing.');
+    }
+  } else if (type === 'q4') {
+    if (ms.length !== 5) fail('So What dizilimi beş sestir.', 'The So What voicing has five notes.');
+    const iv = ms.slice(1).map((m, i) => m - ms[i]);
+    if (ms.length === 5 && iv.join(',') !== '5,5,5,4') fail('Aralıklar alttan üste tam dörtlü, tam dörtlü, tam dörtlü, büyük üçlü olmalı (5–5–5–4 yarım ses).', 'From the bottom the intervals must be fourth, fourth, fourth, major third (5–5–5–4 semitones).');
+    const R = jzPc(ch.root), dor = [0, 2, 3, 5, 7, 9, 10];
+    ms.forEach(m => { if (dor.indexOf(((m - R) % 12 + 12) % 12) < 0) fail(`${jzkName(m)} akorun Dorian dizisinde yok.`, `${jzkName(m)} is not in the chord’s Dorian scale.`); });
+  }
+  return { ok: ok, msgs: msgs, degs: degs };
+}
+function jzkModel(ch, type) {
+  if (type === 'q4') { const R = jzMidi(jzPlace(ch.root, 50)); return [R, R + 5, R + 10, R + 15, R + 19]; }
+  const t = { guide: 'guide', shell: 'shell', A: 'A', B: 'B', drop2: 'drop2' }[type];
+  return jzVoice(ch, t).v.map(jzMidi).sort((a, b) => a - b);
+}
+function viewJzKlavye() {
+  const S = jzStat('klavye');
+  app.appendChild(topbar(J('Klavyede dizilim', 'Voicings at the keyboard'), { backTo: '#/caz' }));
+  const pg = el('div', { class: 'page ear' }); app.appendChild(pg);
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, J('Verilen akoru istenen dizilimle klavyede kurun ve denetletin. Kök sesi bas çalar (kabuk dizilim dışında). MIDI klavye de kullanılabilir.', 'Build the given chord in the requested voicing on the keyboard and check it. The bass plays the root (except in shell voicings). A MIDI keyboard can be used too.')));
+  const lvr = el('div', { class: 'seg', style: 'margin:0 0 8px' });
+  [[1, J('Kabuk', 'Shell')], [2, J('Köksüz A/B', 'Rootless A/B')], [3, J('Drop 2 / dörtlü', 'Drop 2 / quartal')], [4, 'ii–V–I']].forEach(([l, t]) => lvr.appendChild(el('button', { class: (S.lv || 1) === l ? 'on' : '', onclick: () => { S.lv = l; save(); route(); } }, esc(t))));
+  pg.appendChild(lvr);
+  const ctrl = el('div', { class: 'jz-ctrl' }); pg.appendChild(ctrl);
+  ctrl.appendChild(jzSel(S, () => next(), (S.lv || 1) === 4 ? J('Ton (tonik)', 'Key (tonic)') : J('Kök', 'Root')));
+  const sc = el('div', { class: 'ear-score' }); pg.appendChild(sc);
+  const area = el('div'); pg.appendChild(area);
+  const st = { q: null, k: 0, done: false, res: null, sess: 0, ok: 0, vs: [] };
+  window.__pxKlavye = st;
+  const drawSc = () => { sc.innerHTML = `<span>${J('Bu oturum', 'This session')}: <b>${st.ok} / ${st.sess}</b></span><span>${J('Toplam', 'Total')}: <b>%${S.n ? Math.round(100 * S.ok / S.n) : 0}</b> (${S.n || 0})</span>`; };
+  const kb = jzKbd({ onChange: () => { st.res = null; drawStaff(); if (fb) fb.innerHTML = ''; kb.mark({}); } });
+  cleanup = () => { midiTarget(null); };
+  if (store.set.midi) midiConnect(true);
+  midiTarget(ns => kb.set(ns));
+  let staff = null, fb = null, head = null;
+  function makeQ() {
+    const lv = S.lv || 1;
+    if (lv === 4) {
+      const minor = Math.random() < 0.4, P = JZ_P[minor ? 'iiVIm' : 'iiVI'], key = jzKeyOf(S, minor ? 'm' : 'M');
+      const chs = jzProg(P.rn, key).flat().slice(0, 3), a = jzRand(['A', 'B']), b = a === 'A' ? 'B' : 'A';
+      return { lv: 4, chs: chs, types: [a, b, a], key: key, minor: minor };
+    }
+    const L = JZK_LV[lv], type = jzRand(L.t), q = type === 'q4' ? 'm7' : jzRand(L.q);
+    const i = S.ton != null ? S.ton : Math.floor(Math.random() * 12), root = jzNormRoot(H.parseKey(JZ_TON12[i][0]).t);
+    return { lv: lv, chs: [{ root: root, q: q, sym: jzSym(root, q) }], types: [type] };
+  }
+  function cur() { return { ch: st.q.chs[st.k], type: st.q.types[st.k] }; }
+  function playSel(ms, ch, type) {
+    const c = audioCtx(); if (!c) return; stopAudio(); const t0 = c.currentTime + 0.05;
+    if (type !== 'shell' && ch) jzBassTone(jzMidi(jzBass(ch, null)), t0, 2.2, 0.34);
+    ms.forEach(m => tone(m, t0, 2.2, 0.2));
+  }
+  function next() { st.q = makeQ(); st.k = 0; st.done = false; st.res = null; st.vs = []; kb.clear(); draw(); }
+  function drawStaff() {
+    if (!staff) return;
+    const cols = st.vs.filter(Boolean).map((v, i) => v.map(m => jzkSpell(st.q.chs[i], m)));
+    if (!st.done && kb.get().length && !st.vs[st.k]) { const C = cur(); cols.push(kb.get().map(m => jzkSpell(C.ch, m))); }
+    const labs = st.q.chs.slice(0, cols.length).map(c => c.sym);
+    staff.innerHTML = cols.length ? jzStaff(cols, labs) : '';
+  }
+  function draw() {
+    area.innerHTML = '';
+    const C = cur(), q = st.q;
+    head = el('div', { class: 'quiz-p' });
+    if (q.lv === 4) head.innerHTML = `<div class="jzk-prog">${q.chs.map((c, i) => `<span class="${i === st.k && !st.done ? 'on' : i < st.k || st.done ? 'done' : ''}">${jzSymH(c)}<small>${esc(JL(JZK_T[q.types[i]].n).replace(/^Köksüz dizilim, |^Rootless voicing, /, ''))}</small></span>`).join('')}</div><p class="muted" style="margin:6px 0 0">${J(`${esc(H.keyName(q.key))}: her akoru sırayla kurun; A ve B tipleri sesleri en az hareketle bağlar.`, `${esc(H.keyName(q.key))}: build each chord in turn; alternating A and B voicings connects them with minimal motion.`)}</p>`;
+    else head.innerHTML = `<div class="jzk-sym">${jzSymH(C.ch)}</div><div><b>${esc(JL(JZK_T[C.type].n))}</b></div><p class="muted" style="margin:4px 0 0;font-size:calc(13px*var(--fs,1))">${esc(JL(JZK_T[C.type].h))}</p>`;
+    area.appendChild(head);
+    area.appendChild(kb.el);
+    staff = el('div', { class: 'ear-svg jzk-staff' }); area.appendChild(staff); drawStaff();
+    const row = el('div', { class: 'row2', style: 'margin:8px 0 0' });
+    row.appendChild(el('button', { class: 'btn', onclick: () => playSel(kb.get(), C.ch, C.type) }, ic('play') + ' ' + esc(J('Dinle', 'Listen'))));
+    row.appendChild(el('button', { class: 'btn', onclick: () => kb.clear() }, esc(J('Temizle', 'Clear'))));
+    row.appendChild(el('button', { class: 'btn gold', style: 'flex:2', onclick: check }, esc(J('Kontrol et', 'Check'))));
+    if (midiSupported() && !MIDI_S.acc) row.appendChild(el('button', { class: 'btn', onclick: () => midiConnect(false) }, esc(J('MIDI klavye', 'MIDI keyboard'))));
+    row.querySelectorAll('svg').forEach(x => { x.style.cssText = 'width:18px;height:18px;vertical-align:-3px'; });
+    area.appendChild(row);
+    fb = el('div'); area.appendChild(fb);
+    kb.scrollTo(C.type === 'shell' ? 36 : 45);
+  }
+  function check() {
+    const C = cur(), ms = kb.get(), r = jzkCheck(C.ch, ms, C.type);
+    // ii–V–I: ses yürütme
+    if (r.ok && st.q.lv === 4 && st.k > 0) {
+      const prev = st.vs[st.k - 1], mv = prev.map((m, i) => Math.abs(m - ms[i]));
+      if (mv.some(x => x > 4)) { r.ok = false; r.msgs.push(['Ses yürütme sıçramalı: önceki dizilimden her ses en fazla 2–3 yarım ses kımıldamalı. A ve B tiplerini dönüşümlü kullanın.', 'Voice leading jumps: each voice should move at most 2–3 semitones from the previous voicing. Alternate A and B types.']); }
+    }
+    const marks = {}; ms.forEach((m, i) => { marks[m] = { t: jzDeg(r.degs[i] || ''), c: r.ok ? 'ok' : '' }; });
+    kb.mark(marks);
+    const errs = r.msgs.filter(x => !x[2]), warns = r.msgs.filter(x => x[2]);
+    let h = `<div class="box ear-fb ${r.ok ? 'ok' : 'bad'}"><p><b>${r.ok ? J('Doğru!', 'Correct!') : J('Olmadı.', 'Not quite.')}</b> ${r.degs.length ? J('Dereceler (alttan üste)', 'Degrees (bottom to top)') + ': ' + r.degs.map(jzDeg).join(' – ') : ''}</p>`;
+    if (errs.length) h += '<ul>' + errs.map(x => `<li>${esc(JL(x))}</li>`).join('') + '</ul>';
+    if (warns.length) h += '<p class="muted">' + warns.map(x => esc(JL(x))).join(' ') + '</p>';
+    h += '</div>';
+    fb.innerHTML = h;
+    if (r.ok) {
+      playSel(ms, C.ch, C.type);
+      st.vs[st.k] = ms;
+      if (st.q.lv === 4 && st.k < 2) { st.k++; const box = fb.firstChild; box.appendChild(el('button', { class: 'btn gold', style: 'width:100%;margin-top:8px', onclick: () => { kb.clear(); draw(); } }, esc(J('Sonraki akor ›', 'Next chord ›')))); return; }
+      finish(true);
+    } else {
+      const b = el('button', { class: 'btn', style: 'width:100%;margin-top:6px', onclick: () => {
+        const M = jzkModel(C.ch, C.type); kb.set(M);
+        const mk = {}; M.forEach(m => { mk[m] = { t: jzDeg(jzDegreeOf(C.ch.root, jzkSpell(C.ch, m, true))), c: 'ok' }; }); kb.mark(mk);
+        playSel(M, C.ch, C.type);
+        if (!st.done) finish(false);
+      } }, esc(J('Örnek dizilimi göster', 'Show a model voicing')));
+      fb.appendChild(b);
+    }
+  }
+  function finish(ok) {
+    if (st.done) return;
+    st.done = true; S.n = (S.n || 0) + 1; st.sess++;
+    if (ok) { S.ok = (S.ok || 0) + 1; st.ok++; }
+    save(); drawSc(); drawStaff();
+    if (ok && st.q.lv === 4) {
+      // bütün yürüyüşü kullanıcının dizilimleriyle çal
+      const c = audioCtx(); if (c) { stopAudio(); let t = c.currentTime + 0.1; st.q.chs.forEach((ch, i) => { jzBassTone(jzMidi(jzBass(ch, null)), t, 1.6, 0.34); st.vs[i].forEach(m => tone(m, t, 1.6, 0.2)); t += 1.7; }); }
+      head.querySelectorAll('.jzk-prog span').forEach(s => s.className = 'done');
+    }
+    fb.appendChild(el('button', { class: 'btn gold', style: 'width:100%;margin-top:6px', onclick: next }, esc(J('Sonraki ›', 'Next ›'))));
+  }
+  drawSc(); next();
+}
+/* ---------- ton merkezi kulağı: ii–V–I hangi tona gidiyor? ---------- */
+const JZK_TG = { IV: [5, 'M'], ii: [2, 'm'], vi: [9, 'm'], V: [7, 'M'], iii: [4, 'm'], bVII: [10, 'M'], bIII: [3, 'M'], bVI: [8, 'M'], bII: [1, 'M'], iv: [5, 'm'] };
+const JZK_TGN = { IV: 'IV', ii: 'ii', vi: 'vi', V: 'V', iii: 'iii', bVII: '♭VII', bIII: '♭III', bVI: '♭VI', bII: '♭II', iv: 'iv' };
+JZ_TR.kiivi = { t: ['Kulak: ton merkezleri (ii–V–I)', 'Ear: key centres (ii–V–I)'], d: ['Önce ana tonun tonik akoru, ardından başka bir tona giden ii–V–I çalınır. Hangi tona gitti? Caz standartlarında ii–V’ler kısa ton değişimleri yaratır; onları ton merkezi olarak duymak doğaçlamanın temelidir (Levine).', 'First the tonic chord of the home key, then a ii–V–I to another key. Where did it go? In jazz standards ii–Vs create brief key changes; hearing them as key centres is basic to improvising (Levine).'], sel: 'ton', ear: true, lv: 1 };
+function jzkTargetBars(home, tg) {
+  const [semi, mode] = JZK_TG[tg], pc = (jzPc(home.t) + semi) % 12, key = H.parseKey(JZ_TON12[pc][mode === 'm' ? 1 : 0]);
+  return { key: key, bars: jzProg(mode === 'm' ? 'iiø7 | V7b9 | im7 | im7' : 'ii7 | V7 | Imaj7 | Imaj7', key) };
+}
+const JZ_QX = {
+  kiivi(S) {
+    const lv = S.lv || 1, home = jzKeyOf(S, 'M');
+    const P1 = ['IV', 'ii', 'vi', 'V'], P2 = P1.concat(['iii', 'bVII', 'bIII', 'bVI']);
+    const lab = (t, k) => `${JZK_TGN[t]} (${H.keyName(k)})`;
+    const homeBars = jzProg('Imaj7 | Imaj7', home);
+    if (lv < 3) {
+      const pool = lv === 1 ? P1 : P2, tg = jzRand(pool), T = jzkTargetBars(home, tg);
+      const opts = lv === 1 ? pool.slice() : [tg].concat(jzShuffle(pool.filter(x => x !== tg)).slice(0, 5));
+      const bars = homeBars.concat(T.bars), chs = jzBeats(bars);
+      return { prompt: `<p class="muted">${J('Ana ton', 'Home key')}: <b>${esc(H.keyName(home))}</b>. ${J('ii–V–I hangi tona gidiyor?', 'Which key does the ii–V–I go to?')}</p>`,
+        opts: jzShuffle(opts).map(x => [x, lab(x, jzkTargetBars(home, x).key)]), answer: tg, play: () => jzPlay(chs), auto: true,
+        reveal: J(`<b>${esc(lab(tg, T.key))}</b>: ${T.bars.flat().slice(0, 3).map(c => esc(c.sym)).join(' – ')}`, `<b>${esc(lab(tg, T.key))}</b>: ${T.bars.flat().slice(0, 3).map(c => esc(c.sym)).join(' – ')}`), after: jzChart(bars, home, { rn: true }) };
+    }
+    // iki ii–V–I zinciri
+    const a = jzRand(P2), b = jzRand(P2.filter(x => x !== a)), A = jzkTargetBars(home, a), B = jzkTargetBars(home, b);
+    const ans = a + '>' + b, cands = new Set([ans]);
+    while (cands.size < 4) { const x = jzRand(P2), y = jzRand(P2.filter(z => z !== x)); cands.add(x + '>' + y); }
+    const bars = homeBars.concat(A.bars, B.bars), chs = jzBeats(bars);
+    const nm = id => id.split('>').map(t => JZK_TGN[t]).join(' → ');
+    return { prompt: `<p class="muted">${J('Ana ton', 'Home key')}: <b>${esc(H.keyName(home))}</b>. ${J('Art arda iki ii–V–I: sırayla hangi tonlara gidiyor?', 'Two ii–V–Is in a row: which keys do they reach, in order?')}</p>`,
+      opts: jzShuffle(Array.from(cands)).map(x => [x, nm(x)]), answer: ans, play: () => jzPlay(chs), auto: true,
+      reveal: `<b>${esc(nm(ans))}</b>: ${esc(H.keyName(A.key))} → ${esc(H.keyName(B.key))}`, after: jzChart(bars, home, { rn: true }) };
+  }
+};
+if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { jzkCheck: jzkCheck, jzkModel: jzkModel, jzkSpell: jzkSpell, JZ_QX: JZ_QX });
+
+/* ------------------------------------------------------------------ */
+/* Caz: soru–cevap doğaçlama (trading fours)                             */
+/* Uygulama dört ölçü çalar, ardından dört ölçü ritim grubu öğrenciye    */
+/* eşlik eder. Taklit kipinde öğrenci aynı ezgiyi yineler. Mikrofon      */
+/* açıksa cevaptaki sesler akorlara göre değerlendirilir.               */
+/* Berliner, Thinking in Jazz (1994); Monson, Saying Something (1996).  */
+/* ------------------------------------------------------------------ */
+const JZT_FORMS = ['jblues', 'blues', 'mblues', 'aaba', 'iiVI'];
+const jztForm = id => JZ_F[id] || JZ_P[id];
+// boru benzeri yumuşak tını (çağrı ezgisi ritim grubundan ayrılsın)
+function jztHorn(m, t, dur, v) {
+  const c = AU.ctx, f = 440 * Math.pow(2, (m - 69) / 12), o = c.createOscillator(), o2 = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain();
+  o.type = 'sawtooth'; o2.type = 'triangle'; o.frequency.value = f; o2.frequency.value = f * 1.003;
+  lp.type = 'lowpass'; lp.Q.value = 0.8; lp.frequency.setValueAtTime(f * 2.2, t); lp.frequency.linearRampToValueAtTime(f * 4.5, t + 0.05); lp.frequency.linearRampToValueAtTime(f * 3, t + Math.max(0.08, dur));
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.03); g.gain.setValueAtTime(v * 0.85, t + Math.max(0.04, dur - 0.05)); g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.06);
+  o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(AU.master);
+  o.start(t); o2.start(t); o.stop(t + dur + 0.1); o2.stop(t + dur + 0.1); AU.nodes.push(o, o2);
+}
+// bir ritim kalıbı (vuruş içi konumlar, süreler); son ölçü uzun bir hedef sesle biter
+const JZT_RH = [[[0, 1], [1, 1], [2, 1], [3, 1]], [[0, 1], [1, 0.5], [1.5, 0.5], [2, 1.5]], [[0.5, 0.5], [1, 1], [2, 0.5], [2.5, 0.5], [3, 1]], [[0, 1.5], [1.5, 0.5], [2, 0.5], [2.5, 1.5]], [[1, 0.5], [1.5, 0.5], [2, 1], [3, 0.5], [3.5, 0.5]]];
+function jztCall(bars, startMidi) {
+  const slots = jzlSlots(bars, 4), line = jzlModel(slots, startMidi || 67), out = [];
+  bars.forEach((bar, bi) => {
+    const base = bi * 4, ln = i => jzMidi(line[Math.min(line.length - 1, base + i)]);
+    if (bi === bars.length - 1) { out.push({ b: base, d: 2.5, m: ln(0), ch: slots[base].ch }); return; }
+    jzRand(JZT_RH).forEach(([x, d]) => {
+      const k = Math.floor(x), frac = x - k, chS = slots[base + Math.min(3, k)].ch;
+      let m = ln(k);
+      if (frac) { const nx = ln(k + 1); m = nx + (nx >= m ? -1 : 1); }   // sekizlikte bir sonraki sese kromatik yaklaşma
+      out.push({ b: base + x, d: d, m: m, ch: chS });
+    });
+  });
+  return out;
+}
+// mikrofon izinden notalar: kararlı perde bölümleri
+function jztSegNotes(frames, t0, t1) {
+  const fr = frames.filter(f => f.t >= t0 && f.t < t1), notes = [];
+  let cur = null;
+  for (const f of fr) {
+    if (f.m == null) { if (cur) { notes.push(cur); cur = null; } continue; }
+    if (cur && Math.abs(f.m - cur.ms[cur.ms.length - 1]) < 0.6) { cur.ms.push(f.m); cur.t1 = f.t; }
+    else { if (cur) notes.push(cur); cur = { t: f.t, t1: f.t, ms: [f.m] }; }
+  }
+  if (cur) notes.push(cur);
+  return notes.filter(n => n.t1 - n.t >= 0.08).map(n => { const s = n.ms.slice().sort((a, b) => a - b); return { t: n.t, d: n.t1 - n.t, m: Math.round(s[s.length >> 1]) }; });
+}
+function jztLcs(a, b) {
+  const D = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) D[i][j] = a[i - 1] === b[j - 1] ? D[i - 1][j - 1] + 1 : Math.max(D[i - 1][j], D[i][j - 1]);
+  return D[a.length][b.length];
+}
+function viewJzTrade() {
+  const S0 = jzStore(); S0.tr8 = Object.assign({ id: 'jblues', ton: 5, bpm: 132, mode: 'cevap', ch: 2, mic: false }, S0.tr8 || {});
+  const S = S0.tr8; if (!jztForm(S.id)) S.id = 'jblues';
+  app.appendChild(topbar(J('Soru–cevap doğaçlama', 'Trading fours'), { backTo: '#/caz' }));
+  const pg = el('div', { class: 'page' }); app.appendChild(pg);
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, J('Cazda solistlerin dörder ölçü sırayla çalmasına “trading fours” denir; her cevap bir öncekine tepki verir (Berliner 1994). Uygulama dört ölçü çalar, sonraki dört ölçüde ritim grubu size eşlik eder. Taklit kipinde aynı ezgiyi yineleyin; serbest kipte kendi cevabınızı verin.', 'In jazz, soloists taking four bars in turn is called “trading fours”; each answer reacts to the one before (Berliner 1994). The app plays four bars, then the rhythm section accompanies you for the next four. In echo mode repeat the same line; in free mode give your own answer.')));
+  const box = el('div', { class: 'box jzt-set' }); pg.appendChild(box);
+  const fSel = el('select', { class: 'inp', 'aria-label': J('Form', 'Form') });
+  fSel.innerHTML = JZT_FORMS.map(id => `<option value="${id}">${esc(JL(jztForm(id).n))}</option>`).join('');
+  fSel.value = S.id; box.appendChild(fSel);
+  const kSel = el('select', { class: 'inp', 'aria-label': J('Ton', 'Key') });
+  const minor = () => jztForm(S.id).m === 'm';
+  const fillK = () => { kSel.innerHTML = JZ_TON12.map((t, i) => `<option value="${i}">${esc(H.keyName(H.parseKey(t[minor() ? 1 : 0])))}</option>`).join(''); kSel.value = String(S.ton); };
+  fillK(); box.appendChild(kSel);
+  const seg = el('div', { class: 'seg', style: 'margin:8px 0 0' });
+  [['cevap', J('Serbest cevap', 'Free answer')], ['taklit', J('Taklit (yankı)', 'Echo')]].forEach(([v, t]) => seg.appendChild(el('button', { class: S.mode === v ? 'on' : '', onclick: () => { S.mode = v; save(); seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.textContent === t)); } }, esc(t))));
+  box.appendChild(seg);
+  const row = el('div', { class: 'row2', style: 'margin-top:8px;align-items:center' });
+  const tLab = el('span', { class: 'jzt-bpm' }, String(S.bpm));
+  const stepT = d => { S.bpm = Math.max(80, Math.min(220, S.bpm + d)); tLab.textContent = String(S.bpm); save(); };
+  row.appendChild(el('button', { class: 'btn', 'aria-label': J('Yavaşlat', 'Slower'), onclick: () => stepT(-8) }, '−'));
+  row.appendChild(tLab);
+  row.appendChild(el('button', { class: 'btn', 'aria-label': J('Hızlandır', 'Faster'), onclick: () => stepT(8) }, '+'));
+  const cSel = el('select', { class: 'inp sm', 'aria-label': J('Koro sayısı', 'Choruses') });
+  [1, 2, 3, 4].forEach(n => cSel.appendChild(el('option', { value: n }, esc(J(`${n} koro`, `${n} chorus${n > 1 ? 'es' : ''}`)))));
+  cSel.value = String(S.ch); row.appendChild(cSel);
+  box.appendChild(row);
+  const micL = el('label', { class: 'jzt-mic' }, `<input type="checkbox"${S.mic ? ' checked' : ''}> ${J('Cevabımı mikrofonla değerlendir (kulaklık kullanın)', 'Evaluate my answer with the microphone (use headphones)')}`);
+  box.appendChild(micL);
+  fSel.addEventListener('change', () => { S.id = fSel.value; save(); fillK(); drawChart(); });
+  kSel.addEventListener('change', () => { S.ton = +kSel.value; save(); drawChart(); });
+  cSel.addEventListener('change', () => { S.ch = +cSel.value; save(); });
+  micL.querySelector('input').addEventListener('change', e => { S.mic = e.target.checked; save(); });
+  const stat = el('div', { class: 'jzt-stat' }, J('Başlamak için “Başlat”a dokunun.', 'Tap “Start” to begin.')); pg.appendChild(stat);
+  const chart = el('div'); pg.appendChild(chart);
+  const go1 = el('button', { class: 'btn gold', style: 'width:100%;margin-top:8px' }); pg.appendChild(go1);
+  const res = el('div'); pg.appendChild(res);
+  const st = { on: false, frames: [], segs: [], calls: {} };
+  window.__pxTrade = st;
+  const keyName = () => JZ_TON12[S.ton][minor() ? 1 : 0];
+  const barsOf = () => jzProg(jztForm(S.id).bars || jztForm(S.id).rn, H.parseKey(keyName()));
+  function drawChart(hi) { chart.innerHTML = jzChart(barsOf(), H.parseKey(keyName()), { hi: hi == null ? [] : [hi] }); }
+  const btn = () => { go1.innerHTML = (st.on ? '■ ' + esc(J('Durdur', 'Stop')) : '▶ ' + esc(J('Başlat', 'Start'))); };
+  cleanup = () => { micStop(); };
+  go1.addEventListener('click', () => { if (st.on) { stopAudio(); return; } start(); });
+  function start() {
+    res.innerHTML = '';
+    const F = jztForm(S.id), spec = { g: S.bpm >= 190 ? 'bebop' : 'swing', p: F.bars || F.rn, k: minor() ? JZ_TON12[S.ton][1].toUpperCase() : JZ_TON12[S.ton][0], m: minor() ? 'm' : undefined, bpm: S.bpm };
+    const P = jzsPlayer(spec, { mute: {} }), nb = P.nb, barDur = P.barDur, spb = 60 / S.bpm, swr = jzSwing(S.bpm);
+    const segLen = nb >= 8 ? 4 : nb, total = Math.max(segLen * 2, nb * S.ch), nSeg = Math.ceil(total / segLen);
+    stopAudio();
+    const c = audioCtx(); if (!c) { toast(J('Bu cihaz ses çalamıyor.', 'This device cannot play sound.')); return; }
+    const t0 = c.currentTime + 0.15, tS = t0 + 4 * spb;
+    for (let k = 0; k < 4; k++) jzStick(t0 + k * spb, k === 0 ? 1 : 0.7);
+    st.on = true; st.frames = []; st.segs = []; st.calls = {}; st.c = c; st.tS = tS; st.barDur = barDur; st.segLen = segLen; st.nb = nb;
+    for (let s = 0; s < nSeg; s++) st.segs.push({ s: s, who: s % 2 ? 'you' : 'app', t0: tS + s * segLen * barDur, t1: tS + (s + 1) * segLen * barDur, b0: s * segLen });
+    const sx = x => { const b = Math.floor(x + 1e-9), f = x - b; return Math.abs(f - 0.5) < 1e-6 ? b + swr : x; };
+    let g = 0, lastM = 67, hb = -2;
+    const B = P.bars;
+    const tick = () => {
+      if (!st.on) return;
+      const now = c.currentTime;
+      while (g < total && tS + g * barDur < now + 0.35) {
+        P.barAt(g % nb, tS + g * barDur, g);
+        if (g % segLen === 0 && Math.floor(g / segLen) % 2 === 0) {
+          const sb = []; for (let k = 0; k < segLen; k++) sb.push(B[(g + k) % nb]);
+          const call = jztCall(sb, lastM);
+          st.calls[Math.floor(g / segLen)] = call;
+          const t0s = tS + g * barDur;
+          call.forEach(n => { const bt = Math.floor(n.b / 4), x = n.b - bt * 4; jztHorn(n.m, t0s + bt * barDur + sx(x) * spb, n.d * spb * 0.92, 0.2); lastM = n.m; });
+        }
+        g++;
+      }
+      const b = now < tS ? -1 : Math.floor((now - tS) / barDur);
+      if (b !== hb) {
+        hb = b;
+        const sg = b < 0 ? null : st.segs[Math.floor(b / segLen)];
+        drawChart(b < 0 ? null : b % nb);
+        stat.innerHTML = b < 0 ? esc(J('Sayım…', 'Count-in…')) : !sg ? '' : sg.who === 'app' ? `<b>${esc(J('Uygulama çalıyor', 'The app plays'))}</b> · ${J('dinleyin', 'listen')}` : `<b class="you">${esc(J('Sıra sizde!', 'Your turn!'))}</b> · ${S.mode === 'taklit' ? J('duyduğunuzu yineleyin', 'repeat what you heard') : J('cevap verin', 'answer')}`;
+        stat.className = 'jzt-stat ' + (sg ? sg.who : '');
+      }
+      if (now > tS + total * barDur + 0.3) { stopAudio(); }
+    };
+    AU.onStop = () => { st.on = false; clearInterval(st.iv); micStop(); btn(); drawChart(); stat.className = 'jzt-stat'; stat.textContent = J('Bitti.', 'Finished.'); evaluate(); };
+    tick(); st.iv = setInterval(tick, 25); AU.timer = st.iv;
+    btn();
+    if (S.mic) micStart((r, t) => { st.frames.push({ t: t, m: r && r.clarity > 0.85 ? r.m : null }); }).catch(() => toast(J('Mikrofona erişilemedi.', 'Could not access the microphone.')));
+  }
+  function evaluate() {
+    res.innerHTML = '';
+    if (!S.mic) { res.appendChild(el('p', { class: 'muted', style: 'font-size:calc(13px*var(--fs,1))' }, J('İpucu: “Cevabımı mikrofonla değerlendir” seçeneğini açarsanız cevaplarınızdaki seslerin akorlara uyumu gösterilir.', 'Tip: turn on “Evaluate my answer with the microphone” to see how the notes of your answers fit the chords.'))); return; }
+    const B = barsOf(), out = [];
+    st.segs.filter(s => s.who === 'you').forEach(sg => {
+      const ns = jztSegNotes(st.frames, sg.t0, sg.t1);
+      if (!ns.length) { out.push({ sg: sg, n: 0 }); return; }
+      let ct = 0, tn = 0, av = 0, strong = 0, strongOk = 0;
+      const marks = ns.map(n => {
+        const pos = (n.t - sg.t0) / (st.barDur / 4), bi = Math.floor(pos / 4), bar = B[(sg.b0 + bi) % st.nb], beat = pos - bi * 4;
+        const ch = bar[Math.min(bar.length - 1, Math.floor(beat * bar.length / 4))], K = jzlKind(ch, jzkSpell(ch, n.m, true));
+        if (K.k === 'ct') ct++; else if (K.k === 'tn') tn++; else av++;
+        const isStrong = Math.abs(beat - Math.round(beat)) < 0.15 && Math.round(beat) % 2 === 0;
+        if (isStrong) { strong++; if (K.k === 'ct' || K.k === 'tn') strongOk++; }
+        return { m: n.m, k: K.k, d: K.d };
+      });
+      const r = { sg: sg, n: ns.length, ct: ct, tn: tn, av: av, strong: strong, strongOk: strongOk, marks: marks };
+      if (S.mode === 'taklit') { const call = st.calls[sg.s - 1] || []; const a = call.map(x => x.m % 12), b = ns.map(x => x.m % 12); r.sim = a.length ? Math.round(100 * jztLcs(a, b) / Math.max(a.length, b.length)) : 0; }
+      out.push(r);
+    });
+    st.result = out;
+    const h = out.map((r, i) => {
+      if (!r.n) return `<div class="jzt-r"><b>${J(`Cevap ${i + 1}`, `Answer ${i + 1}`)}</b>: ${J('ses algılanmadı', 'no notes detected')}</div>`;
+      const pct = x => Math.round(100 * x / r.n);
+      return `<div class="jzt-r"><b>${J(`Cevap ${i + 1}`, `Answer ${i + 1}`)}</b>: ${r.n} ${J('nota', 'notes')} · ${J('akor sesi', 'chord tones')} %${pct(r.ct)} · ${J('gerilim', 'tensions')} %${pct(r.tn)} · ${J('akor dışı / kaçınılacak', 'non-chord / avoid')} %${pct(r.av)}${r.strong ? ` · ${J('güçlü zamanda uyum', 'fit on strong beats')} %${Math.round(100 * r.strongOk / r.strong)}` : ''}${r.sim != null ? ` · <b>${J('taklit benzerliği', 'echo similarity')} %${r.sim}</b>` : ''}<div class="jzt-ns">${r.marks.map(x => `<span class="${x.k}">${esc(jzkName(x.m))}<small>${esc(jzDeg(x.d))}</small></span>`).join('')}</div></div>`;
+    }).join('');
+    res.appendChild(el('div', { class: 'box' }, `<h3>${J('Değerlendirme', 'Evaluation')}</h3>${h}<p class="muted" style="font-size:calc(12.5px*var(--fs,1));margin:8px 0 0">${J('Yeşil akor sesi, mavi gerilim, kırmızı akor dışı ya da kaçınılacak ses. Geçit ve yaklaşma sesleri zayıf zamanlarda doğaldır; ölçü güçlü zamanlardaki uyuma bakın.', 'Green: chord tone, blue: tension, red: non-chord or avoid note. Passing and approach notes are natural on weak beats; judge by the fit on strong beats.')}</p>`));
+  }
+  drawChart(); btn();
+}
+if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { jztCall: jztCall, jztSegNotes: jztSegNotes, jztLcs: jztLcs });
 
 /* ------------------------------------------------------------------ */
 /* Ortak ders görünümleri: İleri Armoni, 20. yüzyıl, Türk müziği          */
@@ -22012,10 +22506,299 @@ function viewKl(mode) {
   if (mode === 'hata') return viewKlHata();
   if (mode === 'iki') return viewKlIki();
   if (mode === 'ritim') return viewKlRitim();
+  if (mode === 'solfej') return viewKlSolfej();
+  if (mode === 'desifre') return viewKlDesifre();
   const T = KL_TR[mode]; if (!T) return go('#/kulak');
   crsTrain({ title: T.title, desc: T.desc, backTo: '#/kulak', stat: klStat(mode), sel: T.sel, selMode: T.selMode, levels: T.levels, gen: T.gen });
 }
 if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { klIkiQ: klIkiQ, klHataQ: klHataQ, klQMod: klQMod, klQCevrim: klQCevrim, klVoice: klVoice });
+
+/* ------------------------------------------------------------------ */
+/* Kulak: solfej (prima vista okuma, mikrofonla değerlendirme) ve         */
+/* deşifre (nota okuma hızı: sol, fa, do anahtarları)                     */
+/* Karpinski, Aural Skills Acquisition (2000); Ottman ve Rogers,          */
+/* Music for Sight Singing; Lehmann ve McArthur, “Sight-reading” (2002).  */
+/* ------------------------------------------------------------------ */
+const SF_SYL = { tr: ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'], en: ['C', 'D', 'E', 'F', 'G', 'A', 'B'] };
+const SF_ACC = { '-2': '𝄫', '-1': '♭', 0: '', 1: '♯', 2: '𝄪' };
+const sfSyl = p => SF_SYL[_L === 'en' ? 'en' : 'tr'][p.s] + (SF_ACC[p.a] || '');
+const SF_CLEF = { T: ['Sol anahtarı', 'Treble clef'], B: ['Fa anahtarı', 'Bass clef'], A: ['Do anahtarı (alto)', 'Alto clef'], Te: ['Do anahtarı (tenor)', 'Tenor clef'] };
+const SF_68 = { 1: [[1.5, 1.5], [1, 0.5, 1.5]], 2: [[0.5, 0.5, 0.5, 1.5], [1.5, 1, 0.5], [1, 0.5, 1, 0.5]], end: [[3], [1.5, 1.5]] };
+const SF_24 = { 1: [[1, 1], [2]], 2: [[0.5, 0.5, 1], [1, 0.5, 0.5]], 3: [[1.5, 0.5], [0.5, 0.5, 0.5, 0.5]], end: [[2], [1, 1]] };
+const SF_LVN = [['Adımlar (Do, Sol, Fa)', 'Steps (C, G, F)'], ['Tonik akoru atlamaları', 'Tonic-triad leaps'], ['Minör ve sekizlikler', 'Minor and eighths'], ['Bileşik ölçü, kromatik', 'Compound metre, chromatic']];
+// clef’e göre tonik oktavı: notalar portenin ortasında kalsın
+function sfTonic(K, clef) {
+  const s = K.t.s, o = clef === 'T' ? (s >= 5 ? 3 : 4) : clef === 'B' ? (s >= 5 ? 2 : 3) : (s <= 2 ? 4 : 3);
+  return { s: s, a: K.t.a, o: o };
+}
+function sfDeg(K, d, clef, alt) {
+  const t = sfTonic(K, clef), s = t.s + d, o = t.o + Math.floor(s / 7), ss = ((s % 7) + 7) % 7;
+  let a = H.ksAlt(K, ss);
+  if (K.m === 'm' && ((d % 7) + 7) % 7 === 6) a += 1;
+  return { s: ss, a: a + (alt || 0), o: o };
+}
+function sfMelody(lv, clef, key0) {
+  const minor = key0 ? H.parseKey(key0).m === 'm' : lv >= 3 && Math.random() < 0.45;
+  const keys = lv === 1 ? ['C', 'G', 'F'] : lv === 2 ? ['C', 'G', 'F', 'D', 'Bb'] : minor ? (lv === 3 ? ['a', 'e', 'd'] : ['a', 'e', 'd', 'g', 'b', 'c']) : ['C', 'G', 'F', 'D', 'Bb', 'A', 'Eb'];
+  const key = key0 || e2Pick(keys), K = H.parseKey(key);
+  const time = lv === 1 ? '4/4' : lv === 2 ? e2Pick(['4/4', '3/4']) : lv === 3 ? e2Pick(['4/4', '3/4', '2/4']) : e2Pick(['6/8', '6/8', '4/4', '3/4']);
+  const R = time === '6/8' ? SF_68 : time === '2/4' ? SF_24 : E2_BARS[time], nBars = time === '2/4' ? 8 : 4;
+  const pool = (R[1] || []).concat(lv >= 2 ? R[2] || [] : [], lv >= 3 ? R[3] || [] : []);
+  let durs = [];
+  for (let b = 0; b < nBars - 1; b++) durs = durs.concat(e2Pick(pool));
+  durs = durs.concat(e2Pick(R.end));
+  const n = durs.length, lo = lv === 1 ? 0 : lv === 2 ? -1 : -3, hi = 7;
+  const TT = [0, 2, 4, 7, -3], DD = [4, 6, -1, 1, 8, -3];
+  for (let g = 0; g < 400; g++) {
+    const ds = [e2Pick(lv === 1 ? [0, 2, 4] : [0, 0, 2, 4, 7])], alts = [0];
+    let ok = true;
+    for (let i = 1; i < n; i++) {
+      const prev = ds[i - 1], pp = i > 1 ? ds[i - 2] : null;
+      let cand;
+      if (i === n - 1) cand = [0, 7].filter(x => Math.abs(x - prev) <= 2 && x !== prev);
+      else if (i === n - 2) cand = [1, -1, 2, 4, 6, 8].filter(x => Math.abs(x - prev) <= (lv === 1 ? 1 : 3) && x !== prev);
+      else {
+        const steps = lv === 1 ? [-1, 1, -1, 1, -1, 1, 2, -2] : lv === 2 ? [-1, 1, -1, 1, -2, 2, -3, 3, 4, -4] : [-1, 1, -2, 2, -3, 3, 4, -4, 5, -5];
+        cand = steps.map(s => prev + s).filter(x => x >= lo && x <= hi);
+        cand = cand.filter(x => Math.abs(x - prev) <= 1 || (TT.indexOf(x) >= 0 && TT.indexOf(prev) >= 0) || (lv >= 3 && DD.indexOf(x) >= 0 && DD.indexOf(prev) >= 0));
+        if (pp != null && Math.abs(prev - pp) >= 3) cand = cand.filter(x => Math.sign(x - prev) === -Math.sign(prev - pp) && Math.abs(x - prev) <= 2);
+        if (pp != null && pp === prev) cand = cand.filter(x => x !== prev);
+      }
+      if (minor) cand = cand.filter(x => { const a = ((x % 7) + 7) % 7, b = ((prev % 7) + 7) % 7; return !((a === 5 && b === 6) || (a === 6 && b === 5)); });
+      cand = cand.filter(x => Math.abs(H.midi(sfDeg(K, x, clef)) - H.midi(sfDeg(K, prev, clef))) !== 6);
+      if (!cand.length) { ok = false; break; }
+      ds.push(e2Pick(cand)); alts.push(0);
+    }
+    if (!ok || new Set(ds).size < 4) continue;
+    const mids = ds.map(d => H.midi(sfDeg(K, d, clef)));
+    if (Math.max(...mids) - Math.min(...mids) > 15) continue;
+    // 4. seviye: kromatik alt komşu (yukarı çözülen yedenleşmiş ses) — majörde ♯4→5, ♯1→2
+    if (lv === 4 && !minor) for (let i = 1; i < n - 2; i++) if (ds[i + 1] === ds[i] + 1 && (((ds[i] % 7) + 7) % 7 === 3 || ((ds[i] % 7) + 7) % 7 === 0) && Math.random() < 0.6) { alts[i] = 1; break; }
+    const notes = ds.map((d, i) => ({ p: sfDeg(K, d, clef, alts[i]), d: durs[i] }));
+    return { key: key, K: K, time: time, notes: notes, clef: clef, minor: minor };
+  }
+  return sfMelody(lv, clef, key0);
+}
+// ezgiyi iki ölçülük satırlara böl
+function sfRows(M, opt) {
+  const tm = H.parseTime(M.time), meas = tm.measure, rows = [];
+  let t = 0, cur = [], start = 0, perRow = M.time === '2/4' ? 4 : 2;
+  M.notes.forEach((n, i) => {
+    cur.push(Object.assign({}, n, { i: i, lab: opt.lab ? sfSyl(n.p) : undefined, col: opt.cols ? opt.cols[i] : undefined }));
+    t += n.d;
+    if (Math.abs(t - start - meas * perRow) < 1e-6 || i === M.notes.length - 1) { rows.push(cur); cur = []; start = t; }
+  });
+  return rows;
+}
+function sfStaff(M, opt) {
+  const box = el('div', { class: 'sf-score' }), rows = sfRows(M, opt);
+  rows.forEach((r, ri) => {
+    const R = nzRender(r.map(n => ({ p: n.p, d: n.d, lab: n.lab, col: n.col || (opt.cur === n.i ? '#b8860b' : undefined) })), { key: M.key, time: M.time, clef: M.clef, noTime: ri > 0, noFinal: ri < rows.length - 1, scale: 1, minStep: 30 });
+    box.appendChild(nzBox(R));
+  });
+  return box;
+}
+function sfPlay(M, bpm, from) {
+  stopAudio(); const c = audioCtx(); if (!c) { toast(J('Bu cihaz ses çalamıyor.', 'This device cannot play sound.')); return; }
+  const q = 60 / bpm / (M.time === '6/8' ? 1.5 : 1), t0 = c.currentTime + 0.08;
+  let t = 0;
+  M.notes.forEach(n => { tone(H.midi(n.p), t0 + t * q, n.d * q * 0.93, 0.34); t += n.d; });
+}
+// tonu ver: tonik akoru, ardından ilk nota
+function sfGiveTone(M) {
+  stopAudio(); const c = audioCtx(); if (!c) return 0;
+  const t0 = c.currentTime + 0.06, tr = [0, 2, 4].map(d => H.midi(sfDeg(M.K, d, M.clef)));
+  tr.forEach(m => tone(m, t0, 1.2, 0.17)); tone(H.midi(M.notes[0].p), t0 + 1.35, 1.0, 0.34);
+  MIC.quietUntil = c.currentTime + 2.7;
+  return 2.6;
+}
+function viewKlSolfej() {
+  const E = earInit(); E.solfej = Object.assign({ n: 0, ok: 0, lv: 1, clef: 'T', bpm: 72, lab: true, met: true }, E.solfej || {});
+  const S = E.solfej;
+  app.appendChild(topbar(J('Solfej (prima vista)', 'Sight-singing'), { backTo: '#/kulak' }));
+  const pg = el('div', { class: 'page ear' }); app.appendChild(pg);
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, J('Ezgiyi ilk görüşte, tempoda okuyun. “Tonu ver” tonik akorunu ve ilk notayı çalar; “Başla” bir ölçü sayar ve sizi dinler. Değerlendirme sekizli farkını önemsemez; her notanın kendi zamanında doğru perdede olup olmadığına bakar.', 'Read the melody at sight, in tempo. “Give the key” plays the tonic chord and the first note; “Start” counts one bar in and listens. Octaves are ignored; each note is checked for the right pitch in its own time slot.')));
+  const lvr = el('div', { class: 'seg', style: 'margin:0 0 8px' });
+  [1, 2, 3, 4].forEach(l => lvr.appendChild(el('button', { class: S.lv === l ? 'on' : '', title: JL(SF_LVN[l - 1]), onclick: () => { S.lv = l; save(); route(); } }, esc(J('Seviye ', 'Level ') + l))));
+  pg.appendChild(lvr);
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:-2px 0 8px;font-size:calc(12.5px*var(--fs,1))' }, esc(JL(SF_LVN[S.lv - 1]))));
+  const cSel = el('select', { class: 'inp', 'aria-label': J('Anahtar', 'Clef') });
+  ['T', 'B', 'A'].forEach(k => cSel.appendChild(el('option', { value: k }, esc(JL(SF_CLEF[k])))));
+  cSel.value = S.clef; cSel.addEventListener('change', () => { S.clef = cSel.value; save(); next(); });
+  pg.appendChild(cSel);
+  const opts = el('div', { class: 'row2', style: 'margin:6px 0;align-items:center' });
+  const lab = el('label', { class: 'jzt-mic' }, `<input type="checkbox"${S.lab ? ' checked' : ''}> ${J('Hece adları', 'Note names')}`);
+  lab.querySelector('input').addEventListener('change', e => { S.lab = e.target.checked; save(); draw(); });
+  const met = el('label', { class: 'jzt-mic' }, `<input type="checkbox"${S.met ? ' checked' : ''}> ${J('Metronom', 'Metronome')}`);
+  met.querySelector('input').addEventListener('change', e => { S.met = e.target.checked; save(); });
+  const bpmL = el('span', { class: 'jzt-bpm' }, '♩=' + S.bpm);
+  const step = d => { S.bpm = Math.max(48, Math.min(120, S.bpm + d)); bpmL.textContent = '♩=' + S.bpm; save(); };
+  opts.appendChild(lab); opts.appendChild(met);
+  pg.appendChild(opts);
+  const trow = el('div', { class: 'row2 sf-tempo', style: 'margin:0 0 6px;align-items:center' });
+  trow.appendChild(el('span', { class: 'muted' }, esc(J('Tempo', 'Tempo'))));
+  trow.appendChild(el('button', { class: 'btn', 'aria-label': J('Yavaşlat', 'Slower'), onclick: () => step(-6) }, '−')); trow.appendChild(bpmL); trow.appendChild(el('button', { class: 'btn', 'aria-label': J('Hızlandır', 'Faster'), onclick: () => step(6) }, '+'));
+  pg.appendChild(trow);
+  const sc = el('div', { class: 'ear-score' }); pg.appendChild(sc);
+  const area = el('div'); pg.appendChild(area);
+  const st = { M: null, on: false, frames: [], res: null, sess: 0, ok: 0, t0: 0, spb: 0, cur: -1 };
+  window.__pxSolfej = st;
+  cleanup = () => { micStop(); };
+  const drawSc = () => { sc.innerHTML = `<span>${J('Bu oturum', 'This session')}: <b>${st.ok} / ${st.sess}</b></span><span>${J('Toplam', 'Total')}: <b>%${S.n ? Math.round(100 * S.ok / S.n) : 0}</b> (${S.n})</span>`; };
+  let scoreBox = null, msg = null;
+  function next() { micStop(); stopAudio(); st.M = sfMelody(S.lv, S.clef); st.res = null; st.on = false; st.cur = -1; draw(); sfGiveTone(st.M); }
+  function drawScore() { const nb = sfStaff(st.M, { lab: S.lab, cols: st.res ? st.res.map(r => r.ok ? '#1e8a4c' : r.v ? '#c0392b' : '#9a8a6a') : null, cur: st.cur }); scoreBox.innerHTML = ''; scoreBox.appendChild(nb); }
+  function draw() {
+    area.innerHTML = '';
+    const M = st.M;
+    area.appendChild(el('p', { style: 'margin:0 0 6px;font-size:calc(14px*var(--fs,1))' }, `<b>${esc(H.keyName(M.K))}</b> · ${esc(M.time)} · ${esc(JL(SF_CLEF[M.clef]))}`));
+    scoreBox = el('div'); area.appendChild(scoreBox); drawScore();
+    const row = el('div', { class: 'row2', style: 'margin:8px 0' });
+    row.appendChild(el('button', { class: 'btn', onclick: () => sfGiveTone(M) }, esc(J('Tonu ver', 'Give the key'))));
+    row.appendChild(el('button', { class: 'btn gold', style: 'flex:2', onclick: start }, st.on ? '■ ' + esc(J('Durdur', 'Stop')) : '🎤 ' + esc(J('Başla', 'Start'))));
+    row.appendChild(el('button', { class: 'btn', onclick: () => sfPlay(M, S.bpm) }, esc(J('Ezgiyi dinle', 'Hear it'))));
+    area.appendChild(row);
+    msg = el('div', { class: 'sf-msg muted' }); area.appendChild(msg);
+    if (st.res) {
+      const good = st.res.filter(r => r.ok).length, tot = st.res.length, pct = Math.round(100 * good / tot);
+      area.appendChild(el('div', { class: 'box ear-fb ' + (pct >= 80 ? 'ok' : 'bad') }, `<p><b>${pct >= 80 ? J('Güzel!', 'Well done!') : J('Bir daha deneyin.', 'Try again.')}</b> ${J(`Doğru perdede: ${good} / ${tot} nota (%${pct}).`, `On pitch: ${good} / ${tot} notes (${pct}%).`)} ${J('Yeşil doğru, kırmızı yanlış perde, gri sessiz kalan nota.', 'Green right, red wrong pitch, grey silent.')}</p>`));
+      area.appendChild(el('button', { class: 'btn gold', style: 'width:100%;margin-top:6px', onclick: next }, esc(J('Yeni ezgi ›', 'New melody ›'))));
+    }
+  }
+  function start() {
+    if (st.on) { stopAudio(); return; }
+    const M = st.M, c = audioCtx(); if (!c) return;
+    st.res = null; st.frames = [];
+    micStart((r, t) => { st.frames.push({ t: t, m: r && r.clarity > 0.8 ? r.m : null }); }).then(() => {
+      stopAudio();
+      const beatQ = M.time === '6/8' ? 1.5 : 1, spb = 60 / S.bpm, beats = H.parseTime(M.time).measure / beatQ;
+      const t0 = c.currentTime + 0.15, tS = t0 + beats * spb;
+      for (let k = 0; k < beats; k++) jzStick(t0 + k * spb, k === 0 ? 1 : 0.7);
+      const total = M.notes.reduce((a, n) => a + n.d, 0) / beatQ;
+      if (S.met) for (let k = 0; k < total; k++) jzStick(tS + k * spb, 0.25);
+      st.on = true; st.t0 = tS; st.spb = spb / beatQ; st.c = c; draw();
+      MIC.quietUntil = 0;
+      const ends = []; let acc = 0; M.notes.forEach(n => { ends.push([acc, acc + n.d]); acc += n.d; });
+      st.ends = ends;
+      const endT = tS + acc * st.spb + 0.4;
+      const tick = () => {
+        if (!st.on) return;
+        const now = c.currentTime, x = (now - tS) / st.spb;
+        let ci = -1; ends.forEach((e, i) => { if (x >= e[0] && x < e[1]) ci = i; });
+        if (ci !== st.cur) { st.cur = ci; drawScore(); }
+        msg.textContent = now < tS ? J('Sayım…', 'Count-in…') : J('Söyleyin…', 'Sing…');
+        if (now > endT) { stopAudio(); return; }
+      };
+      AU.timer = setInterval(tick, 30);
+      AU.onStop = () => { st.on = false; micStop(); st.cur = -1; evaluate(); };
+    }).catch(() => { toast(J('Mikrofona erişilemedi. İzinleri kontrol edin.', 'Could not access the microphone. Check the permissions.')); });
+  }
+  function evaluate() {
+    const M = st.M;
+    if (!st.ends) { draw(); return; }
+    st.res = M.notes.map((n, i) => {
+      const [a, b] = st.ends[i], d = b - a, w0 = st.t0 + (a + d * 0.2) * st.spb, w1 = st.t0 + (a + d * 0.85) * st.spb;
+      const fr = st.frames.filter(f => f.t >= w0 && f.t <= w1), v = fr.filter(f => f.m != null).map(f => f.m).sort((x, y) => x - y);
+      const tg = H.midi(n.p);
+      if (!fr.length || v.length < fr.length * 0.4) return { ok: false, v: false };
+      const m = v[v.length >> 1], fold = m + 12 * Math.round((tg - m) / 12), cents = Math.round((fold - tg) * 100);
+      return { ok: Math.abs(cents) <= 50, v: true, c: cents };
+    });
+    const good = st.res.filter(r => r.ok).length, ok = good >= st.res.length * 0.8;
+    S.n++; st.sess++; if (ok) { S.ok++; st.ok++; } save(); drawSc(); draw();
+  }
+  drawSc(); next();
+}
+/* ---------- deşifre: nota okuma hızı ---------- */
+const DS_LVN = [['Porte içi, doğal sesler', 'On the staff, naturals'], ['Ek çizgilerle', 'With ledger lines'], ['Değiştirme işaretleriyle', 'With accidentals']];
+function dsStaffSvg(p, clef, col) {
+  const st = { clef: clef, top: 46 }, W = 170, HH = 140;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${HH}" viewBox="0 0 ${W} ${HH}"><defs>${['sharp', 'flat', 'natural', 'dsharp', 'dflat'].map(n => `<path id="g-${n}" d="${GL[n].d}"/>`).join('')}</defs><rect width="${W}" height="${HH}" rx="12" fill="#fbf7ee"/>`;
+  for (let i = 0; i < 5; i++) s += `<line x1="8" y1="${st.top + i * 10}" x2="${W - 8}" y2="${st.top + i * 10}" stroke="#333" stroke-width="1"/>`;
+  if (clef === 'T') s += `<path d="${GL.gclef.d}" transform="translate(14,${(st.top + 30 + 190 * KC).toFixed(1)}) scale(${KC.toFixed(4)})" fill="${INK}"/>`;
+  else if (clef === 'B') s += `<path d="${GL.fclef.d}" transform="translate(13,${(st.top + 10 + 567 * KC).toFixed(1)}) scale(${KC.toFixed(4)})" fill="${INK}"/>`;
+  else s += nzCclef(st);
+  const x = 108, r = kpNote({ s: p.s, a: p.a, o: p.o }, x, st, 4, col || INK, false, false);
+  s += r.s + (p.a ? accUse(p.a, x - 11, r.y, KA, col || INK) : '');
+  return s + '</svg>';
+}
+function dsPick(lv, clef) {
+  const lo = KP_LO[clef], rng = lv === 1 ? [lo, lo + 8] : [lo - 4, lo + 12];
+  const d = rng[0] + Math.floor(Math.random() * (rng[1] - rng[0] + 1));
+  const a = lv === 3 ? e2Pick([0, 0, 1, -1]) : 0;
+  return { s: ((d % 7) + 7) % 7, a: a, o: Math.floor(d / 7) };
+}
+function viewKlDesifre() {
+  const E = earInit(); E.desifre = Object.assign({ lv: 1, clef: 'T', mode: 'ad', best: {} }, E.desifre || {});
+  const S = E.desifre;
+  app.appendChild(topbar(J('Deşifre: nota okuma', 'Note reading'), { backTo: '#/kulak' }));
+  const pg = el('div', { class: 'page ear' }); app.appendChild(pg);
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, J('Porteye çıkan notayı olabildiğince hızlı adlandırın ya da klavyede çalın. Her tur 20 nota; doğruluk ve ortalama süre kaydedilir. Ayrıntılı okuma alışkanlıkları prima vistanın temelidir (Lehmann ve McArthur 2002).', 'Name the note on the staff as fast as you can, or play it on the keyboard. Each round is 20 notes; accuracy and average time are recorded. Fluent note reading is the basis of sight-reading (Lehmann and McArthur 2002).')));
+  const lvr = el('div', { class: 'seg', style: 'margin:0 0 6px' });
+  [1, 2, 3].forEach(l => lvr.appendChild(el('button', { class: S.lv === l ? 'on' : '', onclick: () => { S.lv = l; save(); route(); } }, esc(JL(DS_LVN[l - 1])))));
+  pg.appendChild(lvr);
+  const cSel = el('select', { class: 'inp', 'aria-label': J('Anahtar', 'Clef') });
+  [['T', JL(SF_CLEF.T)], ['B', JL(SF_CLEF.B)], ['A', JL(SF_CLEF.A)], ['Te', JL(SF_CLEF.Te)], ['mix', J('Karışık (dört anahtar)', 'Mixed (all four clefs)')]].forEach(([k, t]) => cSel.appendChild(el('option', { value: k }, esc(t))));
+  cSel.value = S.clef; cSel.addEventListener('change', () => { S.clef = cSel.value; save(); reset(); });
+  pg.appendChild(cSel);
+  const mseg = el('div', { class: 'seg', style: 'margin:6px 0' });
+  [['ad', J('Adıyla', 'By name')], ['klavye', J('Klavyede', 'On the keyboard')]].forEach(([v, t]) => mseg.appendChild(el('button', { class: S.mode === v ? 'on' : '', onclick: () => { S.mode = v; save(); route(); } }, esc(t))));
+  pg.appendChild(mseg);
+  const info = el('div', { class: 'ear-score' }); pg.appendChild(info);
+  const area = el('div'); pg.appendChild(area);
+  const st = { q: null, k: 0, ok: 0, t0: 0, times: [], acc: 0, done: false, last: null };
+  window.__pxDesifre = st;
+  const bestKey = () => S.clef + S.lv + S.mode;
+  let kb = null;
+  if (S.mode === 'klavye') { kb = jzKbd({ lo: 36, hi: 84, onChange: ms => { if (ms.length) { const m = ms[ms.length - 1]; kb.set([]); answer(m); } }, silent: false }); }
+  cleanup = () => { midiTarget(null); };
+  if (S.mode === 'klavye') { if (store.set.midi) midiConnect(true); midiTarget(ns => answer(ns[ns.length - 1])); }
+  function reset() { st.k = 0; st.ok = 0; st.times = []; st.done = false; ask(); }
+  function ask() {
+    const clef = S.clef === 'mix' ? e2Pick(['T', 'B', 'A', 'Te']) : S.clef;
+    let p; for (let g = 0; g < 20; g++) { p = dsPick(S.lv, clef); if (!st.q || H.midi(p) !== H.midi(st.q.p)) break; }
+    st.q = { p: p, clef: clef }; st.t0 = performance.now(); draw();
+  }
+  function answer(v) {
+    if (st.done || !st.q) return;
+    const p = st.q.p, ok = S.mode === 'klavye' ? v === H.midi(p) : v === p.s + ':' + p.a;
+    const dt = (performance.now() - st.t0) / 1000;
+    st.k++; if (ok) { st.ok++; st.times.push(dt); }
+    st.last = { ok: ok, p: p, clef: st.q.clef };
+    if (st.k >= 20) {
+      st.done = true;
+      const avg = st.times.length ? st.times.reduce((a, b) => a + b, 0) / st.times.length : 0, b = S.best[bestKey()];
+      if (!b || st.ok > b.ok || (st.ok === b.ok && avg < b.avg)) S.best[bestKey()] = { ok: st.ok, avg: +avg.toFixed(2) };
+      save(); draw(); return;
+    }
+    ask();
+  }
+  function draw() {
+    area.innerHTML = '';
+    const b = S.best[bestKey()];
+    info.innerHTML = `<span>${J('Nota', 'Note')}: <b>${Math.min(st.k + (st.done ? 0 : 1), 20)} / 20</b></span><span>${J('Doğru', 'Correct')}: <b>${st.ok}</b></span><span>${J('En iyi', 'Best')}: <b>${b ? `${b.ok}/20 · ${String(b.avg).replace('.', _L === 'en' ? '.' : ',')} sn` : '–'}</b></span>`;
+    if (st.done) {
+      const avg = st.times.length ? st.times.reduce((a, c) => a + c, 0) / st.times.length : 0;
+      area.appendChild(el('div', { class: 'box ear-fb ' + (st.ok >= 17 ? 'ok' : 'bad') }, `<p><b>${st.ok} / 20</b> · ${J('ortalama', 'average')} ${avg.toFixed(2).replace('.', _L === 'en' ? '.' : ',')} ${J('saniye', 'seconds')}</p>`));
+      area.appendChild(el('button', { class: 'btn gold', style: 'width:100%', onclick: reset }, esc(J('Yeni tur ›', 'New round ›'))));
+      return;
+    }
+    const q = st.q;
+    area.appendChild(el('div', { class: 'ds-staff' }, dsStaffSvg(q.p, q.clef)));
+    if (st.last && !st.last.ok) area.appendChild(el('p', { class: 'ds-last' }, J(`Önceki nota: <b>${esc(sfSyl(st.last.p))}${st.last.p.o}</b> (${esc(JL(SF_CLEF[st.last.clef]))})`, `Previous note: <b>${esc(sfSyl(st.last.p))}${st.last.p.o}</b> (${esc(JL(SF_CLEF[st.last.clef]))})`)));
+    if (S.mode === 'klavye') { area.appendChild(kb.el); kb.scrollTo(H.midi(q.p) - 7); return; }
+    const g = el('div', { class: 'ds-btns' });
+    const accs = S.lv === 3 ? [-1, 0, 1] : [0];
+    accs.forEach(a => {
+      const r = el('div', { class: 'ds-row' });
+      [0, 1, 2, 3, 4, 5, 6].forEach(s => r.appendChild(el('button', { class: 'ear-opt ds-b', onclick: () => answer(s + ':' + a) }, esc(sfSyl({ s: s, a: a })))));
+      g.appendChild(r);
+    });
+    area.appendChild(g);
+  }
+  reset();
+}
+if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { sfMelody: sfMelody, dsPick: dsPick, dsStaffSvg: dsStaffSvg });
 
 /* ------------------------------------------------------------------ */
 /* Aralıklı tekrar kartları (SM-2 benzeri): sözlükler, kurallar, kulak    */
