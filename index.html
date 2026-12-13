@@ -838,6 +838,34 @@ html.light .hero img,html.light .topbar .tb-logo{filter:brightness(.72) saturate
 .px-exp svg{width:17px;height:17px;flex:none}
 .sf-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
 .sf-meta p{margin:0;font-size:calc(14px*var(--fs,1))}
+/* Tonnetz laboratuvarı */
+.tn-tabs{margin:0 0 8px;overflow-x:auto;flex-wrap:nowrap}
+.tn-tabs button{white-space:nowrap}
+.tn-intro{margin:6px 0;font-size:calc(13px*var(--fs,1))}
+.tn-q{font-size:calc(15px*var(--fs,1));margin:4px 0}
+.tn-notes{font-size:calc(13px*var(--fs,1))}
+.tn-last,.tn-sys{font-size:calc(12.5px*var(--fs,1));margin:4px 0;line-height:1.5}
+.tn-sys{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-align:left}
+.tn-sysl{font-size:calc(11.5px*var(--fs,1));margin-top:2px}
+.tn-pan{display:flex;gap:6px;justify-content:center;margin:2px 0 4px}
+.tn-pan .btn{min-width:38px;padding:4px 8px}
+.tn-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.tn-tools .btn.sm{padding:4px 10px;font-size:calc(12.5px*var(--fs,1));min-height:0}
+.tn-tools .btn.on{background:var(--gold);color:#120c02;border-color:var(--gold)}
+.tn-reg{width:auto;flex:none;padding:4px 8px;font-size:calc(12.5px*var(--fs,1));min-height:0}
+.tn-legend{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:calc(12px*var(--fs,1));width:100%}
+.tn-legend i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.tn-legend .muted{font-size:calc(11.5px*var(--fs,1))}
+.adv-opb.tn-op-P{box-shadow:inset 0 -3px 0 #d9534f}
+.adv-opb.tn-op-L{box-shadow:inset 0 -3px 0 #3b82c4}
+.adv-opb.tn-op-R{box-shadow:inset 0 -3px 0 #2e9b5f}
+.tn-exs{display:grid;gap:6px;margin:6px 0}
+.tn-exb{text-align:left}
+.tn-exb.on{border-color:var(--gold)}
+.tn-exb .bd span{font-size:calc(12px*var(--fs,1))}
+.tn-ex-h{margin:4px 0}
+.tn-ex-n{font-size:calc(13px*var(--fs,1));text-align:left;margin:4px 0;line-height:1.5}
+.tn-exsel{margin-top:6px}
 
 </style>
 </head>
@@ -5019,7 +5047,7 @@ window.KontrpuanData.SOL = {"kp1-1":"{\"rh\":[],\"p\":[[\"A4\"],[\"D5\"],[\"C5\"
 (function () {
 'use strict';
 const H = window.Harmony, D = window.ArmoniData, GL = window.GLYPHS, AS = window.ASSETS || {};
-const APP = _T(1169), VERSION = '7.4';
+const APP = _T(1169), VERSION = '7.5';
 const VOICES = H.VOICES, VTR = H.VTR;
 const VCOL = { S: '#c0392b', A: '#1e8449', T: '#1f5fa8', B: '#7d3c98' };
 const INK = '#1b1b1b', SOLCOL = '#0e6f78';
@@ -6770,6 +6798,12 @@ function viewAbout() {
   pg.appendChild(el('div', { class: 'hero', style: 'padding-top:10px' }, (AS.logo ? `<img src="${AS.logo}" alt="ProjectX">` : '') + _F(1515,[esc(APP),VERSION])));
   pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Uygulama', 'The app')}</h3><p>${J('Bu rehber; armoni, kontrpuan, form bilgisi, kulak eğitimi, caz ve Türk müziği çalışmak için hazırlandı. Armoni bölümünde verilen bas (şifreli bas) ya da verilen soprano üzerine dört sesli yazı yazarsınız; kontrpuan bölümünde Fux’un tür kontrpuanından kanon, envansiyon ve füg sergisine kadar çalışırsınız. Uygulama çözümünüzü konservatuvar kitaplarındaki kurallara göre denetler, her hatayı nedeni ve düzeltme yoluyla açıklar.', 'This guide is for studying harmony, counterpoint, musical form, ear training, jazz and Turkish music. In the harmony section you write four-part harmony over a given bass (figured bass) or a given soprano; in the counterpoint section you work from Fux’s species counterpoint up to canon, invention and fugal exposition. The app checks your solution against the rules of conservatory textbooks and explains each error with its reason and a fix.')}</p><p>${J('Form Bilgisi, İleri Armoni, 20. Yüzyıl Armonisi, Caz ve Türk Müziği bölümlerinde dersler, eğitimler ve çalışmalar bulunur; dersler Türkçe ve uluslararası akademik kaynaklara dayanır ve her bölümün kaynakçası uygulamadadır. Araçlar sekmesinde tekrar kartları, çalışma kâğıtları, sınav modu ve yedekleme yer alır.', 'The Form, Advanced Harmony, 20th-Century Harmony, Jazz and Turkish Music sections contain lessons, drills and exercises; the lessons draw on Turkish and international academic sources, and each section’s bibliography is in the app. The Tools tab holds review cards, worksheets, exam mode and backup.')}</p><p>${J('Tüm içerik cihazınızda çalışır; internet bağlantısı gerekmez.', 'Everything runs on your device; no internet connection is needed.')}</p><p class="muted" style="font-size:calc(12.5px*var(--fs,1))">${J('Bach koralleri', 'Bach chorales')}: J. S. Bach, 371 Vierstimmige Choralgesänge; ${J('dijital kodlama', 'digital encoding')} Craig Stuart Sapp (KernScores, bach-370-chorales). ${J('AEU değiştirme işaretlerinin çizimi', 'AEU accidental outlines')}: Bravura (Steinberg Media Technologies, SIL Open Font License 1.1).</p>`));
   pg.appendChild(el('div', { class: 'box priv' }, `<h3>${J('Gizlilik', 'Privacy')}</h3><p>${J('Uygulama kişisel veri toplamaz; reklam, izleme ya da hesap yoktur. Çalışmalarınız, ayarlarınız ve ilerlemeniz yalnızca bu cihazda saklanır; yedek dosyası yalnızca siz dışa aktardığınızda oluşturulur.', 'The app collects no personal data; there are no ads, no tracking and no accounts. Your work, settings and progress are stored only on this device; a backup file is created only when you export one.')}</p><p>${J('İnternet yalnızca yeni sürüm denetimi için kullanılır: GitHub Pages’teki küçük bir sürüm dosyası (version.json) okunur, isteğe kişisel bilgi eklenmez. Mikrofon yalnızca “Söyle” çalışmasında, izin verdiğinizde, perdeyi cihaz içinde algılamak için kullanılır; ses kaydedilmez ve gönderilmez. MIDI klavye de yalnızca cihaz içinde çalışır.', 'The internet is used only to check for a new version: a small version file (version.json) is read from GitHub Pages, and no personal information is added to the request. The microphone is used only in the “Sing” exercise, with your permission, to detect pitch on the device; nothing is recorded or sent. MIDI keyboard input also stays on the device.')}</p><p><a href="https://razaleus.github.io/Armoni/privacy.html" target="_blank" rel="noopener">${J('Gizlilik politikasının tam metni', 'Full privacy policy')}</a></p>`));
+  pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Sürüm 7.5’te yeni', 'New in version 7.5')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
+    J('<b>Tonnetz laboratuvarı</b> (İleri Armoni): <b>Keşif</b> (P, L, R ve S, N, H; uzak bir üçgene dokununca en kısa yol, ses yürütme, diyatonik / heksatonik / oktatonik / Weitzmann bölgeleri, ikili ağ, 0–11 sayıları, bir sesin bütün kopyaları), <b>Bul</b>, <b>Hedef</b> (üç seviye, ipucu), <b>Döngüler</b> (PL, PR, R–L zinciri, Weitzmann; ağ üzerinde canlı) ve <b>Eserler</b> (Beethoven, Schubert, film müziği, pop)', '<b>Tonnetz laboratory</b> (Advanced Harmony): <b>Explore</b> (P, L, R and S, N, H; tap a distant triangle for a shortest path; voice leading; diatonic / hexatonic / octatonic / Weitzmann regions; dual graph; numbers 0–11; all copies of a note), <b>Find</b>, <b>Goal</b> (three levels, hints), <b>Cycles</b> (PL, PR, R–L chain, Weitzmann, animated on the lattice) and <b>Repertoire</b> (Beethoven, Schubert, film music, pop)'),
+    J('Üç yeni ders: <b>Tonnetz: tarihçe, geometri ve simit</b>; <b>Döngüler, sistemler ve bölgeler</b>; <b>Neo-Riemann çözümleme: Schubert’ten film müziğine</b>', 'Three new lessons: <b>The Tonnetz: history, geometry and the torus</b>; <b>Cycles, systems and regions</b>; <b>Neo-Riemannian analysis: from Schubert to film music</b>'),
+    J('İki yeni eğitim: <b>Dönüşüm kulağı</b> (akor adları gizli) ve <b>Zincir çözümleme</b>', 'Two new drills: <b>Transformation ear</b> (triad names hidden) and <b>Chain analysis</b>'),
+    J('<b>Solfej</b>: ton seçimi; rastgele ya da istediğin majör ya da minör ton', '<b>Sight-singing</b>: choose the key; random or any major or minor key')
+  ].map(x => '<li>' + x + '</li>').join('')}</ul>`));
   pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Sürüm 7.4’te yeni', 'New in version 7.4')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
     J('<b>İlerleme</b> (Araçlar): bölümlere göre doğruluk, son 14 günün çalışması, bölüm tablosu ve en çok çalışılan eğitimler; <b>Bugün ne çalışayım?</b> önerileri (tekrar kartları, zayıf nokta, başlanmamış bölüm, okunmamış dersler)', '<b>Progress</b> (Tools): accuracy by section, the last 14 days of practice, a section table and your most practised drills; <b>What should I study today?</b> suggestions (review cards, weak spot, sections not started, unread lessons)'),
     J('<b>Sınıf ve Ödevler</b>: öğretmen hazır armoni ve kontrpuan alıştırmalarından, soru hedefli eğitimlerden ve derslerden ödev hazırlar, kodu ya da QR’ı gönderir; öğrenci ilerlemesini görür ve tek bir sonuç kodu yollar; öğretmen sınıf tablosunu görür, CSV olarak indirir. Kodlar sağlama toplamıyla denetlenir', '<b>Class and Assignments</b>: a teacher builds an assignment from built-in harmony and counterpoint exercises, drills with a question target and lessons, then sends the code or QR; students see their progress and send back one result code; the teacher gets a class table and can download it as CSV. Codes are verified with a checksum'),
@@ -18629,8 +18663,8 @@ if (typeof module !== 'undefined' && module.exports) {
 const ADVD = {};
 ADVD.UNITS = {
   r: [['Romantik Kromatik Armoni', 'Romantic Chromatic Harmony'],
-    ['19. yüzyıl müziğinde tonu bozmadan genişleten kromatik ilişkiler: üçlü ilişkili akorlar, Neo-Riemann dönüşümleri, Tristan akoru, doğrusal kromatizm ve üçlü ilişkili ton planları. Dersler ikincil dominant, ödünç akor ve artık altılı bilgisinin üzerine kuruludur.',
-      'Chromatic relations that expand tonality in nineteenth-century music without breaking it: third-related chords, Neo-Riemannian transformations, the Tristan chord, linear chromaticism and third-related key schemes. The lessons build on secondary dominants, borrowed chords and augmented sixths.']],
+    ['19. yüzyıl müziğinde tonu bozmadan genişleten kromatik ilişkiler: üçlü ilişkili akorlar, Neo-Riemann dönüşümleri, Tonnetz geometrisi ve döngüleri, film ve pop müziğinde dönüşümler, Tristan akoru, doğrusal kromatizm ve üçlü ilişkili ton planları. Dersler ikincil dominant, ödünç akor ve artık altılı bilgisinin üzerine kuruludur.',
+      'Chromatic relations that expand tonality in nineteenth-century music without breaking it: third-related chords, Neo-Riemannian transformations, the geometry and cycles of the Tonnetz, transformations in film and pop music, the Tristan chord, linear chromaticism and third-related key schemes. The lessons build on secondary dominants, borrowed chords and augmented sixths.']],
   g: [['Partimento ve Galant Şemalar', 'Partimento & Galant Schemata'],
     ['18. yüzyıl Napoli konservatuvarlarında besteciliğin klavye başında, bas çizgileri ve ezberlenmiş kalıplarla öğretildiği partimento geleneği; oktav kuralı, kadans türleri ve Gjerdingen’in galant şemaları.',
       'The partimento tradition of the eighteenth-century Neapolitan conservatories, where composition was taught at the keyboard through bass lines and memorized patterns; the rule of the octave, cadence types and Gjerdingen’s galant schemata.']]
@@ -19057,6 +19091,193 @@ ADVD.REFG = [
 ];
 
 /* ------------------------------------------------------------------ */
+/* İleri armoni — Tonnetz dersleri (7.5): ağın tarihi ve geometrisi,      */
+/* döngüler ve bölgeler, Neo-Riemann çözümleme; sözlük ve kaynaklar.     */
+/* ------------------------------------------------------------------ */
+(function () {
+  const L3 = [
+  /* ---------------- Tonnetz: tarih ve geometri ---------------- */
+  { id: 'tonnetz', u: 'r', t: ['Tonnetz: tarihçe, geometri ve simit', 'The Tonnetz: history, geometry and the torus'],
+    s: ['Euler’den Riemann’a ses ağının tarihi; eksenler, üçgenler ve komşuluklar; eşit düzende ağın simite dönüşmesi, ikili ağ ve diyatonik dizinin ağdaki biçimi.', 'The history of the tone network from Euler to Riemann; axes, triangles and neighbourhoods; how equal temperament folds the lattice into a torus; the dual graph and the shape of the diatonic scale on the lattice.'],
+    b: [
+      ['p', 'Sesleri aralık ilişkilerine göre bir düzleme yerleştirme fikri Leonhard Euler’in <i>Tentamen novae theoriae musicae</i> (1739) adlı kitabına dayanır: Euler sesleri tam beşli ve büyük üçlü ilişkileriyle birbirine bağlayan bir ağ çizmiştir. Gottfried Weber (1817–21) benzer bir ağı sesler yerine tonlar için kurdu. Ağ, 19. yüzyılın ikinci yarısında Ernst Naumann (1858) ve Arthur von Oettingen (<i>Harmoniesystem in dualer Entwickelung</i>, 1866) ile saf akort içinde yeniden ele alındı; Hugo Riemann da onu akorlar arası hareketi ve modülasyonu göstermek için kullandı (Riemann 1902).',
+        'The idea of placing pitches on a plane according to their interval relations goes back to Leonhard Euler’s <i>Tentamen novae theoriae musicae</i> (1739), which draws a network linking notes by perfect fifths and major thirds. Gottfried Weber (1817–21) built a similar network of keys rather than notes. In the second half of the nineteenth century the network was revisited in just intonation by Ernst Naumann (1858) and Arthur von Oettingen (<i>Harmoniesystem in dualer Entwickelung</i>, 1866), and Hugo Riemann used it to chart motion between chords and modulation (Riemann 1902).'],
+      ['p', 'Saf akortta ağ sonsuzdur: beşliler ve üçlüler yoluyla aynı ada ulaşan iki ses bir sintonik koma (yaklaşık 21,5 sent) farklıdır, bu yüzden ağdaki her nokta ayrı bir perdedir. On iki eşit yarım sesli düzende ise üç büyük üçlü ya da dört küçük üçlü başa döner; ağ kendini yineler ve kenarları birleştirilince bir <b>simit</b> (torus) olur. Neo-Riemann kuramı ağı bu eşit düzen biçimiyle kullanır (Cohn 1997; Douthett ve Steinbach 1998).',
+        'In just intonation the lattice is infinite: two notes of the same name reached by fifths and by thirds differ by a syntonic comma (about 21.5 cents), so every point is a distinct pitch. In twelve-tone equal temperament three major thirds or four minor thirds return to the start; the lattice repeats itself, and gluing its edges yields a <b>torus</b>. Neo-Riemannian theory uses the lattice in this equal-tempered form (Cohn 1997; Douthett and Steinbach 1998).'],
+      ['h', 'Ağın geometrisi', 'The geometry of the lattice'],
+      ['ul', [
+        ['<b>Üç eksen</b>: yatay doğrultuda tam beşliler (Do – Sol – Re …), çaprazlarda büyük üçlüler (Do – Mi – Sol♯) ve küçük üçlüler (Do – Mi♭ – Sol♭). Uygulamadaki ağda büyük üçlü sağ üste, küçük üçlü sağ alta doğru ilerler.', '<b>Three axes</b>: perfect fifths along the horizontal (C – G – D …), major thirds (C – E – G♯) and minor thirds (C – E♭ – G♭) along the diagonals. In the app’s lattice major thirds rise to the upper right and minor thirds fall to the lower right.'],
+        ['<b>Üçgenler</b>: her üçgen bir üç sesli akordur. Kök ve beşlisi altta, üçlüsü üstte olan üçgen majör; kök ve beşlisi üstte, üçlüsü altta olan minördür.', '<b>Triangles</b>: every triangle is a triad. A triangle with root and fifth below and the third above is major; one with root and fifth above and the third below is minor.'],
+        ['<b>Kenar paylaşımı</b>: P akorun beşli kenarını (Do – Sol), R büyük üçlü kenarını (Do – Mi), L küçük üçlü kenarını (Mi – Sol) paylaşan komşuya geçer. Böylece her üçgenin tam üç komşusu vardır.', '<b>Shared edges</b>: P flips across the fifth edge (C – G), R across the major-third edge (C – E), L across the minor-third edge (E – G). Every triangle therefore has exactly three neighbours.'],
+        ['<b>Bir sesin çevresi</b>: her düğüm altı üçgenle çevrilidir; bunlar o sesi kök, üçlü ya da beşli olarak içeren üç majör ve üç minör akordur.', '<b>Around a note</b>: every node is surrounded by six triangles, the three major and three minor triads that contain it as root, third or fifth.']]],
+      ['tn', { r: 'C', nb: true, labAll: false, cap: ['Do majör ve üç komşusu: P ile do minör, L ile mi minör, R ile la minör. Laboratuvarda bir üçgene dokunarak dolaşabilirsin.', 'C major and its three neighbours: P gives C minor, L E minor, R A minor. In the laboratory you can travel by tapping triangles.'], lab: 'kesif' }],
+      ['h', 'Simit ve kopyalar', 'The torus and its copies'],
+      ['p', 'Ağı istediğimiz kadar genişletsek de yalnızca 12 farklı ses ve 24 farklı majör ve minör akor vardır; ağın her parçası başka yerlerde tekrar eder. Aşağıda Do sesinin bütün kopyaları işaretlidir: kopyalar üç büyük üçlü ve dört küçük üçlü aralıklarla dizilir.',
+        'However far the lattice extends, it holds only 12 distinct notes and 24 distinct major and minor triads; every patch recurs elsewhere. Below, all copies of the note C are marked: they lie three major thirds and four minor thirds apart.'],
+      ['tn', { r: 'C', copies: true, big: true, samePc: 0, cap: ['Mavi düğümlerin hepsi Do’dur. Kenarları bu kopyalar boyunca birleştirmek ağı bir simite dönüştürür (Douthett ve Steinbach 1998).', 'All blue nodes are C. Gluing the edges along these copies turns the lattice into a torus (Douthett and Steinbach 1998).'], lab: 'kesif' }],
+      ['h', 'İkili ağ: akorlar düğüm, dönüşümler kenar', 'The dual graph: triads as nodes, transformations as edges'],
+      ['p', 'Ağı tersine çevirip her akoru bir nokta, her P, L ve R ilişkisini bir çizgi olarak göstermek de mümkündür. Douthett ve Steinbach (1998) bu “ikili” ağın bal peteğine benzeyen altıgenlerden oluştuğunu ve onun da bir simit olduğunu gösterir; her noktadan tam üç çizgi çıkar. Altıgenlerin her biri, ortadaki sesi içeren altı akorun P ve L ile ya da R ve L ile kurduğu döngülerdir.',
+        'The lattice can also be turned inside out, drawing each triad as a point and each P, L or R relation as a line. Douthett and Steinbach (1998) show that this “dual” graph consists of honeycomb hexagons and is also a torus; exactly three lines leave every point. Each hexagon is the ring of six triads around a shared note.'],
+      ['tn', { r: 'C', dual: true, cap: ['İkili ağ: kırmızı P, mavi L, yeşil R. Laboratuvarda “İkili ağ” düğmesiyle açılıp kapatılır.', 'The dual graph: red P, blue L, green R. Toggle it in the laboratory with “Dual graph”.'], lab: 'kesif' }],
+      ['h', 'Diyatonik dizi ağda', 'The diatonic scale on the lattice'],
+      ['p', 'Do majör dizisinin yedi sesi ağda beşliler ekseni boyunca uzanan kompakt bir bölge oluşturur; I, ii, iii, IV, V ve vi bu bölgedeki altı üçgendir. Eksik akor vii° üçgen değildir, çünkü Si – Fa tritonu ağın eksenlerinden biri değildir. Bu yüzden diyatonik hareket ağda kısa ve “yerel”, kromatik üçlü ilişkileri ise bölgenin dışına taşan hareketler olarak görünür.',
+        'The seven notes of C major form a compact region stretched along the axis of fifths; I, ii, iii, IV, V and vi are its six triangles. The diminished vii° is not a triangle, because the tritone B – F is not one of the lattice’s axes. Diatonic motion therefore appears short and “local” on the lattice, whereas chromatic third relations leave the region.'],
+      ['tn', { r: 'C', reg: 'dia', cap: ['Do majörün diyatonik bölgesi: mavi üçgenler altı majör ve minör akordur, mavi halkalı düğümler dizinin yedi sesi.', 'The diatonic region of C major: the blue triangles are its six major and minor triads, the ringed nodes its seven notes.'], lab: 'kesif' }],
+      ['h', 'Genellemeler ve eleştiriler', 'Generalizations and critiques'],
+      ['p', 'Edward Gollin (1998), ağı üç boyuta taşıyarak yedili akorları dört yüzlüler olarak gösterir. Dmitri Tymoczko (2012), farklı Tonnetz türlerini ses yürütme uzayının birer yaklaşımı olarak birleştirir; ona göre ağdaki komşuluk ses yürütme uzaklığına ancak yaklaşık olarak karşılık gelir. Fred Lerdahl’ın (2001) tonal perde uzayı ise akor ve ton bölgelerini ölçülebilir uzaklıklarla modeller. Gollin ve Rehding’in (2011) derlediği el kitabı bu kuramların tarihsel ve güncel bir özetidir.',
+        'Edward Gollin (1998) carries the lattice into three dimensions, showing seventh chords as tetrahedra. Dmitri Tymoczko (2012) unifies the various Tonnetze as approximations of voice-leading space; in his view adjacency on the lattice corresponds to voice-leading distance only approximately. Fred Lerdahl’s (2001) tonal pitch space models chords and key regions with measurable distances. The handbook edited by Gollin and Rehding (2011) surveys these theories historically and in their current form.']
+    ],
+    q: [
+      [['Euler’in 1739’daki ağı hangi aralıkları kullanır?', 'Which intervals does Euler’s 1739 network use?'], [['Tam beşli ve büyük üçlü', 'Perfect fifth and major third'], ['Tam dörtlü ve küçük üçlü', 'Perfect fourth and minor third'], ['Yalnızca yarım sesler', 'Half steps only'], ['Oktav ve tam beşli', 'Octave and perfect fifth']], 0,
+        ['Euler sesleri tam beşli ve büyük üçlü ilişkileriyle bağlar; küçük üçlüler bu iki eksenin birleşiminden doğar.', 'Euler links notes by perfect fifths and major thirds; minor thirds arise from combining the two axes.']],
+      [['Eşit düzende ağ neden bir simite dönüşür?', 'Why does the lattice become a torus in equal temperament?'], [['Üç büyük üçlü ya da dört küçük üçlü başa döndüğü için ağ kendini yineler', 'Because three major or four minor thirds return to the start, so the lattice repeats'], ['Saf akortta komalar birikir', 'Because commas accumulate in just intonation'], ['Akorlar dört seslidir', 'Because the chords have four notes'], ['P, L ve R kendi terslerinin tersidir', 'Because P, L and R are inverses of their inverses']], 0,
+        ['Eşit düzende Do – Mi – Sol♯ – Do ve Do – Mi♭ – Sol♭ – La – Do başa döner; ağın yinelenen kenarları birleştirildiğinde simit elde edilir.', 'In equal temperament C – E – G♯ – C and C – E♭ – G♭ – A – C close up; gluing the repeating edges gives a torus.']],
+      [['Do majör üçgeninin la minörle paylaştığı kenar hangisidir?', 'Which edge does the C-major triangle share with A minor?'], [['Do – Mi (büyük üçlü)', 'C – E (major third)'], ['Do – Sol (tam beşli)', 'C – G (perfect fifth)'], ['Mi – Sol (küçük üçlü)', 'E – G (minor third)'], ['Ortak kenar yoktur', 'No shared edge']], 0,
+        ['R büyük üçlü kenarı üzerinde çevirir: Do – Mi ortak kalır, Sol La’ya çıkar.', 'R flips across the major-third edge: C – E stay, G rises to A.']],
+      [['Do majör dizisinde hangi akor ağda bir üçgen değildir?', 'Which chord of C major is not a triangle on the lattice?'], [['vii° (Si – Re – Fa)', 'vii° (B – D – F)'], ['ii (re – fa – la)', 'ii (D – F – A)'], ['IV (Fa – La – Do)', 'IV (F – A – C)'], ['vi (la – do – mi)', 'vi (A – C – E)']], 0,
+        ['Eksik akorun Si – Fa tritonu ağın eksenlerinden biri değildir; ağ yalnız majör ve minör akorları üçgen olarak gösterir.', 'The diminished chord’s tritone B – F is not an axis of the lattice; only major and minor triads appear as triangles.']],
+      [['İkili ağda (Douthett ve Steinbach 1998) her noktadan kaç çizgi çıkar?', 'In the dual graph (Douthett and Steinbach 1998), how many lines leave each point?'], ['3', '6', '2', '12'], 0,
+        ['Her akorun yalnızca üç tutumlu komşusu vardır: P, L ve R.', 'Each triad has only three parsimonious neighbours: P, L and R.']]
+    ],
+    terms: [['ses ağı (Tonnetz)', 'Tonnetz'], ['simit (torus)', 'torus'], ['ikili ağ', 'dual graph'], ['saf akort', 'just intonation'], ['sintonik koma', 'syntonic comma'], ['diyatonik bölge', 'diatonic region']],
+    r: ['euler1739', 'weber1817', 'oettingen1866', 'riemann1902', 'cohn1997', 'cohn1998', 'douthett1998', 'gollin1998', 'tymoczko2012', 'lerdahl2001', 'gollin2011'] },
+
+  /* ---------------- döngüler ve bölgeler ---------------- */
+  { id: 'tndongu', u: 'r', t: ['Döngüler, sistemler ve bölgeler', 'Cycles, systems and regions'],
+    s: ['Cohn’un en düzgün döngüleri: dört heksatonik ve üç oktatonik sistem, 24 akorluk R–L zinciri, Weitzmann bölgeleri ve Douthett ile Steinbach’ın Cube Dance ağı.', 'Cohn’s maximally smooth cycles: four hexatonic and three octatonic systems, the 24-triad R–L chain, Weitzmann regions and Douthett and Steinbach’s Cube Dance.'],
+    b: [
+      ['p', 'Cohn (1996), her adımda iki sesin sabit kaldığı ve tek bir sesin yarım ses kaydığı akor dizilerine <b>en düzgün</b> (maximally smooth) döngüler der. Majör ve minör üç sesliler bu özelliği taşır: P ve L’yi dönüşümlü uygulamak altı akorluk bir döngü kurar ve başa döner. Bu döngülerin her biri, iki artık üç seslinin birleşimi olan altı sesli bir diziden (heksatonik dizi) çıkar.',
+        'Cohn (1996) calls a cycle <b>maximally smooth</b> when at each step two voices hold and one moves by half step. Major and minor triads have this property: alternating P and L builds a six-triad cycle that returns home. Each cycle draws on a six-note scale formed by two augmented triads (the hexatonic scale).'],
+      ['h', 'Dört heksatonik sistem', 'The four hexatonic systems'],
+      ['tbl', [['Sistem (Cohn 1996)', 'Majör akorlar', 'Minör akorlar', 'Heksatonik dizi'], ['System (Cohn 1996)', 'Major triads', 'Minor triads', 'Hexatonic scale']], [
+        [['Kuzey', 'Northern'], 'Do, Mi, La♭', 'do, mi, la♭', 'Do, Mi♭, Mi, Sol, La♭, Si'],
+        [['Doğu', 'Eastern'], 'Re♭, Fa, La', 'do♯, fa, la', 'Do, Do♯, Mi, Fa, Sol♯, La'],
+        [['Güney', 'Southern'], 'Re, Fa♯, Si♭', 're, fa♯, si♭', 'Do♯, Re, Fa, Fa♯, La, Si♭'],
+        [['Batı', 'Western'], 'Mi♭, Sol, Si', 'mi♭, sol, si', 'Re, Mi♭, Fa♯, Sol, Si♭, Si']]],
+      ['tn', { r: 'C', w: 'PLPLPL', reg: 'hex', cap: ['Kuzey sisteminin PL döngüsü: Do – do – La♭ – la♭ – Mi – mi – Do. Ağda döngü, bir artık üç seslinin çevresinde dolaşan bir şerittir.', 'The PL cycle of the Northern system: C – c – A♭ – a♭ – E – e – C. On the lattice it is a band winding around an augmented triad.'], lab: 'dongu', cyc: 'PL' }],
+      ['p', 'Döngüde karşılıklı duran iki akor (Do ve la♭) <b>heksatonik kutuplardır</b>: ortak sesleri yoktur ama üç ses de yarım sesle kayar (H = LPL). Cohn (2004), bu ilişkinin 19. yüzyıl müziğinde tekinsiz ve doğaüstü olanı çağrıştırmak için kullanıldığını gösterir.',
+        'The two triads opposite each other in the cycle (C and a♭) are <b>hexatonic poles</b>: they share no note, yet all three voices move by half step (H = LPL). Cohn (2004) shows how nineteenth-century music used this relation to evoke the uncanny and the supernatural.'],
+      ['h', 'Üç oktatonik sistem', 'The three octatonic systems'],
+      ['p', 'P ve R’yi dönüşümlü uygulamak sekiz akorluk bir döngü verir: Do – do – Mi♭ – mi♭ – Sol♭ – fa♯ – La – la – Do. Kökler küçük üçlülerle ilerler ve sekiz akorun hepsi yarım–tam ses (oktatonik) dizisinden çıkar. On iki ses üç oktatonik diziye bölündüğü için üç oktatonik sistem vardır. Döngünün karşı uçlarındaki iki majör akorun kökleri triton uzaklıktadır (Do – Fa♯); Murphy’nin (2006) incelediği majör triton ilerlemesi tam da bu ilişkidir.',
+        'Alternating P and R gives an eight-triad cycle: C – c – E♭ – e♭ – G♭ – f♯ – A – a – C. The roots move by minor thirds, and all eight triads come from the half–whole (octatonic) scale. Because the twelve notes divide into three octatonic scales, there are three octatonic systems. The two major triads at opposite ends of the cycle have roots a tritone apart (C – F♯): precisely the major tritone progression studied by Murphy (2006).'],
+      ['tn', { r: 'C', w: 'PRPRPRPR', reg: 'oct', cap: ['PR döngüsü ve oktatonik bölge (mavi). Döngü ağda küçük üçlüler ekseni boyunca ilerler.', 'The PR cycle and its octatonic region (blue). The cycle runs along the axis of minor thirds.'], lab: 'dongu', cyc: 'PR' }],
+      ['h', 'R–L zinciri: 24 akorun hepsi', 'The R–L chain: all 24 triads'],
+      ['p', 'R ve L’yi dönüşümlü uygulamak her adımda kökü üçlü aşağı taşır ve 24 majör ve minör akorun hepsinden geçerek başa döner. Ağda bu yol beşliler ekseni boyunca uzanan dar bir şerittir. Beethoven’in 9. Senfonisi’nin Scherzo’sunda (ölç. 143–176) zincirin 19 akorluk bir parçası duyulur.',
+        'Alternating R and L moves the root down a third at every step and passes through all 24 major and minor triads before returning. On the lattice the path is a narrow strip along the axis of fifths. The Scherzo of Beethoven’s Ninth Symphony (mm. 143–176) presents a 19-triad segment of the chain.'],
+      ['tn', { r: 'C', w: 'RLRLRLRL', cap: ['R–L zincirinin ilk sekiz adımı: Do – la – Fa – re – Si♭ – sol – Mi♭ – do – La♭.', 'The first eight steps of the R–L chain: C – a – F – d – B♭ – g – E♭ – c – A♭.'], lab: 'dongu', cyc: 'RL' }],
+      ['h', 'Weitzmann bölgeleri', 'Weitzmann regions'],
+      ['p', 'Carl Friedrich Weitzmann, 1853’te yayımladığı artık üç sesli incelemesinde, artık akorun bir sesini yarım ses kaydırarak altı farklı majör ve minör akora ulaşılabileceğini gösterir. Cohn (2000), bu altı akoru <b>Weitzmann bölgesi</b> olarak adlandırır: Do – Mi – Sol♯ için Do, Mi ve La♭ majör ile la, do♯ ve fa minör. Dört artık üç sesli olduğu için dört bölge vardır ve hiçbir akor iki bölgeye birden girmez. Bölgedeki akorlar birbirine R, N ve S ile bağlanır.',
+        'In his 1853 study of the augmented triad, Carl Friedrich Weitzmann showed that moving one note of the augmented chord by half step reaches six different major and minor triads. Cohn (2000) calls these six a <b>Weitzmann region</b>: for C – E – G♯, C, E and A♭ major with a, c♯ and f minor. There are four augmented triads, hence four regions, and no triad belongs to two of them. Within a region the triads are linked by R, N and S.'],
+      ['tn', { r: 'C', reg: 'wz', cap: ['Do majörün Weitzmann bölgesi (mavi): Do, la, Mi, do♯, La♭, fa. Majörler arasındaki büyük üçlü ilişkileri, artık üç seslinin simetrisinden gelir.', 'The Weitzmann region of C major (blue): C, a, E, c♯, A♭, f. The major-third relations among the majors come from the augmented triad’s symmetry.'], lab: 'dongu', cyc: 'W' }],
+      ['h', 'Cube Dance ve birleşik model', 'Cube Dance and the unified model'],
+      ['p', 'Douthett ve Steinbach (1998), 24 majör ve minör akoru dört artık üç sesliyle birlikte, tek sesin yarım ses kaydığı bağlantılarla tek bir çizgede toplar: <i>Cube Dance</i>. Çizgede dört heksatonik döngü küpler biçiminde dizilir ve artık akorlar onları birbirine bağlar. Yedili akorlar için benzer çizge <i>Power Towers</i>’dır. Cohn (2012), heksatonik döngüleri ve Weitzmann bölgelerini bu çizge üzerinde birleştirir. Childs (1998) ise dominant ve yarı eksik yedili akorlar arasında iki ortak sesi koruyan benzer dönüşümler tanımlar.',
+        'Douthett and Steinbach (1998) gather the 24 major and minor triads, together with the four augmented triads, into a single graph whose edges move one voice by half step: <i>Cube Dance</i>. Its four hexatonic cycles are arranged as cubes, linked through the augmented triads. The analogous graph for seventh chords is <i>Power Towers</i>. Cohn (2012) unifies hexatonic cycles and Weitzmann regions on this graph, and Childs (1998) defines similar transformations between dominant and half-diminished sevenths that keep two common tones.']
+    ],
+    q: [
+      [['Kuzey heksatonik sistemi hangi majör akorları içerir?', 'Which major triads belong to the Northern hexatonic system?'], [['Do, Mi, La♭', 'C, E, A♭'], ['Do, Mi♭, Fa♯, La', 'C, E♭, F♯, A'], ['Do, Fa, Sol', 'C, F, G'], ['Re, Fa♯, Si♭', 'D, F♯, B♭']], 0,
+        ['PL döngüsü Do – do – La♭ – la♭ – Mi – mi’dir; Re, Fa♯, Si♭ ise Güney sistemidir.', 'The PL cycle is C – c – A♭ – a♭ – E – e; D, F♯, B♭ form the Southern system.']],
+      [['PR döngüsünde kaç akor vardır?', 'How many triads are in the PR cycle?'], ['8', '6', '24', '12'], 0,
+        ['P ve R dönüşümlü: dört majör ve dört minör akor, hepsi bir oktatonik diziden.', 'P and R alternate: four major and four minor triads, all from one octatonic scale.']],
+      [['Bir Weitzmann bölgesindeki akorlar hangi işlemle elde edilir?', 'How are the triads of a Weitzmann region obtained?'], [['Artık üç seslinin bir sesi yarım ses kaydırılarak', 'By moving one note of an augmented triad by half step'], ['Bir eksik yedilinin kökü değiştirilerek', 'By changing the root of a diminished seventh'], ['Akor beşli çemberinde ilerletilerek', 'By moving the chord around the circle of fifths'], ['P ve L dönüşümlü uygulanarak', 'By alternating P and L']], 0,
+        ['Do – Mi – Sol♯: Sol♯ → Sol (Do majör), Sol♯ → La (la minör), Do → Si (Mi majör)… altı akor.', 'C – E – G♯: G♯ → G (C major), G♯ → A (A minor), C → B (E major)… six triads.']],
+      [['Do majör ile la♭ minör arasındaki ilişkinin adı nedir?', 'What is the relation between C major and A♭ minor called?'], [['Heksatonik kutup (H)', 'Hexatonic pole (H)'], ['İlgili (R)', 'Relative (R)'], ['Slide (S)', 'Slide (S)'], ['Majör triton ilerlemesi', 'Major tritone progression']], 0,
+        ['Ortak ses yoktur, üç ses de yarım ses kayar: Do → Si, Mi → Mi♭, Sol → La♭.', 'No common tone; all three voices move by half step: C → B, E → E♭, G → A♭.']],
+      [['R–L zinciri neden 24 akorun hepsinden geçer?', 'Why does the R–L chain pass through all 24 triads?'], [['Her iki adımda kök tam beşli iner ve on iki kökün hepsine ulaşılır', 'Every two steps the root falls a perfect fifth, reaching all twelve roots'], ['Her adımda üç ses birden değişir', 'All three voices change at every step'], ['Zincir yalnız majör akorları kullanır', 'The chain uses only major triads'], ['R ve L aynı işlemdir', 'R and L are the same operation']], 0,
+        ['Do – la – Fa: iki adımda kök Do’dan Fa’ya (beşli aşağı) iner; 24 adımda her kök bir kez majör, bir kez minör olarak gezilir.', 'C – a – F: in two steps the root falls from C to F (a fifth); in 24 steps every root appears once as major and once as minor.']]
+    ],
+    terms: [['en düzgün döngü', 'maximally smooth cycle'], ['heksatonik sistem', 'hexatonic system'], ['oktatonik sistem', 'octatonic system'], ['Weitzmann bölgesi', 'Weitzmann region'], ['artık üç sesli', 'augmented triad'], ['Cube Dance', 'Cube Dance']],
+    r: ['cohn1996', 'cohn2000', 'cohn2004', 'cohn2012', 'douthett1998', 'childs1998', 'weitzmann1853', 'murphy2006'] },
+
+  /* ---------------- Neo-Riemann çözümleme ---------------- */
+  { id: 'tncoz', u: 'r', t: ['Neo-Riemann çözümleme: Schubert’ten film müziğine', 'Neo-Riemannian analysis: from Schubert to film music'],
+    s: ['Bir akor dizisini dönüşümlerle çözümleme yöntemi; Beethoven ve Schubert’ten örnekler, Murphy’nin film müziği ilerleme sınıfları ve pop-rock’ta üç sesli dönüşümler.', 'A method for analyzing a chord succession with transformations; examples from Beethoven and Schubert, Murphy’s film-music progression classes and triadic transformations in pop-rock.'],
+    b: [
+      ['h', 'Yöntem', 'Method'],
+      ['ul', [
+        ['<b>1. İndirgeme</b>: pasajı yapısal üç seslilerine indir; geçit ve süsleme seslerini ayıkla.', '<b>1. Reduce</b>: reduce the passage to its structural triads, setting aside passing and embellishing notes.'],
+        ['<b>2. Adlandırma</b>: her bağlantı için dönüşüm sözcüğünü bul (P, L, R ya da S, N, H gibi bileşikler). En kısa sözcük çoğu zaman en açıklayıcıdır, ama ses yürütme gerçekte başka bir yol izliyorsa onu yeğle.', '<b>2. Label</b>: find a transformation word for each link (P, L, R or compounds such as S, N, H). The shortest word is often the most telling, but prefer another if the actual voice leading follows it.'],
+        ['<b>3. Konum</b>: yolu Tonnetz’de izle: bir bölgede mi kalıyor (heksatonik, oktatonik, Weitzmann), yoksa bir eksen boyunca mı ilerliyor?', '<b>3. Locate</b>: trace the path on the Tonnetz: does it stay in one region (hexatonic, octatonic, Weitzmann) or move along an axis?'],
+        ['<b>4. Yorum</b>: dönüşüm yapısını tonal işlevle karşılaştır: pasaj tonu genişletiyor mu, yoksa işlevin askıya alındığı bir “ara bölge” mi?', '<b>4. Interpret</b>: compare the transformational structure with tonal function: does the passage expand the key, or is it a zone where function is suspended?']]],
+      ['h', 'Beethoven: inen üçlüler zinciri', 'Beethoven: a chain of falling thirds'],
+      ['chain', { r: 'C', q: 'M', w: 'RLRLRLRL', cap: ['9. Senfoni, II, ölç. 143–176’nın başı: Do – la – Fa – re – Si♭ – sol – Mi♭ – do – La♭ … R ve L’nin dönüşümlü uygulanması (Cohn 2012). Laboratuvarın “Eserler” bölümünde 19 akorun tamamı izlenebilir.', 'Symphony No. 9, II, mm. 143–176, opening: C – a – F – d – B♭ – g – E♭ – c – A♭ … an alternation of R and L (Cohn 2012). The laboratory’s “Repertoire” section traces all 19 triads.'] }],
+      ['h', 'Schubert: heksatonik bir sergi', 'Schubert: a hexatonic exposition'],
+      ['p', 'Schubert’in Si♭ majör Sonatı’nın (D. 960) birinci bölümünde tonik Si♭ majör erken bir noktada ♭VI’ya, Sol♭ majöre yönelir; sergide ikinci alan fa♯ minörde (sol♭ minörün enarmonik yazımı) açılır. Si♭ → Sol♭ bağlantısı PL, Sol♭ → fa♯ bağlantısı P’dir ve üç akor da aynı heksatonik sisteme (Güney) aittir. Cohn (1999), bölümü bu tür ilişkilerin oluşturduğu “yıldız kümeleri” üzerinden okur.',
+        'In the first movement of Schubert’s B♭-major Sonata (D. 960) the tonic B♭ major turns early to ♭VI, G♭ major, and in the exposition the second area opens in F♯ minor (an enharmonic spelling of G♭ minor). B♭ → G♭ is PL, G♭ → f♯ is P, and all three triads belong to the same hexatonic system (Southern). Cohn (1999) reads the movement through the “star clusters” such relations form.'],
+      ['tn', { r: 'Bb', w: 'PLP', reg: 'hex', cap: ['Si♭ – (si♭) – Sol♭ – fa♯: PL ve P; Güney heksatonik sistemi mavi.', 'B♭ – (b♭) – G♭ – f♯: PL then P; the Southern hexatonic system in blue.'], lab: 'eser' }],
+      ['h', 'Film müziği: ton-üç sesli ilerleme sınıfları', 'Film music: tonal-triadic progression classes'],
+      ['p', 'Scott Murphy, film müziğindeki iki akorluk ilerlemeleri <b>ton-üç sesli ilerleme sınıfları</b> (TTPC) ile adlandırır. Gösterimde ilk harf ton merkezi olarak duyulan akorun türünü (M majör, m minör), sayı iki kök arasındaki yukarı doğru yarım ses uzaklığını, son harf ikinci akorun türünü belirtir. Bu sınıfların çoğu tek bir Neo-Riemann dönüşümüne karşılık gelir:',
+        'Scott Murphy names two-chord progressions in film music with <b>tonal-triadic progression classes</b> (TTPCs). The first letter gives the quality of the chord heard as the tonal centre (M major, m minor), the number the ascending semitone distance between the roots, and the last letter the quality of the second chord. Many of these classes correspond to a single neo-Riemannian transformation:'],
+      ['tbl', [['TTPC', 'Do majörden', 'Dönüşüm', 'Not'], ['TTPC', 'From C major', 'Transformation', 'Note']], [
+        ['M0m', 'do', 'P', ['aynı adlı minör', 'parallel minor']],
+        ['M4m', 'mi', 'L', ['Murphy’nin “kayıp jesti” (2014)', 'Murphy’s “loss gesture” (2014)']],
+        ['M9m', 'la', 'R', ['ilgili minör', 'relative minor']],
+        ['M1m', 'do♯', 'S (LPR)', ['üçlü ortak kalır', 'the third holds']],
+        ['M5m', 'fa', 'N (RLP)', ['minör alt dominant', 'minor subdominant']],
+        ['M8m', 'la♭', 'H (LPL)', ['heksatonik kutup', 'hexatonic pole']],
+        ['M8M', 'La♭', 'PL', ['♭VI', '♭VI']],
+        ['M4M', 'Mi', 'LP', ['III (kromatik medyant)', 'III (chromatic mediant)']],
+        ['M3M', 'Mi♭', 'PR', ['♭III', '♭III']],
+        ['M9M', 'La', 'RP', ['VI', 'VI']],
+        ['M6M', 'Fa♯', 'PRPR', ['majör triton ilerlemesi (Murphy 2006)', 'major tritone progression (Murphy 2006)']]]],
+      ['p', 'Murphy (2014), majör tonik ile büyük üçlü üstteki minör akor arasında gidip gelen M4m ilerlemesinin 1985–2012 arasındaki pek çok filmde büyük bir kaybın düşünüldüğü sahnelere eşlik ettiğini gösterir; örnekleri arasında James Horner’ın <i>Cocoon</i> (1985) ve Michael Giacchino’nun <i>Up</i> (2009) müzikleri vardır. Daha önceki bir çalışmasında (Murphy 2006) majör triton ilerlemesini bilimkurgu filmlerinde uzay ve gizemle ilişkilendirir. Frank Lehman (2018), Hollywood müziğindeki kromatik üç sesli ilerlemeleri bu çerçevede kapsamlı biçimde inceler.',
+        'Murphy (2014) shows that M4m, an undulation between a major tonic and the minor triad a major third above, accompanies scenes contemplating a great loss in many films from 1985 to 2012; his examples include James Horner’s <i>Cocoon</i> (1985) and Michael Giacchino’s <i>Up</i> (2009). In an earlier study (Murphy 2006) he associates the major tritone progression with space and mystery in science fiction. Frank Lehman (2018) examines chromatic triadic progressions in Hollywood scoring comprehensively within this framework.'],
+      ['chain', { r: 'C', q: 'M', w: 'LLLL', cap: ['Kayıp jesti: Do – mi – Do – mi (L kendi tersidir; gidip gelme L L L L’dir).', 'The loss gesture: C – e – C – e (L is its own inverse; the undulation is L L L L).'] }],
+      ['h', 'Pop-rock', 'Pop-rock'],
+      ['p', 'Guy Capuzzo (2004), Neo-Riemann işlemlerinin pop-rock şarkılarındaki bazı ilerlemeleri tonal işlevden daha iyi açıkladığını savunur. Radiohead’in “Creep” şarkısındaki Sol – Si – Do – do döngüsünde Sol → Si bir kromatik medyanttır (LP), Do → do aynı adlı dönüşümdür (P). Depeche Mode’un “Shake the Disease” nakaratındaki re – Fa – Re♭ – Si♭ dizisi de tutumlu bağlantılarla ilerler. Türkçe kaynaklarda Gül ve Baysal (2024), Türk Beşleri’nin bazı eserlerinde Neo-Riemann dönüşümlerini çözümler.',
+        'Guy Capuzzo (2004) argues that neo-Riemannian operations explain certain pop-rock progressions better than tonal function. In Radiohead’s “Creep” the loop G – B – C – c moves G → B by a chromatic mediant (LP) and C → c by the parallel transformation (P). The chorus of Depeche Mode’s “Shake the Disease”, d – F – D♭ – B♭, also proceeds by parsimonious links. In Turkish, Gül and Baysal (2024) analyze neo-Riemannian transformations in works by the Turkish Five.'],
+      ['note', 'Eleştiri: Kopp (2002), kromatik üçlü ilişkilerini tonal işlev içinde ayrı bir sınıf olarak ele alır ve tüm kromatik ilerlemeleri dönüşüm zincirlerine indirgemeye karşı çıkar. Tymoczko (2011), ses yürütme uzaklığını asıl ölçüt sayar: en kısa P/L/R sözcüğü her zaman en küçük ses yürütmeyi göstermez: Do → fa (N) ağda üç adımdır ama yalnız iki ses yarım ses kayar; Do → la (R) tek adımdır ve yine iki yarım seslik hareket ister. Çözümlemede dönüşüm adı, gerçek ses yürütme ve tonal bağlam birlikte değerlendirilmelidir.',
+        'Critique: Kopp (2002) treats chromatic third relations as a distinct class within tonal function and resists reducing every chromatic progression to chains of transformations. Tymoczko (2011) takes voice-leading distance as the decisive measure: the shortest P/L/R word does not always show the smallest voice leading: C → f (N) is three steps on the lattice, yet only two voices move by half step; C → a (R) is a single step and still needs two semitones of motion. Analysis should weigh the transformation label, the actual voice leading and the tonal context together.']
+    ],
+    q: [
+      [['Murphy’nin “kayıp jesti” M4m, Do majörden hangi akora gider?', 'Murphy’s “loss gesture” M4m goes from C major to which triad?'], [['mi minör (L)', 'E minor (L)'], ['la minör (R)', 'A minor (R)'], ['do minör (P)', 'C minor (P)'], ['Mi majör (LP)', 'E major (LP)']], 0,
+        ['Sayı 4, kökler arasındaki yukarı yarım ses uzaklığıdır: Do → Mi; ikinci akor minör: mi minör = L.', 'The number 4 is the ascending semitone distance between the roots: C → E; the second triad is minor: E minor = L.']],
+      [['Schubert D. 960’ta Si♭ majörden Sol♭ majöre geçiş hangi bileşik dönüşümdür?', 'In Schubert’s D. 960, the move from B♭ major to G♭ major is which compound?'], [['PL', 'PL'], ['RL', 'RL'], ['N', 'N'], ['S', 'S']], 0,
+        ['Si♭ –P→ si♭ –L→ Sol♭: Fa, Sol♭’e kayar; ♭VI ilişkisi.', 'B♭ –P→ b♭ –L→ G♭: F slides to G♭; the ♭VI relation.']],
+      [['TTPC M8m hangi Neo-Riemann dönüşümüne karşılık gelir?', 'Which neo-Riemannian transformation does TTPC M8m correspond to?'], [['H (heksatonik kutup)', 'H (hexatonic pole)'], ['P', 'P'], ['N', 'N'], ['PR', 'PR']], 0,
+        ['Do majör → la♭ minör: üç ses de yarım ses kayar, ortak ses yok: H = LPL.', 'C major → A♭ minor: all three voices move by half step, no common tone: H = LPL.']],
+      [['Tymoczko’nun eleştirisinin özü nedir?', 'What is the core of Tymoczko’s critique?'], [['En kısa dönüşüm sözcüğü her zaman en küçük ses yürütmeyi göstermez', 'The shortest transformation word does not always show the smallest voice leading'], ['Tonnetz yalnız saf akortta geçerlidir', 'The Tonnetz is valid only in just intonation'], ['P, L ve R yanlış tanımlanmıştır', 'P, L and R are defined incorrectly'], ['Pop müziği çözümlenemez', 'Pop music cannot be analyzed']], 0,
+        ['Ses yürütme uzaklığı ile ağdaki adım sayısı yalnız yaklaşık olarak örtüşür; Do → fa (N) üç adımdır ama yalnız iki yarım seslik hareket ister.', 'Voice-leading distance and the number of lattice steps coincide only approximately; C → f (N) takes three steps but only two semitones of motion.']]
+    ],
+    terms: [['ton-üç sesli ilerleme sınıfı (TTPC)', 'tonal-triadic progression class (TTPC)'], ['kayıp jesti', 'loss gesture'], ['majör triton ilerlemesi', 'major tritone progression'], ['ses yürütme uzaklığı', 'voice-leading distance'], ['indirgeme', 'reduction']],
+    listen: [['Beethoven: 9. Senfoni, II, ölç. 143–176', 'Beethoven: Symphony No. 9, II, mm. 143–176'], ['Schubert: Sonat D. 960, I (sergi ve yeniden sergi)', 'Schubert: Sonata D. 960, I (exposition and recapitulation)']],
+    r: ['cohn1999', 'cohn2012', 'murphy2006', 'murphy2014', 'lehman2018', 'capuzzo2004', 'kopp2002', 'tymoczko2011', 'gul2024'] }
+  ];
+  const at = ADVD.L.findIndex(L => L.id === 'neoriemann');
+  ADVD.L.splice(at + 1, 0, ...L3);
+  ADVD.GL.push(
+    ['simit (torus)', 'torus', ['Kenarları karşılıklı birleştirilmiş düzlem; eşit düzende Tonnetz, üç büyük üçlü ve dört küçük üçlü sonra kendini yinelediği için bir simittir.', 'A plane whose opposite edges are glued; in equal temperament the Tonnetz is a torus because it repeats after three major or four minor thirds.']],
+    ['ikili ağ', 'dual graph', ['Tonnetz’in tersi: her akor bir nokta, her P, L, R ilişkisi bir çizgi. Bal peteğine benzer altıgenlerden oluşur (Douthett ve Steinbach 1998).', 'The Tonnetz turned inside out: each triad a point, each P, L, R relation a line. It consists of honeycomb hexagons (Douthett and Steinbach 1998).']],
+    ['en düzgün döngü', 'maximally smooth cycle', ['Her adımda iki sesin sabit kaldığı, tek sesin yarım ses kaydığı ve başa dönen akor dizisi (Cohn 1996).', 'A returning succession of chords in which two voices hold and one moves by half step at each step (Cohn 1996).']],
+    ['heksatonik sistem', 'hexatonic system', ['P ve L ile birbirine bağlanan altı akor; dört sistem vardır: Kuzey, Doğu, Güney, Batı (Cohn 1996).', 'Six triads linked by P and L; there are four systems: Northern, Eastern, Southern, Western (Cohn 1996).']],
+    ['oktatonik sistem', 'octatonic system', ['P ve R ile birbirine bağlanan, bir oktatonik diziden çıkan sekiz akor; üç sistem vardır.', 'Eight triads from one octatonic scale, linked by P and R; there are three systems.']],
+    ['Weitzmann bölgesi', 'Weitzmann region', ['Bir artık üç seslinin tek sesini yarım ses kaydırarak ulaşılan altı akor (üç majör, üç minör); dört bölge vardır (Weitzmann 1853; Cohn 2000).', 'The six triads (three major, three minor) reached by moving one note of an augmented triad by half step; there are four regions (Weitzmann 1853; Cohn 2000).']],
+    ['Cube Dance', 'Cube Dance', ['24 majör ve minör akoru dört artık üç sesliyle birlikte tek sesin yarım ses kaydığı bağlantılarla gösteren çizge (Douthett ve Steinbach 1998).', 'A graph of the 24 major and minor triads and the four augmented triads, connected by single half-step moves (Douthett and Steinbach 1998).']],
+    ['R–L zinciri', 'R–L chain', ['R ve L’nin dönüşümlü uygulanmasıyla 24 akorun hepsinden geçen inen üçlüler zinciri (ör. Beethoven, 9. Senfoni, II).', 'A chain of falling thirds through all 24 triads made by alternating R and L (e.g. Beethoven, Symphony No. 9, II).']],
+    ['ton-üç sesli ilerleme sınıfı (TTPC)', 'tonal-triadic progression class (TTPC)', ['Murphy’nin iki akorluk ilerleme gösterimi: M4m = majör tonikten büyük üçlü yukarıdaki minöre.', 'Murphy’s notation for two-chord progressions: M4m = from a major tonic to the minor triad a major third above.']],
+    ['kayıp jesti', 'loss gesture', ['Majör tonik ile büyük üçlü üstteki minör akor arasında gidip gelme (M4m, L); filmlerde kayıp sahnelerine eşlik eder (Murphy 2014).', 'An undulation between a major tonic and the minor triad a major third above (M4m, L), accompanying scenes of loss in film (Murphy 2014).']],
+    ['majör triton ilerlemesi', 'major tritone progression', ['Kökleri triton uzaklıkta iki majör akor (Do – Fa♯); bilimkurgu filmlerinde uzay ve gizemle ilişkilendirilir (Murphy 2006).', 'Two major triads with roots a tritone apart (C – F♯), associated with space and mystery in science fiction films (Murphy 2006).']],
+    ['ses yürütme uzaklığı', 'voice-leading distance', ['İki akor arasındaki seslerin toplam yarım ses hareketi; Tymoczko (2011) akor ilişkilerinin asıl ölçütü sayar.', 'The total half-step motion of the voices between two chords; Tymoczko (2011) treats it as the decisive measure of chord relations.']]
+  );
+  Object.assign(ADVD.REF, {
+    euler1739: 'Euler, Leonhard. <i>Tentamen novae theoriae musicae ex certissimis harmoniae principiis dilucide expositae</i>. St. Petersburg, 1739.',
+    weber1817: 'Weber, Gottfried. <i>Versuch einer geordneten Theorie der Tonsetzkunst</i>. Mainz: Schott, 1817–1821.',
+    oettingen1866: 'Oettingen, Arthur von. <i>Harmoniesystem in dualer Entwickelung: Studien zur Theorie der Musik</i>. Dorpat ve Leipzig: W. Gläser, 1866.',
+    riemann1902: 'Riemann, Hugo. <i>Große Kompositionslehre</i>, cilt I: <i>Der homophone Satz</i>. Berlin ve Stuttgart: W. Spemann, 1902.',
+    weitzmann1853: 'Weitzmann, Carl Friedrich. <i>Der übermässige Dreiklang</i>. Berlin, 1853.',
+    cohn2000: 'Cohn, Richard. “Weitzmann’s Regions, My Cycles, and Douthett’s Dancing Cubes.” <i>Music Theory Spectrum</i> 22/1 (2000).',
+    gollin1998: 'Gollin, Edward. “Some Aspects of Three-Dimensional <i>Tonnetze</i>.” <i>Journal of Music Theory</i> 42/2 (1998): 195–206.',
+    gollin2011: ['Gollin, Edward ve Alexander Rehding (ed.). <i>The Oxford Handbook of Neo-Riemannian Music Theories</i>. New York: Oxford University Press, 2011.', 'Gollin, Edward, and Alexander Rehding, eds. <i>The Oxford Handbook of Neo-Riemannian Music Theories</i>. New York: Oxford University Press, 2011.'],
+    tymoczko2012: 'Tymoczko, Dmitri. “The Generalized Tonnetz.” <i>Journal of Music Theory</i> 56/1 (2012): 1–52.',
+    capuzzo2004: 'Capuzzo, Guy. “Neo-Riemannian Theory and the Analysis of Pop-Rock Music.” <i>Music Theory Spectrum</i> 26/2 (2004): 177–200.',
+    murphy2006: 'Murphy, Scott. “The Major Tritone Progression in Recent Hollywood Science Fiction Films.” <i>Music Theory Online</i> 12/2 (2006).',
+    murphy2014: 'Murphy, Scott. “Scoring Loss in Some Recent Popular Film and Television.” <i>Music Theory Spectrum</i> 36/2 (2014): 295–314.'
+  });
+  const g = ADVD.REFG.find(x => x[0][0] === 'Neo-Riemann kuramı');
+  if (g) ['weitzmann1853', 'cohn2000', 'gollin1998', 'tymoczko2012', 'gollin2011', 'capuzzo2004', 'murphy2006', 'murphy2014'].forEach(id => { if (g[1].indexOf(id) < 0) g[1].push(id); });
+  ADVD.REFG.splice(3, 0, [['Tonnetz’in tarihi', 'History of the Tonnetz'], ['euler1739', 'weber1817', 'oettingen1866', 'riemann1902']]);
+})();
+
+/* ------------------------------------------------------------------ */
 /* İleri armoni — görünümler (dersler, eğitim, Tonnetz, partimento)      */
 /* Bütün metinler iki dillidir: J(tr, en) / JL([tr, en])                 */
 /* ------------------------------------------------------------------ */
@@ -19184,6 +19405,7 @@ function advBlock(b, ctx) {
   const k = b[0];
   if (k === 'stf') return advStfBox(b[1]);
   if (k === 'chain') return advChainBox(b[1]);
+  if (k === 'tn') return advTnBox(b[1]);
   if (k === 'sch') return advSchBox(b[1], ctx);
   if (k === 'ro') return advROBox(b[1]);
   if (k === 'seq') return advSeqBox(b[1], b[2], ctx);
@@ -19293,9 +19515,11 @@ function viewAdvHub() {
     ['sigma', 'P · L · R', J('Neo-Riemann dönüşümleri', 'Neo-Riemannian transformations'), '#/ileri/egitim/plr'],
     ['play', J('Medyant Kulağı', 'Mediant Ear'), J('Üçlü ilişkilerini kulaktan tanı', 'Hear third relations'), '#/ileri/egitim/medyant'],
     ['note', J('Şema Tanıma', 'Schema Recognition'), J('Galant şemaları gör ve dinle', 'See and hear galant schemata'), '#/ileri/egitim/sema'],
-    ['sigma', J('Oktav Kuralı', 'Rule of the Octave'), J('Her derecenin şifresi', 'The figure for every degree'), '#/ileri/egitim/oktav']]);
+    ['sigma', J('Oktav Kuralı', 'Rule of the Octave'), J('Her derecenin şifresi', 'The figure for every degree'), '#/ileri/egitim/oktav'],
+    ['play', J('Dönüşüm Kulağı', 'Transformation Ear'), J('P, L, R, S, N, H’yi kulaktan tanı', 'Hear P, L, R, S, N, H'), '#/ileri/egitim/tnkulak'],
+    ['sigma', J('Zincir Çözümleme', 'Chain Analysis'), J('Akor zincirinin dönüşümleri', 'The transformations of a triad chain'), '#/ileri/egitim/zincir']]);
   sec(J('Çalışmalar', 'Exercises'), [
-    ['pen', 'Tonnetz', J('Dönüşüm yollarını çiz, hedefe ulaş', 'Draw transformation paths, reach the goal'), '#/ileri/tonnetz'],
+    ['pen', J('Tonnetz Laboratuvarı', 'Tonnetz Laboratory'), J('Keşif, bul, hedef, döngüler, eserler', 'Explore, find, goal, cycles, repertoire'), '#/ileri/tonnetz'],
     ['pen', 'Partimento', J('Şifresiz bası oktav kuralıyla şifrele', 'Figure an unfigured bass by the rule of the octave'), '#/ileri/partimento']]);
   sec(J('Başvuru', 'Reference'), [
     ['list', J('Şema Kataloğu', 'Schema Catalogue'), J(`${Object.keys(AD_SCH).length} şema, her tonda dinle`, `${Object.keys(AD_SCH).length} schemata in any key`), '#/ileri/semalar'],
@@ -19335,6 +19559,7 @@ const AD_TR = {
   oktav: { t: ['Oktav kuralı', 'Rule of the octave'], d: ['İşaretli bas notasına oktav kuralına göre hangi şifre konur?', 'Which figure does the rule of the octave give the marked bass note?'], sel: ['Ton', 'Key'] }
 };
 function advQ(mode, S) {
+  if (AD_TNQ[mode]) return AD_TNQ[mode](S);
   const lv = S.lv || 1;
   if (mode === 'plr') {
     const key = jzKeyOf(S, 'M'), A = adTriad(key.t, Math.random() < 0.5 ? 'M' : 'm');
@@ -19408,7 +19633,7 @@ function viewAdvTrain(mode) {
   const sc = el('div', { class: 'ear-score' }); pg.appendChild(sc);
   const area = el('div'); pg.appendChild(area);
   const st = { q: null, done: false, picked: null, sess: 0, ok: 0 };
-  const drawSc = () => { sc.innerHTML = `<span>${J('Bu oturum', 'This session')}: <b>${st.ok} / ${st.sess}</b></span><span>${J('Toplam', 'Total')}: <b>%${S.n ? Math.round(100 * S.ok / S.n) : 0}</b> (${S.n})</span>`; };
+  const drawSc = () => { sc.innerHTML = `<span>${J('Bu oturum', 'This session')}: <b>${st.ok} / ${st.sess}</b></span><span>${J('Toplam', 'Total')}: <b>${J('%' + (S.n ? Math.round(100 * S.ok / S.n) : 0), (S.n ? Math.round(100 * S.ok / S.n) : 0) + '%')}</b> (${S.n})</span>`; };
   const grade = ok => { S.n++; st.sess++; if (ok) { S.ok++; st.ok++; } save(); drawSc(); };
   function next() { stopAudio(); st.done = false; st.picked = null; st.q = advQ(mode, S); draw(); if (st.q && st.q.auto) st.q.play(); }
   function draw() {
@@ -19450,104 +19675,7 @@ function advTnMove(t, o) {
   return o === 'P' ? { q: 'M', a: t.a, b: t.b } : o === 'R' ? { q: 'M', a: t.a + 1, b: t.b - 1 } : { q: 'M', a: t.a, b: t.b - 1 };
 }
 const advTnNodes = t => t.q === 'M' ? [[t.a, t.b], [t.a + 1, t.b], [t.a, t.b + 1]] : [[t.a, t.b], [t.a + 1, t.b - 1], [t.a + 1, t.b]];
-function viewAdvTonnetz() {
-  const S = advStat('tonnetz', 'wk');
-  app.appendChild(topbar('Tonnetz', { backTo: '#/ileri' }));
-  const pg = el('div', { class: 'page ear' }); app.appendChild(pg);
-  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, J('Her üçgen bir akordur. P, L ya da R düğmesine bas ya da komşu üçgene dokun: akor bir kenarı üzerinden çevrilir, iki ses ortak kalır. “Hedef” kipinde başlangıçtan hedefe en kısa yoldan ulaş.', 'Every triangle is a triad. Press P, L or R, or tap a neighbouring triangle: the chord flips over an edge and two tones stay. In “Goal” mode reach the target by the shortest path.')));
-  const ctrl = el('div', { class: 'jz-ctrl' }); pg.appendChild(ctrl);
-  const st = { root: null, cur: { q: 'M', a: 0, b: 0 }, path: [], ci: 0, cj: 0, mode: S.mode || 'free', goal: null, best: 0, moves: 0, done: false };
-  ctrl.appendChild(jzSel(S, () => reset(), J('Başlangıç kökü', 'Starting root'), 'M'));
-  const mr = el('div', { class: 'seg', style: 'margin:6px 0 0' });
-  [['free', J('Serbest', 'Free')], ['goal', J('Hedef', 'Goal')]].forEach(([v, t]) => mr.appendChild(el('button', { class: st.mode === v ? 'on' : '', onclick: () => { st.mode = v; S.mode = v; save(); mr.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.textContent === t)); reset(); } }, esc(t))));
-  ctrl.appendChild(mr);
-  const info = el('div', { class: 'adv-tninfo' }); pg.appendChild(info);
-  const wrap = el('div', { class: 'adv-tn' }); pg.appendChild(wrap);
-  const ops = el('div', { class: 'adv-ops' }); pg.appendChild(ops);
-  const chainP = el('p', { class: 'adv-chain' }); pg.appendChild(chainP);
-  const tri = t => { const p = advTnPitch(st.root, t.a, t.b); return adTriad(p, t.q); };
-  const nameOf = t => adNm(tri(t));
-  function reset() {
-    stopAudio();
-    st.root = jzKeyOf(S, 'M').t;
-    st.cur = { q: 'M', a: 0, b: 0 }; st.path = [st.cur]; st.ci = 0; st.cj = 0; st.moves = 0; st.done = false; st.goal = null;
-    if (st.mode === 'goal') {
-      for (let g = 0; g < 50; g++) {
-        const w = Array.from({ length: 2 + Math.floor(Math.random() * 3) }, () => jzRand('PLR'.split(''))).join('');
-        const T = adApply(tri(st.cur), w), d = adFind(tri(st.cur), T, 6);
-        if (d && d.length >= 2) { st.goal = T; st.best = d.length; st.bestW = d; break; }
-      }
-    }
-    draw();
-  }
-  function apply(o) {
-    if (st.done) return;
-    st.cur = advTnMove(st.cur, o); st.path.push(st.cur); st.moves++;
-    if (Math.abs(st.cur.a + st.cur.b / 2 - st.ci - st.cj / 2) > 1.6 || Math.abs(st.cur.b - st.cj) > 1) { st.ci = st.cur.a; st.cj = st.cur.b; }
-    const v = advVoiceTri(tri(st.cur), st.lastV); st.lastV = v;
-    playChord(v.map(H.midi).concat([H.midi(adPlace(tri(st.cur).r, 40, 52))]), 0.9);
-    if (st.goal && adSame(tri(st.cur), st.goal)) {
-      st.done = true; S.n++; if (st.moves <= st.best) S.ok++; save();
-    }
-    draw();
-  }
-  function undo() { if (st.path.length < 2 || st.done) return; st.path.pop(); st.cur = st.path[st.path.length - 1]; st.moves = Math.max(0, st.moves - 1); draw(); }
-  function draw() {
-    const T = tri(st.cur);
-    let h = `<div class="adv-big">${esc(adNm(T, true))}</div>`;
-    if (st.goal) h += `<div class="muted">${J('Hedef', 'Goal')}: <b style="color:var(--ok)">${esc(adNm(st.goal, true))}</b> · ${J('en kısa yol', 'shortest path')}: ${st.best} ${J('adım', 'steps')} · ${J('senin adımın', 'your moves')}: ${st.moves}</div>`;
-    if (st.done) h += `<div class="box ear-fb ${st.moves <= st.best ? 'ok' : 'bad'}" style="margin-top:6px"><p><b>${st.moves <= st.best ? J('Harika, en kısa yol!', 'Great, shortest path!') : J('Hedefe ulaştın.', 'You reached the goal.')}</b> ${J('En kısa çözümlerden biri', 'One shortest solution')}: <b>${esc(st.bestW)}</b></p></div>`;
-    info.innerHTML = h;
-    // ağ: her satır yarım adım kayar; satırlar ortalanarak dikdörtgen bir pencere oluşur
-    const W = 50, HR = 46, R = 13, cx0 = 0, rows = [], key = (i, j) => i + ',' + j, nodes = {};
-    const off = j => Math.trunc((j - st.cj) / 2);
-    for (let j = st.cj - 2; j <= st.cj + 2; j++) for (let i = st.ci - 3 - off(j); i <= st.ci + 3 - off(j); i++) nodes[key(i, j)] = 1;
-    const X = (i, j) => (i - st.ci) * W + (j - st.cj) * W / 2, Y = j => (st.cj - j) * HR;
-    let mnx = 1e9, mxx = -1e9;
-    Object.keys(nodes).forEach(k => { const [i, j] = k.split(',').map(Number); mnx = Math.min(mnx, X(i, j)); mxx = Math.max(mxx, X(i, j)); });
-    const pad = R + 6, ox = pad - mnx, oy = pad + 2 * HR, wd = mxx - mnx + 2 * pad, ht = 4 * HR + 2 * pad;
-    const PX = (i, j) => (X(i, j) + ox).toFixed(1), PY = j => (Y(j) + oy).toFixed(1);
-    let s = `<svg viewBox="0 0 ${wd.toFixed(0)} ${ht.toFixed(0)}" class="adv-tnsvg" role="img" aria-label="Tonnetz">`;
-    const nb = { P: advTnMove(st.cur, 'P'), L: advTnMove(st.cur, 'L'), R: advTnMove(st.cur, 'R') };
-    const same = (x, y) => x.q === y.q && x.a === y.a && x.b === y.b;
-    const inPath = t => st.path.some(p => same(p, t));
-    Object.keys(nodes).forEach(k => {
-      const [i, j] = k.split(',').map(Number);
-      for (const t of [{ q: 'M', a: i, b: j }, { q: 'm', a: i, b: j + 1 }]) {
-        const ns = advTnNodes(t); if (ns.some(([a, b]) => !nodes[key(a, b)])) continue;
-        const pts = ns.map(([a, b]) => `${PX(a, b)},${PY(b)}`).join(' ');
-        const op = Object.keys(nb).find(o => same(nb[o], t)), isCur = same(t, st.cur), isGoal = st.goal && adSame(tri(t), st.goal);
-        const fill = isCur ? 'rgba(227,185,95,.9)' : inPath(t) ? 'rgba(227,185,95,.34)' : isGoal ? 'rgba(95,213,156,.32)' : op ? 'rgba(120,160,255,.2)' : (t.q === 'M' ? 'rgba(128,128,128,.07)' : 'rgba(128,128,128,.02)');
-        s += `<polygon points="${pts}" fill="${fill}" stroke="${isGoal ? '#3fae5a' : 'rgba(150,150,150,.4)'}" stroke-width="${isGoal ? 2.4 : 1}" data-op="${op || ''}"/>`;
-        if (isCur || op || isGoal) {
-          const cx = ns.reduce((m, [a, b]) => m + +PX(a, b), 0) / 3, cy = ns.reduce((m, [a, b]) => m + +PY(b), 0) / 3;
-          s += `<text x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle" font-size="${isCur ? 11.5 : 11}" font-weight="800" style="fill:${isCur ? '#120c02' : isGoal ? '#2e8b57' : 'var(--gold2)'}" pointer-events="none" font-family="system-ui,sans-serif">${esc(isCur ? nameOf(t) : op || '✓')}</text>`;
-        }
-      }
-    });
-    Object.keys(nodes).forEach(k => {
-      const [i, j] = k.split(',').map(Number), p = adNorm(advTnPitch(st.root, i, j)), on = advTnNodes(st.cur).some(([a, b]) => a === i && b === j);
-      s += `<circle cx="${PX(i, j)}" cy="${PY(j)}" r="${R}" style="fill:${on ? '#e3b95f' : 'var(--panel2)'}" stroke="rgba(150,150,150,.6)" pointer-events="none"/><text x="${PX(i, j)}" y="${(+PY(j) + 4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="${on ? 800 : 600}" style="fill:${on ? '#120c02' : 'var(--text)'}" pointer-events="none" font-family="system-ui,sans-serif">${esc(H.nn(p))}</text>`;
-    });
-    s += '</svg>';
-    wrap.innerHTML = s;
-    wrap.querySelectorAll('polygon').forEach(pl => pl.addEventListener('click', () => { const o = pl.getAttribute('data-op'); if (o) apply(o); else toast(J('Komşu üçgenlerden birine dokun (P, L ya da R).', 'Tap a neighbouring triangle (P, L or R).')); }));
-    ops.innerHTML = '';
-    for (const o of ['P', 'L', 'R']) ops.appendChild(el('button', { class: 'btn gold adv-opb', onclick: () => apply(o) }, `<b>${o}</b><small>${esc(adNm(tri(nb[o])))}</small>`));
-    ops.appendChild(el('button', { class: 'btn', onclick: undo }, ic('undo') + ' ' + J('Geri al', 'Undo')));
-    ops.appendChild(el('button', { class: 'btn', onclick: () => { const tris = st.path.map(tri); advPlayTris(tris.slice(-16)); } }, ic('play') + ' ' + J('Yolu dinle', 'Play path')));
-    ops.appendChild(el('button', { class: 'btn', onclick: reset }, st.mode === 'goal' ? J('Yeni hedef', 'New goal') : J('Baştan', 'Restart')));
-    ops.querySelectorAll('svg').forEach(x => { x.style.cssText = 'width:16px;height:16px'; });
-    // zincir metni
-    let c = esc(nameOf(st.path[0]));
-    for (let k = 1; k < st.path.length; k++) {
-      const a = st.path[k - 1], b = st.path[k], o = ['P', 'L', 'R'].find(x => { const m = advTnMove(a, x); return m.q === b.q && m.a === b.a && m.b === b.b; });
-      c += ` <span class="adv-op">–${o}→</span> ${esc(nameOf(b))}`;
-    }
-    chainP.innerHTML = (st.path.length > 1 ? `${J('Yol', 'Path')} (${st.path.length - 1}): ` : '') + c + `<br><span class="muted">${J('Bitirilen hedefler', 'Goals reached')}: ${S.n} · ${J('en kısa yolla', 'by shortest path')}: ${S.ok}</span>`;
-  }
-  reset();
-}
+// Tonnetz laboratuvarı: advtn.js
 
 /* ---------- partimento ---------- */
 function viewAdvPartimento() {
@@ -19632,6 +19760,540 @@ function viewAdvPartimento() {
   fresh();
 }
 window.PXT = Object.assign(window.PXT || {}, { ADVD: ADVD, AD_SCH: AD_SCH, advQ: advQ, adApply: adApply, adFind: adFind, adPartimentoFigs: adPartimentoFigs });
+
+/* ------------------------------------------------------------------ */
+/* İleri armoni — Tonnetz laboratuvarı: keşif, bul, hedef, döngüler ve   */
+/* eserler; dönüşüm kulağı ve zincir çözümleme eğitimleri.               */
+/* Euler 1739; Oettingen 1866; Riemann 1902; Cohn 1996, 1997, 2000, 2012; */
+/* Douthett ve Steinbach 1998; Murphy 2006, 2014; Capuzzo 2004.           */
+/* Koordinat: düğüm (i, j) = başlangıç sesi + i tam beşli + j büyük üçlü; */
+/* üçgen t = { q: 'M' | 'm', a, b } (advTnNodes, advTnMove: adv.js).      */
+/* ------------------------------------------------------------------ */
+const TN_OPC = { P: '#d9534f', L: '#3b82c4', R: '#2e9b5f' };
+const TN_HEX = [['Kuzey', 'Northern'], ['Doğu', 'Eastern'], ['Güney', 'Southern'], ['Batı', 'Western']];
+const TN_SPELL = [[0, 0], [0, 1], [1, 0], [2, -1], [2, 0], [3, 0], [3, 1], [4, 0], [5, -1], [5, 0], [6, -1], [6, 0]];
+const tnSame = (x, y) => !!x && !!y && x.q === y.q && x.a === y.a && x.b === y.b;
+const tnPcRoot = pc => ({ s: TN_SPELL[((pc % 12) + 12) % 12][0], a: TN_SPELL[((pc % 12) + 12) % 12][1] });
+const tnPcName = pc => H.nn(tnPcRoot(pc));
+function tnTri(root, t) { return adTriad(advTnPitch(root, t.a, t.b), t.q); }
+function tnOpBetween(a, b) { return ['P', 'L', 'R'].find(o => tnSame(advTnMove(a, o), b)) || null; }
+// sözcüğü (P, L, R, S, N, H) ağ üzerinde adım adım uygula
+function tnWalk(t, w) { const out = []; let x = t; for (const ch of String(w)) for (const o of (AD_NAMED[ch] || ch)) { x = advTnMove(x, o); out.push(x); } return out; }
+// verilen akorun merkeze en yakın kopyası (ağ, eşit düzende kendini yineler)
+function tnLocate(root, T, ci, cj) {
+  let best = null, bd = 1e9;
+  for (let b = cj - 4; b <= cj + 4; b++) for (let a = ci - 9; a <= ci + 9; a++) {
+    const t = { q: T.q, a: a, b: b };
+    if (!adSame(tnTri(root, t), T)) continue;
+    const d = Math.hypot((a - ci) + (b - cj) / 2, (b - cj) * 0.88);
+    if (d < bd) { bd = d; best = t; }
+  }
+  return best;
+}
+// iki akor arasındaki en küçük ses yürütme (yarım ses toplamı)
+function tnVL(A, B) {
+  const a = adTones(A).map(adPc), b = adTones(B).map(adPc);
+  let best = 99;
+  for (const p of [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]) {
+    let s = 0; for (let k = 0; k < 3; k++) { const d = Math.abs(a[k] - b[p[k]]) % 12; s += Math.min(d, 12 - d); }
+    best = Math.min(best, s);
+  }
+  return best;
+}
+/* ---------- sistemler ve bölgeler (Cohn 1996, 2000; Douthett ve Steinbach 1998) ---------- */
+const tnHexIdx = T => adPc(T.r) % 4;
+const tnOctIdx = T => adPc(T.r) % 3;
+const tnWzIdx = T => (adPc(T.r) + (T.q === 'M' ? 0 : 3)) % 4;
+function tnRegion(kind, T) {
+  const r = adPc(T.r), tri = (pc, q) => adTriad(tnPcRoot(pc), q);
+  if (kind === 'hex') { const h = tnHexIdx(T); return [0, 4, 8].flatMap(k => [tri(h + k, 'M'), tri(h + k, 'm')]); }
+  if (kind === 'oct') { const o = tnOctIdx(T); return [0, 3, 6, 9].flatMap(k => [tri(o + k, 'M'), tri(o + k, 'm')]); }
+  if (kind === 'wz') { const w = tnWzIdx(T); return [0, 4, 8].flatMap(k => [tri(w + k, 'M'), tri(w + k + 9, 'm')]); }
+  if (kind === 'dia') { const t0 = T.q === 'M' ? r : r + 3; return [[0, 'M'], [2, 'm'], [4, 'm'], [5, 'M'], [7, 'M'], [9, 'm']].map(([k, q]) => tri(t0 + k, q)); }
+  return [];
+}
+function tnRegionPcs(kind, T) {
+  if (kind === 'dia') { const t0 = T.q === 'M' ? adPc(T.r) : adPc(T.r) + 3; return [0, 2, 4, 5, 7, 9, 11].map(k => (t0 + k) % 12); }
+  const set = new Set(); tnRegion(kind, T).forEach(X => adTones(X).forEach(p => set.add(adPc(p)))); return Array.from(set).sort((x, y) => x - y);
+}
+function tnRegionTxt(kind, T) {
+  const names = pcs => pcs.map(tnPcName).join(', ');
+  if (kind === 'hex') { const h = tnHexIdx(T); return J(`<b>${TN_HEX[h][0]} heksatonik sistemi</b> (Cohn 1996): P ve L’yi dönüşümlü uygulayan altı akorluk döngü. Sesler iki artık üç seslinin birleşimidir: ${esc(names([h, h + 4, h + 8].map(x => x % 12)))} + ${esc(names([h + 3, h + 7, h + 11].map(x => x % 12)))}.`, `<b>${TN_HEX[h][1]} hexatonic system</b> (Cohn 1996): the six-triad cycle made by alternating P and L. Its notes are the union of two augmented triads: ${esc(names([h, h + 4, h + 8].map(x => x % 12)))} + ${esc(names([h + 3, h + 7, h + 11].map(x => x % 12)))}.`); }
+  if (kind === 'oct') return J(`<b>Oktatonik sistem</b>: P ve R’nin dönüşümlü uygulanmasıyla sekiz akor; sesleri yarım–tam ses dizisidir: ${esc(names(tnRegionPcs('oct', T)))}.`, `<b>Octatonic system</b>: eight triads by alternating P and R; its notes form the half–whole (octatonic) scale: ${esc(names(tnRegionPcs('oct', T)))}.`);
+  if (kind === 'wz') { const w = tnWzIdx(T); return J(`<b>Weitzmann bölgesi</b> (Cohn 2000): ${esc(names([w, w + 4, w + 8].map(x => x % 12)))} artık üç seslisinin bir sesini yarım ses kaydırarak elde edilen altı akor (üç majör, üç minör). Aralarındaki dönüşümler R, N ve S’dir.`, `<b>Weitzmann region</b> (Cohn 2000): the six triads (three major, three minor) reached by moving one note of the augmented triad ${esc(names([w, w + 4, w + 8].map(x => x % 12)))} by a half step. They are linked by R, N and S.`); }
+  const ton = H.nn(T.q === 'M' ? T.r : adNorm(adUp(T.r, 2, 3)));
+  if (kind === 'dia') return J(`<b>Diyatonik bölge</b>: ${esc(ton)} majör dizisinin altı majör ve minör akoru (I, ii, iii, IV, V, vi) ağda kompakt bir şerit oluşturur.`, `<b>Diatonic region</b>: the six major and minor triads of ${esc(ton)} major (I, ii, iii, IV, V, vi) form a compact strip on the lattice.`);
+  return '';
+}
+const TN_REGN = { none: ['Yok', 'None'], dia: ['Diyatonik', 'Diatonic'], hex: ['Heksatonik', 'Hexatonic'], oct: ['Oktatonik', 'Octatonic'], wz: ['Weitzmann', 'Weitzmann'] };
+
+/* ---------- eserler ve örnekler: akorlar büyük harf majör, küçük harf minör ---------- */
+const TN_EX = [
+  { id: 'beet9', t: ['Beethoven: 9. Senfoni, II (ölç. 143–176)', 'Beethoven: Symphony No. 9, II (mm. 143–176)'], c: 'C a F d Bb g Eb c Ab f Db bb Gb eb B g# E c# A',
+    n: ['Scherzo’nun gelişme bölümünde R ve L dönüşümlü uygulanır: 19 akor, inen üçlüler zinciri. Ağda bu yol, beşliler ekseni boyunca ilerleyen bir şerit çizer.', 'In the Scherzo’s development R and L alternate: 19 triads in a chain of falling thirds. On the lattice the path is a strip running along the axis of fifths.'], r: 'cohn2012' },
+  { id: 'd960', t: ['Schubert: Sonat D. 960, I (Si♭ – Sol♭ – fa♯)', 'Schubert: Sonata D. 960, I (B♭ – G♭ – f♯)'], c: 'Bb Gb f#',
+    n: ['Tonik Si♭ majörden ♭VI’ya (Sol♭, ölç. 20 civarı) ve sergide fa♯ minöre (= sol♭ minör, ölç. 48). Üç akor da aynı heksatonik sisteme (Güney: Re, Fa♯, Si♭ majör; re, fa♯, si♭ minör) aittir; Cohn (1999) bölümü bu ilişkiler üzerinden okur.', 'From the tonic B♭ major to ♭VI (G♭, around m. 20) and, in the exposition, to F♯ minor (= G♭ minor, m. 48). All three triads belong to one hexatonic system (Southern: D, F♯, B♭ major; d, f♯, b♭ minor); Cohn (1999) reads the movement through such relations.'], r: 'cohn1999' },
+  { id: 'loss', t: ['Film müziğinde “kayıp jesti” (M4m)', 'The film “loss gesture” (M4m)'], c: 'C e C e',
+    n: ['Murphy (2014), majör tonik ile büyük üçlü üstteki minör akor arasındaki gidip gelmenin (I – iii, yani L) büyük bir kaybın düşünüldüğü sahnelere eşlik ettiğini gösterir: ör. Cocoon (1985, James Horner), Up (2009, Michael Giacchino).', 'Murphy (2014) shows that an undulation between a major tonic and the minor triad a major third above (I – iii, i.e. L) accompanies scenes contemplating a great loss: e.g. Cocoon (1985, James Horner), Up (2009, Michael Giacchino).'], r: 'murphy2014' },
+  { id: 'mttp', t: ['Majör triton ilerlemesi (bilimkurgu filmleri)', 'The major tritone progression (science fiction)'], c: 'C F# C F#',
+    n: ['Kökleri triton uzaklıkta iki majör akor. Murphy (2006) bu ilerlemenin bilimkurgu filmlerinde uzay ve gizemle ilişkilendirildiğini gösterir: ör. Treasure Planet (2002, James Newton Howard). Ağda en kısa yol dört adımdır (P R P R): iki akor aynı oktatonik sistemin karşı uçlarındadır.', 'Two major triads whose roots lie a tritone apart. Murphy (2006) links the progression to space and mystery in science fiction films, e.g. Treasure Planet (2002, James Newton Howard). The shortest path on the lattice takes four steps (P R P R): the triads sit at opposite ends of one octatonic system.'], r: 'murphy2006' },
+  { id: 'hpole', t: ['Heksatonik kutup ve “tekinsiz”', 'The hexatonic pole and the uncanny'], c: 'C ab C', w: 'H H',
+    n: ['Ortak sesi olmayan ama üç sesi de yarım sesle kayan iki akor (H = LPL). Cohn (2004), 19. yüzyıl müziğinde bu ilişkinin doğaüstü ve tekinsiz olanla ilişkilendirildiğini gösterir.', 'Two triads with no common tone whose three voices all slide by half step (H = LPL). Cohn (2004) shows how nineteenth-century music associated this relation with the supernatural and the uncanny.'], r: 'cohn2004' },
+  { id: 'creep', t: ['Radiohead: “Creep” (Sol – Si – Do – do)', 'Radiohead: “Creep” (G – B – C – c)'], c: 'G B C c',
+    n: ['Pop-rock’ta da üç sesli dönüşümler belirgindir: Capuzzo (2004) şarkının dört akorluk tekrarını Neo-Riemann işlemleriyle çözümler. Sol → Si kromatik medyanttır (LP), Do → do aynı adlı dönüşümdür (P).', 'Triadic transformations are prominent in pop-rock too: Capuzzo (2004) analyzes the song’s four-chord loop with neo-Riemannian operations. G → B is a chromatic mediant (LP), C → c a parallel move (P).'], r: 'capuzzo2004' },
+  { id: 'shake', t: ['Depeche Mode: “Shake the Disease”, nakarat', 'Depeche Mode: “Shake the Disease”, chorus'], c: 'd F Db Bb',
+    n: ['Capuzzo’nun (2004) çözümlediği bir başka döngü: re – Fa (R), Fa – Re♭ (PL), Re♭ – Si♭ (RP) ve Si♭’den başa (L). Her bağlantı tutumlu ses yürütmeyle yapılır.', 'Another loop analyzed by Capuzzo (2004): d – F (R), F – D♭ (PL), D♭ – B♭ (RP) and back from B♭ (L). Every link is a parsimonious voice leading.'], r: 'capuzzo2004' },
+  { id: 'kopp', t: ['Kromatik medyant çemberi', 'A circle of chromatic mediants'], c: 'C E C Ab C',
+    n: ['Majör tonik ve büyük üçlü üstteki ve alttaki majör akorlar (III ve ♭VI): birer ortak ses, iki ses yarım ses kayar. Kopp (2002) bu ilişkileri tonal işlev içinde ayrı bir sınıf olarak ele alır.', 'A major tonic and the major triads a major third above and below (III and ♭VI): one common tone, two voices slide by half step. Kopp (2002) treats these relations as a distinct class within tonal function.'], r: 'kopp2002' }
+];
+function tnParse(sym) {
+  const m = /^([A-Ga-g])(#|b)?$/.exec(sym); if (!m) return null;
+  return adTriad(advRoot(m[1].toUpperCase() + (m[2] || '')), m[1] === m[1].toUpperCase() ? 'M' : 'm');
+}
+
+/* ---------- ağ çizimi ---------- */
+// o: { cur, path, goal, reg: [akor], mark: {t, ok}, samePc, dual, nums, labAll, big }
+function tnSvg(st, o) {
+  const W = 50, HR = 44, R = 13, rc = o.big ? 4 : 3, rr = o.big ? 3 : 2;
+  const nodes = {}, key = (i, j) => i + ',' + j, off = j => Math.trunc((j - st.cj) / 2);
+  for (let j = st.cj - rr; j <= st.cj + rr; j++) for (let i = st.ci - rc - off(j); i <= st.ci + rc - off(j); i++) nodes[key(i, j)] = 1;
+  const X = (i, j) => (i - st.ci) * W + (j - st.cj) * W / 2, Y = j => (st.cj - j) * HR;
+  let mnx = 1e9, mxx = -1e9;
+  Object.keys(nodes).forEach(k => { const [i, j] = k.split(',').map(Number); mnx = Math.min(mnx, X(i, j)); mxx = Math.max(mxx, X(i, j)); });
+  const pad = R + 6, ox = pad - mnx, oy = pad + rr * HR, wd = mxx - mnx + 2 * pad, ht = 2 * rr * HR + 2 * pad;
+  const PX = (i, j) => X(i, j) + ox, PY = j => Y(j) + oy;
+  const vis = t => advTnNodes(t).every(([a, b]) => nodes[key(a, b)]);
+  const cen = t => { const ns = advTnNodes(t); return [ns.reduce((m, [a, b]) => m + PX(a, b), 0) / 3, ns.reduce((m, [a, b]) => m + PY(b), 0) / 3]; };
+  const reg = o.reg || [], inReg = T => reg.some(Rr => adSame(Rr, T));
+  const path = o.path || [], pathIdx = t => { for (let k = path.length - 1; k >= 0; k--) if (tnSame(path[k], t)) return k; return -1; };
+  const nb = o.cur ? { P: advTnMove(o.cur, 'P'), L: advTnMove(o.cur, 'L'), R: advTnMove(o.cur, 'R') } : {};
+  let s = `<svg viewBox="0 0 ${wd.toFixed(0)} ${ht.toFixed(0)}" class="adv-tnsvg" role="img" aria-label="Tonnetz">`;
+  const tris = [];
+  Object.keys(nodes).forEach(k => { const [i, j] = k.split(',').map(Number); [{ q: 'M', a: i, b: j }, { q: 'm', a: i, b: j + 1 }].forEach(t => { if (vis(t)) tris.push(t); }); });
+  tris.forEach(t => {
+    const T = tnTri(st.root, t), pts = advTnNodes(t).map(([a, b]) => `${PX(a, b).toFixed(1)},${PY(b).toFixed(1)}`).join(' ');
+    const op = o.cur ? Object.keys(nb).find(x => tnSame(nb[x], t)) : null, isCur = tnSame(t, o.cur), pi = pathIdx(t);
+    const isGoal = o.goal && adSame(T, o.goal), isMark = o.mark && tnSame(o.mark.t, t), isBad = o.bad && tnSame(o.bad, t), rg = reg.length && inReg(T);
+    let fill = t.q === 'M' ? 'rgba(128,128,128,.08)' : 'rgba(128,128,128,.025)';
+    if (rg) fill = 'rgba(120,160,255,.24)';
+    if (op && o.nb !== false) fill = 'rgba(120,160,255,.16)';
+    if (isGoal) fill = 'rgba(95,213,156,.32)';
+    if (pi >= 0) fill = `rgba(227,185,95,${(0.16 + 0.3 * (pi + 1) / path.length).toFixed(2)})`;
+    if (isBad) fill = 'rgba(217,83,79,.6)';
+    if (isMark) fill = o.mark.ok ? 'rgba(63,174,90,.75)' : 'rgba(217,83,79,.6)';
+    if (isCur) fill = 'rgba(227,185,95,.92)';
+    s += `<polygon points="${pts}" fill="${fill}" stroke="${isGoal ? '#3fae5a' : rg ? 'rgba(90,130,230,.7)' : 'rgba(150,150,150,.4)'}" stroke-width="${isGoal || rg ? 1.8 : 1}" data-q="${t.q}" data-a="${t.a}" data-b="${t.b}" data-op="${op || ''}"/>`;
+    if (isCur || (op && o.nb !== false) || isGoal || isMark || isBad || rg || o.labAll || pi >= 0) {
+      const [cx, cy] = cen(t);
+      s += `<text x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle" font-size="${isCur ? 11.5 : 10.5}" font-weight="${isCur || op ? 800 : 650}" style="fill:${isCur ? '#120c02' : isGoal ? '#2e8b57' : isMark || isBad ? '#fff' : 'var(--gold2)'}" pointer-events="none" font-family="system-ui,sans-serif">${esc(adNm(T))}</text>`;
+    }
+  });
+  if (o.dual) {
+    tris.filter(t => t.q === 'M').forEach(t => {
+      const [x0, y0] = cen(t);
+      ['P', 'L', 'R'].forEach(op => { const u = advTnMove(t, op); if (!vis(u)) return; const [x1, y1] = cen(u); s += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${TN_OPC[op]}" stroke-width="2" opacity=".8" pointer-events="none"/>`; });
+    });
+    tris.forEach(t => { const [x, y] = cen(t); s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${t.q === 'M' ? '#e3b95f' : 'var(--panel2)'}" stroke="rgba(150,150,150,.8)" pointer-events="none"/>`; });
+  }
+  if (path.length > 1) {
+    const pts = path.filter(vis).map(t => cen(t).map(v => v.toFixed(1)).join(','));
+    if (pts.length > 1) s += `<polyline points="${pts.join(' ')}" fill="none" stroke="#b8860b" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="1 0" opacity=".85" pointer-events="none"/>`;
+  }
+  const curPcs = o.cur ? adTones(tnTri(st.root, o.cur)).map(adPc) : [];
+  const onCur = (i, j) => o.cur && advTnNodes(o.cur).some(([a, b]) => a === i && b === j);
+  Object.keys(nodes).forEach(k => {
+    const [i, j] = k.split(',').map(Number), p = adNorm(advTnPitch(st.root, i, j)), pc = adPc(p);
+    const on = onCur(i, j), same = o.samePc != null && pc === o.samePc, rgN = o.regPcs && o.regPcs.indexOf(pc) >= 0, inCurPc = !on && curPcs.indexOf(pc) >= 0 && o.showCopies;
+    s += `<circle cx="${PX(i, j).toFixed(1)}" cy="${PY(j).toFixed(1)}" r="${R}" style="fill:${on ? '#e3b95f' : same ? '#7fa8ff' : 'var(--panel2)'}" stroke="${rgN ? 'rgba(90,130,230,.9)' : inCurPc ? '#e3b95f' : 'rgba(150,150,150,.6)'}" stroke-width="${rgN || inCurPc ? 2.2 : 1}" data-i="${i}" data-j="${j}"/>`;
+    s += `<text x="${PX(i, j).toFixed(1)}" y="${(PY(j) + 4).toFixed(1)}" text-anchor="middle" font-size="${o.nums ? 11 : 10}" font-weight="700" style="fill:${on || same ? '#120c02' : 'var(--text)'}" pointer-events="none" font-family="system-ui,sans-serif">${o.nums ? pc : esc(H.nn(p))}</text>`;
+  });
+  return s + '</svg>';
+}
+// pencere: geçerli üçgen kenara yaklaşırsa ortala
+function tnFollow(st, t, big) {
+  const lim = big ? 2.6 : 1.6;
+  if (Math.abs(t.a + t.b / 2 - st.ci - st.cj / 2) > lim || Math.abs(t.b - st.cj) > (big ? 2 : 1)) { st.ci = t.a; st.cj = t.b; }
+}
+
+/* ---------- laboratuvar ---------- */
+const TN_MODES = [['kesif', ['Keşif', 'Explore']], ['bul', ['Bul', 'Find']], ['hedef', ['Hedef', 'Goal']], ['dongu', ['Döngüler', 'Cycles']], ['eser', ['Eserler', 'Repertoire']]];
+function viewAdvTonnetz() {
+  const S = advStat('tonnetz', 'wk'), SB = advStat('tnbul', 'wk');
+  if (['kesif', 'bul', 'hedef', 'dongu', 'eser'].indexOf(S.mode) < 0) S.mode = S.mode === 'goal' ? 'hedef' : 'kesif';
+  app.appendChild(topbar(J('Tonnetz laboratuvarı', 'Tonnetz laboratory'), { backTo: '#/ileri' }));
+  const pg = el('div', { class: 'page ear tn-lab' }); app.appendChild(pg);
+  const st = { root: null, ci: 0, cj: 0, cur: { q: 'M', a: 0, b: 0 }, path: [], ops: [], T0: null, lastV: null, mark: null, samePc: null, anim: null, animI: -1, timers: [], find: null, goal: null, best: 0, moves: 0, done: false, ex: null, cyc: S.cyc || 'PL' };
+  const opt = Object.assign({ nums: false, dual: false, big: false, reg: 'none', labAll: false, staff: false }, S.opt || {});
+  const saveOpt = () => { S.opt = opt; save(); };
+  cleanup = () => { st.timers.forEach(clearTimeout); st.timers = []; };
+  const tabs = el('div', { class: 'seg tn-tabs' }); pg.appendChild(tabs);
+  TN_MODES.forEach(([v, t]) => tabs.appendChild(el('button', { class: S.mode === v ? 'on' : '', onclick: () => { S.mode = v; save(); tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); enter(); }, 'data-v': v }, esc(JL(t)))));
+  const ctrl = el('div', { class: 'jz-ctrl' }); pg.appendChild(ctrl);
+  const intro = el('p', { class: 'muted tn-intro' }); pg.appendChild(intro);
+  const info = el('div', { class: 'adv-tninfo' }); pg.appendChild(info);
+  const wrap = el('div', { class: 'adv-tn' }); pg.appendChild(wrap);
+  const pan = el('div', { class: 'tn-pan' }); pg.appendChild(pan);
+  const ops = el('div', { class: 'adv-ops' }); pg.appendChild(ops);
+  const extra = el('div'); pg.appendChild(extra);
+  const chainP = el('p', { class: 'adv-chain' }); pg.appendChild(chainP);
+  const tools = el('div', { class: 'tn-tools' }); pg.appendChild(tools);
+  const tri = t => tnTri(st.root, t);
+  const stopAnim = () => { st.timers.forEach(clearTimeout); st.timers = []; st.anim = null; st.animI = -1; };
+  function setRoot() { const k = jzKeyOf(S, 'M'); st.root = k.t; }
+  function playStep(prev, list) {
+    // list: ağ üçgenleri; ilk akor önceki seslerden yürütülür
+    if (!list.length) return;
+    if (list.length === 1) { const v = advVoiceTri(tri(list[0]), st.lastV); st.lastV = v; playChord(v.map(H.midi).concat([H.midi(adPlace(tri(list[0]).r, 40, 52))]), 0.9); return; }
+    const cols = advTriCols((prev ? [tri(prev)] : []).concat(list.map(tri)));
+    earPlayNotes(cols.map((c, i) => ({ ms: c.map(H.midi), t: i * 0.36, d: i === cols.length - 1 ? 0.9 : 0.34 })));
+    st.lastV = null;
+  }
+  // P/L/R/S/N/H uygula (keşif ve hedef)
+  function apply(w) {
+    if (st.done) return;
+    const prev = st.cur, steps = tnWalk(st.cur, w);
+    steps.forEach((t, k) => { st.path.push(t); st.ops.push(k === 0 ? w : ''); });
+    st.cur = steps[steps.length - 1]; st.moves += 1; st.mark = null;
+    tnFollow(st, st.cur, opt.big);
+    playStep(prev, steps.length > 1 ? steps : [st.cur]);
+    if (S.mode === 'hedef' && st.goal && adSame(tri(st.cur), st.goal)) { st.done = true; S.n++; if (st.moves <= st.best) S.ok++; save(); }
+    draw();
+  }
+  function jumpTo(t) {
+    // komşu olmayan üçgene dokunuldu: en kısa sözcükle oraya yürü
+    const w = adFind(tri(st.cur), tri(t), 6);
+    if (w == null) return;
+    if (!w) { playStep(null, [st.cur]); return; }
+    apply(w);
+  }
+  // seçilen akorlar: her adım grubunun son akoru (bileşik işlemlerin ara akorları atlanır)
+  const chosen = () => st.path.filter((t, k) => k === 0 || k === st.path.length - 1 || st.ops[k + 1] !== '');
+  function undo() {
+    if (st.path.length < 2 || st.done) return;
+    let k = st.path.length - 1; while (k > 0 && st.ops[k] === '') k--;
+    st.path = st.path.slice(0, Math.max(1, k)); st.ops = st.ops.slice(0, Math.max(1, k));
+    st.cur = st.path[st.path.length - 1]; st.moves = Math.max(0, st.moves - 1); st.lastV = null; tnFollow(st, st.cur, opt.big); draw();
+  }
+  function restart() {
+    stopAnim(); stopAudio(); setRoot();
+    st.cur = { q: 'M', a: 0, b: 0 }; st.ci = 0; st.cj = 0; st.path = [st.cur]; st.ops = ['']; st.T0 = tri(st.cur); st.lastV = null; st.moves = 0; st.done = false; st.goal = null; st.mark = null; st.samePc = null; st.ex = null;
+  }
+  function newGoal() {
+    restart();
+    const lv = S.glv || 1, lo = lv === 1 ? 2 : lv === 2 ? 3 : 4, hi = lv === 1 ? 3 : lv === 2 ? 4 : 5;   // P/L/R ağında en büyük uzaklık 5’tir
+    for (let g = 0; g < 400; g++) {
+      const w = Array.from({ length: hi + 2 }, () => jzRand('PLR'.split(''))).join('');
+      const T = adApply(tri(st.cur), w), d = adFind(tri(st.cur), T, 6);
+      if (d && d.length >= lo && d.length <= hi) { st.goal = T; st.best = d.length; st.bestW = d; break; }
+    }
+  }
+  function newFind() {
+    st.mark = null; st.bad = null; st.wrong = null;
+    const lv = SB.lv || 1, cur = tri(st.cur);
+    if (lv === 3) {
+      const w = jzRand(['P', 'L', 'R', 'PL', 'LP', 'PR', 'RP', 'LR', 'RL', 'S', 'N', 'H']);
+      st.find = { T: adApply(cur, w), txt: J(`<b>${esc(adNm(cur, true))}</b> akoruna <b>${esc(w)}</b> uygula ve sonucu ağda bul.`, `Apply <b>${esc(w)}</b> to <b>${esc(adNm(cur, true))}</b> and find the result on the lattice.`), w: w };
+    } else {
+      let T = null;
+      for (let g = 0; g < 50; g++) { const pc = Math.floor(Math.random() * 12), q = lv === 1 ? 'M' : (Math.random() < 0.5 ? 'M' : 'm'); T = adTriad(tnPcRoot(pc), q); if (!adSame(T, cur)) break; }
+      st.find = { T: T, txt: J(`Bu akoru ağda bul: <b>${esc(adNm(T, true))}</b>`, `Find this triad on the lattice: <b>${esc(adNm(T, true))}</b>`) };
+    }
+  }
+  function tapTri(t) {
+    stopAnim();
+    const T = tri(t);
+    if (S.mode === 'bul') {
+      if (!st.find || st.find.done) return;
+      const ok = adSame(T, st.find.T);
+      SB.n++; if (ok) SB.ok++; save();
+      st.find.done = true; st.find.ok = ok;
+      if (ok) { st.mark = { t: t, ok: true }; st.cur = t; st.path = [t]; st.ops = ['']; st.lastV = null; playStep(null, [t]); }
+      else { st.mark = { t: tnLocate(st.root, st.find.T, t.a, t.b), ok: true }; st.wrong = t; st.bad = t; playStep(null, [st.mark.t]); }
+      draw();
+      return;
+    }
+    if (S.mode === 'kesif' || S.mode === 'hedef') {
+      const op = tnOpBetween(st.cur, t);
+      if (op) apply(op);
+      else if (tnSame(t, st.cur)) playStep(null, [st.cur]);
+      else if (S.mode === 'kesif') jumpTo(t);
+      else toast(J('Komşu üçgenlerden birine dokun (P, L ya da R).', 'Tap a neighbouring triangle (P, L or R).'));
+      return;
+    }
+    // döngü / eser kipinde: başlangıç akoru olarak seç
+    st.cur = t; st.path = [t]; st.ops = ['']; st.lastV = null; playStep(null, [t]); draw();
+  }
+  function tapNode(i, j) {
+    const p = adNorm(advTnPitch(st.root, i, j)), pc = adPc(p);
+    st.samePc = st.samePc === pc ? null : pc;
+    playChord([H.midi(adPlace(p, 60, 71))], 0.8);
+    draw();
+  }
+  // döngü ve eser oynatma: ağ üzerinde adım adım vurgula
+  function animate(list, beat) {
+    stopAnim(); stopAudio();
+    st.anim = list; st.animI = 0; st.lastV = null;
+    advPlayCols(advTriCols(list.map(tri)), beat);
+    list.forEach((t, k) => st.timers.push(setTimeout(() => { st.animI = k; if (!st.anim) return; tnFollow(st, t, opt.big); draw(); }, k * beat * 1000)));
+    st.timers.push(setTimeout(() => { st.anim = null; st.animI = -1; draw(); }, list.length * beat * 1000 + 600));
+    draw();
+  }
+  function cycleList() {
+    const c = st.cyc;
+    if (c === 'W') {
+      // Weitzmann bölgesi: geçerli akorun bölgesindeki altı akor (majör – ilgili minör çiftleri)
+      const T = tri(st.cur), reg = tnRegion('wz', T), out = [];
+      const majors = reg.filter(x => x.q === 'M');
+      const start = T.q === 'M' ? T : majors.find(M => adSame(adR(M), T)) || majors[0];
+      const order = [start, adTriad(adUp(start.r, 2, 4), 'M'), adTriad(adUp(start.r, 5, 8), 'M')];
+      let c0 = st.cur;
+      order.forEach(M => { const tM = tnLocate(st.root, M, c0.a, c0.b); out.push(tM); const tm = advTnMove(tM, 'R'); out.push(tm); c0 = tm; });
+      return out;
+    }
+    const w = c === 'PL' ? 'PLPLPL' : c === 'PR' ? 'PRPRPRPR' : 'RLRLRLRLRLRLRLRLRLRLRLRL';
+    return [st.cur].concat(tnWalk(st.cur, w));
+  }
+  function exList(ex) {
+    const chords = ex.c.split(' ').map(tnParse);
+    let t = tnLocate(st.root, chords[0], st.ci, st.cj); const out = [t], words = [''];
+    const given = ex.w ? ex.w.split(' ') : null;
+    for (let k = 1; k < chords.length; k++) {
+      const w = given && adSame(adApply(tri(t), given[k - 1]), chords[k]) ? given[k - 1] : adFind(tri(t), chords[k], 6) || '';
+      const steps = tnWalk(t, w); t = steps.length ? steps[steps.length - 1] : t;
+      out.push(t); words.push(w);
+    }
+    return { list: out, words: words, chords: chords };
+  }
+  // ---------- çizim ----------
+  function draw() {
+    const mode = S.mode, T = tri(st.cur);
+    const regKind = mode === 'dongu' ? (st.cyc === 'PL' ? 'hex' : st.cyc === 'PR' ? 'oct' : st.cyc === 'W' ? 'wz' : 'none') : opt.reg;
+    const reg = regKind !== 'none' ? tnRegion(regKind, T) : [];
+    const animT = st.anim && st.animI >= 0 ? st.anim[st.animI] : null;
+    const still = mode === 'dongu' ? cycleList() : mode === 'eser' && st.ex ? exList(st.ex).list : [];
+    const o = { cur: animT || st.cur, path: st.anim ? st.anim.slice(0, st.animI + 1) : (mode === 'kesif' || mode === 'hedef') ? st.path : still, goal: mode === 'hedef' ? st.goal : null, reg: reg, regPcs: regKind === 'dia' ? tnRegionPcs('dia', T) : null,
+      mark: st.mark, bad: S.mode === 'bul' ? st.bad : null, samePc: st.samePc, dual: opt.dual, nums: opt.nums, big: opt.big, labAll: opt.labAll || mode === 'bul' && st.find && st.find.done, nb: mode === 'kesif' || mode === 'hedef', showCopies: mode === 'kesif' };
+    if (mode === 'bul') { o.cur = st.find && st.find.done && st.find.ok ? st.cur : null; o.path = []; }
+    wrap.innerHTML = tnSvg(st, o);
+    wrap.querySelectorAll('polygon').forEach(pl => pl.addEventListener('click', () => tapTri({ q: pl.getAttribute('data-q'), a: +pl.getAttribute('data-a'), b: +pl.getAttribute('data-b') })));
+    wrap.querySelectorAll('circle[data-i]').forEach(c => c.addEventListener('click', () => tapNode(+c.getAttribute('data-i'), +c.getAttribute('data-j'))));
+    drawInfo(T, regKind);
+    drawOps();
+    drawChain();
+  }
+  function drawInfo(T, regKind) {
+    const mode = S.mode, shown = st.anim && st.animI >= 0 ? tri(st.anim[st.animI]) : T;
+    let h = '';
+    if (mode === 'bul') {
+      h = `<div class="tn-q">${st.find ? st.find.txt : ''}</div>`;
+      if (st.find && st.find.done) h += `<div class="box ear-fb ${st.find.ok ? 'ok' : 'bad'}" style="margin-top:6px"><p><b>${st.find.ok ? J('Doğru!', 'Correct!') : J('Olmadı.', 'Not quite.')}</b> ${J('Yeşil üçgen', 'The green triangle is')} ${esc(adNm(st.find.T, true))}${st.find.w ? ' = ' + advPathTxt(T, st.find.w) : ''}. ${J('Ağ kendini yinelediği için aynı akor birden çok yerde görünür.', 'Because the lattice repeats, the same triad appears in several places.')}</p></div>`;
+      h += `<div class="muted" style="margin-top:4px">${J('Doğru', 'Correct')}: <b>${SB.ok} / ${SB.n}</b></div>`;
+      info.innerHTML = h; return;
+    }
+    const tones = adTones(shown).map(p => H.nn(p)).join(' – ');
+    h = `<div class="adv-big">${esc(adNm(shown, true))}</div><div class="muted tn-notes">${esc(tones)}${st.T0 && mode === 'kesif' ? ' · ' + esc(adRoman(st.T0, shown)) + ' ' + J(`(${adNm(st.T0)}’ye göre)`, `(relative to ${adNm(st.T0)})`) : ''}</div>`;
+    if (mode === 'kesif' && st.path.length > 1) {
+      let k = st.path.length - 1; while (k > 0 && st.ops[k] === '') k--;
+      const A = tri(st.path[Math.max(0, k - 1)]), B = T;
+      h += `<div class="tn-last">${J('Son adım', 'Last move')}: <b>${esc(advWordName(st.ops[k]))}</b> · ${esc(advMoveTxt(A, B))} · ${J('ses yürütme', 'voice leading')} ${tnVL(A, B)} ${J('yarım ses', 'semitones')}</div>`;
+    }
+    if (mode === 'hedef' && st.goal) {
+      h += `<div class="muted">${J('Hedef', 'Goal')}: <b style="color:var(--ok)">${esc(adNm(st.goal, true))}</b> · ${J('en kısa yol', 'shortest path')}: ${st.best} ${J('adım', 'steps')} · ${J('senin adımın', 'your moves')}: ${st.moves}</div>`;
+      if (st.done) h += `<div class="box ear-fb ${st.moves <= st.best ? 'ok' : 'bad'}" style="margin-top:6px"><p><b>${st.moves <= st.best ? J('Harika, en kısa yol!', 'Great, shortest path!') : J('Hedefe ulaştın.', 'You reached the goal.')}</b> ${J('En kısa yollardan biri', 'One shortest path')}: ${advPathTxt(st.T0, st.bestW)}</p></div>`;
+      h += `<div class="muted" style="font-size:calc(12.5px*var(--fs,1))">${J('Bitirilen hedefler', 'Goals reached')}: ${S.n} · ${J('en kısa yolla', 'by shortest path')}: ${S.ok}</div>`;
+    }
+    if (mode === 'dongu') h += `<div class="tn-sys">${tnRegionTxt(st.cyc === 'PL' ? 'hex' : st.cyc === 'PR' ? 'oct' : st.cyc === 'W' ? 'wz' : '', T) || J('<b>R–L zinciri</b>: R ve L dönüşümlü uygulandığında 24 majör ve minör akorun hepsinden geçilir; her adımda bir ses tam ya da yarım ses kayar.', '<b>R–L chain</b>: alternating R and L passes through all 24 major and minor triads; each step moves one voice by a whole or half step.')}</div>`;
+    if (mode === 'eser' && st.ex) {
+      const E = exList(st.ex);
+      h += `<div class="tn-ex-h"><b>${esc(JL(st.ex.t))}</b></div><p class="tn-ex-n">${JL(st.ex.n)}</p>`;
+      h += `<p class="adv-chain">${E.chords.map((C, k) => (k ? ` <span class="adv-op">–${esc(E.words[k] || '·')}→</span> ` : '') + esc(adNm(C))).join('')}</p>`;
+      h += `<p class="muted" style="font-size:calc(12px*var(--fs,1))">${J('Kaynak', 'Source')}: ${ADVD.REF[st.ex.r] ? JL(ADVD.REF[st.ex.r]) : esc(st.ex.r)}</p>`;
+    }
+    if (mode === 'kesif' && regKind !== 'none') h += `<div class="tn-sys">${tnRegionTxt(regKind, T)}</div>`;
+    if (mode === 'kesif') {
+      const sys = [J(`Heksatonik: ${TN_HEX[tnHexIdx(T)][0]}`, `Hexatonic: ${TN_HEX[tnHexIdx(T)][1]}`), J('Oktatonik: ', 'Octatonic: ') + tnRegionPcs('oct', T).slice(0, 3).map(tnPcName).join(', ') + '…', 'Weitzmann: ' + [0, 4, 8].map(k => tnPcName((tnWzIdx(T) + k) % 12)).join('–')];
+      h += `<div class="muted tn-sysl">${esc(sys.join(' · '))}</div>`;
+    }
+    info.innerHTML = h;
+  }
+  function drawOps() {
+    const mode = S.mode; ops.innerHTML = ''; extra.innerHTML = '';
+    const B = (txt, fn, cls) => { const b = el('button', { class: 'btn ' + (cls || ''), onclick: fn }, txt); ops.appendChild(b); return b; };
+    if (mode === 'kesif' || mode === 'hedef') {
+      const nb = { P: advTnMove(st.cur, 'P'), L: advTnMove(st.cur, 'L'), R: advTnMove(st.cur, 'R') };
+      for (const o of ['P', 'L', 'R']) B(`<b>${o}</b><small>${esc(adNm(tri(nb[o])))}</small>`, () => apply(o), 'gold adv-opb tn-op-' + o);
+      if (mode === 'kesif') for (const w of ['S', 'N', 'H']) B(`<b>${w}</b><small>${esc(adNm(adApply(tri(st.cur), w)))}</small>`, () => apply(w), 'adv-opb');
+      B(ic('undo') + ' ' + J('Geri al', 'Undo'), undo);
+      B(ic('play') + ' ' + J('Yolu dinle', 'Play path'), () => advPlayTris(chosen().map(tri).slice(-16)));
+      if (mode === 'hedef') {
+        B(J('İpucu', 'Hint'), () => { if (st.done || !st.goal) return; const w = adFind(tri(st.cur), st.goal, 6); if (w) toast(J(`Sonraki adım: ${w[0]}`, `Next move: ${w[0]}`)); });
+        B(J('Yeni hedef', 'New goal'), () => { newGoal(); draw(); });
+      } else B(J('Baştan', 'Restart'), () => { restart(); draw(); });
+    }
+    if (mode === 'bul') {
+      B(J('Yeni soru', 'New question'), () => { newFind(); draw(); }, st.find && st.find.done ? 'gold' : '');
+      if (st.find && st.find.done && !st.find.ok && st.wrong) B(J('Seçtiğimi dinle', 'Hear my choice'), () => playStep(null, [st.wrong]));
+    }
+    if (mode === 'dongu') {
+      B(ic('play') + ' ' + J('Döngüyü çal', 'Play the cycle'), () => animate(cycleList(), st.cyc === 'RL' ? 0.5 : 0.75), 'gold');
+      B(ic('stop') + ' ' + J('Durdur', 'Stop'), () => { stopAnim(); stopAudio(); draw(); });
+    }
+    if (mode === 'eser') {
+      if (st.ex) { B(ic('play') + ' ' + J('Yeniden çal', 'Play again'), () => { const E = exList(st.ex); animate(E.list, st.ex.id === 'beet9' ? 0.55 : 0.85); }, 'gold'); B(ic('stop') + ' ' + J('Durdur', 'Stop'), () => { stopAnim(); stopAudio(); draw(); }); }
+    }
+    ops.querySelectorAll('svg').forEach(x => { x.style.cssText = 'width:16px;height:16px'; });
+    if (opt.staff && (mode === 'kesif' || mode === 'hedef') && st.path.length > 1) {
+      extra.innerHTML = advTrisSvg(chosen().map(tri).slice(-6));
+    }
+  }
+  function drawChain() {
+    const mode = S.mode;
+    if (mode !== 'kesif' && mode !== 'hedef') { chainP.innerHTML = ''; return; }
+    let c = esc(adNm(tri(st.path[0]))), k = 1;
+    while (k < st.path.length) {
+      const w = st.ops[k]; let n = 1; while (k + n < st.path.length && st.ops[k + n] === '') n++;
+      const B = st.path[k + n - 1];
+      c += ` <span class="adv-op">–${esc(w || tnOpBetween(st.path[k - 1], st.path[k]) || '')}→</span> ${esc(adNm(tri(B)))}`;
+      k += n;
+    }
+    chainP.innerHTML = (st.path.length > 1 ? `${J('Yol', 'Path')} (${st.moves}): ` : '') + c;
+  }
+  function drawTools() {
+    tools.innerHTML = '';
+    const tg = (lab, k, fn) => { const b = el('button', { class: 'btn sm' + (opt[k] ? ' on' : ''), onclick: () => { opt[k] = !opt[k]; saveOpt(); b.classList.toggle('on', opt[k]); if (fn) fn(); draw(); } }, esc(lab)); tools.appendChild(b); };
+    tg(J('0–11 sayıları', 'Numbers 0–11'), 'nums');
+    tg(J('İkili ağ', 'Dual graph'), 'dual');
+    tg(J('Geniş ağ', 'Wide lattice'), 'big', () => tnFollow(st, st.cur, opt.big));
+    tg(J('Akor adları', 'Chord names'), 'labAll');
+    if (S.mode === 'kesif' || S.mode === 'hedef') tg(J('Nota', 'Notation'), 'staff');
+    if (S.mode === 'kesif') {
+      const sel = el('select', { class: 'inp sm tn-reg', 'aria-label': J('Bölge', 'Region') });
+      Object.keys(TN_REGN).forEach(k => sel.appendChild(el('option', { value: k }, esc(J('Bölge: ', 'Region: ') + JL(TN_REGN[k])))));
+      sel.value = opt.reg; sel.addEventListener('change', () => { opt.reg = sel.value; saveOpt(); draw(); });
+      tools.appendChild(sel);
+    }
+    if (opt.dual) tools.appendChild(el('div', { class: 'tn-legend' }, ['P', 'L', 'R'].map(o => `<span><i style="background:${TN_OPC[o]}"></i>${o}</span>`).join('') + `<span class="muted">${J('Noktalar akorlardır; çizgiler dönüşümlerdir (Douthett ve Steinbach 1998).', 'Dots are triads, lines are transformations (Douthett and Steinbach 1998).')}</span>`));
+    // kaydırma
+    pan.innerHTML = '';
+    const pb = (txt, lab, fn) => pan.appendChild(el('button', { class: 'btn sm', 'aria-label': lab, onclick: () => { fn(); draw(); } }, txt));
+    pb('◀', J('Sola kaydır', 'Pan left'), () => { st.ci -= 1; });
+    pb('▲', J('Yukarı kaydır', 'Pan up'), () => { st.cj += 2; st.ci -= 1; });
+    pb('▼', J('Aşağı kaydır', 'Pan down'), () => { st.cj -= 2; st.ci += 1; });
+    pb('▶', J('Sağa kaydır', 'Pan right'), () => { st.ci += 1; });
+    pb(J('Ortala', 'Centre'), J('Geçerli akoru ortala', 'Centre on the current triad'), () => { st.ci = st.cur.a; st.cj = st.cur.b; });
+  }
+  function drawCtrl() {
+    ctrl.innerHTML = '';
+    const mode = S.mode;
+    if (mode !== 'bul') ctrl.appendChild(jzSel(S, () => { enter(); }, mode === 'eser' ? J('Ağın başlangıç sesi', 'Lattice origin') : J('Başlangıç akoru', 'Starting triad'), 'M'));
+    if (mode === 'hedef' || mode === 'bul') {
+      const lvr = el('div', { class: 'seg', style: 'margin:6px 0 0' }), L = mode === 'hedef' ? [J('Kısa (2–3)', 'Short (2–3)'), J('Orta (3–4)', 'Medium (3–4)'), J('Uzun (4–5)', 'Long (4–5)')] : [J('Majör', 'Major'), J('Majör ve minör', 'Major and minor'), J('Dönüşümle', 'By transformation')];
+      const cur = mode === 'hedef' ? (S.glv || 1) : (SB.lv || 1);
+      L.forEach((t, i) => lvr.appendChild(el('button', { class: cur === i + 1 ? 'on' : '', onclick: () => { if (mode === 'hedef') S.glv = i + 1; else SB.lv = i + 1; save(); lvr.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i)); if (mode === 'hedef') newGoal(); else newFind(); draw(); } }, esc(t))));
+      ctrl.appendChild(lvr);
+    }
+    if (mode === 'eser') {
+      const sel = el('select', { class: 'inp tn-exsel', 'aria-label': J('Örnek', 'Example') });
+      sel.appendChild(el('option', { value: '' }, esc(J('Bir örnek seç…', 'Choose an example…'))));
+      TN_EX.forEach(ex => sel.appendChild(el('option', { value: ex.id }, esc(JL(ex.t)))));
+      sel.value = st.ex ? st.ex.id : '';
+      sel.addEventListener('change', () => { const ex = TN_EX.find(x => x.id === sel.value); if (!ex) return; st.ex = ex; S.ex = ex.id; save(); stopAnim(); const E = exList(ex); st.cur = E.list[0]; tnFollow(st, st.cur, opt.big); animate(E.list, ex.id === 'beet9' ? 0.55 : 0.85); drawOps(); });
+      ctrl.appendChild(sel);
+    }
+    if (mode === 'dongu') {
+      const cr = el('div', { class: 'seg', style: 'margin:6px 0 0' });
+      [['PL', J('Heksatonik (PL)', 'Hexatonic (PL)')], ['PR', J('Oktatonik (PR)', 'Octatonic (PR)')], ['RL', J('R–L zinciri', 'R–L chain')], ['W', 'Weitzmann']].forEach(([v, t]) => cr.appendChild(el('button', { class: st.cyc === v ? 'on' : '', onclick: () => { st.cyc = v; S.cyc = v; save(); stopAnim(); cr.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', ['PL', 'PR', 'RL', 'W'][k] === v)); draw(); } }, esc(t))));
+      ctrl.appendChild(cr);
+    }
+  }
+  const INTRO = {
+    kesif: ['Her üçgen bir akordur; yatay eksende tam beşliler, çaprazlarda büyük ve küçük üçlüler dizilir. P, L, R ya da bileşik S, N, H ile ilerle; komşu olmayan bir üçgene dokunursan oraya en kısa yolla gidilir. Bir sese dokunmak, aynı sesin ağdaki bütün kopyalarını gösterir (ağ, eşit düzende kendini yineleyen bir simittir).', 'Every triangle is a triad; perfect fifths run along the horizontal axis, major and minor thirds along the diagonals. Move with P, L, R or the compounds S, N, H; tap a distant triangle to travel there by a shortest path. Tapping a note shows all its copies (in equal temperament the lattice wraps into a torus).'],
+    bul: ['İstenen akorun üçgenine dokun. Üçüncü seviyede önce bir dönüşümü kafandan uygula.', 'Tap the triangle of the requested triad. At level 3, apply a transformation in your head first.'],
+    hedef: ['Başlangıç akorundan hedefe yalnızca P, L ve R ile en az adımda ulaş.', 'Reach the goal from the starting triad using only P, L and R, in as few moves as possible.'],
+    dongu: ['İki dönüşümü dönüşümlü uygulamak ağda kapalı yollar çizer. Bir döngü seç ve çal; başlangıç akorunu değiştirmek için bir üçgene dokun.', 'Alternating two transformations traces closed paths on the lattice. Choose a cycle and play it; tap a triangle to change the starting triad.'],
+    eser: ['Repertuvardan ilerlemeler: her biri ağda adım adım izlenir ve çalınır. Aradaki dönüşümler en kısa P/L/R sözcükleriyle gösterilir.', 'Progressions from the repertoire, traced and played step by step on the lattice. The links are labelled with shortest P/L/R words.']
+  };
+  function enter() {
+    stopAnim(); stopAudio();
+    const mode = S.mode;
+    intro.textContent = JL(INTRO[mode]);
+    restart();
+    if (mode === 'hedef') newGoal();
+    if (mode === 'bul') newFind();
+    if (mode === 'eser') { st.ex = TN_EX.find(x => x.id === S.ex) || null; if (st.ex) { const E = exList(st.ex); st.cur = E.list[0]; tnFollow(st, st.cur, opt.big); } }
+    drawCtrl(); drawTools(); draw();
+  }
+  enter();
+  window.__pxTn = { st: st, opt: opt, apply: apply, tapTri: tapTri, tri: tri, newFind: newFind, enter: enter, cycleList: cycleList, exList: exList };
+}
+
+/* ---------- ders bloğu: durağan ağ, dinleme ve laboratuvarda açma ---------- */
+// o = { r, q, w, reg, nb, dual, big, labAll, copies, samePc, cap, lab, cyc }
+function advTnBox(o) {
+  const st = { root: advRoot('C'), ci: 0, cj: 0 };
+  const T0 = adTriad(advRoot(o.r || 'C'), o.q || 'M'), cur = tnLocate(st.root, T0, 0, 0);
+  st.ci = cur.a; st.cj = cur.b;
+  const path = o.w ? [cur].concat(tnWalk(cur, o.w)) : [];
+  const reg = o.reg ? tnRegion(o.reg, T0) : [];
+  const svg = tnSvg(st, { cur: cur, path: path, reg: reg, regPcs: o.reg === 'dia' ? tnRegionPcs('dia', T0) : null, dual: !!o.dual, nb: !!o.nb, labAll: !!o.labAll, big: !!o.big, samePc: o.samePc != null ? o.samePc : null, showCopies: !!o.copies });
+  const box = el('div', { class: 'adv-ex tn-box' }, `<div class="adv-tn">${svg}</div>` + (o.cap ? `<p class="adv-cap">${JL(o.cap)}</p>` : ''));
+  const row = el('div', { class: 'row2', style: 'gap:6px;flex-wrap:wrap' });
+  row.appendChild(advPlayBtn(() => {
+    if (path.length > 1) advPlayTris(path.map(t => tnTri(st.root, t)));
+    else if (reg.length) advPlayTris(reg);
+    else advPlayTris([T0].concat(o.nb ? ['P', 'L', 'R'].map(x => adApply(T0, x)) : []));
+  }));
+  if (o.lab) {
+    const b = el('button', { class: 'btn', onclick: () => { const S = advStat('tonnetz', 'wk'); S.mode = o.lab; if (o.cyc) S.cyc = o.cyc; const ti = JZ_TON12.findIndex(x => x[0] === (o.r || 'C')); S.ton = ti >= 0 ? ti : 0; save(); go('#/ileri/tonnetz'); } }, ic('pen') + ' ' + esc(J('Laboratuvarda aç', 'Open in the laboratory')));
+    b.querySelector('svg').style.cssText = 'width:16px;height:16px';
+    row.appendChild(b);
+  }
+  box.appendChild(row);
+  return box;
+}
+
+/* ---------- eğitimler: dönüşüm kulağı ve zincir çözümleme ---------- */
+Object.assign(AD_TR, {
+  tnkulak: { t: ['Dönüşüm kulağı', 'Transformation ear'], d: ['İki akoru dinle; akor adları gizli. Hangi dönüşüm? İkinci seviyede S, N ve H, üçüncüde iki harfli bileşikler de var.', 'Listen to two triads with their names hidden. Which transformation? Level 2 adds S, N and H, level 3 two-letter compounds.'], sel: ['Başlangıç tonu', 'Starting key'], lv: [['P · L · R', 'P · L · R'], ['+ S · N · H', '+ S · N · H'], ['+ PL · PR · LR…', '+ PL · PR · LR…']] },
+  zincir: { t: ['Zincir çözümleme', 'Chain analysis'], d: ['Akor zincirini oku ve dinle; her bağlantının dönüşümünü sırasıyla bul.', 'Read and hear the chain of triads; name the transformation of each link in order.'], sel: ['Başlangıç tonu', 'Starting key'], lv: [['3 akor', '3 triads'], ['4 akor', '4 triads'], ['S · N · H ile', 'With S · N · H']] }
+});
+const AD_TNQ = {
+  tnkulak(S) {
+    const lv = S.lv || 1, key = jzKeyOf(S, 'M'), A = adTriad(key.t, Math.random() < 0.5 ? 'M' : 'm');
+    const pool = lv === 1 ? ['P', 'L', 'R'] : lv === 2 ? ['P', 'L', 'R', 'S', 'N', 'H'] : ['P', 'L', 'R', 'S', 'N', 'H', 'PL', 'LP', 'PR', 'RP', 'LR', 'RL'];
+    const w = jzRand(pool), B = adApply(A, w);
+    const opts = jzShuffle(pool.filter(x => x === w || !adSame(adApply(A, x), B))).slice(0, lv === 1 ? 3 : 6);
+    if (opts.indexOf(w) < 0) opts[0] = w;
+    return { prompt: `<div class="muted">${J('İki akoru dinle: ikincisi birincisinden hangi dönüşümle elde edildi?', 'Listen to two triads: which transformation turns the first into the second?')}</div>`, opts: jzShuffle(opts).map(x => [x, advWordName(x)]), answer: w, auto: true, sm: true,
+      play: () => advPlayTris([A, B], true), playAlt: () => advPlayTris([A, B, A, B]), altLabel: J('İki kez gidip gel', 'Back and forth'),
+      reveal: `${esc(adNm(A, true))} → ${esc(adNm(B, true))}: <b>${esc(advWordName(w))}</b> = ${advPathTxt(A, w)}<br><span class="muted">${esc(advMoveTxt(A, B))} · ${J('ses yürütme', 'voice leading')} ${tnVL(A, B)} ${J('yarım ses', 'semitones')}</span>`, svg: advTrisSvg([A, B]) };
+  },
+  zincir(S) {
+    const lv = S.lv || 1, n = lv === 1 ? 2 : 3, key = jzKeyOf(S, 'M'), A = adTriad(key.t, Math.random() < 0.5 ? 'M' : 'm');
+    const alpha = lv === 3 ? ['P', 'L', 'R', 'S', 'N', 'H'] : ['P', 'L', 'R'];
+    let ws = null;
+    for (let g = 0; g < 100; g++) {
+      const cand = Array.from({ length: n }, () => jzRand(alpha));
+      if (cand.some((x, k) => k && x === cand[k - 1])) continue;   // aynı işlem art arda kendini siler
+      const tr = [A]; cand.forEach(x => tr.push(adApply(tr[tr.length - 1], x)));
+      if (new Set(tr.map(advTriKey)).size === tr.length) { ws = cand; break; }
+    }
+    ws = ws || ['R', 'L', 'R'].slice(0, n);
+    const tris = [A]; ws.forEach(x => tris.push(adApply(tris[tris.length - 1], x)));
+    const ans = ws.join(' '), opts = [ans];
+    for (let g = 0; g < 60 && opts.length < 4; g++) {
+      const m = ws.slice(); const k = Math.floor(Math.random() * n); m[k] = jzRand(alpha.filter(x => x !== ws[k]));
+      if (Math.random() < 0.3 && n > 2) { const k2 = (k + 1) % n; m[k2] = jzRand(alpha.filter(x => x !== m[k2])); }
+      const t = m.join(' ');
+      // yanlış seçenek gerçekten başka bir zincir vermeli
+      let x = A, same = true; m.forEach((o, i) => { x = adApply(x, o); if (!adSame(x, tris[i + 1])) same = false; });
+      if (!same && opts.indexOf(t) < 0) opts.push(t);
+    }
+    return { prompt: `<p class="adv-chain" style="text-align:center">${tris.map((T, k) => (k ? ' <span class="adv-op">→</span> ' : '') + `<b>${esc(adNm(T))}</b>`).join('')}</p>` + advTrisSvg(tris), opts: jzShuffle(opts).map(x => [x, x.split(' ').join(' · ')]), answer: ans, sm: true,
+      play: () => advPlayTris(tris), reveal: advPathTxt(A, ws.join('')) + '<br><span class="muted">' + tris.slice(1).map((T, k) => `${esc(adNm(tris[k]))}→${esc(adNm(T))}: ${esc(advMoveTxt(tris[k], T))}`).join('<br>') + '</span>' };
+  }
+};
+if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { tnRegion: tnRegion, tnRegionPcs: tnRegionPcs, tnVL: tnVL, TN_EX: TN_EX, tnParse: tnParse, AD_TNQ: AD_TNQ });
 
 /* ------------------------------------------------------------------ */
 /* 20. yüzyıl — kuram çekirdeği: perde sınıfı kümeleri (Forte/Rahn),    */
@@ -22589,7 +23251,7 @@ const sfSyl = p => SF_SYL[_L === 'en' ? 'en' : 'tr'][p.s] + (SF_ACC[p.a] || '');
 const SF_CLEF = { T: ['Sol anahtarı', 'Treble clef'], B: ['Fa anahtarı', 'Bass clef'], A: ['Do anahtarı (alto)', 'Alto clef'], Te: ['Do anahtarı (tenor)', 'Tenor clef'] };
 const SF_68 = { 1: [[1.5, 1.5], [1, 0.5, 1.5]], 2: [[0.5, 0.5, 0.5, 1.5], [1.5, 1, 0.5], [1, 0.5, 1, 0.5]], end: [[3], [1.5, 1.5]] };
 const SF_24 = { 1: [[1, 1], [2]], 2: [[0.5, 0.5, 1], [1, 0.5, 0.5]], 3: [[1.5, 0.5], [0.5, 0.5, 0.5, 0.5]], end: [[2], [1, 1]] };
-const SF_LVN = [['Adımlar (Do, Sol, Fa)', 'Steps (C, G, F)'], ['Tonik akoru atlamaları', 'Tonic-triad leaps'], ['Minör ve sekizlikler', 'Minor and eighths'], ['Bileşik ölçü, kromatik', 'Compound metre, chromatic']];
+const SF_LVN = [['Adım hareketleri (rastgele tonlar: Do, Sol, Fa)', 'Stepwise motion (random keys: C, G, F)'], ['Tonik akoru atlamaları', 'Tonic-triad leaps'], ['Minör ve sekizlikler', 'Minor and eighths'], ['Bileşik ölçü, kromatik', 'Compound metre, chromatic']];
 // clef’e göre tonik oktavı: notalar portenin ortasında kalsın
 function sfTonic(K, clef) {
   const s = K.t.s, o = clef === 'T' ? (s >= 5 ? 3 : 4) : clef === 'B' ? (s >= 5 ? 2 : 3) : (s <= 2 ? 4 : 3);
@@ -22690,6 +23352,8 @@ function viewKlSolfej() {
   ['T', 'B', 'A'].forEach(k => cSel.appendChild(el('option', { value: k }, esc(JL(SF_CLEF[k])))));
   cSel.value = S.clef; cSel.addEventListener('change', () => { S.clef = cSel.value; save(); next(); });
   pg.appendChild(cSel);
+  // ton: Rastgele (seviyenin tonları) ya da seçilen majör / minör ton
+  pg.appendChild(earSel('key', S, () => next(), J('Ton', 'Key')));
   const opts = el('div', { class: 'row2', style: 'margin:6px 0;align-items:center' });
   const lab = el('label', { class: 'jzt-mic' }, `<input type="checkbox"${S.lab ? ' checked' : ''}> ${J('Hece adları', 'Note names')}`);
   lab.querySelector('input').addEventListener('change', e => { S.lab = e.target.checked; save(); draw(); });
@@ -22710,7 +23374,7 @@ function viewKlSolfej() {
   cleanup = () => { micStop(); };
   const drawSc = () => { sc.innerHTML = `<span>${J('Bu oturum', 'This session')}: <b>${st.ok} / ${st.sess}</b></span><span>${J('Toplam', 'Total')}: <b>${J('%' + (S.n ? Math.round(100 * S.ok / S.n) : 0), (S.n ? Math.round(100 * S.ok / S.n) : 0) + '%')}</b> (${S.n})</span>`; };
   let scoreBox = null, msg = null;
-  function next() { micStop(); stopAudio(); st.M = sfMelody(S.lv, S.clef); st.res = null; st.on = false; st.cur = -1; draw(); sfGiveTone(st.M); }
+  function next() { micStop(); stopAudio(); st.M = sfMelody(S.lv, S.clef, earKeyOpt(S)); st.res = null; st.on = false; st.cur = -1; draw(); sfGiveTone(st.M); }
   function drawScore() { const nb = sfStaff(st.M, { lab: S.lab, cols: st.res ? st.res.map(r => r.ok ? '#1e8a4c' : r.v ? '#c0392b' : '#9a8a6a') : null, cur: st.cur }); scoreBox.innerHTML = ''; scoreBox.appendChild(nb); }
   function draw() {
     area.innerHTML = '';
@@ -22791,8 +23455,10 @@ function dsStaffSvg(p, clef, col) {
 function dsPick(lv, clef) {
   const lo = KP_LO[clef], rng = lv === 1 ? [lo, lo + 8] : [lo - 4, lo + 12];
   const d = rng[0] + Math.floor(Math.random() * (rng[1] - rng[0] + 1));
-  const a = lv === 3 ? e2Pick([0, 0, 1, -1]) : 0;
-  return { s: ((d % 7) + 7) % 7, a: a, o: Math.floor(d / 7) };
+  let a = lv === 3 ? e2Pick([0, 0, 1, -1]) : 0;
+  const p = { s: ((d % 7) + 7) % 7, a: a, o: Math.floor(d / 7) }, m = H.midi(p);
+  if (m < 36 || m > 84) p.a = 0;   // klavye kipinde ekran klavyesinin (Do2–Do6) dışına taşmasın
+  return p;
 }
 function viewKlDesifre() {
   const E = earInit(); E.desifre = Object.assign({ lv: 1, clef: 'T', mode: 'ad', best: {} }, E.desifre || {});
