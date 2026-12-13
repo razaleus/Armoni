@@ -715,6 +715,38 @@ html.light .hero img,html.light .topbar .tb-logo{filter:brightness(.72) saturate
 .jzs-chart{margin-bottom:4px}
 .jzs-chart .jzp-bar b{white-space:normal;font-size:calc(13px*var(--fs,1));line-height:1.25}
 .jzs-chart .jzp-bar small{white-space:normal}
+/* makam seyir örnekleri */
+.tm-sy{margin-top:8px}
+.tm-sy-h{font-size:calc(13.5px*var(--fs,1));line-height:1.5;margin:4px 2px 8px}
+.tm-sy-p{margin:0 0 8px}
+.tm-sy-l{display:flex;align-items:center;gap:8px;margin:0 2px 4px;font-size:calc(13px*var(--fs,1))}
+.tm-sy-l span{font-weight:700;color:var(--gold)}
+.tm-sy-l small{flex:1;color:var(--muted);font-size:calc(12.5px*var(--fs,1));line-height:1.35}
+.tm-sy-l small b{color:var(--text)}
+.tm-sy-pb{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card2,transparent);color:var(--gold);display:grid;place-items:center;padding:0;cursor:pointer}
+.tm-sy-pb svg{width:16px;height:16px}
+.tm-sy .sy-hl{fill:transparent}
+.tm-sy .sy-n.on .sy-hl{fill:rgba(40,130,230,.18)}
+.tm-sy .row2{align-items:center}
+.tm-sy .row2 select{flex:none;width:auto;min-width:96px}
+.tm-sy-n{font-size:calc(12.5px*var(--fs,1));margin:8px 2px 0}
+.tm-sy-tg{width:100%;margin-top:8px}
+.tm-sy-tg svg{width:16px;height:16px;vertical-align:-3px}
+.tm-sy.cmp .tm-sy-h{font-size:calc(13px*var(--fs,1))}
+/* koma eğitimi ve akort karşılaştırıcı */
+.tm-km .tm-krw{margin:8px 0 4px}
+.tm-kr{width:100%;height:auto;display:block}
+.tm-km .tm-kd{font-size:calc(14px*var(--fs,1));margin-top:6px}
+.tm-km .tm-hold{background:var(--line);height:8px;margin:6px 4px}
+.tm-km .tm-hold b{height:8px;background:#1e8a4c}
+.tm-ak select{margin-bottom:8px}
+.tm-akh{font-size:calc(12px*var(--fs,1));margin:0 2px 6px}
+.tm-akr{border-top:1px solid var(--line);padding:7px 2px}
+.tm-akr .h{display:flex;align-items:center;gap:8px}
+.tm-akr .h b{flex:1;font-size:calc(13.5px*var(--fs,1))}
+.tm-akr .c{font-variant-numeric:tabular-nums;font-size:calc(13px*var(--fs,1));word-spacing:4px;margin-top:2px}
+.tm-akr .d{font-variant-numeric:tabular-nums;font-size:calc(12.5px*var(--fs,1));color:var(--muted);word-spacing:4px}
+.tm-akr.ref .h b,.tm-akr.ref .c{color:var(--gold)}
 
 </style>
 </head>
@@ -4896,7 +4928,7 @@ window.KontrpuanData.SOL = {"kp1-1":"{\"rh\":[],\"p\":[[\"A4\"],[\"D5\"],[\"C5\"
 (function () {
 'use strict';
 const H = window.Harmony, D = window.ArmoniData, GL = window.GLYPHS, AS = window.ASSETS || {};
-const APP = _T(1169), VERSION = '7.1';
+const APP = _T(1169), VERSION = '7.2';
 const VOICES = H.VOICES, VTR = H.VTR;
 const VCOL = { S: '#c0392b', A: '#1e8449', T: '#1f5fa8', B: '#7d3c98' };
 const INK = '#1b1b1b', SOLCOL = '#0e6f78';
@@ -5035,7 +5067,7 @@ const routes = [
   [/^\/yy20\/matris$/, viewYyMatris], [/^\/yy20\/sozluk$/, viewYyGloss], [/^\/yy20\/kaynak$/, viewYyRefs],
   [/^\/tm$/, viewTmHub], [/^\/tm\/dersler\/(m|f)$/, viewTmLessons], [/^\/tm\/ders\/([\w-]+)$/, viewTmLesson], [/^\/tm\/egitim\/(\w+)$/, viewTmTrain], [/^\/tm\/yazma$/, viewTmYazma],
   [/^\/kl\/(\w+)$/, viewKl], [/^\/caz\/eslik$/, viewJzPlay], [/^\/caz\/ezgi$/, viewJzLine], [/^\/kart$/, viewSrs], [/^\/kart\/calis$/, viewSrsStudy], [/^\/kagit$/, viewWs],
-  [/^\/tm\/usul$/, viewTmUsul], [/^\/tm\/makam$/, viewTmMakam], [/^\/tm\/sozluk$/, viewTmGloss], [/^\/tm\/kaynak$/, viewTmRefs]
+  [/^\/tm\/usul$/, viewTmUsul], [/^\/tm\/makam$/, viewTmMakam], [/^\/tm\/koma(?:\/(olcer))?$/, viewTmKoma], [/^\/tm\/akort$/, viewTmAkort], [/^\/tm\/sozluk$/, viewTmGloss], [/^\/tm\/kaynak$/, viewTmRefs]
 ];
 let cleanup = null;
 function route() {
@@ -6641,6 +6673,13 @@ function viewAbout() {
   pg.appendChild(el('div', { class: 'hero', style: 'padding-top:10px' }, (AS.logo ? `<img src="${AS.logo}" alt="ProjectX">` : '') + _F(1515,[esc(APP),VERSION])));
   pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Uygulama', 'The app')}</h3><p>${J('Bu rehber; armoni, kontrpuan, form bilgisi, kulak eğitimi, caz ve Türk müziği çalışmak için hazırlandı. Armoni bölümünde verilen bas (şifreli bas) ya da verilen soprano üzerine dört sesli yazı yazarsınız; kontrpuan bölümünde Fux’un tür kontrpuanından kanon, envansiyon ve füg sergisine kadar çalışırsınız. Uygulama çözümünüzü konservatuvar kitaplarındaki kurallara göre denetler, her hatayı nedeni ve düzeltme yoluyla açıklar.', 'This guide is for studying harmony, counterpoint, musical form, ear training, jazz and Turkish music. In the harmony section you write four-part harmony over a given bass (figured bass) or a given soprano; in the counterpoint section you work from Fux’s species counterpoint up to canon, invention and fugal exposition. The app checks your solution against the rules of conservatory textbooks and explains each error with its reason and a fix.')}</p><p>${J('Form Bilgisi, İleri Armoni, 20. Yüzyıl Armonisi, Caz ve Türk Müziği bölümlerinde dersler, eğitimler ve çalışmalar bulunur; dersler Türkçe ve uluslararası akademik kaynaklara dayanır ve her bölümün kaynakçası uygulamadadır. Araçlar sekmesinde tekrar kartları, çalışma kâğıtları, sınav modu ve yedekleme yer alır.', 'The Form, Advanced Harmony, 20th-Century Harmony, Jazz and Turkish Music sections contain lessons, drills and exercises; the lessons draw on Turkish and international academic sources, and each section’s bibliography is in the app. The Tools tab holds review cards, worksheets, exam mode and backup.')}</p><p>${J('Tüm içerik cihazınızda çalışır; internet bağlantısı gerekmez.', 'Everything runs on your device; no internet connection is needed.')}</p><p class="muted" style="font-size:calc(12.5px*var(--fs,1))">${J('Bach koralleri', 'Bach chorales')}: J. S. Bach, 371 Vierstimmige Choralgesänge; ${J('dijital kodlama', 'digital encoding')} Craig Stuart Sapp (KernScores, bach-370-chorales). ${J('AEU değiştirme işaretlerinin çizimi', 'AEU accidental outlines')}: Bravura (Steinberg Media Technologies, SIL Open Font License 1.1).</p>`));
   pg.appendChild(el('div', { class: 'box priv' }, `<h3>${J('Gizlilik', 'Privacy')}</h3><p>${J('Uygulama kişisel veri toplamaz; reklam, izleme ya da hesap yoktur. Çalışmalarınız, ayarlarınız ve ilerlemeniz yalnızca bu cihazda saklanır; yedek dosyası yalnızca siz dışa aktardığınızda oluşturulur.', 'The app collects no personal data; there are no ads, no tracking and no accounts. Your work, settings and progress are stored only on this device; a backup file is created only when you export one.')}</p><p>${J('İnternet yalnızca yeni sürüm denetimi için kullanılır: GitHub Pages’teki küçük bir sürüm dosyası (version.json) okunur, isteğe kişisel bilgi eklenmez. Mikrofon yalnızca “Söyle” çalışmasında, izin verdiğinizde, perdeyi cihaz içinde algılamak için kullanılır; ses kaydedilmez ve gönderilmez. MIDI klavye de yalnızca cihaz içinde çalışır.', 'The internet is used only to check for a new version: a small version file (version.json) is read from GitHub Pages, and no personal information is added to the request. The microphone is used only in the “Sing” exercise, with your permission, to detect pitch on the device; nothing is recorded or sent. MIDI keyboard input also stays on the device.')}</p><p><a href="https://razaleus.github.io/Armoni/privacy.html" target="_blank" rel="noopener">${J('Gizlilik politikasının tam metni', 'Full privacy policy')}</a></p>`));
+  pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Sürüm 7.2’de yeni', 'New in version 7.2')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
+    J('<b>Seyir örnekleri</b>: 30 makamın her biri için çalınabilir şematik seyir (giriş, güçlüde yarım karar, asma kararlar, yedenle tam karar); donanımlı yazım, çalarken nota vurgulanır', '<b>Seyir examples</b>: a playable schematic seyir for each of the 30 makams (opening, half cadence on the güçlü, temporary cadences, final cadence with the leading tone); written with key signatures, the current note is highlighted during playback'),
+    J('<b>Seyir ve kararlar</b> dersi ve <b>Seyir kulağı</b> eğitimi: aynı perdeleri kullanan makamları seyrinden ayırt etme', 'A <b>Seyir and cadences</b> lesson and a <b>Seyir ear</b> drill: telling apart makams that share their pitches by their seyir'),
+    J('<b>Perde söyleme</b> (mikrofon): çeşni içinde, durağa göre ve 1 koma komşu perdelerle; söylenen perdenin kaç koma saptığı gösterilir. <b>Koma ölçer</b>: en yakın AEU perdesi ve sapma', '<b>Pitch singing</b> (microphone): within a çeşni, from the durak and with 1-comma neighbours; shows how many commas the sung pitch deviates. <b>Comma meter</b>: nearest AEU pitch and deviation'),
+    J('<b>Akort sistemleri</b> dersi ve <b>akort karşılaştırıcı</b>: Pisagor, saf ses, ortalama ton, eşit akort ve 53 koma; makam çeşnileri ile piyanodaki karşılıklarının sesli karşılaştırması', 'A <b>Tuning systems</b> lesson and a <b>tuning comparison</b> tool: Pythagorean, just, meantone, equal temperament and 53 commas; makam çeşnis compared by ear with their piano equivalents'),
+    J('Karcığar, hümâyun, çârgâh, nihâvend ve hüzzamın seyir türleri eklendi (DİA ve Gürmeriç’e göre)', 'Seyir types added for karcığar, hümâyun, çârgâh, nihâvend and hüzzam (after DİA and Gürmeriç)')
+  ].map(x => '<li>' + x + '</li>').join('')}</ul>`));
   pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Sürüm 7.1’de yeni', 'New in version 7.1')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
     J('<b>Ritmik dikte ve ritim okuma</b> (Kulak): ritimler piyano sesiyle çalınır, uzun notalar tam süreleriyle duyulur; isteğe bağlı yumuşak metronom vuruşları', '<b>Rhythmic dictation and rhythm reading</b> (Ear): rhythms are played with a piano sound and long notes sound for their full length; optional soft metronome clicks'),
     J('<b>Caz stilleri</b>: 26 alt türün her birinde yakından bakış, açıklamalı dinleme rehberi (üçer kayıt), çalınabilir stil örneği (bas, eşlik ve davul; tempo ayarı, partileri susturma) ve karakteristik ritim figürleri', '<b>Jazz styles</b>: for each of the 26 substyles a closer look, an annotated listening guide (three recordings each), a playable style example (bass, comping and drums; tempo control, muting parts) and characteristic rhythm figures'),
@@ -17726,7 +17765,8 @@ function crsTrain(o) {
     area.appendChild(g);
     if (st.done) {
       const ok = st.picked === q.answer;
-      area.appendChild(el('div', { class: 'box ear-fb ' + (ok ? 'ok' : 'bad') }, `<p><b>${ok ? J('Doğru!', 'Correct!') : J('Olmadı.', 'Not quite.')}</b> ${q.reveal}</p>${q.svg || ''}`));
+      const fb = area.appendChild(el('div', { class: 'box ear-fb ' + (ok ? 'ok' : 'bad') }, `<p><b>${ok ? J('Doğru!', 'Correct!') : J('Olmadı.', 'Not quite.')}</b> ${q.reveal}</p>${q.svg || ''}`));
+      if (q.svgEl) fb.appendChild(q.svgEl);
       area.appendChild(el('button', { class: 'btn gold', style: 'width:100%;margin-top:6px', onclick: next }, J('Sonraki ›', 'Next ›')));
     }
   }
@@ -19866,13 +19906,13 @@ const TM_MK = {
     t: ['Dügâhta bûselik beşlisi + hüseynîde kürdî dörtlüsü (ya da hicaz dörtlüsü); güçlü hüseynî, yeden nîm-zirgüle.', 'Bûselik pentachord on dügâh + kürdî (or hicaz) tetrachord on hüseynî; dominant hüseynî, leading tone nîm-zirgüle.'] },
   huseyni: { n: 'Hüseynî', d0: tmN(5, 4), parts: ['huseyni5', 'ussak4'], g: 4, y: tmN(4, 4), sy: 'ic', lv: 2,
     t: ['Dügâhta hüseynî beşlisi + hüseynîde uşşak dörtlüsü; güçlü hüseynî.', 'Hüseynî pentachord on dügâh + uşşak tetrachord on hüseynî; dominant hüseynî.'] },
-  karcigar: { n: 'Karcığar', d0: tmN(5, 4), parts: ['ussak4', 'hicaz5'], g: 3, y: tmN(4, 4), sy: null, lv: 2,
+  karcigar: { n: 'Karcığar', d0: tmN(5, 4), parts: ['ussak4', 'hicaz5'], g: 3, y: tmN(4, 4), sy: 'ic', lv: 2,
     t: ['Dügâhta uşşak dörtlüsü + nevâda hicaz beşlisi.', 'Uşşak tetrachord on dügâh + hicaz pentachord on nevâ.'] },
-  humayun: { n: 'Hümâyun', d0: tmN(5, 4), parts: ['hicaz4', 'buselik5'], g: 3, y: tmN(4, 4), sy: null, lv: 2,
+  humayun: { n: 'Hümâyun', d0: tmN(5, 4), parts: ['hicaz4', 'buselik5'], g: 3, y: tmN(4, 4), sy: 'ic', lv: 2,
     t: ['Dügâhta hicaz dörtlüsü + nevâda bûselik beşlisi; donanımda dik kürdî ve nîm hicaz.', 'Hicaz tetrachord on dügâh + bûselik pentachord on nevâ; dik kürdî and nîm hicaz in the signature.'] },
-  cargah: { n: 'Çârgâh', d0: tmN(0, 5), parts: ['cargah5', 'cargah4'], g: 4, y: tmN(6, 4), sy: null, lv: 2,
+  cargah: { n: 'Çârgâh', d0: tmN(0, 5), parts: ['cargah5', 'cargah4'], g: 4, y: tmN(6, 4), sy: 'c', lv: 2,
     t: ['Çârgâh perdesinde çârgâh beşlisi + gerdaniyede çârgâh dörtlüsü; AEU kuramının “ana dizisi”, repertuvarda seyrek.', 'Çârgâh pentachord on çârgâh + çârgâh tetrachord on gerdaniye; the “basic scale” of AEU theory, rare in the repertoire.'] },
-  nihavend: { n: 'Nihâvend', d0: tmN(4, 4), parts: ['buselik5', 'kurdi4'], g: 4, y: null, sy: null, lv: 2,
+  nihavend: { n: 'Nihâvend', d0: tmN(4, 4), parts: ['buselik5', 'kurdi4'], g: 4, y: null, sy: 'ic', lv: 2,
     t: ['Rast perdesinde bûselik beşlisi + nevâda kürdî (ya da hicaz) dörtlüsü: bûselik dizisinin rast perdesine göçürülmüş biçimi (şed).', 'Bûselik pentachord on rast + kürdî (or hicaz) tetrachord on nevâ: the bûselik scale transposed to rast (a şed makam).'] },
   uzzal: { n: 'Uzzâl', d0: tmN(5, 4), parts: ['hicaz5', 'ussak4'], g: 4, y: tmN(4, 4), sy: 'ic', lv: 3,
     t: ['Dügâhta hicaz beşlisi + hüseynîde uşşak dörtlüsü. Perdeleri hicazla aynıdır; güçlüsü hüseynî olduğu için seyri farklıdır.', 'Hicaz pentachord on dügâh + uşşak tetrachord on hüseynî. Same pitches as hicaz; its dominant is hüseynî, so its melodic path differs.'] },
@@ -19889,7 +19929,7 @@ const TM_MK = {
   /* ---------- ileri: şed ve birleşik makamlar (TDV İslâm Ansiklopedisi maddeleri; Özkan 2006) ---------- */
   segah: { n: 'Segâh', d0: tmN(6, 4, -1), iv: [5, 9, 8, 9, 5, 13, 4], parts: ['segah5', 'hicaz4'], g: 2, g2: 4, y: tmN(5, 4, 4), sy: 'c', lv: 4, grp: 'seg',
     t: ['Segâh perdesinde segâh beşlisi (S T K T) + eviçte hicaz dörtlüsü. Güçlü nevâ, ikinci güçlü eviç; yeden kürdî (bakiye diyezli la). Eviç yerine acem gelince eksik segâh beşlisi (S T K S) oluşur. Donanım: si ve mi için koma bemolü, fa için bakiye diyezi.', 'Segâh pentachord (S T K T) on segâh + hicaz tetrachord on eviç. Güçlü nevâ, second güçlü eviç; leading tone kürdî (A with a bakiye sharp). When acem replaces eviç, the incomplete segâh pentachord (S T K S) appears. Signature: koma flats on B and E, a bakiye sharp on F.'] },
-  huzzam: { n: 'Hüzzam', d0: tmN(6, 4, -1), iv: [5, 9, 5, 12, 5, 13, 4], parts: ['huzzam5', 'hicaz4'], g: 2, y: tmN(5, 4, 4), sy: null, lv: 4, grp: 'seg',
+  huzzam: { n: 'Hüzzam', d0: tmN(6, 4, -1), iv: [5, 9, 5, 12, 5, 13, 4], parts: ['huzzam5', 'hicaz4'], g: 2, y: tmN(5, 4, 4), sy: 'ic', lv: 4, grp: 'seg',
     t: ['Segâhta hüzzam beşlisi + eviçte hicaz dörtlüsü. Dizide nevâ üzerinde de bir hicaz dörtlüsü vardır; seyirde nevâdaki hümâyun dizisi çok kullanılır. Güçlü nevâ (hicaz çeşnisiyle yarım karar), yeden kürdî. Donanım: si koma bemolü (segâh), mi bakiye bemolü (hisar), fa bakiye diyezi (eviç).', 'Hüzzam pentachord on segâh + hicaz tetrachord on eviç. The scale also holds a hicaz tetrachord on nevâ, and the hümâyun scale on nevâ is much used in the seyir. Güçlü nevâ (half cadence with hicaz), leading tone kürdî. Signature: koma flat on B (segâh), bakiye flat on E (hisar), bakiye sharp on F (eviç).'] },
   suzinak: { n: 'Sûzinâk', d0: tmN(4, 4), parts: ['rast5', 'hicaz4'], g: 4, y: tmN(3, 4, 4), sy: null, lv: 4, grp: 'rst',
     t: ['Rast perdesinde rast beşlisi + nevâda hicaz dörtlüsü: alt yarısı rast, üst yarısı hicaz renginde. Aynı perdeler ikinci derecede (dügâh) karcığar, üçüncü derecede (segâh) hüzzam dizisini barındırır (Özkan, DİA “Makam”).', 'Rast pentachord on rast + hicaz tetrachord on nevâ: rast colour below, hicaz above. The same pitches hold the karcığar scale on the second degree (dügâh) and the hüzzam scale on the third (segâh) (Özkan, DİA “Makam”).'] },
@@ -19970,8 +20010,8 @@ if (typeof module !== 'undefined' && module.exports) {
 const TMD = {};
 TMD.UNITS = {
   m: [['Makam ve Usul', 'Makam and Usul'],
-    ['Türk makam müziğinin kuramı: Arel-Ezgi-Uzdilek ses sistemi ve koma aralıkları, dörtlü ve beşliler, makamın öğeleri (durak, güçlü, yeden, seyir) temel ve ileri (şed ve birleşik) makamlar; usul ve düm–tek vuruşları.',
-      'The theory of Turkish makam music: the Arel-Ezgi-Uzdilek pitch system and comma intervals, tetrachords and pentachords, the elements of a makam (durak, güçlü, yeden, seyir) basic and advanced (şed and compound) makams; usul and düm–tek strokes.']],
+    ['Türk makam müziğinin kuramı: Arel-Ezgi-Uzdilek ses sistemi, koma aralıkları ve akort sistemleri; dörtlü ve beşliler, makamın öğeleri (durak, güçlü, yeden), seyir ve kararlar, temel ve ileri (şed ve birleşik) makamlar; usul ve düm–tek vuruşları.',
+      'The theory of Turkish makam music: the Arel-Ezgi-Uzdilek pitch system, comma intervals and tuning systems; tetrachords and pentachords, the elements of a makam (durak, güçlü, yeden), seyir and cadences, basic and advanced (şed and compound) makams; usul and düm–tek strokes.']],
   f: [['Formlar ve Çok Seslilik', 'Forms and Polyphony'],
     ['Saz ve söz eserlerinin formları, Türk halk müziği, Kemal İlerici’nin dörtlü armoni sistemi ve Cumhuriyet döneminde çok sesli Türk müziği.',
       'Instrumental and vocal forms, Turkish folk music, Kemal İlerici’s quartal harmony system and polyphonic Turkish music in the Republican era.']]
@@ -20005,6 +20045,42 @@ TMD.L = [
     r: ['arel1991', 'ezgi1933', 'ozkan2006', 'meb_tmt', 'smufl', 'bravura', 'signell1977', 'yarman2008', 'bozkurt2009', 'feldman1996'] },
 
   /* ---------- m2 ---------- */
+  { id: 'akort', u: 'm', t: ['Akort sistemleri: Pisagor’dan 53 komaya', 'Tuning systems: from Pythagoras to 53 commas'],
+    s: ['Sent ve frekans oranı; Pisagor akordu, saf ses, ortalama ton, eşit akort; 53 eşit bölüm ve AEU; kuram ve icra. Sesli karşılaştırma.', 'Cents and frequency ratios; Pythagorean tuning, just intonation, meantone, equal temperament; the 53-fold division and AEU; theory and practice. With audio comparison.'],
+    b: [
+      ['p', 'Bir akort sistemi, bir müzik geleneğindeki perdelerin yüksekliğini sayıyla belirler. Aralıklar iki biçimde ölçülür: frekans oranıyla (sekizli 2:1, tam beşli 3:2) ya da <b>sent</b> ile. Sekizli 1200 sent, eşit akortlu yarım ses 100 senttir; AEU’nun koması (sekizlinin 53’te biri) yaklaşık 22,64 sent eder.',
+        'A tuning system fixes the pitch of the notes of a musical tradition in numbers. Intervals are measured in two ways: as frequency ratios (octave 2:1, perfect fifth 3:2) or in <b>cents</b>. The octave is 1200 cents and the equal-tempered semitone 100 cents; the AEU comma (one 53rd of the octave) is about 22.64 cents.'],
+      ['h', 'Pisagor akordu', 'Pythagorean tuning'],
+      ['p', 'Saf beşliler (3:2, 701,96 sent) art arda dizilerek kurulur. On iki beşli, yedi sekizliyi yaklaşık 23,46 sent aşar; bu farka <b>Pisagor koması</b> denir. Pisagor büyük üçlüsü (81:64, 407,82 sent) saf büyük üçlüden 21,51 sent geniştir; bu ikinci farka <b>sintonik koma</b> (81:80) denir (Barbour 1951).',
+        'It is built by stacking pure fifths (3:2, 701.96 cents). Twelve fifths overshoot seven octaves by about 23.46 cents: the <b>Pythagorean comma</b>. The Pythagorean major third (81:64, 407.82 cents) is 21.51 cents wider than the pure major third; this second difference is the <b>syntonic comma</b> (81:80) (Barbour 1951).'],
+      ['h', 'Saf ses ve ortalama ton', 'Just intonation and meantone'],
+      ['p', 'Saf akortta büyük üçlü 5:4 (386,31 sent), küçük üçlü 6:5 (315,64 sent) oranındadır; birlikte çalınan sesler vuruşsuz, dingin tınlar. Ama tondan tona geçerken aynı adlı perdenin farklı yükseklikler alması gerekir; sabit perdeli çalgılarda bu mümkün değildir. ¼ koma ortalama tonda beşliler sintonik komanın dörtte biri kadar (yaklaşık 5,4 sent) daraltılır, böylece büyük üçlüler saf olur; bedeli, az kullanılan tonlarda kulağı rahatsız eden “kurt” beşlisidir. Rönesans ve Barok klavyelerinde yaygın olan bu akortun ardından gelen “iyi” akortlar (ör. Werckmeister) tonlara farklı renkler bırakarak her tonu kullanılır kılmıştır (Lindley 2001).',
+        'In just intonation the major third is 5:4 (386.31 cents) and the minor third 6:5 (315.64 cents); notes sounded together are beatless and calm. But moving from key to key, a note with the same name would need different pitches, which fixed-pitch instruments cannot provide. In ¼-comma meantone the fifths are narrowed by a quarter of the syntonic comma (about 5.4 cents) so that major thirds become pure; the price is a jarring “wolf” fifth in remote keys. Common on Renaissance and Baroque keyboards, it was followed by “good” temperaments (e.g. Werckmeister) that made every key usable while leaving each its own colour (Lindley 2001).'],
+      ['h', 'Eşit akort', 'Equal temperament'],
+      ['p', 'Sekizliyi on iki eşit yarım sese böler (her biri 100 sent). Beşli 700 senttir, saf beşliden yalnızca 1,96 sent dar; büyük üçlü 400 senttir, saf üçlüden 13,69 sent geniş. Bütün tonlar aynı biçimde kullanılabildiği için zamanla Batı müziğinde neredeyse tek ölçü olmuştur; Duffin (2007) bunun bedelinin üçlülerin saflığı olduğunu savunur.',
+        'It divides the octave into twelve equal semitones of 100 cents. The fifth is 700 cents, only 1.96 cents narrower than pure; the major third is 400 cents, 13.69 cents wider than pure. Because every key works the same way, it gradually became almost the only standard in Western music; Duffin (2007) argues that the price was the purity of the thirds.'],
+      ['h', '53 eşit bölüm ve AEU', 'The 53-fold division and AEU'],
+      ['p', 'Çinli kuramcı Jing Fang (MÖ 78–37), art arda 53 saf beşlinin 31 sekizliye çok yakın düştüğünü fark etmişti; aynı gözlemi 17. yüzyılda Nicholas Mercator da yaptı. Sekizliyi 53 eşit parçaya bölmek tam beşliyi 31 koma (701,89 sent, saftan yalnızca 0,07 sent dar), saf büyük üçlüyü 17 koma (384,91 sent), Pisagor üçlüsünü 18 koma (407,55 sent) ile verir. Bu birime Holder koması denir; Bozkurt ve arkadaşları (2009), komanın Holder’a mal edilmesinin yanlış olduğunu, Mersenne’in 1637’de onu Belçikalı mühendis Jean Galle’ye dayandırdığını aktarır.',
+        'The Chinese theorist Jing Fang (78–37 BCE) noticed that 53 pure fifths come very close to 31 octaves; Nicholas Mercator made the same observation in the 17th century. Dividing the octave into 53 equal parts gives the perfect fifth as 31 commas (701.89 cents, only 0.07 cents narrower than pure), the pure major third as 17 commas (384.91 cents) and the Pythagorean third as 18 commas (407.55 cents). The unit is called the Holdrian comma; Bozkurt and colleagues (2009) report that attributing it to Holder is wrong and that Mersenne, in 1637, credited it to the Belgian engineer Jean Galle.'],
+      ['p', 'Arel-Ezgi-Uzdilek kuramı sekizliyi bu 53 komaya böler ve aralarından 24 perde seçer; aralıklar koma sayısıyla adlandırılır: koma (1), bakiye (4), küçük mücennep (5), büyük mücennep (8), tanînî (9) ve artık ikili (12–13). AEU perdeleri Pisagor dizisinden türetilmiştir; 53 eşit bölüm onları 1 sentten az farkla verir (Arel 1991). Uygulama perdeleri bu 53 komalık değerlerle çalar.',
+        'Arel-Ezgi-Uzdilek theory divides the octave into these 53 commas and selects 24 pitches; intervals are named by their number of commas: koma (1), bakiye (4), küçük mücennep (5), büyük mücennep (8), tanînî (9) and the augmented second (12–13). The AEU pitches derive from the Pythagorean series, which the 53-fold division reproduces to within less than one cent (Arel 1991). The app plays pitches at these 53-comma values.'],
+      ['ak'],
+      ['h', 'Kuram ve icra', 'Theory and practice'],
+      ['p', 'Ölçümler, usta icracıların bazı perdeleri AEU değerlerinden farklı bastığını gösterir. Bozkurt ve arkadaşları (2009), dokuz makamda kayıtlardan otomatik olarak çıkardıkları perde yüksekliklerini farklı kuramsal modellerle karşılaştırmıştır; Yarman (2008) bu tür farkları karşılamak için 79 sesli bir akort önermiştir. Uygulamadaki “Perde söyleme” eğitimi hedef olarak AEU değerlerini kullanır; icrada perdelerin bağlama göre birkaç koma oynayabileceğini unutmayın.',
+        'Measurements show that master performers place some pitches differently from their AEU values. Bozkurt and colleagues (2009) compared pitches extracted automatically from recordings in nine makams with several theoretical models; Yarman (2008) proposed a 79-tone tuning to accommodate such differences. The app’s “Pitch singing” drill uses AEU values as targets; remember that in performance pitches may shift by a few commas depending on context.'],
+      ['note', 'Akort karşılaştırıcı Türk Müziği sekmesinin Araçlar bölümünde de var. Koma ölçer, söylediğiniz ya da çaldığınız sesin en yakın AEU perdesini ve ondan sapmasını gösterir.', 'The tuning comparison is also under Tools in the Turkish Music tab. The comma meter shows the nearest AEU pitch to what you sing or play and how far you are from it.']
+    ],
+    q: [
+      [['Pisagor koması yaklaşık kaç senttir?', 'About how many cents is the Pythagorean comma?'], ['23,46', '21,51', '22,64', '13,69'], 0, ['On iki saf beşli yedi sekizliyi 23,46 sent aşar. 21,51 sintonik koma, 22,64 AEU koması (53’te bir sekizli), 13,69 eşit akortlu büyük üçlünün saf üçlüden farkıdır.', 'Twelve pure fifths exceed seven octaves by 23.46 cents. 21.51 is the syntonic comma, 22.64 the AEU comma (a 53rd of the octave), 13.69 the gap between the equal-tempered and the pure major third.']],
+      [['Saf büyük üçlünün frekans oranı nedir?', 'What is the frequency ratio of the pure major third?'], ['5:4', '81:64', '3:2', '6:5'], 0, ['5:4 = 386,31 sent. 81:64 Pisagor üçlüsü, 3:2 tam beşli, 6:5 saf küçük üçlüdür.', '5:4 = 386.31 cents. 81:64 is the Pythagorean third, 3:2 the perfect fifth, 6:5 the pure minor third.']],
+      [['Eşit akortlu büyük üçlü saf büyük üçlüye göre nasıldır?', 'How does the equal-tempered major third compare with the pure one?'], [['Yaklaşık 13,7 sent geniş', 'About 13.7 cents wider'], ['Yaklaşık 13,7 sent dar', 'About 13.7 cents narrower'], ['Aynı', 'The same'], ['Yaklaşık 2 sent geniş', 'About 2 cents wider']], 0, ['400 − 386,31 = 13,69 sent. Eşit akortta beşli ise saftan yalnızca 1,96 sent dardır.', '400 − 386.31 = 13.69 cents. The equal-tempered fifth, by contrast, is only 1.96 cents narrower than pure.']],
+      [['Sekizlinin 53 eşit bölümünde tam beşli kaç komadır?', 'In the 53-fold division of the octave, how many commas is the perfect fifth?'], ['31', '22', '9', '53'], 0, ['31 koma = 701,89 sent; saf beşliden yalnızca 0,07 sent dar. 22 koma tam dörtlü, 9 koma tanînî, 53 koma sekizlidir.', '31 commas = 701.89 cents, only 0.07 cents narrower than pure. 22 commas is the perfect fourth, 9 the tanînî, 53 the octave.']],
+      [['AEU kuramı 53 komalık bölümden kaç perde seçer?', 'How many pitches does AEU theory choose from the 53 commas?'], ['24', '12', '17', '53'], 0, ['AEU sekizlide 24 perde kullanır; dizilerdeki aralıklar koma sayısıyla adlandırılır (1, 4, 5, 8, 9, 12–13).', 'AEU uses 24 pitches per octave; the steps of its scales are named by their number of commas (1, 4, 5, 8, 9, 12–13).']],
+      [['Makam müziği eşit akortlu piyanoda neden doğru çalınamaz?', 'Why can makam music not be played correctly on an equal-tempered piano?'], [['12 eşit yarım ses, segâh gibi ara perdeleri veremez', 'Twelve equal semitones cannot produce intermediate pitches such as segâh'], ['Piyanonun ses alanı dardır', 'The piano’s range is too narrow'], ['Piyanoda beşliler saftır', 'The piano’s fifths are pure'], ['Makamlarda sekizli yoktur', 'Makams have no octave']], 0, ['Segâh dügâhtan 8 koma (181 sent) tizdir; piyanoda ya si bemol (100 sent) ya da si (200 sent) olur.', 'Segâh lies 8 commas (181 cents) above dügâh; on the piano it becomes either B♭ (100 cents) or B (200 cents).']]
+    ],
+    terms: [['sent', 'cent'], ['Pisagor koması', 'Pythagorean comma'], ['sintonik koma', 'syntonic comma'], ['ortalama ton', 'meantone'], ['eşit akort', 'equal temperament'], ['Holder koması', 'Holdrian comma']],
+    listen: [['J. S. Bach: <i>Das wohltemperierte Klavier</i> (tarihî akortlu kayıtlarla eşit akortlu kayıtları karşılaştırın)', 'J. S. Bach: <i>The Well-Tempered Clavier</i> (compare recordings in historical and in equal temperament)'], ['Tanburi Cemil Bey: taksimler (perdelerin icradaki yerleri)', 'Tanburi Cemil Bey: taksims (pitch placement in performance)']],
+    r: ['barbour1951', 'lindley2001', 'duffin2007', 'arel1991', 'bozkurt2009', 'yarman2008'] },
   { id: 'cesniler', u: 'm', t: ['Dörtlüler, beşliler ve makamın öğeleri', 'Tetrachords, pentachords and the elements of a makam'],
     s: ['Altı temel dörtlü ve beşli; makam dizisi, durak, güçlü, yeden, seyir, asma karar ve geçki.', 'The six basic tetrachords and pentachords; the makam scale, durak, güçlü, yeden, seyir, temporary cadence and modulation.'],
     b: [
@@ -20050,6 +20126,44 @@ TMD.L = [
     r: ['ozkan2006', 'arel1991', 'dia_makam', 'ozkan2002', 'signell1977', 'feldman1996'] },
 
   /* ---------- m3b: ileri makamlar ---------- */
+  { id: 'seyir', u: 'm', t: ['Seyir ve kararlar', 'Seyir and cadences'],
+    s: ['Üç seyir türü, etkin çeşni; tam, yarım ve asma karar; aynı perdeleri kullanan makamları seyirden ayırt etme; çalınabilir seyir örnekleri.', 'The three types of seyir and the active çeşni; final, half and temporary cadences; telling apart makams that share their pitches; playable seyir examples.'],
+    b: [
+      ['p', 'Bir makamı yalnız dizisi tanımlamaz. Seyir, dizinin içinde belli kurallara bağlı olarak gezinmektir: ezginin hangi bölgeden başlayacağı, hangi perdelerde duracağı ve nasıl karar vereceği bu kurallarla belirlenir (DİA, “Makam”). Bu yüzden aynı perdeleri kullanan iki makam, seyirleri farklı olduğu için ayrı makamlardır.',
+        'A makam is not defined by its scale alone. Seyir is movement within the scale according to set rules: where the melody begins, on which pitches it pauses and how it reaches the final are fixed by these rules (DİA, “Makam”). This is why two makams that use the same pitches are still different makams: their seyir differs.'],
+      ['h', 'Üç seyir türü', 'Three types of seyir'],
+      ['ul', [
+        ['<b>Çıkıcı</b>: durak perdesinden, durak civarından ya da durağın altındaki seslerden başlar ve tize doğru gelişir (rast, uşşak, segâh).', '<b>Ascending (çıkıcı)</b>: starts on the durak, near it or below it, and develops upwards (rast, uşşak, segâh).'],
+        ['<b>İnici-çıkıcı</b>: güçlü civarından başlar; hem pest hem tiz yöne genişler (hicaz, hüseynî, nihâvend).', '<b>Descending-ascending (inici-çıkıcı)</b>: starts around the güçlü and spreads both downwards and upwards (hicaz, hüseynî, nihâvend).'],
+        ['<b>İnici</b>: tiz durak ya da civarından başlar ve pest seslere doğru iner (hicazkâr, mâhur, sultânîyegâh).', '<b>Descending (inici)</b>: starts on or near the upper durak and moves down to the lower register (hicazkâr, mâhur, sultânîyegâh).']]],
+      ['p', 'Harmancı (2011) bu üç türü <b>etkin çeşni</b> kavramıyla açıklar: çıkıcı seyirde etkin olan, durak üzerindeki çeşnidir; inici-çıkıcıda güçlü üzerindeki, inicide tiz durak üzerindeki çeşnidir. Seyrin başladığı bölge de bu etkin çeşninin bulunduğu yerdir.',
+        'Harmancı (2011) explains the three types through the idea of the <b>active çeşni</b>: in an ascending seyir the active one is the çeşni on the durak; in a descending-ascending seyir, the one on the güçlü; in a descending seyir, the one on the upper durak. The seyir begins in the region of this active çeşni.'],
+      ['h', 'Kararlar', 'Cadences'],
+      ['ul', [
+        ['<b>Tam karar</b>: makamın durağında yapılan ve ezgiyi bitiren karar; çoğu kez yedenden durağa gelinir.', '<b>Final cadence (tam karar)</b>: the cadence on the durak that ends the melody; usually approached from the leading tone.'],
+        ['<b>Yarım karar</b>: güçlü perdesinde yapılan, cümlenin bittiğini ama sözün sürdüğünü hissettiren duruş. Hicazda nevâda rast çeşnisiyle, hümâyunda yine nevâda bûselik çeşnisiyle yapılır.', '<b>Half cadence (yarım karar)</b>: a pause on the güçlü that closes the phrase while signalling that more is to come. In hicaz it falls on nevâ with the rast çeşni; in hümâyun, also on nevâ, with the bûselik çeşni.'],
+        ['<b>Asma karar</b>: seyir sırasında başka perdelerde, çoğu kez başka bir çeşniyle yapılan geçici duruş; makamın rengini zenginleştirir ve geçkilere kapı açar.', '<b>Temporary cadence (asma karar)</b>: a provisional stop on other pitches during the seyir, often with another çeşni; it enriches the makam’s colour and opens the way to modulations.']]],
+      ['p', 'Aşağıdaki örneklerde her cümlenin sonundaki duruş adıyla gösterilir. Notalara dokunmadan dinleyin, sonra hangi perdede durulduğunu ve hangi çeşninin duyulduğunu kendiniz söylemeye çalışın.', 'In the examples below the stop at the end of each phrase is named. Listen first, then try to say on which pitch the melody pauses and which çeşni you hear.'],
+      ['sy', 'rast'], ['sy', 'hicaz'], ['sy', 'hicazkar'],
+      ['h', 'Aynı perdeler, farklı seyir', 'Same pitches, different seyir'],
+      ['p', 'Hicaz, uzzâl, zirgüleli hicaz ve hümâyun aynı durağı (dügâh) ve aynı hicaz dörtlüsünü paylaşır; onları güçlüleri ve güçlünün üstündeki çeşni ayırır: hicazda nevâda rast, hümâyunda nevâda bûselik, uzzâlde hüseynîde uşşak, zirgüleli hicazda hüseynîde hicaz. Seyir sırasında bu makamlar birbirlerinin güçlülerinde asma karar yaparak birbirine geçer (DİA, “Hicaz”, “Hümâyun”).',
+        'Hicaz, uzzâl, zirgüleli hicaz and hümâyun share the same durak (dügâh) and the same hicaz tetrachord; their güçlü and the çeşni above it set them apart: rast on nevâ in hicaz, bûselik on nevâ in hümâyun, uşşak on hüseynî in uzzâl, hicaz on hüseynî in zirgüleli hicaz. During the seyir these makams pass into one another by making temporary cadences on each other’s güçlü (DİA, “Hicaz”, “Hümâyun”).'],
+      ['sy', 'uzzal'],
+      ['h', 'Seyri öğretmek için yazılan eserler', 'Pieces written to teach the seyir'],
+      ['p', 'Kâr-ı nâtıkta her makam için bir beyit yazılır, makamın adı mısralardan birinde geçer ve kısa bir besteyle o makamın seyri gösterilip karar verilir. Ahmet Şefik Gürmeriç’in makam seyirleri gibi öğretim notaları ve Harmancı’nın önerdiği “seyr-i nâtık” saz formu da aynı amaca hizmet eder (Harmancı 2011). Uygulamadaki örnekler bu fikirle hazırlanmış kısa, şematik ezgilerdir; usulsüz yazılmıştır ve gerçek eserlerin yerini tutmaz.',
+        'In a kâr-ı nâtık one couplet is written for each makam, the makam’s name appears in one of its lines, and a short setting shows that makam’s seyir and cadences. Teaching scores such as Ahmet Şefik Gürmeriç’s makam seyirs and the instrumental “seyr-i nâtık” form proposed by Harmancı serve the same purpose (Harmancı 2011). The examples in the app are short, schematic melodies made in this spirit; they are written without usul and do not replace real pieces.'],
+      ['note', '30 makamın her birinin seyir örneği makam kutusundaki “Seyir örneği” düğmesinde ve Makam Gezgini’ndedir. “Seyir Kulağı” eğitimi aynı perdeleri kullanan makamları seyrinden ayırt etmeyi çalıştırır.', 'A seyir example for each of the 30 makams is under the “Seyir example” button in every makam box and in the Makam Explorer. The “Seyir Ear” drill trains you to tell apart makams that share their pitches by their seyir.']
+    ],
+    q: [
+      [['İnici-çıkıcı seyir hangi bölgeden başlar?', 'Where does a descending-ascending seyir begin?'], [['Güçlü civarından', 'Around the güçlü'], ['Durak perdesinden', 'On the durak'], ['Tiz durak civarından', 'Around the upper durak'], ['Yedenden', 'On the leading tone']], 0, ['İnici-çıkıcı seyir güçlü civarından başlar ve iki yöne genişler; çıkıcı seyir durak çevresinden, inici seyir tiz durak çevresinden başlar.', 'A descending-ascending seyir begins around the güçlü and spreads both ways; an ascending one begins near the durak, a descending one near the upper durak.']],
+      [['Makamın durağında yapılan ve ezgiyi bitiren karara ne denir?', 'What is the cadence on the durak that ends the melody called?'], [['Tam karar', 'Tam karar (final cadence)'], ['Yarım karar', 'Yarım karar (half cadence)'], ['Asma karar', 'Asma karar (temporary cadence)'], ['Geçki', 'Geçki (modulation)']], 0, ['Tam karar durakta yapılır; yarım karar güçlüde, asma karar seyir sırasında başka perdelerde yapılır.', 'The final cadence is on the durak; the half cadence is on the güçlü, temporary cadences fall on other pitches during the seyir.']],
+      [['Hümâyunu hicazdan ayıran nedir?', 'What distinguishes hümâyun from hicaz?'], [['Nevâdaki yarım kararın çeşnisi: hümâyunda bûselik, hicazda rast', 'The çeşni of the half cadence on nevâ: bûselik in hümâyun, rast in hicaz'], ['Durak perdesi', 'The durak'], ['Hicaz dörtlüsünün yeri', 'The position of the hicaz tetrachord'], ['Yeden perdesi', 'The leading tone']], 0, ['İkisi de dügâhta hicaz dörtlüsüyle başlar ve güçlüleri nevâdır; hicazda nevâda rast, hümâyunda bûselik çeşnisiyle yarım karar yapılır.', 'Both start with the hicaz tetrachord on dügâh and both have nevâ as güçlü; hicaz makes its half cadence on nevâ with rast, hümâyun with bûselik.']],
+      [['Hicazkâr makamının seyrine nereden başlanır?', 'Where does the seyir of hicazkâr begin?'], [['Tiz durak gerdaniye civarından', 'Around the upper durak gerdaniye'], ['Rast perdesinden', 'On rast'], ['Nevâ civarından', 'Around nevâ'], ['Yegâhtan', 'On yegâh']], 0, ['Hicazkâr inici bir makamdır; seyre tiz durak gerdaniye civarından başlanır ve gerdaniyede yarım karar yapılır (DİA, “Hicazkâr”).', 'Hicazkâr is a descending makam; its seyir begins around the upper durak gerdaniye, where the half cadence is made (DİA, “Hicazkâr”).']],
+      [['Harmancı’ya göre inici seyirde etkin çeşni hangisidir?', 'According to Harmancı, which is the active çeşni in a descending seyir?'], [['Tiz durak üzerindeki çeşni', 'The çeşni on the upper durak'], ['Durak üzerindeki çeşni', 'The çeşni on the durak'], ['Güçlü üzerindeki çeşni', 'The çeşni on the güçlü'], ['Yeden üzerindeki çeşni', 'The çeşni on the leading tone']], 0, ['Çıkıcıda durak, inici-çıkıcıda güçlü, inicide tiz durak üzerindeki çeşni etkindir (Harmancı 2011).', 'The active çeşni is on the durak in an ascending seyir, on the güçlü in a descending-ascending one and on the upper durak in a descending one (Harmancı 2011).']]
+    ],
+    terms: [['seyir', 'seyir'], ['tam karar', 'final cadence'], ['yarım karar', 'half cadence'], ['asma karar', 'temporary cadence'], ['etkin çeşni', 'active çeşni'], ['kâr-ı nâtık', 'kâr-ı nâtık']],
+    listen: [['Ahmet Şefik Gürmeriç: makam seyirleri (öğretim notaları)', 'Ahmet Şefik Gürmeriç: makam seyirs (teaching scores)'], ['Kâr-ı nâtık örnekleri (makam adları sözlerde geçer)', 'Examples of kâr-ı nâtık (makam names appear in the lyrics)']],
+    r: ['dia_makam', 'harmanci2011', 'ozkan2006', 'signell1977'] },
   { id: 'ilerimakam', u: 'm', t: ['İleri makamlar: şed ve birleşik makamlar', 'Advanced makams: şed and compound makams'],
     s: ['Segâh ve hüzzam; rastta karar eden birleşik makamlar (sûzinâk, nikrîz, neveser); şed makamlar (mâhur, sultânîyegâh, şedaraban, evcârâ); acem aşîran, yegâh ve dügâhta karar eden birleşik makamlar (acemaşîran, ferahfezâ, acem-kürdî); ırakta karar edenler (ırak, bestenigâr).', 'Segâh and hüzzam; compound makams with their final on rast (sûzinâk, nikrîz, neveser); şed makams (mâhur, sultânîyegâh, şedaraban, evcârâ); compound makams ending on acem aşîran, yegâh and dügâh (acemaşîran, ferahfezâ, acem-kürdî); makams ending on ırak (ırak, bestenigâr).'],
     b: [
@@ -20234,7 +20348,17 @@ TMD.GL = [
   ['koma bemolü / koma diyezi', 'koma flat / koma sharp', ['Sesi 1 koma pesleştiren ya da tizleştiren AEU işareti; segâh perdesi koma bemollü si’dir.', 'The AEU sign lowering or raising a note by 1 comma; the pitch segâh is B with a koma flat.']],
   ['bakiye diyezi', 'bakiye sharp', ['Sesi 4 koma tizleştiren işaret; Batı’daki diyezle aynı görünür (eviç, nîm hicaz).', 'The sign raising a note by 4 commas; it looks like the Western sharp (eviç, nîm hicaz).']],
   ['küçük mücennep bemolü', 'small-mücennep flat', ['Sesi 5 koma pesleştiren işaret; Batı’daki bemolle aynı görünür (kürdî).', 'The sign lowering a note by 5 commas; it looks like the Western flat (kürdî).']],
-  ['eksik dörtlü', 'diminished fourth', ['Tam dörtlüden (22 koma) küçük dörtlü; sabâ dörtlüsü 18 komalık bir eksik dörtlüdür.', 'A fourth smaller than perfect (22 commas); the sabâ tetrachord is an 18-comma diminished fourth.']]
+  ['eksik dörtlü', 'diminished fourth', ['Tam dörtlüden (22 koma) küçük dörtlü; sabâ dörtlüsü 18 komalık bir eksik dörtlüdür.', 'A fourth smaller than perfect (22 commas); the sabâ tetrachord is an 18-comma diminished fourth.']],
+  ['tam karar', 'final cadence (tam karar)', ['Makamın durağında yapılan, ezgiyi bitiren karar; çoğu kez yedenle yapılır.', 'The cadence on the durak that ends the melody, usually approached from the leading tone.']],
+  ['yarım karar', 'half cadence (yarım karar)', ['Güçlüde yapılan, cümlenin bittiğini ama sözün sürdüğünü hissettiren duruş.', 'A pause on the güçlü that closes the phrase while signalling that more is to come.']],
+  ['etkin çeşni', 'active çeşni', ['Seyrin başladığı bölgedeki çeşni: çıkıcıda durak, inici-çıkıcıda güçlü, inicide tiz durak üzerindeki çeşni (Harmancı 2011).', 'The çeşni of the region where the seyir begins: on the durak (ascending), the güçlü (descending-ascending) or the upper durak (descending) (Harmancı 2011).']],
+  ['kâr-ı nâtık', 'kâr-ı nâtık', ['Her makam için bir beyitle o makamın seyrini gösteren, makam adlarının sözlerde geçtiği öğretici söz eseri.', 'A didactic vocal piece that shows each makam’s seyir with one couplet, naming the makam in the lyrics.']],
+  ['sent', 'cent', ['Aralık ölçüsü: sekizli 1200, eşit akortlu yarım ses 100 sent; AEU koması yaklaşık 22,64 sent.', 'A unit for intervals: the octave is 1200 cents, the equal-tempered semitone 100; the AEU comma is about 22.64 cents.']],
+  ['Pisagor koması', 'Pythagorean comma', ['On iki saf beşlinin yedi sekizliyi aştığı miktar (yaklaşık 23,46 sent).', 'The amount by which twelve pure fifths exceed seven octaves (about 23.46 cents).']],
+  ['sintonik koma', 'syntonic comma', ['Pisagor büyük üçlüsü (81:64) ile saf büyük üçlü (5:4) arasındaki fark, 81:80 (yaklaşık 21,51 sent).', 'The difference between the Pythagorean (81:64) and the pure (5:4) major third, 81:80 (about 21.51 cents).']],
+  ['ortalama ton', 'meantone', ['Beşlileri daraltarak büyük üçlüleri saf kılan akort; ¼ koma ortalama ton Rönesans ve Barok klavyelerinde yaygındı.', 'A tuning that narrows the fifths to make major thirds pure; ¼-comma meantone was common on Renaissance and Baroque keyboards.']],
+  ['eşit akort', 'equal temperament', ['Sekizliyi 12 eşit yarım sese bölen akort; bütün tonlar aynı biçimde kullanılabilir.', 'A tuning dividing the octave into 12 equal semitones, so that every key works the same way.']],
+  ['Holder koması', 'Holdrian comma', ['Sekizlinin 53’te biri (yaklaşık 22,64 sent); AEU’nun koması.', 'One 53rd of the octave (about 22.64 cents); the AEU comma.']],
 ];
 TMD.REFINTRO = ['Bu bölümdeki dersler aşağıdaki kaynaklara dayanır. Makam tanımları için Arel-Ezgi-Uzdilek kuramı ve TDV İslâm Ansiklopedisi’nin musiki maddeleri temel alınmıştır.', 'The lessons in this section draw on the sources below. Makam definitions follow Arel-Ezgi-Uzdilek theory and the music entries of the TDV İslâm Ansiklopedisi.'];
 TMD.REF = {
@@ -20248,6 +20372,10 @@ TMD.REF = {
   meb_tmt: ['MEB. <i>Müzik Okulları Türk Müziği Teori ve Uygulaması Dersi Öğretim Programı</i> (Türkiye Yüzyılı Maarif Modeli), “Türk Müziğinde Ses Değiştirici İşaretler” ünitesi. tymm.meb.gov.tr', 'Turkish Ministry of Education (MEB). <i>Curriculum for Turkish Music Theory and Practice in Music Schools</i> (Türkiye Yüzyılı Maarif Modeli), unit “Accidentals in Turkish music”. tymm.meb.gov.tr'],
   smufl: ['W3C Music Notation Community Group. <i>Standard Music Font Layout (SMuFL)</i>, “Arel-Ezgi-Uzdilek (AEU) accidentals”, U+E440–U+E447.', 'W3C Music Notation Community Group. <i>Standard Music Font Layout (SMuFL)</i>, “Arel-Ezgi-Uzdilek (AEU) accidentals”, U+E440–U+E447.'],
   bravura: ['Spreadbury, Daniel. <i>Bravura</i> müzik yazı tipi. Steinberg Media Technologies; SIL Open Font License 1.1. (Uygulamadaki AEU işaretlerinin çizimi.)', 'Spreadbury, Daniel. <i>Bravura</i> music font. Steinberg Media Technologies; SIL Open Font License 1.1. (Source of the AEU sign outlines in the app.)'],
+  barbour1951: 'Barbour, J. Murray. <i>Tuning and Temperament: A Historical Survey</i>. East Lansing: Michigan State College Press, 1951.',
+  lindley2001: 'Lindley, Mark. “Temperaments.” <i>Grove Music Online</i>. Oxford: Oxford University Press, 2001.',
+  duffin2007: 'Duffin, Ross W. <i>How Equal Temperament Ruined Harmony (and Why You Should Care)</i>. New York: W. W. Norton, 2007.',
+  harmanci2011: ['Harmancı, A. Başak. “Türk Mûsikîsinde Seyir Kavramı ve Yeni Bir Form: Seyr-i Nâtık.” <i>Çukurova Üniversitesi İlahiyat Fakültesi Dergisi</i> 11/2 (2011): 217–239.', 'Harmancı, A. Başak. “Türk Mûsikîsinde Seyir Kavramı ve Yeni Bir Form: Seyr-i Nâtık” [The concept of seyir in Turkish music and a new form]. <i>Çukurova Üniversitesi İlahiyat Fakültesi Dergisi</i> 11/2 (2011): 217–239.'],
   signell1977: 'Signell, Karl L. <i>Makam: Modal Practice in Turkish Art Music</i>. Seattle: Asian Music Publications, 1977.',
   feldman1996: 'Feldman, Walter. <i>Music of the Ottoman Court: Makam, Composition and the Early Ottoman Instrumental Repertoire</i>. Berlin: VWB, 1996.',
   yarman2008: ['Yarman, Ozan. “79-Tone Tuning & Theory for Turkish Maqam Music.” Doktora tezi, İstanbul Teknik Üniversitesi, 2008.', 'Yarman, Ozan. “79-Tone Tuning & Theory for Turkish Maqam Music.” PhD diss., Istanbul Technical University, 2008.'],
@@ -20270,7 +20398,8 @@ TMD.REF = {
   ilyasoglu1994: ['İlyasoğlu, Evin. <i>71 Türk Bestecisi</i>. İstanbul: Pan Yayıncılık, 1994.', 'İlyasoğlu, Evin. <i>71 Türk Bestecisi</i> [71 Turkish composers]. Istanbul: Pan Yayıncılık, 1994.']
 };
 TMD.REFG = [
-  [['Kuram ve ses sistemi', 'Theory and pitch system'], ['arel1991', 'ezgi1933', 'ozkan2006', 'ozkan2002', 'dia_makam', 'tanrikorur1988', 'ozturk2010', 'meb_tmt', 'smufl', 'bravura', 'signell1977', 'feldman1996', 'yarman2008', 'bozkurt2009']],
+  [['Kuram ve ses sistemi', 'Theory and pitch system'], ['arel1991', 'ezgi1933', 'ozkan2006', 'ozkan2002', 'dia_makam', 'harmanci2011', 'tanrikorur1988', 'ozturk2010', 'meb_tmt', 'smufl', 'bravura', 'signell1977', 'feldman1996', 'yarman2008', 'bozkurt2009']],
+  [['Akort ve akustik', 'Tuning and acoustics'], ['barbour1951', 'lindley2001', 'duffin2007']],
   [['Usul, formlar ve halk müziği', 'Usul, forms and folk music'], ['dia_fasil', 'brailoiu1951t', 'sarisozen1962', 'ekici2009', 'saygun1976']],
   [['Dörtlü armoni ve çok sesli Türk müziği', 'Quartal harmony and polyphonic Turkish music'], ['ilerici1970t', 'yalcin2012', 'yalcin2020', 'turan2019', 'albuz2020', 'yengi2017t', 'levent1996', 'sun1998', 'tutu1999', 'gul2024t', 'ilyasoglu1994']]
 ];
@@ -20490,7 +20619,7 @@ function tmMakamInfo(id) {
   return `<p class="tm-mi"><span style="color:${TM_COL.d}">●</span> ${J('Durak', 'Durak (final)')}: <b>${esc(tmPerde(sc[0], id))}</b> · <span style="color:${TM_COL.g}">●</span> ${J('Güçlü', 'Güçlü (dominant)')}: <b>${esc(tmPerde(sc[M.g], id))}</b>` +
     (M.g2 != null ? ` · ${J('2. güçlü', '2nd güçlü')}: ${esc(tmPerde(sc[M.g2]))}` : '') + (M.y ? ` · ${J('Yeden', 'Leading tone')}: ${esc(tmPerde(M.y))}` : '') + (M.sy ? ` · ${J('Seyir', 'Seyir')}: ${esc(JL(TM_SY[M.sy]))}` : '') + '</p>';
 }
-function tmMakamBox(id) {
+function tmMakamBox(id, noSy) {
   const M = TM_MK[id];
   const box = el('div', { class: 'adv-ex tm-mk' }, `<div class="adv-sh"><b>${esc(M.n)}</b><span class="adv-tag">${esc(tmPartsTxt(M))}</span></div>` +
     `<div class="ear-svg fit">${tmMakamSvg(id)}</div>${tmMakamInfo(id)}${tmAccList(tmScale(id))}<p class="muted adv-deg">${JL(M.t)}</p>`);
@@ -20498,6 +20627,14 @@ function tmMakamBox(id) {
   row.appendChild(advPlayBtn(() => tmPlayScale(id), J('Dizi', 'Scale')));
   row.appendChild(advPlayBtn(() => tmPlay(tmPlayCadence(id)), J('Güçlü → durak', 'Güçlü → durak')));
   box.appendChild(row);
+  if (!noSy && TM_SYD[id]) {
+    let syb = null;
+    const tb = el('button', { class: 'btn tm-sy-tg', 'aria-expanded': 'false', onclick: () => {
+      if (syb) { syb.remove(); syb = null; tb.setAttribute('aria-expanded', 'false'); tb.innerHTML = ic('note') + ' ' + esc(J('Seyir örneği', 'Seyir example')); stopAudio(); return; }
+      syb = tmSeyirBox(id, { compact: true }); box.appendChild(syb); tb.setAttribute('aria-expanded', 'true'); tb.innerHTML = ic('note') + ' ' + esc(J('Seyri gizle', 'Hide the seyir'));
+    } }, ic('note') + ' ' + esc(J('Seyir örneği', 'Seyir example')));
+    box.appendChild(tb);
+  }
   return box;
 }
 
@@ -20509,6 +20646,8 @@ function tmBlock(b, ctx) {
   if (k === 'cs') return tmCesniBox();
   if (k === 'cs2') return tmCesniBox(['segah5', 'huzzam5', 'saba4'], ['nikriz5']);
   if (k === 'aeu') return tmAeuBox();
+  if (k === 'ak') return tmAkortBox();
+  if (k === 'sy') { const w = el('div', { class: 'adv-ex' }, `<div class="adv-sh"><b>${esc(TM_MK[b[1]].n)}</b><span class="adv-tag">${J('seyir örneği', 'seyir example')}</span></div>`); w.appendChild(tmSeyirBox(b[1])); return w; }
   if (k === 'perde') return tmRulerBox();
   if (k === 'ilr') return tmIlericiBox(b[1]);
   return jzBlock(b, ctx);
@@ -20666,12 +20805,16 @@ function tmHomeBody(pg) {
   crsSection(pg, J('Eğitim', 'Drills'), [
     ['play', J('Çeşni Kulağı', 'Çeşni Ear'), J('Dörtlü ve beşlileri tanı', 'Identify tetrachords and pentachords'), '#/tm/egitim/cesni'],
     ['play', J('Makam Tanıma', 'Makam Recognition'), J('Kulaktan ya da notadan', 'By ear or from notation'), '#/tm/egitim/makam'],
+    ['play', J('Seyir Kulağı', 'Seyir Ear'), J('Aynı perdeli makamları seyrinden ayırt et', 'Tell same-pitch makams apart by their seyir'), '#/tm/egitim/seyir'],
     ['metro', J('Usul Kulağı', 'Usul Ear'), J('Düm–tek kalıbını tanı', 'Identify the düm–tek pattern'), '#/tm/egitim/usul'],
     ['sigma', J('Perde ve Aralık', 'Pitches and Intervals'), J('Perde yazımı, koma aralıkları', 'Pitch spelling, comma intervals'), '#/tm/egitim/perde'],
+    ['play', J('Perde Söyleme', 'Pitch Singing'), J('Mikrofonla: kaç koma saptığını gör', 'With the microphone: see how many commas you are off'), '#/tm/koma'],
     ['pen', J('Usul Yazma', 'Usul Writing'), J('Dinle ya da ezberden düm–tek yaz', 'Write düm–tek by ear or from memory'), '#/tm/yazma']]);
   crsSection(pg, J('Araçlar', 'Tools'), [
     ['metro', J('Usul Çalar', 'Usul Player'), J('10 usul, hız ayarı, sürekli çalma', '10 usuls, tempo, loop'), '#/tm/usul'],
-    ['list', J('Makam Gezgini', 'Makam Explorer'), J(Object.keys(TM_MK).length + ' makam: dizi, işaretler, güçlü, dörtlü akorlar', Object.keys(TM_MK).length + ' makams: scale, accidentals, güçlü, quartal chords'), '#/tm/makam']]);
+    ['sigma', J('Koma Ölçer', 'Comma Meter'), J('En yakın AEU perdesi ve sapma (mikrofon)', 'Nearest AEU pitch and deviation (microphone)'), '#/tm/koma/olcer'],
+    ['sigma', J('Akort Karşılaştırıcı', 'Tuning Comparison'), J('Pisagor, saf, ortalama ton, eşit, 53 koma', 'Pythagorean, just, meantone, equal, 53 commas'), '#/tm/akort'],
+    ['list', J('Makam Gezgini', 'Makam Explorer'), J(Object.keys(TM_MK).length + ' makam: dizi, işaretler, güçlü, seyir örneği, dörtlü akorlar', Object.keys(TM_MK).length + ' makams: scale, accidentals, güçlü, seyir example, quartal chords'), '#/tm/makam']]);
   crsSection(pg, J('Başvuru', 'Reference'), [
     ['book', J('Sözlük', 'Glossary'), J('Türk müziği terimleri', 'Turkish music terms'), '#/tm/sozluk'],
     ['lib', J('Kaynaklar', 'References'), J('Kuram, usul, dörtlü armoni', 'Theory, usul, quartal harmony'), '#/tm/kaynak']]);
@@ -20704,6 +20847,7 @@ const tmPool = (obj, lv) => Object.keys(obj).filter(k => obj[k].lv <= lv);
 const TM_MID = [31, 35, 36, 39, 40, 44, 45, 48, 49, 53, 57, 58, 61, 62, 66, 67, 70, 71, 75, 76, 79, 80, 83, 84];
 function tmQ(mode, S) {
   const lv = S.lv || 1;
+  if (mode === 'seyir') return tmSyQ(S);
   if (mode === 'cesni') {
     const quad = ['cargah4', 'buselik4', 'kurdi4', 'rast4', 'ussak4', 'hicaz4'], pent = ['cargah5', 'buselik5', 'kurdi5', 'rast5', 'huseyni5', 'hicaz5', 'nikriz5'];
     const adv = ['segah5', 'huzzam5', 'saba4', 'nikriz5', 'hicaz4', 'rast5', 'ussak4', 'hicaz5'];
@@ -20875,7 +21019,8 @@ function viewTmMakam() {
   const area = el('div'); pg.appendChild(area);
   function draw() {
     area.innerHTML = '';
-    area.appendChild(el('div', { class: 'box' })).appendChild(tmMakamBox(S.mk));
+    area.appendChild(el('div', { class: 'box' })).appendChild(tmMakamBox(S.mk, true));
+    if (TM_SYD[S.mk]) { const sb = el('div', { class: 'box' }, `<h3>${J('Seyir örneği', 'Seyir example')}</h3>`); sb.appendChild(tmSeyirBox(S.mk)); area.appendChild(sb); }
     const sc = tmScale(S.mk), ib = el('div', { class: 'box' });
     if (sc.length >= 8 && tmKoma(sc[7]) - tmKoma(sc[0]) === 53) ib.appendChild(tmIlericiBox(S.mk));
     else ib.appendChild(el('p', { class: 'muted', style: 'margin:0;font-size:calc(13px*var(--fs,1))' }, J('Bu makamın sekiz sesli dizisi tam sekizliyi tamamlamadığı için (ör. sabâda muhayyer yerine şehnaz gelir) İlerici dörtlü akorları gösterilmiyor.', 'This makam’s eight-note scale does not close the octave (in sabâ, for instance, şehnaz stands where muhayyer would be), so İlerici quartal chords are not shown.')));
@@ -20885,6 +21030,534 @@ function viewTmMakam() {
   draw();
 }
 if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { TMD: TMD, TM_MK: TM_MK, TM_US: TM_US, tmScale: tmScale, tmQ: tmQ, tmFromKoma: tmFromKoma, tmIlericiChords: tmIlericiChords });
+
+/* ------------------------------------------------------------------ */
+/* Türk müziği — makam seyir örnekleri (şematik)                        */
+/* Her makam için kaynaklardaki seyir tarifine dayanan kısa bir örnek:  */
+/* giriş ve güçlüde yarım karar, asma kararlar, yedenle tam karar.       */
+/* Dayanak: Özkan, DİA makam maddeleri; Gürmeriç’in seyir notaları;     */
+/* Harmancı 2011 (seyir türleri ve “etkin çeşni”).                      */
+/* Belirteç: perde adı (boşluk yerine _) ve isteğe bağlı süre:          */
+/*   :e sekizlik, (yok) dörtlük, :d noktalı dörtlük, :h ikilik, :w birlik */
+/*   {çeşni} cümle sonundaki duruşun çeşnisi (kaynakta belirtilmişse)    */
+/* ------------------------------------------------------------------ */
+const TM_SYD = {
+  rast: ['rast dügâh:e segâh:e çârgâh dügâh segâh çârgâh:e nevâ:e hüseynî nevâ:h {rast}',
+    'nevâ:e hüseynî:e eviç:e gerdaniye:d acem:e hüseynî:e nevâ:e çârgâh segâh:e çârgâh:e dügâh:h {ussak}',
+    'çârgâh:e segâh:e dügâh segâh:e dügâh:e rast ırak rast:w'],
+  ussak: ['dügâh segâh:e çârgâh:e segâh dügâh rast:e ırak:e hüseynî_aşîrân:e ırak:e rast dügâh segâh:e çârgâh:e nevâ:h',
+    'nevâ:e hüseynî:e acem hüseynî:e nevâ:e gerdaniye acem:e hüseynî:e nevâ çârgâh:h {cargah}',
+    'çârgâh:e nevâ:e çârgâh:e segâh:e dügâh rast segâh:e çârgâh:e segâh dügâh:w'],
+  hicaz: ['nevâ nîm_hicaz:e dik_kürdî:e nîm_hicaz nevâ hüseynî:e eviç:e gerdaniye eviç:e hüseynî:e nevâ:h {rast}',
+    'nevâ:e hüseynî:e acem:e gerdaniye:e muhayyer gerdaniye:e acem:e hüseynî nevâ nîm_hicaz:e dik_kürdî:e nîm_hicaz:h',
+    'nevâ:e nîm_hicaz:e dik_kürdî:e nîm_hicaz:e dik_kürdî dügâh rast dügâh:w {hicaz}'],
+  kurdi: ['dügâh kürdî:e çârgâh:e nevâ çârgâh:e kürdî:e dügâh rast:e dügâh:e kürdî:e çârgâh:e nevâ:h',
+    'nevâ:e hüseynî:e acem:e gerdaniye:e muhayyer gerdaniye:e acem:e hüseynî acem:e hüseynî:e nevâ çârgâh:h',
+    'nevâ:e çârgâh:e kürdî çârgâh:e kürdî:e dügâh rast dügâh:w'],
+  buselik: ['dügâh bûselik:e çârgâh:e nevâ hüseynî nevâ:e çârgâh:e bûselik çârgâh:e nevâ:e hüseynî:h',
+    'hüseynî:e acem:e gerdaniye:e muhayyer:e gerdaniye acem:e hüseynî:e nevâ hüseynî:e nevâ:e çârgâh:h',
+    'nevâ:e çârgâh:e bûselik çârgâh:e bûselik:e dügâh nîm_zirgüle dügâh:w'],
+  huseyni: ['hüseynî nevâ:e hüseynî:e eviç gerdaniye muhayyer gerdaniye:e eviç:e hüseynî dügâh hüseynî:h',
+    'muhayyer:e gerdaniye:e eviç:e hüseynî:e nevâ çârgâh segâh:e çârgâh:e nevâ çârgâh:h {cargah}',
+    'nevâ:e hüseynî:e nevâ:e çârgâh:e segâh dügâh rast dügâh:w'],
+  karcigar: ['nevâ hisar:e eviç:e gerdaniye eviç:e hisar:e nevâ çârgâh:e segâh:e çârgâh:e nevâ:e hisar nevâ:h',
+    'gerdaniye:e muhayyer:e gerdaniye:e eviç:e hisar nevâ çârgâh:h',
+    'nevâ:e çârgâh:e segâh dügâh rast segâh:e çârgâh:e segâh dügâh:w'],
+  humayun: ['nevâ hüseynî:e acem:e gerdaniye acem:e hüseynî:e nevâ nîm_hicaz:e dik_kürdî:e nîm_hicaz:e nevâ:e hüseynî nevâ:h {buselik}',
+    'nevâ:e nîm_hicaz:e dik_kürdî:e dügâh:e rast dügâh:e dik_kürdî:e nîm_hicaz dik_kürdî:e dügâh:e rast:h {nikriz}',
+    'dügâh:e dik_kürdî:e nîm_hicaz:e nevâ:e nîm_hicaz dik_kürdî dügâh rast dügâh:w'],
+  cargah: ['çârgâh nevâ:e hüseynî:e acem gerdaniye acem:e hüseynî:e nevâ hüseynî:e acem:e gerdaniye:h',
+    'gerdaniye:e muhayyer:e tiz_bûselik:e tiz_çârgâh:e tiz_bûselik muhayyer gerdaniye:e acem:e hüseynî nevâ:h',
+    'hüseynî:e acem:e hüseynî:e nevâ:e çârgâh nevâ bûselik çârgâh:w'],
+  nihavend: ['nevâ nîm_hisar:e acem:e gerdaniye acem:e nîm_hisar:e nevâ çârgâh:e kürdî:e çârgâh:e nevâ:e nîm_hisar nevâ:h {kurdi}',
+    'nevâ:e nîm_hisar:e acem:e nîm_hisar:e nevâ çârgâh:h {buselik}',
+    'nevâ:e çârgâh:e kürdî dügâh:e kürdî:e çârgâh kürdî:e dügâh:e rast:w'],
+  uzzal: ['hüseynî eviç:e gerdaniye:e eviç hüseynî nevâ:e nîm_hicaz:e nevâ hüseynî:e eviç:e gerdaniye:e eviç:e hüseynî:h {ussak}',
+    'muhayyer:e gerdaniye:e eviç:e hüseynî:e nevâ nîm_hicaz:e dik_kürdî:e nîm_hicaz nevâ:h {rast}',
+    'nîm_hicaz:e dik_kürdî:e nîm_hicaz:e nevâ:e nîm_hicaz dik_kürdî dügâh rast dügâh:w'],
+  zirguleli: ['hüseynî dik_acem:e nîm_şehnaz:e muhayyer nîm_şehnaz:e dik_acem:e hüseynî nevâ:e nîm_hicaz:e nevâ:e hüseynî:e dik_acem hüseynî:h {hicaz}',
+    'muhayyer:e nîm_şehnaz:e dik_acem:e hüseynî:e nevâ hüseynî:e dik_acem:e nîm_şehnaz dik_acem:e hüseynî:e nevâ:h {nikriz}',
+    'nîm_hicaz:e dik_kürdî:e nîm_hicaz:e nevâ:e nîm_hicaz dik_kürdî dügâh nîm_zirgüle dügâh:w'],
+  neva: ['nevâ hüseynî:e eviç:e gerdaniye eviç:e hüseynî:e nevâ çârgâh:e segâh:e çârgâh:e nevâ:e hüseynî nevâ:h {rast}',
+    'gerdaniye:e muhayyer:e gerdaniye:e eviç:e hüseynî nevâ:e çârgâh:e nevâ:e hüseynî:e nevâ çârgâh:h {cargah}',
+    'nevâ:e çârgâh:e segâh dügâh rast segâh:e çârgâh:e segâh dügâh:w'],
+  hicazkar: ['gerdaniye şehnaz:e tiz_segâh:e tiz_çârgâh tiz_segâh:e şehnaz:e gerdaniye eviç:e hisar:e nevâ hisar:e eviç:e gerdaniye:h {hicaz}',
+    'gerdaniye:e eviç:e hisar:e nevâ:e hisar eviç:e hisar:e nevâ:h {hicaz}',
+    'nevâ:e hisar:e eviç:e gerdaniye:e eviç:e hisar:e nevâ:e çârgâh:e nevâ çârgâh:h {nikriz}',
+    'segâh:e çârgâh:e segâh:e zirgüle:e segâh çârgâh segâh:e zirgüle:e rast ırak rast:w'],
+  kurdilihicazkar: ['gerdaniye muhayyer:e sünbüle:e muhayyer gerdaniye acem:e nîm_hisar:e nevâ nîm_hisar:e acem:e gerdaniye:h {buselik}',
+    'gerdaniye:e acem:e nîm_hisar:e nevâ:e çârgâh nevâ:e nîm_hisar:e nevâ:h {kurdi}',
+    'nevâ:e çârgâh:e kürdî:e nîm_zirgüle:e kürdî çârgâh kürdî:e nîm_zirgüle:e rast acem_aşîrân rast:w'],
+  saba: ['dügâh segâh:e çârgâh:e hicaz çârgâh:e segâh:e çârgâh hicaz:e dik_hisar:e hicaz:e çârgâh:e segâh çârgâh:h',
+    'çârgâh:e hicaz:e dik_hisar:e acem:e gerdaniye acem:e dik_hisar:e hicaz dik_hisar:e hicaz:e çârgâh:h',
+    'hicaz:e çârgâh:e segâh:e dügâh:e segâh çârgâh segâh:e dügâh:e rast dügâh:w'],
+  segah: ['segâh çârgâh:e nevâ:e çârgâh segâh kürdî:e segâh:e çârgâh:e nevâ:e dik_hisar nevâ:h',
+    'nevâ:e dik_hisar:e eviç gerdaniye:e sünbüle:e gerdaniye eviç:e gerdaniye:e eviç:h',
+    'dik_hisar:e nevâ:e çârgâh:e nevâ:e çârgâh segâh kürdî segâh:w'],
+  huzzam: ['nevâ hisar:e eviç:e gerdaniye eviç:e hisar:e nevâ çârgâh:e segâh:e çârgâh:e nevâ:e hisar nevâ:h {hicaz}',
+    'eviç:e gerdaniye:e sünbüle:e gerdaniye:e eviç hisar nevâ:e çârgâh:e segâh kürdî:e segâh:e çârgâh segâh:h',
+    'nevâ:e hisar:e eviç:e hisar:e nevâ çârgâh segâh:e çârgâh:e nevâ:e çârgâh:e segâh kürdî segâh:w'],
+  suzinak: ['nevâ hisar:e eviç:e gerdaniye eviç:e hisar:e nevâ çârgâh:e segâh:e dügâh:e segâh:e çârgâh nevâ:h',
+    'nevâ:e hisar:e nevâ:e çârgâh:e segâh dügâh:h',
+    'segâh:e çârgâh:e nevâ:e çârgâh:e segâh dügâh rast ırak rast:w'],
+  nikriz: ['nevâ nîm_hicaz:e dik_kürdî:e nîm_hicaz nevâ hüseynî:e eviç:e gerdaniye eviç:e hüseynî:e nevâ:h {rast}',
+    'gerdaniye:e acem:e hüseynî:e acem:e hüseynî nevâ:h {buselik}',
+    'nîm_hicaz:e nevâ:e nîm_hicaz:e dik_kürdî:e dügâh dik_kürdî:e dügâh:e rast ırak rast:w'],
+  neveser: ['nevâ hisar:e eviç:e gerdaniye eviç:e hisar:e nevâ nîm_hicaz:e dik_kürdî:e nîm_hicaz:e nevâ:e hisar nevâ:h {hicaz}',
+    'nevâ:e nîm_hicaz:e dik_kürdî:e dügâh:e dik_kürdî nîm_hicaz nevâ:e nîm_hicaz:e dik_kürdî:e nîm_hicaz:e dügâh:h {hicaz}',
+    'nevâ:e nîm_hicaz:e dik_kürdî:e dügâh:e dik_kürdî dügâh rast:w'],
+  mahur: ['gerdaniye muhayyer:e tiz_bûselik:e tiz_çârgâh tiz_bûselik:e muhayyer:e gerdaniye mâhur:e hüseynî:e nevâ:e hüseynî:e mâhur gerdaniye:h {cargah}',
+    'gerdaniye:e mâhur:e hüseynî:e nevâ:e hüseynî nevâ:e çârgâh:e nevâ:h {cargah}',
+    'nevâ:e çârgâh:e bûselik:e dügâh:e bûselik çârgâh bûselik:e dügâh:e rast geveşt rast:w'],
+  sultaniyegah: ['nevâ hüseynî:e acem:e gerdaniye acem:e hüseynî:e nevâ nîm_hicaz:e dik_kürdî:e nîm_hicaz:e nevâ:e hüseynî nevâ:h {buselik}',
+    'nevâ:e nîm_hicaz:e dik_kürdî:e dügâh:e dik_kürdî nîm_hicaz dik_kürdî:e nîm_hicaz:e dügâh:h {hicaz}',
+    'nevâ:e çârgâh:e kürdî:e dügâh:e rast dügâh:e rast:e acem_aşîrân hüseynî_aşîrân:e acem_aşîrân:e hüseynî_aşîrân:e yegâh:e kaba_nîm_hicaz yegâh:w'],
+  sedaraban: ['nevâ nîm_hicaz:e dik_kürdî:e nîm_hicaz dik_kürdî:e dügâh:e dik_kürdî:e nîm_hicaz:e nevâ:h',
+    'nîm_hicaz:e dik_kürdî:e dügâh:e rast:e dügâh dik_kürdî:e nîm_hicaz:e dik_kürdî dügâh:h {hicaz}',
+    'rast:e dügâh:e rast:e ırak:e kaba_hisar ırak rast:e ırak:e kaba_hisar:e yegâh:e kaba_nîm_hicaz yegâh:w'],
+  evcara: ['eviç acem:e nevâ:e nîm_hicaz:e nevâ:e acem eviç acem:e nevâ:e acem:e eviç:e acem eviç:h',
+    'acem:e nevâ:e nîm_hicaz:e segâh:e nîm_hicaz nevâ:e nîm_hicaz:e segâh:e kürdî:e segâh nîm_hicaz:h',
+    'segâh:e kürdî:e segâh:e nîm_hicaz:e segâh kürdî rast:e kürdî:e rast:e ırak:e rast ırak:w'],
+  acemasiran: ['acem hüseynî:e nevâ:e çârgâh:e nevâ:e hüseynî acem hüseynî:e nevâ:e hüseynî:e acem:e hüseynî acem:h',
+    'acem:e hüseynî:e nevâ:e çârgâh:e kürdî çârgâh:e nevâ:e çârgâh:e kürdî:e dügâh:e kürdî:e çârgâh:h',
+    'kürdî:e dügâh:e rast:e dügâh:e rast acem_aşîrân rast:e dügâh:e kürdî:e dügâh:e rast acem_aşîrân:w'],
+  ferahfeza: ['acem hüseynî:e nevâ:e hüseynî acem hüseynî:e nevâ:e çârgâh:e nevâ:e hüseynî acem:h',
+    'acem:e hüseynî:e nevâ:e çârgâh:e kürdî çârgâh:e nevâ:e hüseynî:e nevâ:e çârgâh:e kürdî:e çârgâh nevâ:h',
+    'çârgâh:e kürdî:e dügâh:e rast:e dügâh rast acem_aşîrân:e hüseynî_aşîrân:e acem_aşîrân:e hüseynî_aşîrân:e yegâh kaba_nîm_hicaz yegâh:w'],
+  acemkurdi: ['muhayyer gerdaniye:e acem:e gerdaniye acem hüseynî:e acem:e gerdaniye:e acem:e hüseynî acem:h',
+    'acem:e nîm_hisar:e nevâ:e çârgâh:e nevâ nîm_hisar:e nevâ:e çârgâh:e kürdî:e çârgâh:h',
+    'nevâ:e çârgâh:e kürdî:e dügâh:e kürdî çârgâh kürdî:e çârgâh:e kürdî dügâh:w'],
+  irak: ['ırak rast:e dügâh:e segâh dügâh rast:e ırak:e rast:e dügâh:e segâh:e çârgâh:e segâh dügâh:h',
+    'dügâh:e segâh:e çârgâh:e nevâ:e hüseynî acem:e gerdaniye:e acem:e hüseynî:e nevâ çârgâh:e segâh:e dügâh:h',
+    'segâh:e çârgâh:e segâh:e dügâh:e rast dügâh:e rast:e ırak acem_aşîrân ırak:w'],
+  bestenigar: ['çârgâh hicaz:e dik_hisar:e hicaz çârgâh segâh:e çârgâh:e hicaz:e çârgâh:e segâh çârgâh:h',
+    'hicaz:e dik_hisar:e acem:e dik_hisar:e hicaz çârgâh:e segâh:e dügâh:e segâh:e çârgâh segâh:e dügâh:h {saba}',
+    'segâh:e dügâh:e rast:e ırak:e rast dügâh rast:e dügâh:e segâh:e dügâh:e rast ırak:w']
+};
+const TM_SYCS = { rast: ['rast', 'rast'], ussak: ['uşşak', 'uşşak'], hicaz: ['hicaz', 'hicaz'], kurdi: ['kürdî', 'kürdî'], buselik: ['bûselik', 'bûselik'], cargah: ['çârgâh', 'çârgâh'], nikriz: ['nikriz', 'nikriz'], saba: ['sabâ', 'sabâ'] };
+const TM_SYDUR = { e: 0.5, q: 1, d: 1.5, h: 2, w: 4 };
+let TM_PNR = null;
+function tmPerdeKoma(name) {
+  if (!TM_PNR) { TM_PNR = {}; for (const k in TM_PN) TM_PNR[TM_PN[k]] = +k; }
+  return TM_PNR[name];
+}
+// perdeyi makam dizisindeki yazımıyla bul (yoksa sekizli kaydırarak; o da yoksa varsayılan yazım)
+function tmSySpell(id, k) {
+  const M = TM_MK[id], cand = tmScale(id).concat(M.dn ? Object.values(M.dn) : [], M.y ? [M.y] : []);
+  for (const n of cand) { const d = k - tmKoma(n); if (d % 53 === 0) return { s: n.s, o: n.o + d / 53, k: n.k || 0 }; }
+  return tmFromKoma(k);
+}
+function tmSyParse(id) {
+  const src = TM_SYD[id]; if (!src) return null;
+  const M = TM_MK[id], sc = tmScale(id), d0 = tmKoma(sc[0]), gK = tmKoma(sc[M.g]), g2K = M.g2 != null ? tmKoma(sc[M.g2]) : null;
+  let gi = 0, t = 0;
+  return src.map((line, pi) => {
+    const toks = line.trim().split(/\s+/), notes = []; let tag = null;
+    for (const tk of toks) {
+      const mt = tk.match(/^\{(\w+)\}$/); if (mt) { tag = mt[1]; continue; }
+      const [nm, du] = tk.split(':'), name = nm.replace(/_/g, ' '), k = tmPerdeKoma(name);
+      if (k == null) throw new Error('seyir: bilinmeyen perde ' + id + ' ' + tk);
+      const d = TM_SYDUR[du || 'q'];
+      notes.push({ n: tmSySpell(id, k), k: k, name: name, d: d, gi: gi++, t: t }); t += d;
+    }
+    const last = notes[notes.length - 1].k, final = pi === src.length - 1;
+    const end = final ? 'tam' : last === gK ? 'g' : last === g2K ? 'g2' : (last - d0) % 53 === 0 ? 'd' : 'asma';
+    return { notes: notes, tag: tag, end: end };
+  });
+}
+function tmSyEndTxt(P, id) {
+  const M = TM_MK[id], last = P.notes[P.notes.length - 1], cs = P.tag ? ' · ' + J(`${JL(TM_SYCS[P.tag])} çeşnisiyle`, `with ${JL(TM_SYCS[P.tag])}`) : '';
+  const inici = M.sy === 'i' && P.end === 'g';
+  const t = { tam: J('Tam karar', 'Final cadence'), g: inici ? J('Yarım karar (tiz durak, güçlü)', 'Half cadence (upper durak, güçlü)') : J('Yarım karar (güçlü)', 'Half cadence (güçlü)'), g2: J('Asma karar (2. güçlü)', 'Temporary cadence (2nd güçlü)'), d: J('Asma karar (durak)', 'Temporary cadence (durak)'), asma: J('Asma karar', 'Temporary cadence') }[P.end];
+  return `${t}: <b>${esc(last.name)}</b>${cs}`;
+}
+// bir cümlenin portesi (süreli notalar; çalarken vurgulanır)
+// donanım: dizinin ilk yedi derecesindeki işaretler (her harf için ilk görülen); önce bemoller, sonra diyezler
+function tmSySig(id) {
+  const sig = {}; tmScale(id).slice(0, 7).forEach(n => { if (!(n.s in sig)) sig[n.s] = n.k || 0; });
+  const fl = [6, 2, 5, 1, 4, 0, 3].filter(s => sig[s] < 0), sh = [3, 0, 4, 1, 5, 2, 6].filter(s => sig[s] > 0);
+  const oF = { 6: 4, 2: 5, 5: 4, 1: 5, 4: 4, 0: 5, 3: 4 }, oS = { 3: 5, 0: 5, 4: 5, 1: 5, 5: 4, 2: 5, 6: 4 };
+  return { map: sig, list: fl.map(s => ({ s: s, o: oF[s], k: sig[s] })).concat(sh.map(s => ({ s: s, o: oS[s], k: sig[s] }))) };
+}
+function tmSyStaff(P, id) {
+  const st = { clef: 'T', top: 30 }, SG = tmSySig(id), x0 = 46 + SG.list.length * 12, W = { 0.5: 22, 1: 30, 1.5: 36, 2: 40, 4: 46 };
+  const accOf = o => (o.n.k || 0) !== (SG.map[o.n.s] || 0);
+  let x = x0; const xs = P.notes.map(o => { const xx = x + (accOf(o) ? 10 : 0) + 9; x = xx + W[o.d] - 9; return xx; });
+  const w = Math.max(220, x + 18), HH = 128, M = TM_MK[id], sc = tmScale(id), d0 = tmKoma(sc[0]), gK = tmKoma(sc[M.g]);
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${HH}" viewBox="0 0 ${w} ${HH}">${tmDefs()}<rect width="${w}" height="${HH}" rx="10" fill="#fbf7ee"/>`;
+  for (let i = 0; i < 5; i++) s += `<line x1="8" y1="${st.top + i * 10}" x2="${w - 8}" y2="${st.top + i * 10}" stroke="#333" stroke-width="0.9"/>`;
+  s += `<path d="${GL.gclef.d}" transform="translate(12,${(st.top + 30 + 190 * KC).toFixed(1)}) scale(${KC.toFixed(4)})" fill="${INK}"/>`;
+  SG.list.forEach((n, i) => { s += tmAcc(n, 62 + i * 12, kpY({ s: n.s, a: 0, o: n.o }, st), INK); });
+  s += `<line x1="${w - 10}" y1="${st.top}" x2="${w - 10}" y2="${st.top + 40}" stroke="#333" stroke-width="${P.end === 'tam' ? 3 : 1}"/>`;
+  P.notes.forEach((o, i) => {
+    const kk = o.k, col = (kk - d0) % 53 === 0 ? TM_COL.d : kk === gK ? TM_COL.g : TM_COL.n;
+    const p = { s: o.n.s, a: 0, o: o.n.o }, r = kpNote(p, xs[i], st, o.d >= 4 ? 4 : o.d >= 2 ? 2 : o.d >= 1 ? 1 : 0.5, col, false, false);
+    let dot = '';
+    if (o.d === 1.5) { const onLine = Math.round(r.y - st.top) % 10 === 0; dot = `<circle cx="${xs[i] + 10}" cy="${onLine ? r.y - 5 : r.y}" r="1.9" fill="${col}"/>`; }
+    const acc = !accOf(o) ? '' : o.n.k ? tmAcc(o.n, xs[i], r.y, col) : accUse(0, xs[i] - 8.4, r.y, KA, col);
+    s += `<g class="sy-n" data-i="${o.gi}"><rect class="sy-hl" x="${xs[i] - 12}" y="6" width="24" height="${HH - 40}" rx="6"/>${r.s}${dot}${acc}</g>`;
+    if (i === 0 || i === P.notes.length - 1) s += `<text x="${xs[i]}" y="${HH - 14}" text-anchor="middle" font-size="9.6" fill="${col === TM_COL.n ? '#5b4a2a' : col}" font-weight="${col === TM_COL.n ? 500 : 800}" font-family="system-ui,sans-serif">${esc(o.name)}</text>`;
+  });
+  return s + '</svg>';
+}
+// çalma: notalar sırayla, çalınan nota vurgulanır
+function tmSyPlay(id, root, which) {
+  const ph = tmSyParse(id), list = [];
+  const pick = which === 'kisa' ? [ph[0], ph[ph.length - 1]] : which != null && which !== 'hepsi' ? [ph[which]] : ph;
+  const spb = 60 / (store.set.tmSyTempo || 92);
+  let t = 0;
+  pick.forEach((P, pi) => {
+    P.notes.forEach(o => { list.push({ m: tmMidi(o.n), t: t, d: o.d * spb, gi: o.gi }); t += o.d * spb; });
+    if (pi < pick.length - 1) t += spb * 0.6;
+  });
+  stopAudio();
+  const c = audioCtx(); if (!c) { toast(J('Bu cihaz ses çalamıyor.', 'This device cannot play sound.')); return 0; }
+  const t0 = c.currentTime + 0.08;
+  list.forEach(x => tmTone(x.m, t0 + x.t, Math.max(0.12, x.d * 0.94), x.d >= 2 ? 0.27 : 0.3));
+  if (typeof window !== 'undefined') window.__syLog = list.map(x => [x.gi, +x.t.toFixed(3), +x.d.toFixed(3), +x.m.toFixed(3)]);
+  if (root) {
+    let on = true, cur = -1;
+    const mark = i => { root.querySelectorAll('.sy-n.on').forEach(g => g.classList.remove('on')); if (i >= 0) root.querySelectorAll(`.sy-n[data-i="${i}"]`).forEach(g => g.classList.add('on')); };
+    const tick = () => {
+      if (!on || !root.isConnected) return;
+      const now = c.currentTime - t0; let i = -1;
+      for (const x of list) if (now >= x.t && now < x.t + x.d) { i = x.gi; break; }
+      if (i !== cur) { cur = i; mark(i); }
+      if (now > t + 0.3) { on = false; mark(-1); return; }
+      requestAnimationFrame(tick);
+    };
+    AU.onStop = () => { on = false; mark(-1); };
+    requestAnimationFrame(tick);
+  }
+  return t;
+}
+const TM_SYSTART = { c: ['Durak civarından başlar, güçlüye doğru yükselir.', 'It begins around the durak and rises towards the güçlü.'],
+  ic: ['Güçlü civarından başlar; inici ve çıkıcı olarak genişler.', 'It begins around the güçlü and spreads downwards and upwards.'],
+  i: ['Tiz durak civarından başlar ve pest bölgeye iner.', 'It begins around the upper durak and descends to the lower register.'] };
+function tmSeyirBox(id, o) {
+  o = o || {};
+  const M = TM_MK[id], ph = tmSyParse(id);
+  const box = el('div', { class: 'tm-sy' + (o.compact ? ' cmp' : '') });
+  const head = M.sy ? `${J('Seyir', 'Seyir')}: <b>${esc(JL(TM_SY[M.sy]))}</b>. ${JL(TM_SYSTART[M.sy])}` : J('Kaynaklarda seyir türü açıkça belirtilmediği için örnek güçlü civarından başlar.', 'The sources do not state the seyir type clearly, so the example begins around the güçlü.');
+  box.appendChild(el('p', { class: 'tm-sy-h' }, (o.title ? `<b>${esc(o.title)}</b><br>` : '') + head));
+  const area = el('div');
+  ph.forEach((P, pi) => {
+    const lab = pi === 0 ? J('Giriş', 'Opening') : pi === ph.length - 1 ? J('Karar', 'Close') : J('Gelişme', 'Development');
+    const row = el('div', { class: 'tm-sy-p' }, `<div class="tm-sy-l"><span>${pi + 1}. ${esc(lab)}</span><small>${tmSyEndTxt(P, id)}</small></div><div class="ear-svg fit">${tmSyStaff(P, id)}</div>`);
+    const b = el('button', { class: 'tm-sy-pb', 'aria-label': J(`${pi + 1}. cümleyi çal`, `Play phrase ${pi + 1}`), onclick: () => tmSyPlay(id, box, pi) }, ic('play'));
+    row.querySelector('.tm-sy-l').appendChild(b);
+    area.appendChild(row);
+  });
+  box.appendChild(area);
+  const ctl = el('div', { class: 'row2' });
+  ctl.appendChild(advPlayBtn(() => tmSyPlay(id, box, 'hepsi'), J('Seyri çal', 'Play the seyir')));
+  const tSel = el('select', { class: 'inp sm', 'aria-label': J('Hız', 'Tempo') });
+  [[72, J('Yavaş', 'Slow')], [92, J('Orta', 'Medium')], [112, J('Hızlı', 'Fast')]].forEach(([v, t]) => tSel.appendChild(el('option', { value: v }, esc(t))));
+  tSel.value = String(store.set.tmSyTempo || 92);
+  tSel.addEventListener('change', () => { store.set.tmSyTempo = +tSel.value; save(); });
+  ctl.appendChild(tSel);
+  box.appendChild(ctl);
+  if (!o.compact) box.appendChild(el('p', { class: 'muted tm-sy-n' }, J('Şematik örnek: kaynaklardaki seyir tarifinin (başlangıç bölgesi, güçlüde yarım karar, asma kararlar, yedenle tam karar) kısa bir ezgiyle gösterimidir; usulsüz yazılmıştır. Gerçek eserlerde seyir çok daha zengindir.', 'A schematic example: a short melody showing the seyir described in the sources (starting region, half cadence on the güçlü, temporary cadences, final cadence with the leading tone); it is written without usul. In real pieces the seyir is far richer.')));
+  return box;
+}
+// Seyir kulağı: aynı ya da yakın perdeleri kullanan makamları seyrinden ayırt etme
+const TM_SYGRP = [['hicaz', 'uzzal', 'zirguleli', 'humayun'], ['huseyni', 'neva', 'ussak', 'karcigar'], ['rast', 'suzinak', 'nikriz', 'mahur'], ['kurdi', 'buselik', 'acemkurdi', 'ussak'],
+  ['nihavend', 'kurdilihicazkar', 'neveser', 'nikriz'], ['segah', 'huzzam', 'irak', 'bestenigar'], ['hicazkar', 'kurdilihicazkar', 'suzinak', 'rast'], ['sultaniyegah', 'sedaraban', 'ferahfeza', 'acemasiran']];
+TM_TR.seyir = { title: ['Seyir kulağı', 'Seyir ear'], desc: ['Bir makamın seyrinden giriş ve karar cümleleri çalınır. Hangi makam? Aynı perdeleri kullanan makamları güçlüsünden ve seyrinden ayırt edin.', 'The opening and closing phrases of a makam’s seyir are played. Which makam? Tell apart makams with the same pitches by their güçlü and seyir.'],
+  levels: [['Temel', 'Basic'], ['Eş diziler', 'Same pitches'], ['Tümü (30)', 'All (30)']] };
+function tmSyQ(S) {
+  const lv = S.lv || 1;
+  let id, pool;
+  if (lv === 1) { pool = Object.keys(TM_MK).filter(k => TM_MK[k].lv <= 2); id = jzRand(pool); pool = [id].concat(jzShuffle(pool.filter(x => x !== id)).slice(0, 3)); }
+  else if (lv === 2) { const g = jzRand(TM_SYGRP.slice(0, 3)); id = jzRand(g); pool = g.slice(); }
+  else { const g = jzRand(TM_SYGRP); id = jzRand(g); const rest = jzShuffle(Object.keys(TM_MK).filter(x => g.indexOf(x) < 0)); pool = g.filter(x => x !== id).slice(0, 2).concat([id], rest.slice(0, 1)); }
+  const M = TM_MK[id], opts = jzShuffle(pool.slice());
+  const box = tmSeyirBox(id, { compact: true });
+  return { prompt: `<div class="muted">${J('Seyrin giriş ve karar cümleleri çalınıyor. Hangi makam?', 'The opening and closing phrases of the seyir are played. Which makam?')}</div>`,
+    opts: opts.map(x => [x, TM_MK[x].n]), answer: id, auto: true,
+    play: () => tmSyPlay(id, null, 'kisa'),
+    reveal: `<b>${esc(M.n)}</b>: ${esc(tmPartsTxt(M))}.${tmMakamInfo(id)}`, svgEl: box };
+}
+if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { TM_SYD: TM_SYD, tmSyParse: tmSyParse, tmSyPlay: tmSyPlay, tmSyQ: tmSyQ });
+
+/* ------------------------------------------------------------------ */
+/* Türk müziği — perde söyleme (mikrofonla koma eğitimi) ve koma ölçer  */
+/* Hedef perdeler AEU değerleridir (1 koma = 1200/53 ≈ 22,64 sent).      */
+/* Perde algılama: ear2.js’teki YIN (micStart / e2Yin).                  */
+/* ------------------------------------------------------------------ */
+const TM_KC = 1200 / 53;
+const tmKomaFromMidi = m => 40 + (m - 69) * 53 / 12;
+const tmMidiFromKoma = k => 69 + (k - 40) * 12 / 53;
+// çeşni içinde hedef perdeler: bağlam, çeşni perdeleri (koma), hedef
+const TM_KT = [
+  { c: ['Uşşak dörtlüsü', 'Uşşak tetrachord'], ns: [40, 48, 53, 62], t: 48 },
+  { c: ['Rast beşlisi', 'Rast pentachord'], ns: [31, 40, 48, 53, 62], t: 48 },
+  { c: ['Hicaz dörtlüsü', 'Hicaz tetrachord'], ns: [40, 45, 57, 62], t: 57 },
+  { c: ['Hicaz dörtlüsü', 'Hicaz tetrachord'], ns: [40, 45, 57, 62], t: 45 },
+  { c: ['Kürdî dörtlüsü', 'Kürdî tetrachord'], ns: [40, 44, 53, 62], t: 44 },
+  { c: ['Bûselik dörtlüsü', 'Bûselik tetrachord'], ns: [40, 49, 53, 62], t: 49 },
+  { c: ['Nevâda rast dörtlüsü', 'Rast tetrachord on nevâ'], ns: [62, 71, 79, 84], t: 79 },
+  { c: ['Hüzzam beşlisi', 'Hüzzam pentachord'], ns: [48, 53, 62, 67, 79], t: 67 },
+  { c: ['Sabâ dörtlüsü', 'Sabâ tetrachord'], ns: [40, 48, 53, 58], t: 58 },
+  { c: ['Segâh beşlisi', 'Segâh pentachord'], ns: [48, 53, 62, 70, 79], t: 70 }
+];
+// 1 koma komşu perdeler
+const TM_KP = [[48, 49], [44, 45], [57, 58], [79, 80], [75, 76], [66, 67], [35, 36], [70, 71]];
+const tmPN = k => TM_PN[k] || tmNoteName(tmFromKoma(k));
+// adı olan en yakın perde (sekizli katlanarak, rast–gerdaniye aralığında)
+function tmNearestPerde(k) {
+  const f = k - 53 * Math.floor((k - 31) / 53);
+  let best = 31, bd = 99;
+  for (const key in TM_PN) { const kk = +key; if (kk < 31 || kk > 84) continue; const d = Math.abs(f - kk); if (d < bd) { bd = d; best = kk; } }
+  if (best === 84) best = 31;
+  const ref = best + 53 * Math.round((k - best) / 53);
+  return { k: best, name: TM_PN[best], dev: k - ref, oct: Math.round((ref - best) / 53) };
+}
+const tmKFmt = v => (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(1).replace('.', _L === 'en' ? '.' : ',');
+const tmCFmt = v => { const r = Math.round(v); return (r > 0 ? '+' : r < 0 ? '−' : '±') + Math.abs(r); };
+// cetvel: hedef çevresinde ±6 koma, komşu perde adlarıyla
+const TM_KRX = d => 180 + d * 27;
+function tmKomaRuler(t) {
+  const W = 360, H = 104, x = TM_KRX;
+  let s = `<svg class="tm-kr" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" rx="10" fill="#fbf7ee"/>`;
+  s += `<rect x="${x(-1)}" y="34" width="${x(1) - x(-1)}" height="32" fill="rgba(30,138,76,.16)"/>`;
+  for (let d = -6; d <= 6; d++) {
+    const nm = TM_PN[t + d];
+    s += `<line x1="${x(d)}" y1="${nm ? 28 : 40}" x2="${x(d)}" y2="${nm ? 72 : 64}" stroke="${d === 0 ? '#1e8a4c' : '#8a7a5a'}" stroke-width="${d === 0 ? 2.6 : 1}"/>`;
+    if (nm) s += `<text x="${x(d)}" y="${d === 0 ? 20 : d % 2 ? 90 : 20}" text-anchor="middle" font-size="${d === 0 ? 13 : 10.5}" font-weight="${d === 0 ? 800 : 500}" fill="${d === 0 ? '#1e8a4c' : '#5b4a2a'}" font-family="system-ui,sans-serif">${esc(nm)}</text>`;
+  }
+  return s + `<line class="tm-kn" x1="180" y1="26" x2="180" y2="74" stroke="#2f6fb5" stroke-width="4" stroke-linecap="round" opacity="0"/></svg>`;
+}
+function viewTmKoma(mode) {
+  const S = tmStat('koma'), olcer = mode === 'olcer';
+  app.appendChild(topbar(olcer ? J('Koma ölçer', 'Comma meter') : J('Perde söyleme', 'Pitch singing'), { backTo: '#/tm' }));
+  const pg = el('div', { class: 'page ear' }); app.appendChild(pg);
+  const seg = el('div', { class: 'seg', style: 'margin:0 0 8px' });
+  [['', J('Eğitim', 'Drill')], ['olcer', J('Koma ölçer', 'Comma meter')]].forEach(([v, t]) => seg.appendChild(el('button', { class: (olcer ? 'olcer' : '') === v ? 'on' : '', onclick: () => go(v ? '#/tm/koma/olcer' : '#/tm/koma') }, esc(t))));
+  pg.appendChild(seg);
+  const st = { q: null, k: 0, hold: 0, lastT: 0, hist: [], done: false, res: [], sess: 0, sessOk: 0, streak: 0, read: null };
+  window.__pxKoma = st;
+  cleanup = () => { micStop(); };
+  let ui = null, lastUi = 0, draw = null;
+  const micBtn = () => el('button', { class: 'btn gold', style: 'flex:2', onclick: () => {
+    if (MIC.on) { micStop(); draw(); return; }
+    micStart(onPitch).then(() => draw()).catch(() => { toast(J('Mikrofona erişilemedi. İzinleri kontrol edin.', 'Could not access the microphone. Check the permissions.')); if (ui) ui.msg.innerHTML = J('<b>Mikrofona erişilemedi.</b> Tarayıcının ya da uygulamanın mikrofon iznini açın.', '<b>Could not access the microphone.</b> Allow microphone access for the browser or the app.'); });
+  } }, MIC.on ? '■ ' + esc(J('Mikrofonu kapat', 'Stop microphone')) : '🎤 ' + esc(J('Mikrofonu aç', 'Start microphone')));
+  const area = el('div');
+  if (olcer) {
+    pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 10px;font-size:calc(13px*var(--fs,1))' }, J('Söylediğiniz ya da çaldığınız sesin en yakın AEU perdesini ve ondan kaç koma saptığını gösterir. Sekizli farkı önemsenmez; adlar rast–gerdaniye sekizlisine göre verilir. Ses yazılı perdeyle ölçülür (dügâh = La4 = 440 Hz); çalgınız başka bir ahenkteyse fark sabit bir kayma olarak görünür.', 'Shows the nearest AEU pitch to what you sing or play and how many commas you deviate from it. Octaves are ignored; names refer to the rast–gerdaniye octave. Pitch is measured at written pitch (dügâh = A4 = 440 Hz); if your instrument is in another ahenk, the difference shows up as a constant shift.')));
+    pg.appendChild(area);
+    const drawM = () => {
+      area.innerHTML = '';
+      const row = el('div', { class: 'row2', style: 'margin:0 0 8px' }); row.appendChild(micBtn()); area.appendChild(row);
+      const box = el('div', { class: 'e2-meter tm-km' }, `<div class="e2-note">–</div><div class="tm-kd muted">${MIC.on ? J('Dinliyorum…', 'Listening…') : J('Başlamak için mikrofonu açın.', 'Start the microphone to begin.')}</div><div class="tm-krw"></div>`);
+      area.appendChild(box);
+      ui = { note: box.querySelector('.e2-note'), msg: box.querySelector('.tm-kd'), rw: box.querySelector('.tm-krw'), cur: null };
+    };
+    draw = drawM; drawM();
+  } else {
+    const lvBox = el('div', { class: 'seg', style: 'margin:0 0 8px' });
+    [[1, J('Çeşni içinde', 'Within a çeşni')], [2, J('Durağa göre', 'From the durak')], [3, J('1 koma komşular', '1-comma neighbours')]].forEach(([l, t]) => lvBox.appendChild(el('button', { class: (S.lv || 1) === l ? 'on' : '', onclick: () => { S.lv = l; save(); route(); } }, esc(t))));
+    pg.appendChild(lvBox);
+    pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 10px;font-size:calc(13px*var(--fs,1))' }, [J('Çeşni çıkıp iner, ardından hedef perde çalınır. Hedefi söyleyin ya da çalın ve sabit tutun; ±1 koma içinde kalmak yeterlidir.', 'The çeşni rises and falls, then the target pitch is played. Sing or play the target and hold it; staying within ±1 comma is enough.'),
+      J('Yalnız durak çalınır; hedef perdeyi adından ve koma uzaklığından bulun (±1 koma).', 'Only the durak is played; find the target from its name and distance in commas (±1 comma).'),
+      J('Önce bir perde, sonra ondan 1 koma tiz ya da pes komşusu istenir. Hedefler ±0,6 koma içinde tutulmalıdır.', 'First one pitch, then its neighbour 1 comma higher or lower. Hold each target within ±0.6 comma.')][(S.lv || 1) - 1] + ' ' + J('Sekizli farkı önemsenmez; kulaklık kullanmak algılamayı iyileştirir.', 'Octaves are ignored; headphones improve detection.')));
+    const score = el('div', { class: 'ear-score' }); pg.appendChild(score); pg.appendChild(area);
+    const drawScore = () => { score.innerHTML = `<span>${J('Bu oturum', 'This session')}: <b>${st.sessOk} / ${st.sess}</b></span><span>${J('Seri', 'Streak')}: <b>${st.streak}</b></span><span>${J('Toplam', 'Total')}: <b>%${S.n ? Math.round(100 * S.ok / S.n) : 0}</b> (${S.n || 0})</span>`; };
+    st.drawScore = drawScore; drawScore();
+    draw = drawE;
+    next();
+  }
+  function makeQ() {
+    const lv = S.lv || 1;
+    if (lv === 3) { const pr = jzRand(TM_KP), up = Math.random() < 0.5, a = up ? pr[0] : pr[1], b = up ? pr[1] : pr[0]; return { lv: 3, ns: [a], targets: [a, b], tol: 0.6, up: up }; }
+    const T = jzRand(TM_KT);
+    return { lv: lv, T: T, ns: T.ns, targets: [T.t], tol: 1 };
+  }
+  function playRef() {
+    const c = audioCtx(); if (!c) return;
+    stopAudio(); const q = st.q, t0 = c.currentTime + 0.06, gap = 0.42;
+    let t = 0;
+    const pl = (k, d, v) => { tmTone(tmMidiFromKoma(k), t0 + t, d, v || 0.32); t += d + 0.05; };
+    if (q.lv === 1) { const seq = q.ns.concat(q.ns.slice(0, -1).reverse()); seq.forEach(k => pl(k, gap)); t += 0.25; pl(q.targets[0], 1.2, 0.36); }
+    else if (q.lv === 2) pl(q.ns[0], 1.3, 0.34);
+    else { const tg = q.targets[Math.min(st.k, 1)]; pl(st.k === 0 ? tg : q.targets[0], 1.2, 0.34); }
+    MIC.quietUntil = c.currentTime + t + 0.3;
+  }
+  function next() { st.q = makeQ(); st.k = 0; st.hold = 0; st.hist = []; st.done = false; st.res = []; draw(); playRef(); }
+  function finish(ok) {
+    st.done = true; S.n = (S.n || 0) + 1; st.sess++;
+    if (ok) { S.ok = (S.ok || 0) + 1; st.sessOk++; st.streak++; S.best = Math.max(S.best || 0, st.streak); } else st.streak = 0;
+    save(); st.drawScore && st.drawScore(); draw();
+  }
+  function drawE() {
+    const q = st.q; area.innerHTML = '';
+    const tg = q.targets[Math.min(st.k, q.targets.length - 1)];
+    let txt;
+    if (q.lv === 1) txt = J(`${JL(q.T.c)} içinde <b>${esc(tmPN(tg))}</b> perdesini söyleyin.`, `Sing <b>${esc(tmPN(tg))}</b> within the ${JL(q.T.c)}.`);
+    else if (q.lv === 2) { const d = tg - q.ns[0]; txt = J(`Durak <b>${esc(tmPN(q.ns[0]))}</b>. ${JL(q.T.c)} içindeki <b>${esc(tmPN(tg))}</b> perdesini söyleyin: duraktan <b>${Math.abs(d)} koma ${d > 0 ? 'tiz' : 'pes'}</b>.`, `The durak is <b>${esc(tmPN(q.ns[0]))}</b>. Sing <b>${esc(tmPN(tg))}</b> of the ${JL(q.T.c)}: <b>${Math.abs(d)} commas ${d > 0 ? 'above' : 'below'}</b> the durak.`); }
+    else txt = st.k === 0 ? J(`Önce <b>${esc(tmPN(q.targets[0]))}</b> perdesini söyleyin.`, `First sing <b>${esc(tmPN(q.targets[0]))}</b>.`) : J(`Şimdi 1 koma ${q.up ? 'tiz' : 'pes'}: <b>${esc(tmPN(q.targets[1]))}</b>.`, `Now 1 comma ${q.up ? 'higher' : 'lower'}: <b>${esc(tmPN(q.targets[1]))}</b>.`);
+    area.appendChild(el('p', { style: 'font-size:calc(15px*var(--fs,1));margin:0 0 8px' }, txt));
+    const row = el('div', { class: 'row2', style: 'margin:8px 0' });
+    row.appendChild(micBtn());
+    row.appendChild(el('button', { class: 'btn', onclick: playRef }, esc(q.lv === 1 ? J('Çeşni + hedef', 'Çeşni + target') : q.lv === 2 ? J('Durak', 'Durak') : J('Başlangıç perdesi', 'Starting pitch'))));
+    if (q.lv === 2 || q.lv === 3) row.appendChild(el('button', { class: 'btn', onclick: () => { const c = audioCtx(); if (!c) return; stopAudio(); tmTone(tmMidiFromKoma(tg), c.currentTime + 0.05, 1.2, 0.34); MIC.quietUntil = c.currentTime + 1.5; } }, esc(J('Hedefi çal', 'Play target'))));
+    area.appendChild(row);
+    const meter = el('div', { class: 'e2-meter tm-km' }, `<div class="e2-note">–</div><div class="tm-krw">${tmKomaRuler(tg)}</div><div class="e2-bar tm-hold"><b></b></div><div class="tm-kd muted">${MIC.on ? J('Dinliyorum…', 'Listening…') : J('Başlamak için mikrofonu açın.', 'Start the microphone to begin.')}</div>`);
+    area.appendChild(meter);
+    ui = { note: meter.querySelector('.e2-note'), needle: meter.querySelector('.tm-kn'), fill: meter.querySelector('.tm-hold b'), msg: meter.querySelector('.tm-kd') };
+    if (st.done) {
+      const good = st.res.filter(Boolean).length, tot = q.targets.length, ok = good === tot;
+      area.appendChild(el('div', { class: 'box ear-fb ' + (ok ? 'ok' : 'bad') }, `<p><b>${ok ? J('Doğru!', 'Correct!') : good + ' / ' + tot}</b> ${q.targets.map(k => `${esc(tmPN(k))} (${esc(tmNoteName(tmFromKoma(k)))})`).join(' → ')}${q.lv < 3 ? ` · ${J('çeşni', 'çeşni')}: ${q.ns.map(k => esc(tmPN(k))).join(' – ')}` : ''}</p>`));
+      area.appendChild(el('button', { class: 'btn gold', style: 'width:100%;margin-top:6px', onclick: next }, esc(J('Sonraki ›', 'Next ›'))));
+    } else area.appendChild(el('button', { class: 'btn', style: 'width:100%;margin-top:6px', onclick: () => { st.res[st.k] = false; st.k++; st.hold = 0; if (st.k >= st.q.targets.length) finish(false); else { draw(); playRef(); } } }, esc(J('Bu hedefi geç', 'Skip this target'))));
+  }
+  function onPitch(r, t) {
+    const dt = st.lastT ? Math.min(0.1, t - st.lastT) : 0; st.lastT = t;
+    st.hist.push(r && r.clarity > 0.8 ? r.m : null); if (st.hist.length > 5) st.hist.shift();
+    const vals = st.hist.filter(x => x != null).sort((a, b) => a - b);
+    const m = vals.length >= 3 ? vals[vals.length >> 1] : null;
+    const k = m == null ? null : tmKomaFromMidi(m);
+    if (olcer) {
+      st.read = k == null ? null : tmNearestPerde(k);
+      if (t - lastUi > 0.06 && ui) {
+        lastUi = t;
+        if (!st.read) { ui.note.textContent = '–'; ui.msg.textContent = MIC.on ? J('Dinliyorum… (sesinizi duyamıyorum)', 'Listening… (I cannot hear you)') : ''; return; }
+        const R = st.read;
+        ui.note.textContent = R.name;
+        ui.msg.innerHTML = `${esc(tmNoteName(tmFromKoma(R.k)))} · <b>${tmKFmt(R.dev)} ${J('koma', 'commas')}</b> (${tmCFmt(R.dev * TM_KC)} ${J('sent', 'cents')})${R.oct ? ' · ' + (R.oct < 0 ? J(`${-R.oct} sekizli pes`, `${-R.oct} octave(s) lower`) : J(`${R.oct} sekizli tiz`, `${R.oct} octave(s) higher`)) : ''}`;
+        if (ui.cur !== R.k) { ui.cur = R.k; ui.rw.innerHTML = tmKomaRuler(R.k); ui.needle = ui.rw.querySelector('.tm-kn'); }
+        const d = Math.max(-6.4, Math.min(6.4, R.dev)), x = TM_KRX(d);
+        ui.needle.setAttribute('x1', x); ui.needle.setAttribute('x2', x); ui.needle.setAttribute('opacity', 1);
+        ui.needle.setAttribute('stroke', Math.abs(R.dev) <= 0.5 ? '#1e8a4c' : '#2f6fb5');
+      }
+      return;
+    }
+    const q = st.q; if (!q || st.done) return;
+    const tg = q.targets[Math.min(st.k, q.targets.length - 1)];
+    let dev = null;
+    if (k != null) { const kf = k + 53 * Math.round((tg - k) / 53); dev = kf - tg; }
+    const need = 0.6;
+    if (dev != null && Math.abs(dev) <= q.tol) st.hold += dt; else st.hold = Math.max(0, st.hold - dt * 2);
+    if (st.hold >= need) {
+      st.res[st.k] = true; st.k++; st.hold = 0;
+      if (st.k >= q.targets.length) { finish(st.res.every(Boolean)); return; }
+      draw(); playRef(); return;
+    }
+    if (t - lastUi > 0.05 && ui) {
+      lastUi = t;
+      const R = k == null ? null : tmNearestPerde(k);
+      ui.note.textContent = R ? R.name : '–';
+      if (dev != null) {
+        const d = Math.max(-6.4, Math.min(6.4, dev)), x = TM_KRX(d);
+        ui.needle.setAttribute('x1', x); ui.needle.setAttribute('x2', x); ui.needle.setAttribute('opacity', 1);
+        ui.needle.setAttribute('stroke', Math.abs(dev) <= q.tol ? '#1e8a4c' : '#c0392b');
+      } else if (ui.needle) ui.needle.setAttribute('opacity', 0);
+      ui.fill.style.width = Math.min(100, 100 * st.hold / need) + '%';
+      ui.msg.innerHTML = dev == null ? esc(MIC.on ? J('Dinliyorum… (sesinizi duyamıyorum)', 'Listening… (I cannot hear you)') : '') : Math.abs(dev) <= q.tol ? esc(J('Tam! Sabit tutun…', 'Spot on! Hold it…')) : `${J('Hedeften', 'From the target')}: <b>${tmKFmt(dev)} ${J('koma', 'commas')}</b> (${tmCFmt(dev * TM_KC)} ${J('sent', 'cents')})`;
+    }
+  }
+}
+if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { tmNearestPerde: tmNearestPerde, tmKomaFromMidi: tmKomaFromMidi, TM_KT: TM_KT });
+
+/* ------------------------------------------------------------------ */
+/* Akort sistemleri: Pisagor, saf ses, ortalama ton, eşit akort ve      */
+/* 53 komalık bölüm (AEU) — sent tablosu ve sesli karşılaştırma.        */
+/* Değerler: Barbour 1951; Lindley, Grove “Temperaments”; Arel 1991.    */
+/* ------------------------------------------------------------------ */
+const TM_C53 = k => k * 1200 / 53;
+// yarım ses numarasına göre (0 = Do) sent değerleri
+const TM_AKS = {
+  pis: { n: ['Pisagor', 'Pythagorean'], c: { 0: 0, 2: 203.91, 3: 294.13, 4: 407.82, 5: 498.04, 7: 701.96, 9: 905.87, 11: 1109.78, 12: 1200 } },
+  saf: { n: ['Saf ses', 'Just intonation'], c: { 0: 0, 2: 203.91, 3: 315.64, 4: 386.31, 5: 498.04, 7: 701.96, 9: 884.36, 11: 1088.27, 12: 1200 } },
+  ort: { n: ['Ortalama ton (¼ koma)', 'Meantone (¼ comma)'], c: { 0: 0, 2: 193.16, 3: 310.26, 4: 386.31, 5: 503.42, 7: 696.58, 9: 889.74, 11: 1082.89, 12: 1200 } },
+  esit: { n: ['Eşit akort (12)', 'Equal temperament (12)'], c: { 0: 0, 2: 200, 3: 300, 4: 400, 5: 500, 7: 700, 9: 900, 11: 1100, 12: 1200 } },
+  aeu: { n: ['53 koma (AEU)', '53 commas (AEU)'], c: { 0: 0, 2: TM_C53(9), 3: TM_C53(13), 4: TM_C53(18), 5: TM_C53(22), 7: TM_C53(31), 9: TM_C53(40), 11: TM_C53(49), 12: 1200 } }
+};
+const TM_AKI = {
+  B3: { n: ['Büyük üçlü (Do–Mi)', 'Major third (C–E)'], st: [0, 4], h: true },
+  k3: { n: ['Küçük üçlü (Do–Mi♭)', 'Minor third (C–E♭)'], st: [0, 3], h: true },
+  T5: { n: ['Tam beşli (Do–Sol)', 'Perfect fifth (C–G)'], st: [0, 7], h: true },
+  maj: { n: ['Majör üç ses (Do–Mi–Sol)', 'Major triad (C–E–G)'], st: [0, 4, 7], h: true },
+  diz: { n: ['Majör dizi (Do majör)', 'Major scale (C major)'], st: [0, 2, 4, 5, 7, 9, 11, 12], h: false },
+  // makam çeşnileri: AEU ile eşit akortun iki yaklaşımı (dügâh = La)
+  ussak4: { n: ['Uşşak dörtlüsü (dügâh–segâh–çârgâh–nevâ)', 'Uşşak tetrachord (dügâh–segâh–çârgâh–nevâ)'], mk: true,
+    rows: [['aeu', [0, 8, 13, 22].map(TM_C53)], [['Eşit akort, segâh = Si♭', 'Equal temperament, segâh = B♭'], [0, 100, 300, 500]], [['Eşit akort, segâh = Si', 'Equal temperament, segâh = B'], [0, 200, 300, 500]]] },
+  hicaz4: { n: ['Hicaz dörtlüsü (dügâh–dik kürdî–nîm hicaz–nevâ)', 'Hicaz tetrachord (dügâh–dik kürdî–nîm hicaz–nevâ)'], mk: true,
+    rows: [['aeu', [0, 5, 17, 22].map(TM_C53)], [['Eşit akort (La–Si♭–Do♯–Re)', 'Equal temperament (A–B♭–C♯–D)'], [0, 100, 400, 500]]] },
+  rast5: { n: ['Rast beşlisi (rast–dügâh–segâh–çârgâh–nevâ)', 'Rast pentachord (rast–dügâh–segâh–çârgâh–nevâ)'], mk: true, base: 31,
+    rows: [['aeu', [0, 9, 17, 22, 31].map(TM_C53)], [['Eşit akort, segâh = Si♭', 'Equal temperament, segâh = B♭'], [0, 200, 300, 500, 700]], [['Eşit akort, segâh = Si', 'Equal temperament, segâh = B'], [0, 200, 400, 500, 700]]] }
+};
+let TM_AKW = null;
+function tmAkWave(c) {
+  if (TM_AKW && TM_AKW.ctx === c) return TM_AKW.w;
+  const n = 8, re = new Float32Array(n), im = new Float32Array(n);
+  [0, 1, 0.55, 0.35, 0.22, 0.15, 0.1, 0.07].forEach((a, i) => { im[i] = a; });
+  const w = c.createPeriodicWave(re, im); TM_AKW = { ctx: c, w: w }; return w;
+}
+// düz org benzeri ses: vuruşların duyulması için sürekli ve armonikli
+function tmAkTone(f, t, dur, v) {
+  const c = AU.ctx, o = c.createOscillator(), g = c.createGain();
+  o.setPeriodicWave(tmAkWave(c)); o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.05);
+  g.gain.setValueAtTime(v, t + Math.max(0.06, dur - 0.12)); g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.1);
+  o.connect(g); g.connect(AU.master); o.start(t); o.stop(t + dur + 0.15); AU.nodes.push(o);
+}
+function tmAkRows(id) {
+  const I = TM_AKI[id];
+  if (I.mk) return I.rows.map(([k, c]) => ({ n: typeof k === 'string' ? JL(TM_AKS[k].n) : JL(k), c: c, ref: k === 'aeu' }));
+  return ['pis', 'saf', 'ort', 'esit', 'aeu'].map(k => ({ n: JL(TM_AKS[k].n), c: I.st.map(s => TM_AKS[k].c[s]), ref: k === 'saf', key: k }));
+}
+// bir satırı çal; t0’dan başlayarak süre döndürür
+function tmAkPlayRow(id, row, t0) {
+  const I = TM_AKI[id], base = I.mk ? 440 * Math.pow(2, -TM_C53(I.base === 31 ? 9 : 0) / 1200) : 261.63;
+  const fr = row.c.map(c => base * Math.pow(2, c / 1200));
+  if (I.h) {
+    // önce ezgisel, sonra birlikte
+    let t = t0; fr.forEach(f => { tmAkTone(f, t, 0.5, 0.13); t += 0.55; });
+    fr.forEach(f => tmAkTone(f, t, 2.4, 0.11)); return t - t0 + 2.6;
+  }
+  const seq = I.mk ? fr.concat(fr.slice(0, -1).reverse()) : fr;
+  seq.forEach((f, i) => tmAkTone(f, t0 + i * 0.46, 0.42, 0.14)); return seq.length * 0.46 + 0.3;
+}
+function tmAkortBox() {
+  const S = tmStore(); S.ak = S.ak && TM_AKI[S.ak] ? S.ak : 'B3';
+  const box = el('div', { class: 'tm-ak' });
+  const sel = el('select', { class: 'inp', 'aria-label': J('Karşılaştırılacak aralık', 'What to compare') });
+  sel.innerHTML = `<optgroup label="${esc(J('Batı aralıkları', 'Western intervals'))}">${['B3', 'k3', 'T5', 'maj', 'diz'].map(k => `<option value="${k}">${esc(JL(TM_AKI[k].n))}</option>`).join('')}</optgroup><optgroup label="${esc(J('Makam çeşnileri', 'Makam çeşnis'))}">${['ussak4', 'hicaz4', 'rast5'].map(k => `<option value="${k}">${esc(JL(TM_AKI[k].n))}</option>`).join('')}</optgroup>`;
+  sel.value = S.ak; box.appendChild(sel);
+  const area = el('div'); box.appendChild(area);
+  function draw() {
+    const id = S.ak, I = TM_AKI[id], rows = tmAkRows(id), refRow = rows.find(r => r.ref);
+    area.innerHTML = '';
+        const list = el('div', { class: 'tm-akl' });
+    list.appendChild(el('p', { class: 'muted tm-akh' }, esc(I.mk ? J('Sent değerleri durağa göre; ikinci satır: AEU’ya göre fark.', 'Cents above the durak; second line: difference from AEU.') : J('Sent değerleri Do’ya göre; ikinci satır: saf sese göre fark.', 'Cents above C; second line: difference from just intonation.'))));
+    rows.forEach(r => {
+      const diff = r.c.map((c, i) => c - refRow.c[i]), dTxt = r.ref ? (I.mk ? J('başvuru', 'reference') : J('başvuru (saf ses)', 'reference (just)')) : diff.slice(1).map(d => (d > 0.05 ? '+' : d < -0.05 ? '−' : '±') + Math.abs(d).toFixed(1)).join('  ');
+      const it = el('div', { class: 'tm-akr' + (r.ref ? ' ref' : '') }, `<div class="h"><b>${esc(r.n)}</b></div><div class="c">${r.c.slice(1).map(c => c.toFixed(1)).join('  ')}</div><div class="d">${dTxt}</div>`);
+      it.querySelector('.h').appendChild(el('button', { class: 'tm-sy-pb', 'aria-label': J('Çal', 'Play') + ': ' + r.n, onclick: () => { stopAudio(); const c = audioCtx(); if (!c) return; tmAkPlayRow(id, r, c.currentTime + 0.06); } }, ic('play')));
+      list.appendChild(it);
+    });
+    area.appendChild(list);
+    const row = el('div', { class: 'row2' });
+    row.appendChild(advPlayBtn(() => { stopAudio(); const c = audioCtx(); if (!c) return; let t0 = c.currentTime + 0.06; rows.forEach(r => { t0 += tmAkPlayRow(id, r, t0) + 0.35; }); }, J('Hepsini sırayla çal', 'Play all in turn')));
+    area.appendChild(row);
+    const note = I.mk ? J('12 eşit yarım sesli akort ara perdeleri veremez: piyanoda segâh ya si bemol (yaklaşık 80 sent pes) ya da si (15–19 sent tiz) olur. Segâh ile bûselik arasındaki 1 komalık fark da kaybolur, ikisi aynı tuşa düşer; hicaz dörtlüsündeki artık ikili AEU’da yaklaşık 272 sent iken piyanoda 300 senttir.', 'Twelve-tone equal temperament cannot produce the intermediate pitches: on the piano segâh becomes either B♭ (about 80 cents too low) or B (15–19 cents too high). The 1-comma difference between segâh and bûselik also disappears, as both fall on the same key; the augmented second of the hicaz tetrachord, about 272 cents in AEU, becomes 300 cents on the piano.')
+      : J('Sent: eşit akortlu yarım ses = 100 sent, sekizli = 1200 sent. Birlikte çalınan aralıklarda saf sesten uzaklaştıkça “vuruş” denen dalgalanma artar; büyük üçlüyü Pisagor, eşit ve saf akortta karşılaştırın.', 'Cents: an equal-tempered semitone = 100 cents, the octave = 1200 cents. In intervals sounded together, the further a tuning lies from just, the stronger the wavering called “beats”; compare the major third in Pythagorean, equal and just tuning.');
+    area.appendChild(el('p', { class: 'muted', style: 'font-size:calc(12.5px*var(--fs,1));margin:8px 2px 0' }, note));
+  }
+  sel.addEventListener('change', () => { S.ak = sel.value; save(); stopAudio(); draw(); });
+  draw();
+  return box;
+}
+function viewTmAkort() {
+  app.appendChild(topbar(J('Akort karşılaştırıcı', 'Tuning comparison'), { backTo: '#/tm' }));
+  const pg = el('div', { class: 'page' }); app.appendChild(pg);
+  pg.appendChild(el('div', { class: 'box' }, `<p style="margin:0;font-size:calc(14px*var(--fs,1))">${J('Aynı aralığı ya da dizinin beş akort sisteminde nasıl farklı tınladığını sent değerleriyle görün ve dinleyin. Ayrıntılar “Akort sistemleri” dersindedir.', 'See and hear in cents how the same interval or scale sounds in five tuning systems. Details are in the “Tuning systems” lesson.')}</p>`));
+  const b = el('div', { class: 'box' }); b.appendChild(tmAkortBox()); pg.appendChild(b);
+  pg.appendChild(el('button', { class: 'btn tm-sy-tg', onclick: () => go('#/tm/ders/akort') }, ic('book') + ' ' + esc(J('Akort sistemleri dersi', 'Tuning systems lesson'))));
+}
+if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { TM_AKS: TM_AKS, TM_AKI: TM_AKI, tmAkRows: tmAkRows });
 
 /* ------------------------------------------------------------------ */
 /* Kulak eğitimi 6.5: çevrim ve modülasyon tanıma, hata bulma,           */
