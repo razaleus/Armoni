@@ -1,6 +1,8 @@
 # ProjectX Müzik Topluluğu Armoni Rehberi
 
-Temel müzik teorisi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 7.8).
+Temel müzik teorisi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 7.9).
+
+Sürüm 7.9’da yeni: **Ayarlar → Şifreleme ekolü**: Amerikan Romen rakamı, Alman basamak kuramı, Alman işlev kuramı (T, Sp, D⁷₃, Đ, DD), Fransız şifrelemesi (V⁷₊, V⁺⁶), Rus işlev–basamak sistemi (D₆₅, K₆₄) ya da akor sembolleri; seçilen ekol bütün uygulamada (nota altı analiz, sonuçlar, koraller, Analiz ve dikte seçenekleri) kullanılır. Yeni **Şifreleme Ekolleri** bölümü: tarih ve Türkiye’deki kullanım, her ekolün kuralları ve simge tabloları, farklar, ekoller arası çeviri, altı ekol sekmeli dinlenebilir dört sesli örnekler, her tonda karşılaştırma tablosu ve üç seviyeli çeviri alıştırması.
 
 Sürüm 7.8’de yeni: Armoni sekmesinde **Armoni Dersleri**: beş ünitede 26 ders (dört sesli yazının temelleri, çevrimler ve minör, yedili akorlar ve süsleyici sesler, kromatik armoni) ve **Schenker analizinin temelleri** (Ursatz, Urlinie, uzatma teknikleri, kesinti ve form, adım adım çözümleme, Schenker grafikleri); motorla denetlenmiş 45 dinlenebilir dört sesli örnek, Kurallar Rehberi’nden yanlış / doğru örnekler, alıştırma konularıyla karşılıklı bağlantılar; Armoni sekmesi konu sırasına göre dört bölüme ayrıldı (Dersler, Kurallar ve başvuru, Uygulama, İleri konular).
 
