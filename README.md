@@ -1,6 +1,10 @@
-# ProjectX Müzik Topluluğu Armoni Rehberi
+# ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 7.9).
+Temel müzik teorisi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 8.0).
+
+ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 8.0’da yeni: uygulamanın yeni adı **ProjectX Müzik Topluluğu Müzik Çalışma Rehberi**; yeni ana sekme **Rehber**: bütün uygulamanın bağlantılı içindekileri, armoni ve kontrpuan alıştırmalarının, derslerin, kulak ve mikrofon çalışmalarının, caz, Türk müziği, ileri konular, araçlar ve paylaşım kodlarının kullanımı, klavye kısayolları ve MIDI, her ayarın açıklaması, kurulum, güncelleme, yedek ve gizlilik, sık sorulan sorular ve arama; Hakkında sayfasında topluluk tanıtımı; gizlilik politikasında değişiklik olursa yeni güncellemede belirtilecek.
 
 Sürüm 7.9’da yeni: **Ayarlar → Şifreleme ekolü**: Amerikan Romen rakamı, Alman basamak kuramı, Alman işlev kuramı (T, Sp, D⁷₃, Đ, DD), Fransız şifrelemesi (V⁷₊, V⁺⁶), Rus işlev–basamak sistemi (D₆₅, K₆₄) ya da akor sembolleri; seçilen ekol bütün uygulamada (nota altı analiz, sonuçlar, koraller, Analiz ve dikte seçenekleri) kullanılır. Yeni **Şifreleme Ekolleri** bölümü: tarih ve Türkiye’deki kullanım, her ekolün kuralları ve simge tabloları, farklar, ekoller arası çeviri, altı ekol sekmeli dinlenebilir dört sesli örnekler, her tonda karşılaştırma tablosu ve üç seviyeli çeviri alıştırması.
 
