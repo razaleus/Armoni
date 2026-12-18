@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 8.1).
+Temel müzik teorisi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 8.2).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 8.2’de yeni: Kontrpuan sekmesinde **Kontrpuan Dersleri**: altı ünitede 25 ders (tarihçe, aralıklar ve modlar, beş tür, üç ve dört ses, tonal ve çevrilebilir kontrpuan, sekvens, kanon, envansiyon, füg konusu, sergi, ara bölüm, stretto, koral prelüdü), motorla denetlenen dinlenebilir örnekler, açık partisyonda açıklamalı **Bach çözümlemeleri** (BWV 772, 779, 846, 847), 42 terimlik sözlük ve kaynakça; dokuz yeni alıştırma (koral ezgisi üzerine üç ve dört ses, füg ara bölümü, stretto, onluda ve on ikilide çevrilebilir 3. tür); **Stretto Bulucu**; **Kendi Alıştırman**’da sekiz tür (iki ses, çok ses, koral prelüdü, her aralıkta ve ters kanon, füg cevabı, karşı konu, füg sergisi, envansiyon), rastgele cantus firmus, 13 maddelik C.F. denetimi ve kural düzeyleri (standart, sıkı Fux, serbest, kural kural özel); her alıştırmada **üslup karnesi**.
 
 Sürüm 8.1’de yeni: ana sekmeler yenilendi: dokuz sekme simgeli, düzenli bir 3 × 3 ızgarada (Rehber, Temel Teori, Armoni / Kontrpuan, Form, Kulak / Caz, Türk Müziği, Araçlar), seçili sekme altın çerçeveyle belirgin, geniş ekranda tek sıra; Hakkında sayfasında yalnızca son güncellemenin notları gösterilir.
 
