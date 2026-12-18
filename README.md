@@ -1,6 +1,8 @@
 # ProjectX Müzik Topluluğu Armoni Rehberi
 
-Temel müzik teorisi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 7.7).
+Temel müzik teorisi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 7.8).
+
+Sürüm 7.8’de yeni: Armoni sekmesinde **Armoni Dersleri**: beş ünitede 26 ders (dört sesli yazının temelleri, çevrimler ve minör, yedili akorlar ve süsleyici sesler, kromatik armoni) ve **Schenker analizinin temelleri** (Ursatz, Urlinie, uzatma teknikleri, kesinti ve form, adım adım çözümleme, Schenker grafikleri); motorla denetlenmiş 45 dinlenebilir dört sesli örnek, Kurallar Rehberi’nden yanlış / doğru örnekler, alıştırma konularıyla karşılıklı bağlantılar; Armoni sekmesi konu sırasına göre dört bölüme ayrıldı (Dersler, Kurallar ve başvuru, Uygulama, İleri konular).
 
 Sürüm 7.7’de yeni: Temel Teori’de yaklaşık 950 terimlik **Müzik Sözlüğü** (İtalyanca, Almanca, Fransızca, Latince icra terimleri, yazım işaretleri, biçimler ve danslar, çalgılar, akustik, tarih ve çağdaş müzik; uygulamanın bütün bölüm sözlükleri; arama, kategori ve harf süzgeci), **7 yeni ders** (süslemeler, nota yazım kuralları, ezgi, akor dışı sesler, doku ve eşlik, ezgi armonileme, çalgılar ve partisyon; toplam 23 ders), eski derslere yeni bölümler ve 40’tan fazla yeni soru, iki porteli dinlenebilir örnekler, Terimler eğitiminde 4. seviye ve iki yeni tekrar kartı destesi.
 
