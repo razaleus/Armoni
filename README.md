@@ -1,6 +1,8 @@
 # ProjectX Müzik Topluluğu Armoni Rehberi
 
-Temel müzik teorisi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 7.6).
+Temel müzik teorisi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 7.7).
+
+Sürüm 7.7’de yeni: Temel Teori’de yaklaşık 950 terimlik **Müzik Sözlüğü** (İtalyanca, Almanca, Fransızca, Latince icra terimleri, yazım işaretleri, biçimler ve danslar, çalgılar, akustik, tarih ve çağdaş müzik; uygulamanın bütün bölüm sözlükleri; arama, kategori ve harf süzgeci), **7 yeni ders** (süslemeler, nota yazım kuralları, ezgi, akor dışı sesler, doku ve eşlik, ezgi armonileme, çalgılar ve partisyon; toplam 23 ders), eski derslere yeni bölümler ve 40’tan fazla yeni soru, iki porteli dinlenebilir örnekler, Terimler eğitiminde 4. seviye ve iki yeni tekrar kartı destesi.
 
 Sürüm 7.6’da yeni: ana sayfada yeni **Temel Teori** sekmesi: 16 ders (ses ve porte, anahtarlar, nota değerleri, ölçüler, tempo ve nüans terimleri; majör ve minör diziler, donanım ve beşli çemberi, aralıklar, modlar; üç sesli ve yedili akorlar, Romen rakamları, kadanslar, aktarım), 11 eğitim, doğru yazımı denetleyen **dizi, aralık ve akor yazma** çalışmaları, etkileşimli **beşli çemberi**, sözlük ve kaynakça.
 
