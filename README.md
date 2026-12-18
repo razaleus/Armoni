@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 8.0).
+Temel müzik teorisi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 8.1).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 8.1’de yeni: ana sekmeler yenilendi: dokuz sekme simgeli, düzenli bir 3 × 3 ızgarada (Rehber, Temel Teori, Armoni / Kontrpuan, Form, Kulak / Caz, Türk Müziği, Araçlar), seçili sekme altın çerçeveyle belirgin, geniş ekranda tek sıra; Hakkında sayfasında yalnızca son güncellemenin notları gösterilir.
 
 Sürüm 8.0’da yeni: uygulamanın yeni adı **ProjectX Müzik Topluluğu Müzik Çalışma Rehberi**; yeni ana sekme **Rehber**: bütün uygulamanın bağlantılı içindekileri, armoni ve kontrpuan alıştırmalarının, derslerin, kulak ve mikrofon çalışmalarının, caz, Türk müziği, ileri konular, araçlar ve paylaşım kodlarının kullanımı, klavye kısayolları ve MIDI, her ayarın açıklaması, kurulum, güncelleme, yedek ve gizlilik, sık sorulan sorular ve arama; Hakkında sayfasında topluluk tanıtımı; gizlilik politikasında değişiklik olursa yeni güncellemede belirtilecek.
 
