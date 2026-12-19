@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 8.3).
+Temel müzik teorisi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 8.4).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 8.4’te yeni: Form sekmesinde **Dinleme Rehberi**: Mozart K. 545/I, K. 331/I ve III, Beethoven Op. 2 No. 1/III, Op. 13/II, Op. 49 No. 2/II ve Bach BWV 816 Gavotte baştan sona; renkli zaman çizelgesi, çalarken ilerleyen imleç ve ölçü numarası, her bölmenin notası, tonu ve açıklaması, “Bölmeyi tanı” oyunu (bölme sınırları DCML derlemelerinin kadans ve ton etiketlerine dayanır); Form Dersleri’ne **5. ünite**: Barok süit ve dans formları, da capo arya, Rönesans motet ve mass, 20. yüzyıl formları; “Büyük formu dinleyerek izlemek” dersi; **figürlü çeşitleme** ve **menuetin orta bölmesi** yazma çalışmaları; Eğitim’e “Dönem formları”.
 
 Sürüm 8.3’te yeni: Armoni sekmesinde **şifresiz bas** (6 alıştırma; rakamlar gösterilmez, akorları öğrenci seçer) ve **süslemeli soprano** (4 alıştırma) konuları; **Hata Bulma** (dört sesli yazımda motorla denetlenen hataları bulma; kolay, orta, zor); **Modülasyon Planlayıcı** (yakın tonlara ortak akorla modülasyonu Romen rakamlarıyla planlama, denetim, dört seste dinleme ve alıştırmaya dönüştürme); her alıştırmanın çözümünü **yaylı dörtlüye** aktarma (üç doku, ses alanı denetimi, MusicXML); Armoni Dersleri’nde **Uygulamalı armoni** ve **Repertuvarda armoni** üniteleri: Mozart K. 545, Schumann Träumerei, Chopin prelüdleri (no. 7 ve 20), Schubert Der Lindenbaum alıntıları piyano partisyonuyla, Romen rakamlarıyla ve sorularla.
 
