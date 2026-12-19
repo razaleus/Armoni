@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 8.2).
+Temel müzik teorisi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 8.3).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 8.3’te yeni: Armoni sekmesinde **şifresiz bas** (6 alıştırma; rakamlar gösterilmez, akorları öğrenci seçer) ve **süslemeli soprano** (4 alıştırma) konuları; **Hata Bulma** (dört sesli yazımda motorla denetlenen hataları bulma; kolay, orta, zor); **Modülasyon Planlayıcı** (yakın tonlara ortak akorla modülasyonu Romen rakamlarıyla planlama, denetim, dört seste dinleme ve alıştırmaya dönüştürme); her alıştırmanın çözümünü **yaylı dörtlüye** aktarma (üç doku, ses alanı denetimi, MusicXML); Armoni Dersleri’nde **Uygulamalı armoni** ve **Repertuvarda armoni** üniteleri: Mozart K. 545, Schumann Träumerei, Chopin prelüdleri (no. 7 ve 20), Schubert Der Lindenbaum alıntıları piyano partisyonuyla, Romen rakamlarıyla ve sorularla.
 
 Sürüm 8.2’de yeni: Kontrpuan sekmesinde **Kontrpuan Dersleri**: altı ünitede 25 ders (tarihçe, aralıklar ve modlar, beş tür, üç ve dört ses, tonal ve çevrilebilir kontrpuan, sekvens, kanon, envansiyon, füg konusu, sergi, ara bölüm, stretto, koral prelüdü), motorla denetlenen dinlenebilir örnekler, açık partisyonda açıklamalı **Bach çözümlemeleri** (BWV 772, 779, 846, 847), 42 terimlik sözlük ve kaynakça; dokuz yeni alıştırma (koral ezgisi üzerine üç ve dört ses, füg ara bölümü, stretto, onluda ve on ikilide çevrilebilir 3. tür); **Stretto Bulucu**; **Kendi Alıştırman**’da sekiz tür (iki ses, çok ses, koral prelüdü, her aralıkta ve ters kanon, füg cevabı, karşı konu, füg sergisi, envansiyon), rastgele cantus firmus, 13 maddelik C.F. denetimi ve kural düzeyleri (standart, sıkı Fux, serbest, kural kural özel); her alıştırmada **üslup karnesi**.
 
