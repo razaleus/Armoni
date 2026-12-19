@@ -1134,6 +1134,19 @@ html.light .ks-key.bk{background:#3a352e;color:#fff}
 .ttak-tbl tr[data-i]{cursor:pointer}
 .ttak-tbl tr.far td{color:var(--gold2)}
 .ttak-tbl tr[data-i]:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+/* 8.9: kişi bağlantıları, öğrenme yolları, yüksek kontrast */
+.mh-pl{display:inline;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-decoration:underline dotted var(--gold3);text-underline-offset:3px;cursor:pointer;text-align:inherit}
+.mh-pl:hover,.mh-pl:focus-visible{color:var(--gold2)}
+.mh-pop .ovl-b{overflow:auto;padding:12px 14px}
+.px-path .bd small{display:block;font-size:calc(12px*var(--fs,1));color:var(--muted);margin-top:4px}
+.px-pbar{display:block;height:5px;border-radius:3px;background:var(--panel2);margin-top:8px;overflow:hidden}
+.px-pbar i{display:block;height:100%;background:var(--gold);border-radius:3px}
+.px-path .ic svg{width:22px;height:22px;color:var(--gold)}
+.px-step.done .ic{background:rgba(95,213,156,.16);color:var(--ok)}
+.px-step.done b{color:var(--muted)}
+html.hc{--bg:#000;--bg2:#000;--panel:#0c0c0c;--panel2:#181818;--line:#8c8c8c;--text:#fff;--muted:#e4dfd4;--dim:#cfc9bd;--gold:#ffd27a;--gold2:#ffe7b3;--gold3:#e3aa3d}
+html.hc :focus-visible{outline:3px solid #ffd27a !important;outline-offset:2px}
+html.hc .btn,html.hc .tile,html.hc .card,html.hc .mtab,html.hc .chip,html.hc .seg{border-color:#9a9a9a}
 
 </style>
 </head>
@@ -5466,7 +5479,7 @@ window.KontrpuanData.SOL = {"kp1-1":"{\"rh\":[],\"p\":[[\"A4\"],[\"D5\"],[\"C5\"
 (function () {
 'use strict';
 const H = window.Harmony, D = window.ArmoniData, GL = window.GLYPHS, AS = window.ASSETS || {};
-const APP = 'ProjectX Müzik Topluluğu Müzik Çalışma Rehberi', APP_EN = 'ProjectX Music Community Music Study Guide', VERSION = '8.8';
+const APP = 'ProjectX Müzik Topluluğu Müzik Çalışma Rehberi', APP_EN = 'ProjectX Music Community Music Study Guide', VERSION = '8.9';
 function appName() { return _L === 'en' ? APP_EN : APP; }
 const VOICES = H.VOICES, VTR = H.VTR;
 const VCOL = { S: '#c0392b', A: '#1e8449', T: '#1f5fa8', B: '#7d3c98' };
@@ -5529,6 +5542,7 @@ const ICON = {
   chart: '<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/>',
   // ana sekme simgeleri (8.1)
   compass: '<circle cx="12" cy="12" r="9.5"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/>',
   hist: '<path d="M3 9.5 12 4l9 5.5"/><path d="M4 9.5h16"/><path d="M6 12v6M10 12v6M14 12v6M18 12v6"/><path d="M3.5 20.5h17"/>',
   bookopen: '<path d="M2.5 5.5h6A3.5 3.5 0 0 1 12 9v11a2.6 2.6 0 0 0-2.6-2.6H2.5z"/><path d="M21.5 5.5h-6A3.5 3.5 0 0 0 12 9v11a2.6 2.6 0 0 1 2.6-2.6h6.9z"/>',
   chord: '<path d="M2 6.5h20M2 11.5h20M2 16.5h20" stroke-width="1.1" opacity=".55"/><g fill="currentColor" stroke="none"><ellipse cx="12" cy="6.5" rx="3.8" ry="2.5" transform="rotate(-20 12 6.5)"/><ellipse cx="12" cy="11.5" rx="3.8" ry="2.5" transform="rotate(-20 12 11.5)"/><ellipse cx="12" cy="16.5" rx="3.8" ry="2.5" transform="rotate(-20 12 16.5)"/></g>',
@@ -5581,6 +5595,7 @@ function applySettings() {
   try {
     const de = document.documentElement;
     de.classList.toggle('light', store.set.theme === 'light');
+    de.classList.toggle('hc', store.set.theme === 'hc');
     de.style.setProperty('--fs', String(store.set.fs || 1));
     const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', store.set.theme === 'light' ? '#f5f2ea' : '#000000');
   } catch (e) { /* yok */ }
@@ -5611,7 +5626,7 @@ const routes = [
   [/^\/kp\/custom$/, viewKpCustom], [/^\/kp\/custom\/(new|edit)\/?([\w-]*)$/, viewKpCustomEdit],
   [/^\/kp$/, viewKpList], [/^\/kp\/t\/([\w-]+)$/, viewKpTopic], [/^\/kp\/ex\/([\w-]+)$/, viewKpEx], [/^\/kp\/rules$/, viewKpRules], [/^\/kp\/refs$/, viewKpRefs],
   [/^\/yedek$/, viewBackup], [/^\/temel$/, viewTtHub], [/^\/temel\/dersler\/(n|d|a|o|k)$/, viewTtLessons], [/^\/temel\/akustik$/, viewTtAkustik], [/^\/temel\/dersler\/m$/, () => location.replace('#/tarih')], [/^\/temel\/tarih$/, () => location.replace('#/tarih/cizelge')], [/^\/temel\/tarih\/(\w+)$/, pid => location.replace('#/tarih/cizelge/' + ({ yirminci: 'modern' }[pid] || pid))],
-  [/^\/tarih$/, viewMhHub], [/^\/tarih\/dersler\/(d|t|k)$/, u => crsLessons(MH_C, u)], [/^\/tarih\/ders\/([\w-]+)$/, id => crsLesson(MH_C, id)], [/^\/tarih\/egitim\/(\w+)$/, viewMhTrain], [/^\/tarih\/cizelge$/, () => viewMhTimeline()], [/^\/tarih\/cizelge\/(\w+)$/, viewMhTimeline], [/^\/tarih\/kisiler$/, viewMhPeople], [/^\/tarih\/kaynak$/, viewMhRefs], [/^\/kulak\/sinav$/, viewKsHub], [/^\/kulak\/sinav\/(\w+)$/, viewKs], [/^\/temel\/ders\/([\w-]+)$/, viewTtLesson], [/^\/temel\/egitim\/(\w+)$/, viewTtTrain], [/^\/temel\/yaz\/(\w+)$/, viewTtWrite], [/^\/temel\/cember$/, viewTtCircle], [/^\/temel\/sozluk$/, viewTtGloss], [/^\/temel\/kaynak$/, viewTtRefs], [/^\/armoni$/, viewHdHub], [/^\/armoni\/dersler\/(a|b|c|d|s|u|r)$/, viewHdLessons], [/^\/armoni\/ders\/([\w-]+)$/, viewHdLesson], [/^\/armoni\/kaynak$/, viewHdRefs], [/^\/armoni\/sozluk$/, viewHdGloss], [/^\/ilerleme$/, viewProgress], [/^\/odevler$/, viewClass], [/^\/odevler\/yeni$/, viewClassNew], [/^\/odevler\/g\/([\w-]+)$/, viewClassGot], [/^\/odevler\/o\/([\w-]+)$/, viewClassOwn], [/^\/odev$/, viewOdev], [/^\/zayif$/, viewWeak], [/^\/kulak$/, viewEar], [/^\/kulak\/(\w+)$/, viewEarMode],
+  [/^\/tarih$/, viewMhHub], [/^\/tarih\/dersler\/(d|t|k)$/, u => crsLessons(MH_C, u)], [/^\/tarih\/ders\/([\w-]+)$/, id => crsLesson(MH_C, id)], [/^\/tarih\/egitim\/(\w+)$/, viewMhTrain], [/^\/tarih\/cizelge$/, () => viewMhTimeline()], [/^\/tarih\/cizelge\/(\w+)$/, viewMhTimeline], [/^\/tarih\/kisiler$/, viewMhPeople], [/^\/tarih\/kisi\/(\w+)$/, viewMhPerson], [/^\/yol$/, viewPaths], [/^\/yol\/(\w+)$/, viewPath], [/^\/tarih\/kaynak$/, viewMhRefs], [/^\/kulak\/sinav$/, viewKsHub], [/^\/kulak\/sinav\/(\w+)$/, viewKs], [/^\/temel\/ders\/([\w-]+)$/, viewTtLesson], [/^\/temel\/egitim\/(\w+)$/, viewTtTrain], [/^\/temel\/yaz\/(\w+)$/, viewTtWrite], [/^\/temel\/cember$/, viewTtCircle], [/^\/temel\/sozluk$/, viewTtGloss], [/^\/temel\/kaynak$/, viewTtRefs], [/^\/armoni$/, viewHdHub], [/^\/armoni\/dersler\/(a|b|c|d|s|u|r)$/, viewHdLessons], [/^\/armoni\/ders\/([\w-]+)$/, viewHdLesson], [/^\/armoni\/kaynak$/, viewHdRefs], [/^\/armoni\/sozluk$/, viewHdGloss], [/^\/ilerleme$/, viewProgress], [/^\/odevler$/, viewClass], [/^\/odevler\/yeni$/, viewClassNew], [/^\/odevler\/g\/([\w-]+)$/, viewClassGot], [/^\/odevler\/o\/([\w-]+)$/, viewClassOwn], [/^\/odev$/, viewOdev], [/^\/zayif$/, viewWeak], [/^\/kulak$/, viewEar], [/^\/kulak\/(\w+)$/, viewEarMode],
   [/^\/pop$/, viewPop], [/^\/pop\/(\w+)$/, viewPopMode], [/^\/paket$/, viewPacks], [/^\/paket\/yeni$/, viewPackNew], [/^\/paket\/([\w-]+)$/, viewPack],
   [/^\/sonuc\/(\d+)$/, viewResult], [/^\/al\/(.+)$/, viewImportLink], [/^\/koral$/, viewKoral], [/^\/koral\/([\w-]+)$/, viewKoralEx],
   [/^\/form\/dersler$/, viewFormLessons], [/^\/form\/ders\/([\w-]+)$/, viewFormLesson], [/^\/form\/egitim$/, viewFormTrain], [/^\/form\/egitim\/(\w+)$/, viewFormTrainMode],
@@ -5639,12 +5654,22 @@ function route() {
   const path = (location.hash || '#/').slice(1) || '/';
   for (const [re, fn] of routes) {
     const m = re.exec(path);
-    if (m) { app.innerHTML = ''; window.scrollTo(0, 0); fn.apply(null, m.slice(1)); return; }
+    if (m) { app.innerHTML = ''; window.scrollTo(0, 0); fn.apply(null, m.slice(1)); pxA11y(); setTimeout(pxA11y, 500); return; }
   }
   location.replace('#/');
 }
 window.addEventListener('hashchange', route);
 function go(h) { location.hash = h; }
+// erişilebilirlik (8.9): nota çizimlerine görüntü rolü ve açıklama
+function pxA11y() {
+  try {
+    app.querySelectorAll('svg:not([role])').forEach(s => {
+      const w = s.closest('.scorewrap, .ear-svg, .tt-ex, .ps-ex, .adv-ex, .jz-ex, .kd-score'); if (!w) return;
+      const box = s.closest('.adv-ex, .tt-ex, .ps-ex, .jz-ex, .box'), cap = box && box.querySelector('.adv-cap');
+      s.setAttribute('role', 'img'); s.setAttribute('aria-label', J('Nota', 'Music notation') + (cap ? ': ' + cap.textContent.trim().slice(0, 140) : ''));
+    });
+  } catch (e) { /* yok */ }
+}
 function back() { if (history.length > 1) history.back(); else go('#/'); }
 function topbar(title, opts) {
   opts = opts || {};
@@ -5670,7 +5695,7 @@ function bestBadge(id) {
 /* ------------------------------------------------------------------ */
 function viewHome() {
   const tab = ['rehber', 'temel', 'kp', 'form', 'tarih', 'kulak', 'arac', 'caz', 'tm'].indexOf(store.homeTab) >= 0 ? store.homeTab : 'armoni';
-  app.appendChild(topbar({ rehber: J('İçindekiler ve Rehber', 'Contents & Guide'), temel: J('Temel Müzik Teorisi', 'Music Fundamentals'), kp: _T(1264), form: _T(1265), tarih: J('Müzik Tarihi', 'Music History'), kulak: _T(1266), arac: _T(1267), caz: J('Caz Armonisi ve Formu', 'Jazz Harmony & Form'), tm: J('Türk Müziği', 'Turkish Music') }[tab] || _T(1268), { back: false, right: [el('button', { class: 'lang-btn', 'aria-label': _L === 'en' ? 'Türkçe' : 'English', title: _L === 'en' ? 'Türkçe' : 'English', onclick: () => setLang(_L === 'en' ? 'tr' : 'en') }, _L === 'en' ? 'TR' : 'EN'), el('button', { class: 'icon-btn', 'aria-label': _T(1269), onclick: () => go('#/settings') }, ic('gear'))] }));
+  app.appendChild(topbar({ rehber: J('İçindekiler ve Rehber', 'Contents & Guide'), temel: J('Temel Müzik Teorisi', 'Music Fundamentals'), kp: _T(1264), form: _T(1265), tarih: J('Müzik Tarihi', 'Music History'), kulak: _T(1266), arac: _T(1267), caz: J('Caz Armonisi ve Formu', 'Jazz Harmony & Form'), tm: J('Türk Müziği', 'Turkish Music') }[tab] || _T(1268), { back: false, right: [el('button', { class: 'icon-btn', 'aria-label': J('Ara', 'Search'), title: J('Ara', 'Search'), onclick: () => { GD_FOCUS = true; store.homeTab = 'rehber'; save(true); if (location.hash === '#/rehber') route(); else go('#/rehber'); } }, ic('search')), el('button', { class: 'lang-btn', 'aria-label': _L === 'en' ? 'Türkçe' : 'English', title: _L === 'en' ? 'Türkçe' : 'English', onclick: () => setLang(_L === 'en' ? 'tr' : 'en') }, _L === 'en' ? 'TR' : 'EN'), el('button', { class: 'icon-btn', 'aria-label': _T(1269), onclick: () => go('#/settings') }, ic('gear'))] }));
   const hero = el('div', { class: 'hero' });
   hero.innerHTML = (AS.logo ? `<img src="${AS.logo}" alt="ProjectX">` : '') +
     `<div class="t1">${J('Müzik Topluluğu', 'Music Community')}</div><div class="t2">${J('Müzik Çalışma Rehberi', 'Music Study Guide')}</div>` +
@@ -5812,6 +5837,7 @@ function homeExtra(tab) {
     ['ear', J('Yetenek Sınavı Hazırlığı', 'Entrance Exam Prep'), J('Ses ve ezgi tekrarı, ritim, çok seslilik; deneme sınavı', 'Pitch and melody echo, rhythm, polyphony; mock exam'), '#/kulak/sinav'],
     ['list', _T(1329), _T(1330), '#/kulak']
   ] : [
+    ['follow', J('Öğrenme Yolları', 'Learning Paths'), J('Amacına göre hazır çalışma sıraları', 'Ready-made study sequences for your goal'), '#/yol'],
     ['list', _T(1331), _T(1332), '#/gunluk'],
     ['chart', J('İlerleme', 'Progress'), J('Grafikler ve “bugün ne çalışayım?”', 'Charts and “what to study today”'), '#/ilerleme'],
     ['users', J('Sınıf ve Ödevler', 'Class and Assignments'), J('Ödev ve sonuç kodları, sınıf tablosu', 'Assignment and result codes, class table'), '#/odevler'],
@@ -7272,7 +7298,7 @@ function viewSettings() {
     const zoom = el('div', { class: 'seg' });
     for (const [z, t] of [[0.85, _T(1583)], [1, 'Normal'], [1.2, _T(1584)], [1.4, _T(1585)]]) zoom.appendChild(el('button', { class: store.set.zoom === z ? 'on' : '', onclick: () => { store.set.zoom = z; save(true); draw(); } }, t));
     box.appendChild(row(_T(1586), '', zoom));
-    box.appendChild(row(_T(1587), _T(1588), seg('theme', [['dark', _T(1589)], ['light', _T(1590)]])));
+    box.appendChild(row(_T(1587), _T(1588), seg('theme', [['dark', _T(1589)], ['light', _T(1590)], ['hc', J('Yüksek kontrast', 'High contrast')]])));
     const fsz = el('div', { class: 'seg' });
     for (const [z, t] of [[0.9, _T(1583)], [1, 'Normal'], [1.12, _T(1584)], [1.25, _T(1585)]]) fsz.appendChild(el('button', { class: (store.set.fs || 1) === z ? 'on' : '', onclick: () => { store.set.fs = z; applySettings(); save(true); draw(); } }, t));
     box.appendChild(row(_T(1591), _T(1592), fsz));
@@ -7299,10 +7325,11 @@ function viewAbout() {
   pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Uygulama', 'The app')}</h3><p>${J('Bu rehber; armoni, kontrpuan, form bilgisi, kulak eğitimi, caz ve Türk müziği çalışmak için hazırlandı. Armoni bölümünde verilen bas (şifreli bas) ya da verilen soprano üzerine dört sesli yazı yazarsınız; kontrpuan bölümünde Fux’un tür kontrpuanından kanon, envansiyon ve füg sergisine kadar çalışırsınız. Uygulama çözümünüzü konservatuvar kitaplarındaki kurallara göre denetler, her hatayı nedeni ve düzeltme yoluyla açıklar.', 'This guide is for studying harmony, counterpoint, musical form, ear training, jazz and Turkish music. In the harmony section you write four-part harmony over a given bass (figured bass) or a given soprano; in the counterpoint section you work from Fux’s species counterpoint up to canon, invention and fugal exposition. The app checks your solution against the rules of conservatory textbooks and explains each error with its reason and a fix.')}</p><p>${J('Form Bilgisi, İleri Armoni, 20. Yüzyıl Armonisi, Caz ve Türk Müziği bölümlerinde dersler, eğitimler ve çalışmalar bulunur; dersler Türkçe ve uluslararası akademik kaynaklara dayanır ve her bölümün kaynakçası uygulamadadır. Araçlar sekmesinde tekrar kartları, çalışma kâğıtları, sınav modu ve yedekleme yer alır.', 'The Form, Advanced Harmony, 20th-Century Harmony, Jazz and Turkish Music sections contain lessons, drills and exercises; the lessons draw on Turkish and international academic sources, and each section’s bibliography is in the app. The Tools tab holds review cards, worksheets, exam mode and backup.')}</p><p>${J('Tüm içerik cihazınızda çalışır; internet bağlantısı gerekmez.', 'Everything runs on your device; no internet connection is needed.')}</p><p class="muted" style="font-size:calc(12.5px*var(--fs,1))">${J('Bach koralleri', 'Bach chorales')}: J. S. Bach, 371 Vierstimmige Choralgesänge; ${J('dijital kodlama', 'digital encoding')} Craig Stuart Sapp (KernScores, bach-370-chorales). ${J('AEU değiştirme işaretlerinin çizimi', 'AEU accidental outlines')}: Bravura (Steinberg Media Technologies, SIL Open Font License 1.1).</p>`));
   pg.appendChild(el('div', { class: 'box priv' }, `<h3>${J('Gizlilik', 'Privacy')}</h3><p>${J('Uygulama kişisel veri toplamaz; reklam, izleme ya da hesap yoktur. Çalışmalarınız, ayarlarınız ve ilerlemeniz yalnızca bu cihazda saklanır; yedek dosyası yalnızca siz dışa aktardığınızda oluşturulur.', 'The app collects no personal data; there are no ads, no tracking and no accounts. Your work, settings and progress are stored only on this device; a backup file is created only when you export one.')}</p><p>${J('İnternet yalnızca yeni sürüm denetimi için kullanılır: GitHub Pages’teki küçük bir sürüm dosyası (version.json) okunur, isteğe kişisel bilgi eklenmez. Mikrofon yalnızca mikrofonlu çalışmalarda (Söyle, Solfej, Perde söyleme, Koma ölçer), izin verdiğinizde, perdeyi cihaz içinde algılamak için kullanılır; ses kaydedilmez ve gönderilmez. MIDI klavye de yalnızca cihaz içinde çalışır.', 'The internet is used only to check for a new version: a small version file (version.json) is read from GitHub Pages, and no personal information is added to the request. The microphone is used only in the microphone exercises (Sing, Sight-singing, Perde singing, Comma meter), with your permission, to detect pitch on the device; nothing is recorded or sent. MIDI keyboard input also stays on the device.')}</p><p>${J('Gizlilik politikasında değişiklik olursa, değişiklikler uygulamanın yeni güncellemesinde belirtilecektir.', 'If the privacy policy changes, the changes will be stated in a new update of the app.')}</p><p><a href="https://razaleus.github.io/Armoni/privacy.html" target="_blank" rel="noopener">${J('Gizlilik politikasının tam metni', 'Full privacy policy')}</a></p>`));
   // yalnızca son sürümün notları gösterilir (8.1); eski notlar NOTES ve README’de
-  pg.appendChild(el('div', { class: 'box news' }, `<h3>${J('Sürüm 8.8’de yeni', 'New in version 8.8')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
-    J('Temel Teori’ye Akustik ünitesi (3 ders): çalgıların akustiği (teller, hava sütunları, zarlar, insan sesi, tını), psikoakustik (eksik temel, vurular, pürüzlülük, fark sesleri, konsonans kuramları, maskeleme, mutlak perde), oda akustiği ve ses kaydının tarihi', 'An Acoustics unit in Fundamentals (3 lessons): the acoustics of instruments (strings, air columns, membranes, the voice, timbre), psychoacoustics (the missing fundamental, beats, roughness, difference tones, theories of consonance, masking, absolute pitch), room acoustics and the history of recording'),
-    J('Akustik Laboratuvarı: doğuşkan dizisi ve eşit düzenden sapmaları, flüt, klarnet ve yaylı benzeri spektrumlar, eksik temel, vurular ve saf ile eşit düzen büyük üçlüsü; hepsi dinlenebilir', 'Acoustics Lab: the harmonic series and its deviations from equal temperament, flute-, clarinet- and string-like spectra, the missing fundamental, beats and the pure versus equal-tempered major third; all playable'),
-    J('11 yeni kaynak: Benade, Rossing, Sundberg, Plomp ve Levelt, McDermott, Deutsch, Tartini, Sabine, Beranek, Bagenal ve Katz', '11 new references: Benade, Rossing, Sundberg, Plomp and Levelt, McDermott, Deutsch, Tartini, Sabine, Beranek, Bagenal and Katz')
+  pg.appendChild(el('div', { class: 'box news' }, `<h3>${J('Sürüm 8.9’da yeni', 'New in version 8.9')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
+    J('Genel arama: ana sayfadaki büyüteçle bütün derslerin metinlerinde, Müzik Sözlüğü’nde ve 297 kişilik besteci dizininde arama', 'Global search: the magnifier on the home page searches the text of every lesson, the Music Dictionary and the 297-person composer directory'),
+    J('Müzik tarihi derslerinde besteci ve müzisyen adlarına dokununca kısa bilgi; dizinde ya da zaman çizelgesinde açma', 'In the music history lessons, tapping a composer’s or musician’s name shows a short profile, with links to the directory and the timeline'),
+    J('Öğrenme Yolları: müziğe başlangıç, yetenek sınavı, konservatuvar 1. ve 2. sınıf, müzik tarihi, caz ve Türk müziği için hazır çalışma sıraları ve ilerleme', 'Learning Paths: ready-made study sequences with progress for getting started, the entrance exam, conservatory years 1 and 2, music history, jazz and Turkish music'),
+    J('Erişilebilirlik: yüksek kontrast teması (Ayarlar → Tema) ve ekran okuyucular için nota çizimi açıklamaları', 'Accessibility: a high-contrast theme (Settings → Theme) and notation descriptions for screen readers')
   ].map(x => '<li>' + x + '</li>').join('')}</ul>`));
   pg.appendChild(el('div', { class: 'box' }, _T(1600)));
   pg.appendChild(el('div', { class: 'box' }, _T(1601)));
@@ -20389,6 +20416,7 @@ function crsLesson(C, id) {
   if (idx > 0) nav.appendChild(el('button', { class: 'btn', onclick: () => go(C.base + '/ders/' + list[idx - 1].id) }, J('‹ Önceki ders', '‹ Previous')));
   nav.appendChild(el('button', { class: 'btn gold', onclick: () => { S.read[id] = true; save(true); if (idx + 1 < list.length) go(C.base + '/ders/' + list[idx + 1].id); else go(C.base + '/dersler/' + L.u); } }, S.read[id] ? J('Sonraki ders ›', 'Next lesson ›') : J('Okudum, sonraki ›', 'Done, next ›')));
   pg.appendChild(nav);
+  if (C.after) { try { C.after(pg, L); } catch (e) { /* kanca isteğe bağlı */ } }
   app.appendChild(degFix(pg));
 }
 function crsGloss(C, title, ph) {
@@ -30894,7 +30922,53 @@ function mhRepBlock(b) {
   box.appendChild(row);
   return box;
 }
-const MH_C = { key: 'mh', base: '#/tarih', get D() { return MHD; }, block: (b, ctx) => b[0] === 'rep' ? mhRepBlock(b) : ttBlock(b, ctx), keyBlocks: [] };
+const MH_C = { key: 'mh', base: '#/tarih', get D() { return MHD; }, block: (b, ctx) => b[0] === 'rep' ? mhRepBlock(b) : ttBlock(b, ctx), keyBlocks: [], after: pg => mhLinkNames(pg) };
+/* ---------- derslerde kişi adları: dokununca kısa bilgi (8.9) ---------- */
+let mhAliasRx = null;
+function mhAliases() {
+  if (mhAliasRx) return mhAliasRx;
+  const M = new Map();
+  for (const id in MH_P) { const n = MH_P[id].n; (Array.isArray(n) ? n : [n]).forEach(x => { const k = x.replace(/<[^>]+>/g, ''); if (k.length >= 5 && !M.has(k)) M.set(k, id); }); }
+  const keys = Array.from(M.keys()).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  mhAliasRx = { M: M, rx: new RegExp(keys.join('|'), 'g') };
+  return mhAliasRx;
+}
+function mhLinkNames(root) {
+  const A = mhAliases(), done = new Set(), isL = ch => !!ch && /[\p{L}\p{N}]/u.test(ch);
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode && n.parentNode.closest && n.parentNode.closest('h3, a, button, svg, .fm-q, .fm-terms, .fm-refs, .fm-sum, .jz-go') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  for (const tn of nodes) {
+    const s = tn.nodeValue; A.rx.lastIndex = 0; let m, out = null, last = 0;
+    while ((m = A.rx.exec(s))) {
+      const id = A.M.get(m[0]);
+      if (!id || done.has(id) || isL(s[m.index - 1]) || isL(s[m.index + m[0].length])) continue;
+      done.add(id); out = out || document.createDocumentFragment();
+      out.appendChild(document.createTextNode(s.slice(last, m.index)));
+      const b = document.createElement('button'); b.className = 'mh-pl'; b.dataset.id = id; b.textContent = m[0]; b.addEventListener('click', () => mhPersonPop(id));
+      out.appendChild(b); last = m.index + m[0].length;
+    }
+    if (out) { out.appendChild(document.createTextNode(s.slice(last))); tn.parentNode.replaceChild(out, tn); }
+  }
+}
+function mhPersonPop(id) {
+  const c = Object.assign({ id: id }, MH_P[id]); if (!MH_P[id]) return;
+  const ov = el('div', { class: 'ovl mh-pop', role: 'dialog', 'aria-label': Array.isArray(c.n) ? JL(c.n) : c.n });
+  const hd = el('div', { class: 'ovl-h' }, `<b>${mhName(c)}</b><span class="muted">${esc(mhYears(c))} · ${esc(mhPL(c))}</span>`);
+  hd.appendChild(el('button', { class: 'icon-btn', 'aria-label': J('Kapat', 'Close'), onclick: () => ovlClose(ov) }, '✕'));
+  ov.appendChild(hd);
+  const body = el('div', { class: 'ovl-b page' });
+  body.appendChild(el('div', { class: 'box' }, `<p style="margin:0 0 6px">${c.az ? `<span class="mh-az">${J('az bilinen', 'lesser-known')}</span> ` : ''}${esc(mhRoles(c))}</p>${c.o ? `<p style="margin:0 0 6px">${esc(JL(c.o))}</p>` : ''}${c.w.length ? `<p style="margin:0"><b>${J('Yapıtlar', 'Works')}:</b> ${c.w.map(x => JL(x)).join('; ')}</p>` : ''}`));
+  const row = el('div', { class: 'row2' });
+  row.appendChild(el('button', { class: 'btn gold', onclick: () => { ov.remove(); go('#/tarih/kisi/' + id); } }, J('Dizinde aç', 'Open in the directory') + ' ›'));
+  row.appendChild(el('button', { class: 'btn', onclick: () => { ov.remove(); go('#/tarih/cizelge/' + mhLine(c)); } }, J('Zaman çizelgesinde aç', 'Open in the timeline') + ' ›'));
+  body.appendChild(row); ov.appendChild(body);
+  ovlOpen(ov);
+}
+function viewMhPerson(id) {
+  const c = MH_P[id]; if (!c) return go('#/tarih/kisiler');
+  mhPF = { q: Array.isArray(c.n) ? JL(c.n) : c.n, p: '', az: false, open: id };
+  viewMhPeople();
+}
 const MH_SUB = {
   ilkcag: ['Mezopotamya, Mısır, Anadolu, Yunan, Roma', 'Mesopotamia, Egypt, Anatolia, Greece, Rome'], erkenort: ['Gregoryen ilahi, Bizans, ilk nota yazısı', 'Gregorian chant, Byzantium, the first notation'],
   gecort: ['Notre Dame, trubadurlar, Ars nova', 'Notre Dame, troubadours, Ars nova'], ronesans: ['Josquin, Palestrina, madrigal, matbaa', 'Josquin, Palestrina, madrigal, printing'],
@@ -31060,6 +31134,7 @@ function viewMhPeople() {
   }
   inp.addEventListener('input', () => { mhPF.q = inp.value; draw(); });
   draw();
+  if (mhPF.open) { const r = list.querySelector(`.ttx-cr[data-id="${mhPF.open}"]`); mhPF.open = null; if (r) r.click(); }
 }
 
 /* ---------- eğitimler ---------- */
@@ -31166,7 +31241,7 @@ MHD.L.forEach(L => {
   else if (L.u === 't') L.b.push(['go', [['#/tarih/cizelge/turkiye', ['Zaman çizelgesinde aç', 'Open in the timeline']], ['#/tarih/kisiler', ['Besteciler ve müzisyenler', 'Composers and musicians']]]]);
   else L.b.push(['go', [['#/tarih/kisiler', ['Besteciler ve müzisyenler', 'Composers and musicians']], ['#/tarih/egitim/sanat', ['Sanatlar arası eğitimi', 'Between-the-arts drill']]]]);
 });
-if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { MHD: MHD, MH_Q: MH_Q, MH_TRN: MH_TRN, mhYears: mhYears, mhLine: mhLine });
+if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { MHD: MHD, MH_Q: MH_Q, MH_TRN: MH_TRN, mhYears: mhYears, mhLine: mhLine, mhAliases: mhAliases });
 
 /* ------------------------------------------------------------------ */
 /* Armoni Dersleri — veri (1/3): üniteler, sözlük, kaynaklar ve          */
@@ -33688,6 +33763,8 @@ GD.S.push(
 { id: 'araclar', ic: 'list', t: ['Araçlar: plan, ilerleme, sınav, kâğıt', 'Tools: plan, progress, exams, worksheets'], s: ['Günlük çalışma, ilerleme grafikleri, sınav modu, çalışma kâğıtları, zayıf noktalar', 'Daily study, progress charts, exam mode, worksheets, weak spots'],
   b: [
     ['ul', [
+      ['<b>Öğrenme Yolları</b>: amacına göre hazır çalışma sıraları (müziğe başlangıç, yetenek sınavı, konservatuvar 1. ve 2. sınıf, müzik tarihi, caz, Türk müziği). Okunan dersler, 20 soru çözülen eğitimler ve açılan çalışmalar tamamlanmış sayılır; “Sıradaki adım” düğmesi kaldığın yerden sürdürür.', '<b>Learning Paths</b>: ready-made study sequences for your goal (getting started, entrance exam, conservatory years 1 and 2, music history, jazz, Turkish music). Lessons read, drills with 20 questions answered and exercises opened count as completed; the “Next step” button continues where you left off.'],
+      ['<b>Arama</b>: ana sayfadaki büyüteç ya da Rehber’deki arama kutusu bütün derslerin metinlerinde, Müzik Sözlüğü’nde ve besteci dizininde arar.', '<b>Search</b>: the magnifier on the home page or the search box in the Guide searches the text of every lesson, the Music Dictionary and the composer directory.'],
       ['<b>Günlük Çalışma</b>: her gün beş görev önerir ve sıradaki armoni konusunu gösterir. Bir günü seriye saymak için en az üç görevi bitirin; bir konudaki alıştırmaların hepsini hatasız çözünce bir sonrakine geçilir.', '<b>Daily Study</b>: suggests five tasks every day and shows the next harmony topic. Finish at least three tasks for a day to count towards your streak; once every exercise in a topic is solved without errors you move to the next.'],
       ['<b>İlerleme</b>: “Bugün ne çalışayım?” önerileri, bölümlere göre doğruluk, son 14 günün çalışma grafiği ve bölüm tablosu. Eğitimlerde doğru cevap oranı, armoni ve kontrpuanda hatasız çözülen alıştırmaların denenenlere oranı gösterilir.', '<b>Progress</b>: “what should I study today?” suggestions, accuracy by section, a chart of the last 14 days and a section table. Drills show the share of right answers; harmony and counterpoint the share of attempted exercises solved without errors.'],
       ['<b>Sınav Modu</b>: süreli bir deneme sınavı (başlangıç, orta, ileri). Sınav boyunca ipucu, Kontrol Et ve örnek çözümler kapalıdır; değerlendirme sınav sonunda yapılır. Süren sınav ana sayfada bir kartla gösterilir.', '<b>Exam Mode</b>: a timed practice exam (beginner, intermediate, advanced). Hints, Check and sample solutions are off during the exam; marking happens at the end. A running exam is shown by a card on the home page.'],
@@ -33901,7 +33978,7 @@ function gdToc() {
     it(['Eğitimler', 'Drills'], null, null, [[['Çeşni kulağı', 'Çeşni ear'], '#/tm/egitim/cesni'], [['Makam tanıma', 'Makam recognition'], '#/tm/egitim/makam'], [['Seyir kulağı', 'Seyir ear'], '#/tm/egitim/seyir'], [['Usul kulağı', 'Usul ear'], '#/tm/egitim/usul'], [['Perde ve aralık', 'Perde and interval'], '#/tm/egitim/perde'], [['Perde söyleme (mikrofon)', 'Perde singing (microphone)'], '#/tm/koma'], [['Usul yazma', 'Usul writing'], '#/tm/yazma']].map(([t, h]) => ({ t: t, h: h }))),
     it(['Araçlar', 'Tools'], null, null, [[['Usul çalar', 'Usul player'], '#/tm/usul'], [['Koma ölçer (mikrofon)', 'Comma meter (microphone)'], '#/tm/koma/olcer'], [['Akort karşılaştırıcı', 'Tuning comparator'], '#/tm/akort'], [['Makam gezgini', 'Makam explorer'], '#/tm/makam']].map(([t, h]) => ({ t: t, h: h }))),
     it(['Sözlük', 'Glossary'], '#/tm/sozluk'), it(['Kaynaklar', 'References'], '#/tm/kaynak')] });
-  T.push({ k: 'arac', t: ['Araçlar', 'Tools'], it: [[['Günlük çalışma', 'Daily study'], '#/gunluk'], [['İlerleme', 'Progress'], '#/ilerleme'], [['Sınıf ve ödevler', 'Class and assignments'], '#/odevler'], [['Müzik Sözlüğü', 'Music Dictionary'], '#/temel/sozluk'], [['Tekrar kartları', 'Review cards'], '#/kart'], [['Çalışma kâğıtları', 'Worksheets'], '#/kagit'], [['Sınav modu', 'Exam mode'], '#/sinav'], [['Sınıf defteri', 'Class book'], '#/sinif'], [['Zayıf noktalarım', 'My weak spots'], '#/zayif?a'], [['Ödevini denetle', 'Check your homework'], '#/odev'], [['Paketler ve sınıf', 'Packs and class'], '#/paket'], [['Yedekleme', 'Backup'], '#/yedek'], [['Kodla içe aktar', 'Import by code'], '#/kod'], [['Ayarlar', 'Settings'], '#/settings'], [['Hakkında', 'About'], '#/about']].map(([t, h]) => it(t, h)) });
+  T.push({ k: 'arac', t: ['Araçlar', 'Tools'], it: [[['Öğrenme yolları', 'Learning paths'], '#/yol'], [['Günlük çalışma', 'Daily study'], '#/gunluk'], [['İlerleme', 'Progress'], '#/ilerleme'], [['Sınıf ve ödevler', 'Class and assignments'], '#/odevler'], [['Müzik Sözlüğü', 'Music Dictionary'], '#/temel/sozluk'], [['Tekrar kartları', 'Review cards'], '#/kart'], [['Çalışma kâğıtları', 'Worksheets'], '#/kagit'], [['Sınav modu', 'Exam mode'], '#/sinav'], [['Sınıf defteri', 'Class book'], '#/sinif'], [['Zayıf noktalarım', 'My weak spots'], '#/zayif?a'], [['Ödevini denetle', 'Check your homework'], '#/odev'], [['Paketler ve sınıf', 'Packs and class'], '#/paket'], [['Yedekleme', 'Backup'], '#/yedek'], [['Kodla içe aktar', 'Import by code'], '#/kod'], [['Ayarlar', 'Settings'], '#/settings'], [['Hakkında', 'About'], '#/about']].map(([t, h]) => it(t, h)) });
   return T;
 }
 function gdTocCount(T) { let n = 0; for (const g of T) for (const x of g.it) { if (x.h) n++; if (x.sub) n += x.sub.length; } return n; }
@@ -33929,7 +34006,20 @@ function viewGdToc() {
 }
 
 /* ---------- arama ---------- */
+// ders metni: geçerli dildeki dizgiler (iki dilli bloklar JL ile)
+function gdLText(L) {
+  const out = [];
+  const walk = v => { if (v == null) return; if (typeof v === 'string') { out.push(v); return; } if (!Array.isArray(v)) { if (typeof v === 'object') for (const k of ['cap', 't', 'lab']) if (v[k]) walk(v[k]); return; }
+    if (v.length === 2 && typeof v[0] === 'string' && typeof v[1] === 'string') { out.push(JL(v)); return; }
+    if (typeof v[0] === 'string' && typeof v[1] === 'string' && typeof v[2] === 'string' && v[0].length < 6) { out.push(JL([v[1], v[2]])); return; }
+    v.forEach(walk); };
+  walk(L.t); walk(L.s); (L.b || []).forEach(b => walk(Array.isArray(b) ? b.slice(1) : b));
+  return out.join(' ').replace(/<[^>]+>/g, ' ');
+}
+const GD_LD = () => ({ temel: TTD, armoni: HDD, kpd: KDD, caz: JZD, tm: TMD, ileri: ADVD, yy20: YYD, sifreleme: SFD, tarih: MHD, form: { L: FORM_LESSONS } });
+let GD_IX = null, GD_FOCUS = false;
 function gdIndex() {
+  if (GD_IX && GD_IX.lang === _L) return GD_IX.R;
   const R = [];
   for (const S of GD.S) {
     R.push({ t: JL(S.t), s: JL(S.s), h: '#/rehber/' + S.id, w: 3, body: gdLow(gdSecText(S)) });
@@ -33938,6 +34028,14 @@ function gdIndex() {
     if (x.h) R.push({ t: gdTx(x.t), s: JL(g.t), h: x.h, w: 2, body: '' });
     for (const y of x.sub || []) R.push({ t: gdTx(y.t), s: JL(g.t) + ' › ' + gdTx(x.t), h: y.h, w: 1, body: '' });
   }
+  // ders metinleri (tam metin arama)
+  let LD = {}; try { LD = GD_LD(); } catch (e) { /* veri yok */ }
+  for (const r of R) { const m = /^#\/(\w+)\/ders\/([\w-]+)$/.exec(r.h || ''); const D0 = m && LD[m[1]]; if (!D0) continue; const L = (D0.L || []).find(l => l.id === m[2]); if (L) r.body = gdLow(gdLText(L)); }
+  // besteci ve müzisyenler
+  try { for (const id in MH_P) { const c = MH_P[id]; R.push({ t: Array.isArray(c.n) ? JL(c.n) : c.n, s: J('Besteciler ve Müzisyenler', 'Composers and Musicians') + ' · ' + mhYears(c), h: '#/tarih/kisi/' + id, w: 1, body: gdLow([(Array.isArray(c.n) ? c.n.join(' ') : c.n), c.w.map(x => JL(x)).join(' '), c.o ? JL(c.o) : ''].join(' ').replace(/<[^>]+>/g, '')) }); } } catch (e) { /* yok */ }
+  // sözlük terimleri
+  try { for (const d of ttDictAll()) { const df = d.d ? (Array.isArray(d.d) ? JL(d.d) : String(d.d)) : ''; R.push({ t: d.h, s: J('Müzik Sözlüğü', 'Music Dictionary') + (df ? ' · ' + df.replace(/<[^>]+>/g, '').slice(0, 70) : ''), h: '#/temel/sozluk', w: 1, body: gdLow(df.replace(/<[^>]+>/g, '')), pre: () => { viewTtGloss.st = { q: d.h, c: '', a: '' }; } }); } } catch (e) { /* yok */ }
+  GD_IX = { lang: _L, R: R };
   return R;
 }
 function gdSearch(q) {
@@ -33971,12 +34069,16 @@ function gdHome() {
     if (q.length < 2) return;
     const R = gdSearch(q);
     if (!R.length) { res.appendChild(el('p', { class: 'muted', style: 'font-size:calc(13.5px*var(--fs,1));margin:6px 4px' }, J('Sonuç yok. Başka bir sözcük deneyin.', 'No results. Try another word.'))); return; }
-    for (const x of R) res.appendChild(el('button', { class: 'gd-hit', onclick: () => { GD_Q = q; tileGo(x.r.h); } }, `<b>${gdHl(x.r.t, q)}</b><span>${gdHl(x.snip, q)}</span>`));
+    for (const x of R) res.appendChild(el('button', { class: 'gd-hit', onclick: () => { GD_Q = q; if (x.r.pre) x.r.pre(); tileGo(x.r.h); } }, `<b>${gdHl(x.r.t, q)}</b><span>${gdHl(x.snip, q)}</span>`));
   };
   inp.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(run, 140); });
+  if (GD_FOCUS) { GD_FOCUS = false; setTimeout(() => { try { inp.focus(); } catch (e) { /* yok */ } }, 60); }
   const tc = el('button', { class: 'cont gd-toc-card', onclick: () => go('#/rehber/icindekiler') }, `${ic('list')}<div><small>${J('Uygulamadaki her bölüm, ders, eğitim ve araç; bağlantılarıyla', 'Every section, lesson, drill and tool in the app, with links')}</small><b>${J('İçindekiler', 'Contents')}</b></div>`);
   tc.querySelector('svg').style.cssText = 'width:22px;height:22px;color:var(--gold);flex:none';
   pg.appendChild(tc);
+  const yc = el('button', { class: 'cont gd-toc-card', onclick: () => go('#/yol') }, `${ic('follow')}<div><small>${J('Amacına göre hazır çalışma sıraları', 'Ready-made study sequences for your goal')}</small><b>${J('Öğrenme Yolları', 'Learning Paths')}</b></div>`);
+  yc.querySelector('svg').style.cssText = 'width:22px;height:22px;color:var(--gold);flex:none';
+  pg.appendChild(yc);
   const g = el('div', { class: 'grid' });
   for (const S of GD.S) g.appendChild(el('button', { class: 'tile', onclick: () => go('#/rehber/' + S.id) }, `${ic(S.ic || 'book')}<b>${esc(JL(S.t))}</b><span>${esc(JL(S.s))}</span>`));
   pg.appendChild(g);
@@ -36963,6 +37065,84 @@ function viewClassOwn(id) {
   pg.appendChild(el('button', { class: 'btn', style: 'width:100%;margin-top:8px', onclick: () => askConfirm(J(`“${as.t}” ödevi ve sonuçları silinsin mi?`, `Delete “${as.t}” and its results?`), () => { C.mine = C.mine.filter(a => a.id !== as.id); delete C.res[as.id]; save(true); go('#/odevler'); }) }, esc(J('Ödevi sil', 'Delete assignment'))));
 }
 if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { importAnyCode: importAnyCode, parseCode: parseCode, pxcImport: pxcImport, pxcResImport: pxcResImport, pxcProgress: pxcProgress, pxcHash: pxcHash, PXC_SEC: PXC_SEC });
+
+/* ------------------------------------------------------------------ */
+/* Öğrenme yolları (8.9, #/yol): seviyeye ve amaca göre hazır çalışma    */
+/* sıraları. Adımlar: ['L', ders kaynağı, kimlik ya da sıra numarası],   */
+/* ['T', PXC_SEC bölümü, eğitim kipi], ['R', adres, [tr, en]].           */
+/* Ders okunduysa, eğitimde 20 soru çözüldüyse, çalışma açıldıysa adım   */
+/* tamamlanmış sayılır.                                                 */
+/* ------------------------------------------------------------------ */
+const PXP_C = {
+  tt: { L: () => TTD.L, h: id => '#/temel/ders/' + id, r: () => (store.tt || {}).read || {}, n: ['Temel Teori', 'Fundamentals'] },
+  hd: { L: () => HDD.L, h: id => '#/armoni/ders/' + id, r: () => (store.hd || {}).read || {}, n: ['Armoni', 'Harmony'] },
+  kd: { L: () => KDD.L, h: id => '#/kpd/ders/' + id, r: () => (store.kd || {}).read || {}, n: ['Kontrpuan', 'Counterpoint'] },
+  form: { L: () => FORM_LESSONS, h: id => '#/form/ders/' + id, r: () => (store.form || {}).read || {}, n: ['Form', 'Form'] },
+  mh: { L: () => MHD.L, h: id => '#/tarih/ders/' + id, r: () => (store.mh || {}).read || {}, n: ['Müzik Tarihi', 'Music History'] },
+  jazz: { L: () => JZD.L, h: id => '#/caz/ders/' + id, r: () => (store.jazz || {}).read || {}, n: ['Caz', 'Jazz'] },
+  tm: { L: () => TMD.L, h: id => '#/tm/ders/' + id, r: () => (store.tm || {}).read || {}, n: ['Türk Müziği', 'Turkish Music'] }
+};
+const pxpRange = (c, a, b) => Array.from({ length: b - a }, (x, i) => ['L', c, a + i]);
+const PXP = [
+  { id: 'baslangic', ic: 'note', t: ['Müziğe başlangıç', 'Getting started'], s: ['Nota ve ritim okuma, diziler, aralıklar ve akorlar; ilk kulak eğitimleri', 'Reading notes and rhythm, scales, intervals and chords; first ear training'],
+    st: [['L', 'tt', 'ses'], ['L', 'tt', 'porte'], ['T', 'tt', 'nota'], ['L', 'tt', 'degistirici'], ['L', 'tt', 'deger'], ['L', 'tt', 'olcu'], ['T', 'tt', 'olcu'], ['R', '#/kl/ritim', ['Ritim okuma', 'Rhythm reading']],
+      ['L', 'tt', 'majordizi'], ['L', 'tt', 'donanim'], ['T', 'tt', 'donanim'], ['L', 'tt', 'aralik'], ['T', 'tt', 'aralik'], ['T', 'ear', 'aralik'], ['L', 'tt', 'ucsesli'], ['T', 'tt', 'akor'], ['T', 'ear', 'akor'], ['L', 'tt', 'terim'], ['T', 'tt', 'terim']] },
+  { id: 'sinav', ic: 'ear', t: ['Yetenek sınavına hazırlık', 'Entrance exam preparation'], s: ['Temel teori, ses ve ezgi tekrarı, ritim, solfej ve deneme sınavı', 'Basic theory, pitch and melody echo, rhythm, sight-singing and a mock exam'],
+    st: [['L', 'tt', 'porte'], ['L', 'tt', 'deger'], ['L', 'tt', 'olcu'], ['L', 'tt', 'aralik'], ['T', 'ear', 'aralik'], ['R', '#/kulak/sinav/tek', ['Tek ses tekrarı', 'Single-note echo']], ['R', '#/kulak/sinav/iki', ['İki ses tekrarı', 'Two-note echo']],
+      ['R', '#/kulak/sinav/uc', ['Üç ses tekrarı', 'Three-note echo']], ['R', '#/kulak/sinav/ezgi', ['Ezgi tekrarı', 'Melody echo']], ['R', '#/kulak/sinav/ritim', ['Ritim tekrarı', 'Rhythm echo']], ['T', 'kl', 'solfej'], ['R', '#/kulak/sinav/sinav', ['Deneme sınavı', 'Mock exam']]] },
+  { id: 'sinif1', ic: 'bookopen', t: ['Konservatuvar 1. sınıf: teori ve kulak', 'Conservatory year 1: theory and ear'], s: ['Minör ve modlar, yedili akorlar, kadanslar, armoniye giriş; dikte ve solfej', 'Minor and modes, sevenths, cadences, an introduction to harmony; dictation and sight-singing'],
+    st: [['L', 'tt', 'minor'], ['L', 'tt', 'modlar'], ['T', 'tt', 'dizi'], ['L', 'tt', 'yedili'], ['L', 'tt', 'diyatonik'], ['T', 'tt', 'romen'], ['L', 'tt', 'kadans'], ['T', 'ear', 'kadans'], ['L', 'tt', 'akordisi'], ['L', 'tt', 'ezgi'], ['L', 'tt', 'aktarim'], ['T', 'tt', 'aktarim']]
+      .concat(pxpRange('hd', 0, 6)).concat([['T', 'ear', 'dikte'], ['T', 'ear', 'ezgi'], ['T', 'kl', 'solfej']]) },
+  { id: 'sinif2', ic: 'chord', t: ['Konservatuvar 2. sınıf: armoni, kontrpuan, form', 'Conservatory year 2: harmony, counterpoint, form'], s: ['Dört sesli yazının devamı, tür kontrpuanı, formun temelleri', 'Four-part writing continued, species counterpoint, the basics of form'],
+    st: pxpRange('hd', 6, 16).concat([['R', '#/list', ['Armoni alıştırmaları', 'Harmony exercises']]]).concat(pxpRange('kd', 0, 8)).concat([['R', '#/kp', ['Kontrpuan alıştırmaları', 'Counterpoint exercises']]]).concat(pxpRange('form', 0, 8)) },
+  { id: 'tarih', ic: 'hist', t: ['Müzik tarihi', 'Music history'], s: ['İlk Çağ’dan günümüze dönemler, Anadolu ve Türkiye, konular ve eğitimler', 'The periods from Antiquity to today, Anatolia and Türkiye, topics and drills'],
+    st: pxpRange('mh', 0, 15).concat([['T', 'mh', 'donem'], ['T', 'mh', 'uslup'], ['T', 'mh', 'kronoloji'], ['T', 'mh', 'sanat'], ['T', 'mh', 'dinle']]) },
+  { id: 'caz', ic: 'note', t: ['Caza giriş', 'Introduction to jazz'], s: ['Akor sembolleri, akor-dizi, ii–V–I ve eşlik', 'Chord symbols, chord-scale, ii–V–I and play-along'],
+    st: pxpRange('jazz', 0, 8).concat([['T', 'jazz', 'sembol'], ['T', 'jazz', 'dizi'], ['T', 'jazz', 'analiz'], ['R', '#/caz/klavye', ['Klavyede dizilim', 'Voicings at the keyboard']], ['R', '#/caz/eslik', ['Eşlik (play-along)', 'Play-along']]]) },
+  { id: 'tm', ic: 'drum', t: ['Türk müziğine giriş', 'Introduction to Turkish music'], s: ['Ses sistemi, makam ve usul; çeşni, makam ve usul kulağı', 'The pitch system, makam and usul; çeşni, makam and usul ear training'],
+    st: pxpRange('tm', 0, 8).concat([['T', 'tm', 'cesni'], ['T', 'tm', 'makam'], ['T', 'tm', 'usul'], ['R', '#/tm/usul', ['Usul çalar', 'Usul player']]]) }
+];
+function pxpStore() { const S = store.path = store.path || {}; S.vis = S.vis || {}; return S; }
+// adımı çöz: { lab, kind, h, done } ya da null (bulunamadı)
+function pxpStep(s) {
+  const tx = v => (Array.isArray(v) ? JL(v) : String(v));
+  if (s[0] === 'L') {
+    const C = PXP_C[s[1]]; if (!C) return null;
+    const list = C.L(), L = typeof s[2] === 'number' ? list[s[2]] : list.find(x => x.id === s[2]);
+    if (!L) return null;
+    return { lab: tx(L.t), kind: J('Ders', 'Lesson') + ' · ' + JL(C.n), h: C.h(L.id), done: !!C.r()[L.id] };
+  }
+  if (s[0] === 'T') {
+    const S = PXC_SEC[s[1]]; if (!S) return null;
+    const x = S.list().find(y => y[0] === s[2]); if (!x) return null;
+    const st = S.stat(s[2]) || {};
+    return { lab: tx(x[1]), kind: J('Eğitim', 'Drill') + ' · ' + JL(S.n), h: S.h(s[2]), done: (st.n || 0) >= 20 };
+  }
+  return { lab: JL(s[2]), kind: J('Çalışma', 'Exercise'), h: s[1], done: !!pxpStore().vis[s[1]], r: 1 };
+}
+const pxpSteps = P => P.st.map(pxpStep).filter(Boolean);
+function viewPaths() {
+  app.appendChild(topbar(J('Öğrenme Yolları', 'Learning Paths'), { backTo: '#/' }));
+  const pg = el('div', { class: 'page px-paths' }); app.appendChild(pg);
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 10px;font-size:calc(13.5px*var(--fs,1))' }, J('Amacına uygun bir yol seç; adımları sırayla izle. Okunan dersler, 20 soru çözülen eğitimler ve açılan çalışmalar tamamlanmış sayılır.', 'Choose a path that fits your goal and follow its steps in order. Lessons read, drills with 20 questions answered and exercises opened count as completed.')));
+  for (const P of PXP) {
+    const S = pxpSteps(P), d = S.filter(x => x.done).length, pc = Math.round(100 * d / S.length);
+    const b = el('button', { class: 'card px-path', onclick: () => go('#/yol/' + P.id) }, `<div class="ic">${ic(P.ic)}</div><div class="bd"><b>${esc(JL(P.t))}</b><span>${esc(JL(P.s))}</span><span class="px-pbar"><i style="width:${pc}%"></i></span><small>${d} / ${S.length} ${J('adım', 'steps')}</small></div>`);
+    pg.appendChild(b);
+  }
+}
+function viewPath(id) {
+  const P = PXP.find(x => x.id === id); if (!P) return go('#/yol');
+  app.appendChild(topbar(JL(P.t), { backTo: '#/yol' }));
+  const pg = el('div', { class: 'page px-paths' }); app.appendChild(pg);
+  const S = pxpSteps(P), d = S.filter(x => x.done).length, nx = S.find(x => !x.done);
+  pg.appendChild(el('div', { class: 'prog' }, `<div class="row"><span>${esc(JL(P.s))}</span><span><b style="color:var(--text)">${d} / ${S.length}</b></span></div><div class="bar"><i style="width:${Math.round(100 * d / S.length)}%"></i></div>`));
+  const open = x => { if (x.r) { pxpStore().vis[x.h] = 1; save(); } tileGo(x.h); };
+  if (nx) pg.appendChild(el('button', { class: 'btn gold', style: 'width:100%;margin:8px 0 10px', onclick: () => open(nx) }, `${J('Sıradaki adım', 'Next step')}: ${esc(nx.lab)} ›`));
+  else pg.appendChild(el('p', { class: 'fm-res' }, J('Bu yolun bütün adımlarını tamamladın.', 'You have completed every step of this path.')));
+  S.forEach((x, i) => pg.appendChild(el('button', { class: 'card px-step' + (x.done ? ' done' : ''), onclick: () => open(x) }, `<div class="ic">${x.done ? '✓' : i + 1}</div><div class="bd"><b>${esc(x.lab)}</b><span>${esc(x.kind)}</span></div>`)));
+}
+if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { PXP: PXP, pxpSteps: pxpSteps });
 
 /* ------------------------------------------------------------------ */
 /* Dışa aktarma: Standart MIDI dosyası (SMF, biçim 1) yazıcısı; MusicXML */

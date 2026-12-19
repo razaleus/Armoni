@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 8.8).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 8.9).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 8.9’da yeni: **Genel arama** (ana sayfadaki büyüteçle bütün derslerin metinlerinde, Müzik Sözlüğü’nde ve besteci dizininde arama); müzik tarihi derslerinde **besteci adlarına dokununca** kısa bilgi, dizine ve zaman çizelgesine geçiş; **Öğrenme Yolları** (müziğe başlangıç, yetenek sınavı, konservatuvar 1. ve 2. sınıf, müzik tarihi, caz, Türk müziği; ilerlemeli adımlar); erişilebilirlik: **yüksek kontrast teması** ve nota çizimlerine ekran okuyucu açıklamaları.
 
 Sürüm 8.8’de yeni: Temel Teori’ye **Akustik** ünitesi (3 ders: çalgıların akustiği — teller, hava sütunları, zarlar ve çubuklar, insan sesi, tını; psikoakustik — eksik temel, vurular ve pürüzlülük, fark sesleri, konsonans kuramları, maskeleme, mutlak perde; oda akustiği ve ses kaydının tarihi) ve dinlenebilir **Akustik Laboratuvarı** (doğuşkan dizisi ve eşit düzenden sapmaları, flüt, klarnet ve yaylı benzeri spektrumlar, eksik temel, vurular, saf ve eşit düzen büyük üçlü); 11 yeni kaynak.
 
