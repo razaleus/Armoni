@@ -1223,6 +1223,28 @@ html.hc .btn,html.hc .tile,html.hc .card,html.hc .mtab,html.hc .chip,html.hc .se
 .ork-r li.ok i{background:rgba(95,213,156,.16);color:var(--ok)}
 .ork-r li.warn i{background:rgba(227,185,95,.18);color:var(--gold2)}
 .ork-r li.err i{background:rgba(255,110,110,.16);color:var(--err)}
+/* Şarkı Yaz (9.3) */
+.srk textarea.inp{width:100%;resize:vertical;min-height:58px;line-height:1.4}
+.srk-r{display:flex;flex-wrap:wrap;gap:6px 10px;margin-bottom:8px}
+.srk-w{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.srk-s{min-height:40px;min-width:34px;padding:6px 9px;background:var(--panel2);border:0;border-left:1px solid var(--line);color:var(--text);font-size:calc(15px*var(--fs,1))}
+.srk-s:first-child{border-left:0}
+.srk-s.on{background:rgba(227,185,95,.2);color:var(--gold2);font-weight:700}
+.srk-m button{padding-left:0;padding-right:0}
+.srk-nav{display:flex;align-items:center;gap:8px}
+.srk-nav .btn{margin:0;min-width:48px;font-size:calc(20px*var(--fs,1));padding:8px 0}
+.srk-cur{flex:1;text-align:center}
+.srk-cur b{display:block;font-size:calc(19px*var(--fs,1));color:var(--gold2)}
+.srk-cur span{font-size:calc(12.5px*var(--fs,1))}
+.srk-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;justify-content:center}
+.srk-b .chip{min-height:40px;min-width:44px;justify-content:center;font-size:calc(15px*var(--fs,1))}
+.srk-act{gap:6px;flex-wrap:wrap;margin:10px 0}
+.srk-act .btn{margin:0;display:inline-flex;align-items:center;gap:6px}
+.srk-act .btn svg{width:16px;height:16px}
+.srk-l{display:flex;gap:6px;margin-bottom:6px}
+.srk-l .chip:first-child{flex:1;justify-content:flex-start;text-align:left}
+.srk .chip small{font-size:calc(10.5px*var(--fs,1));opacity:.75}
+.srk .btn[disabled]{opacity:.45}
 
 </style>
 </head>
@@ -5555,7 +5577,7 @@ window.KontrpuanData.SOL = {"kp1-1":"{\"rh\":[],\"p\":[[\"A4\"],[\"D5\"],[\"C5\"
 (function () {
 'use strict';
 const H = window.Harmony, D = window.ArmoniData, GL = window.GLYPHS, AS = window.ASSETS || {};
-const APP = 'ProjectX Müzik Topluluğu Müzik Çalışma Rehberi', APP_EN = 'ProjectX Music Community Music Study Guide', VERSION = '9.2';
+const APP = 'ProjectX Müzik Topluluğu Müzik Çalışma Rehberi', APP_EN = 'ProjectX Music Community Music Study Guide', VERSION = '9.3';
 function appName() { return _L === 'en' ? APP_EN : APP; }
 const VOICES = H.VOICES, VTR = H.VTR;
 const VCOL = { S: '#c0392b', A: '#1e8449', T: '#1f5fa8', B: '#7d3c98' };
@@ -5693,7 +5715,7 @@ function setLang(l) {
 /* ------------------------------------------------------------------ */
 const app = document.getElementById('app');
 const routes = [
-  [/^\/$/, viewHome], [/^\/kulak\/(atonal|tini)$/, viewKlTrain], [/^\/kulak\/calgi$/, viewInsTrain], [/^\/temel\/sesler$/, viewInsSounds], [/^\/temel\/orkestra$/, viewOrkHub], [/^\/temel\/orkestra\/(\w+)$/, viewOrk], [/^\/list$/, viewList], [/^\/topic\/([\w-]+)$/, viewTopic], [/^\/ex\/([\w-]+)$/, viewExercise],
+  [/^\/$/, viewHome], [/^\/kulak\/(atonal|tini)$/, viewKlTrain], [/^\/kulak\/calgi$/, viewInsTrain], [/^\/temel\/sesler$/, viewInsSounds], [/^\/temel\/sarki$/, viewTtSarki], [/^\/temel\/koro(?:\/([a-z]+))?$/, viewTtKoro], [/^\/temel\/orkestra$/, viewOrkHub], [/^\/temel\/orkestra\/(\w+)$/, viewOrk], [/^\/list$/, viewList], [/^\/topic\/([\w-]+)$/, viewTopic], [/^\/ex\/([\w-]+)$/, viewExercise],
   [/^\/rules$/, viewRules], [/^\/refs$/, viewRefs], [/^\/settings$/, viewSettings], [/^\/about$/, viewAbout],
   [/^\/custom$/, viewCustom], [/^\/custom\/new$/, viewCustomNew], [/^\/sifre$/, viewSifre],
   [/^\/rehber$/, () => { store.homeTab = 'rehber'; save(true); viewHome(); }], [/^\/rehber\/([\w-]+)$/, viewGdSec],
@@ -7419,16 +7441,14 @@ function viewAbout() {
   pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Uygulama', 'The app')}</h3><p>${J('Bu rehber; armoni, kontrpuan, form bilgisi, kulak eğitimi, caz ve Türk müziği çalışmak için hazırlandı. Armoni bölümünde verilen bas (şifreli bas) ya da verilen soprano üzerine dört sesli yazı yazarsınız; kontrpuan bölümünde Fux’un tür kontrpuanından kanon, envansiyon ve füg sergisine kadar çalışırsınız. Uygulama çözümünüzü konservatuvar kitaplarındaki kurallara göre denetler, her hatayı nedeni ve düzeltme yoluyla açıklar.', 'This guide is for studying harmony, counterpoint, musical form, ear training, jazz and Turkish music. In the harmony section you write four-part harmony over a given bass (figured bass) or a given soprano; in the counterpoint section you work from Fux’s species counterpoint up to canon, invention and fugal exposition. The app checks your solution against the rules of conservatory textbooks and explains each error with its reason and a fix.')}</p><p>${J('Form Bilgisi, İleri Armoni, 20. Yüzyıl Armonisi, Caz ve Türk Müziği bölümlerinde dersler, eğitimler ve çalışmalar bulunur; dersler Türkçe ve uluslararası akademik kaynaklara dayanır ve her bölümün kaynakçası uygulamadadır. Araçlar sekmesinde tekrar kartları, çalışma kâğıtları, sınav modu ve yedekleme yer alır.', 'The Form, Advanced Harmony, 20th-Century Harmony, Jazz and Turkish Music sections contain lessons, drills and exercises; the lessons draw on Turkish and international academic sources, and each section’s bibliography is in the app. The Tools tab holds review cards, worksheets, exam mode and backup.')}</p><p>${J('Tüm içerik cihazınızda çalışır; internet bağlantısı gerekmez.', 'Everything runs on your device; no internet connection is needed.')}</p><p class="muted" style="font-size:calc(12.5px*var(--fs,1))">${J('Bach koralleri', 'Bach chorales')}: J. S. Bach, 371 Vierstimmige Choralgesänge; ${J('dijital kodlama', 'digital encoding')} Craig Stuart Sapp (KernScores, bach-370-chorales). ${J('AEU değiştirme işaretlerinin çizimi', 'AEU accidental outlines')}: Bravura (Steinberg Media Technologies, SIL Open Font License 1.1).</p>`));
   pg.appendChild(el('div', { class: 'box priv' }, `<h3>${J('Gizlilik', 'Privacy')}</h3><p>${J('Uygulama kişisel veri toplamaz; reklam, izleme ya da hesap yoktur. Çalışmalarınız, ayarlarınız ve ilerlemeniz yalnızca bu cihazda saklanır; yedek dosyası yalnızca siz dışa aktardığınızda oluşturulur.', 'The app collects no personal data; there are no ads, no tracking and no accounts. Your work, settings and progress are stored only on this device; a backup file is created only when you export one.')}</p><p>${J('İnternet yalnızca yeni sürüm denetimi için kullanılır: GitHub Pages’teki küçük bir sürüm dosyası (version.json) okunur, isteğe kişisel bilgi eklenmez. Mikrofon yalnızca mikrofonlu çalışmalarda (Söyle, Solfej, Perde söyleme, Koma ölçer), izin verdiğinizde, perdeyi cihaz içinde algılamak için kullanılır; ses kaydedilmez ve gönderilmez. MIDI klavye de yalnızca cihaz içinde çalışır.', 'The internet is used only to check for a new version: a small version file (version.json) is read from GitHub Pages, and no personal information is added to the request. The microphone is used only in the microphone exercises (Sing, Sight-singing, Perde singing, Comma meter), with your permission, to detect pitch on the device; nothing is recorded or sent. MIDI keyboard input also stays on the device.')}</p><p>${J('Gizlilik politikasında değişiklik olursa, değişiklikler uygulamanın yeni güncellemesinde belirtilecektir.', 'If the privacy policy changes, the changes will be stated in a new update of the app.')}</p><p><a href="https://razaleus.github.io/Armoni/privacy.html" target="_blank" rel="noopener">${J('Gizlilik politikasının tam metni', 'Full privacy policy')}</a></p>`));
   // yalnızca son sürümün notları gösterilir (8.1); eski notlar NOTES ve README’de
-  pg.appendChild(el('div', { class: 'box news' }, `<h3>${J('Sürüm 9.2’de yeni', 'New in version 9.2')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
-    J('Gerçek çalgı sesleri: orkestra çalgıları, org, klavsen, gitar ve koro. Temel Teori › Çalgı Sesleri’nde her çalgının bölgeleri, tanınmış sololar ve karşılaştırma; armoni ve kontrpuan çalışmaları piyano yerine org, koro, yaylı ya da üflemeli sesiyle dinlenebilir', 'Real instrument sounds: the orchestral instruments, organ, harpsichord, guitar and choir. Fundamentals › Instrument Sounds has each instrument’s registers, famous solos and comparison; harmony and counterpoint work can be heard with organ, choir, string or wind sound instead of the piano'),
-    J('Kulak › Çalgı Tanıma: aile, tek çalgı (kolay ve yakın akrabalar) ve ikili', 'Ear › Instrument Recognition: family, single instrument (easy and close relatives) and duo'),
-    J('Temel Teori › Orkestraya Aktarma: Bach, Mozart, Schumann, Satie ve Chopin’den beş parçayı çalgılara dağıtın; alan, denge, bas ve aralık denetimi, aktarımlı partisyon, dinleme, MusicXML ve MIDI', 'Fundamentals › Scoring for Orchestra: distribute five pieces by Bach, Mozart, Schumann, Satie and Chopin among instruments; checks of range, balance, bass and spacing, a transposed score, playback, MusicXML and MIDI'),
-    J('Müzik Tarihi › Konular’a dört ders: Opera tarihi, Çalgıların tarihi, Popüler müzik ve Anadolu rock, Film müziği; 30 yeni kaynak', 'Four lessons in Music History › Topics: A history of opera, A history of instruments, Popular music and Anatolian rock, Film music; 30 new references'),
-    J('Gregoryen ilahiden Schönberg’e 26 yeni dinleme alıntısı; Dinleyerek dönem eğitiminde altı dönem', '26 new listening excerpts from Gregorian chant to Schoenberg; six periods in the Periods by ear drill'),
-    J('Besteci dizinine çalgı yapımcıları, popüler müzik ve film müziğinden yeni adlar ve süzgeçler', 'New names and filters in the composer directory: instrument makers, popular music and film music')
+  pg.appendChild(el('div', { class: 'box news' }, `<h3>${J('Sürüm 9.3’te yeni', 'New in version 9.3')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
+    J('Temel Teori › Şarkı Yaz: bir dizeye ezgi yazın. Heceler ve Türkçe vurgu kendiliğinden işaretlenir; yedi ölçüde vurguya uyan ritim ve ezgi önerisi, hece hece düzenleme, prozodi denetimi, akor ve piyano eşliği, şarkı saklama, sözlü MusicXML ve MIDI', 'Fundamentals › Write a Song: set a line of verse to music. Suggestions for rhythm and melody that fit the word stress in seven metres, editing syllable by syllable, a prosody check, chords and piano accompaniment, saved songs, MusicXML and MIDI with words; stresses are marked automatically for Turkish'),
+    J('Temel Teori › Koro Düzenlemesi: Üsküdar’a Gider İken, Neşeye Övgü, Frère Jacques ya da kendi şarkınız; SA, SSA, SAB, SATB ve TTBB için akorlu, uzun seslerle, dem sesli, ritimli bas ve kanon dokuları; akor ve nota değiştirme, denetim, koro sesiyle ses ses çalışma', 'Fundamentals › Choral Arranging: Üsküdar’a Gider İken, Ode to Joy, Frère Jacques or your own song; homophonic, sustained, drone, rhythmic-bass and canon textures for SA, SSA, SAB, SATB and TTBB; changing chords and notes, checks, part practice with a choir sound'),
+    J('İki yeni ders: “Söz ve ezgi: prozodi” (Diziler ve Aralıklar) ve “Koro için düzenleme” (Orkestrasyon ve Partisyon); 16 yeni kaynak', 'Two new lessons: “Words and melody: prosody” (Scales and Intervals) and “Arranging for choir” (Orchestration and Score Reading); 16 new references'),
+    J('Öğrenme Yolları’nda “Besteciliğe giriş”: ezgiden koro ve orkestra yazısına 18 adım', '“Introduction to composition” in Learning Paths: 18 steps from melody to writing for choir and orchestra')
   ].map(x => '<li>' + x + '</li>').join('')}</ul>`));
   pg.appendChild(el('div', { class: 'box' }, _T(1600) + `<p class="muted" style="font-size:calc(13px*var(--fs,1));margin-bottom:0">${J('Çalgı sesleri: FluidR3 GM SoundFont (Frank Wen), MIDI.js Soundfonts (Benjamin Gleitzman) üzerinden; CC BY 3.0. Örnekler kısaltıldı, tek kanala indirildi, ses düzeyi eşitlendi.', 'Instrument sounds: FluidR3 GM SoundFont (Frank Wen), via MIDI.js Soundfonts (Benjamin Gleitzman); CC BY 3.0. The samples have been shortened, mixed down to mono and levelled.')}</p>`));
-  pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Nota alıntıları', 'Score excerpts')}</h3><p class="muted" style="font-size:calc(13px*var(--fs,1))">${J('Müzik Tarihi’ndeki alıntılar kamu malı yapıtlardandır; sayısal nota kaynakları: DCML derlemeleri (EPFL) ve Craig Stuart Sapp’ın Joplin ve Chopin kodlamaları, CC BY-NC-SA 4.0; Josquin Research Project (Stanford), CC BY-NC 4.0; music21 derlemi. Alıntılar bu uygulama için kısaltılmış ve uyarlanmıştır; uyarlamalar aynı lisansla paylaşılır.', 'The excerpts in Music History come from works in the public domain; the digital scores are from the DCML corpora (EPFL) and Craig Stuart Sapp’s Joplin and Chopin encodings, CC BY-NC-SA 4.0; the Josquin Research Project (Stanford), CC BY-NC 4.0; and the music21 corpus. The excerpts have been shortened and adapted for this app; the adaptations are shared under the same licence.')}</p>`));
+  pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Nota alıntıları', 'Score excerpts')}</h3><p class="muted" style="font-size:calc(13px*var(--fs,1))">${J('Müzik Tarihi’ndeki alıntılar kamu malı yapıtlardandır; sayısal nota kaynakları: DCML derlemeleri (EPFL) ve Craig Stuart Sapp’ın Joplin ve Chopin kodlamaları, CC BY-NC-SA 4.0; Josquin Research Project (Stanford), CC BY-NC 4.0; music21 derlemi. Koro Düzenlemesi’ndeki <i>Üsküdar’a Gider İken</i>, SymbTr Türk makam müziği derleminden alındı (M. Kemal Karaosmanoğlu, Music Technology Group; CC BY-NC-SA 4.0). Alıntılar bu uygulama için kısaltılmış ve uyarlanmıştır; uyarlamalar aynı lisansla paylaşılır.', 'The excerpts in Music History come from works in the public domain; the digital scores are from the DCML corpora (EPFL) and Craig Stuart Sapp’s Joplin and Chopin encodings, CC BY-NC-SA 4.0; the Josquin Research Project (Stanford), CC BY-NC 4.0; and the music21 corpus. <i>Üsküdar’a Gider İken</i> in Choral Arranging comes from the SymbTr corpus of Turkish makam music (M. Kemal Karaosmanoğlu, Music Technology Group; CC BY-NC-SA 4.0). The excerpts have been shortened and adapted for this app; the adaptations are shared under the same licence.')}</p>`));
   pg.appendChild(el('div', { class: 'box' }, _T(1601)));
   pg.appendChild(el('button', { class: 'btn gold', style: 'width:100%;margin:4px 0 10px', onclick: () => go('#/rehber') }, J('Ayrıntılı kullanım: İçindekiler ve Rehber ›', 'Full how-to: Contents & Guide ›')));
   app.appendChild(pg);
@@ -12371,7 +12391,7 @@ function mxWrite(meta, parts) {
           let mi = starts.findIndex((s, i) => t >= s - 1e-6 && t < mEnd(i) - 1e-6);
           if (mi < 0) break;
           const d = Math.min(left, mEnd(mi) - t);
-          out[mi].push({ t: t, d: d, p: n.p, lyric: first ? n.lyric : null, fig: first ? n.fig : null, fermata: n.fermata && left - d < 1e-6,
+          out[mi].push({ t: t, d: d, p: n.p, ch: n.ch, lyric: first ? n.lyric : null, syl: n.syl, ext: n.ext, sl: n.sl === 'start' && first ? 'start' : n.sl === 'stop' && left - d < 1e-6 ? 'stop' : null, fig: first ? n.fig : null, fermata: n.fermata && left - d < 1e-6,
             tieStop: (!first) || n.tieStop, tieStart: left - d > 1e-6 || tiesNext });
           first = false; t += d; left -= d;
         }
@@ -12408,10 +12428,14 @@ function mxWrite(meta, parts) {
             let accX = '';
             if (curA !== n.p.a && !(k > 0 || n.tieStop)) { accX = `<accidental>${MX_ACC[n.p.a] || 'natural'}</accidental>`; acc[ak] = n.p.a; }
             x += `<note>${mxPitchXml(n.p)}<duration>${Math.round(dd * KD)}</duration>${tStop ? '<tie type="stop"/>' : ''}${tStart ? '<tie type="start"/>' : ''}<voice>${v.v}</voice><type>${ty}</type>${dots ? '<dot/>' : ''}${accX}${tup ? '<time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification>' : ''}${v.stem ? `<stem>${v.stem}</stem>` : ''}${pt.staves.length > 1 ? `<staff>${v.staff}</staff>` : ''}`;
-            const nots = (tStop ? '<tied type="stop"/>' : '') + (tStart ? '<tied type="start"/>' : '') + (n.fermata && k === parts2.length - 1 ? '<fermata type="upright"/>' : '');
+            const nots = (tStop ? '<tied type="stop"/>' : '') + (tStart ? '<tied type="start"/>' : '') + ((n.sl === 'start' && k === 0) || (n.sl === 'stop' && k === parts2.length - 1) ? `<slur type="${n.sl}" number="1"/>` : '') + (n.fermata && k === parts2.length - 1 ? '<fermata type="upright"/>' : '');
             if (nots) x += `<notations>${nots}</notations>`;
-            if (k === 0 && n.lyric) x += `<lyric number="1"><syllabic>single</syllabic><text>${mxEsc(n.lyric)}</text></lyric>`;
+            if (k === 0 && n.lyric) x += `<lyric number="1"><syllabic>${n.syl || 'single'}</syllabic><text>${mxEsc(n.lyric)}</text>${n.ext ? '<extend/>' : ''}</lyric>`;
             x += '</note>';
+            for (const q of n.ch || []) {   // aynı ses içinde akor (9.3)
+              const qk = v.staff + ':' + q.s + ':' + q.o, qa = acc[qk] != null ? acc[qk] : H.ksAlt(pkey, q.s); let ax = ''; if (qa !== q.a && k === 0 && !n.tieStop) { ax = `<accidental>${MX_ACC[q.a] || 'natural'}</accidental>`; acc[qk] = q.a; }
+              x += `<note><chord/>${mxPitchXml(q)}<duration>${Math.round(dd * KD)}</duration>${tStop ? '<tie type="stop"/>' : ''}${tStart ? '<tie type="start"/>' : ''}<voice>${v.v}</voice><type>${ty}</type>${dots ? '<dot/>' : ''}${ax}${pt.staves.length > 1 ? `<staff>${v.staff}</staff>` : ''}${tStop || tStart ? `<notations>${tStop ? '<tied type="stop"/>' : ''}${tStart ? '<tied type="start"/>' : ''}</notations>` : ''}</note>`;
+            }
           });
           cur = n.t + n.d;
         }
@@ -27881,6 +27905,185 @@ TTD.L.push(
 );
 
 /* ------------------------------------------------------------------ */
+/* Temel Teori 9.3: “Söz ve ezgi: prozodi” (d ünitesi) ve “Koro için      */
+/* düzenleme” (o ünitesi) dersleri. Metinler iki dilli. Örneklerdeki      */
+/* ezgiler özgündür; Üsküdar’a Gider İken SymbTr derlemindendir.          */
+/* Bloklar: ['sz', {...}] sözlü örnek (ttsarki.js), ['kor', {...}] koro   */
+/* düzenlemesinden kesit (ttkoro.js).                                     */
+/* ------------------------------------------------------------------ */
+Object.assign(TTD.REF, {
+  arel1992: 'Arel, Hüseyin Sadettin. <i>Prozodi Dersleri</i>. Ed. Murat Bardakçı. İstanbul: Pan, 1992.',
+  hatipoglu1988: 'Hatipoğlu, Ahmet. <i>Türk Musikisi Prozodisi</i>. Ankara: TRT, 1988.',
+  bozkaya2001: 'Bozkaya, İsmail. <i>Dil-Müzik Bağlamında Prozodi</i>. Bursa: Özsan, 2001.',
+  guldas2003: 'Güldaş, Saadet. <i>Vurgu ve Vurgulamaları ile Türk Musikisinde Prozodi</i>. İstanbul: Kurtiş, 2003.',
+  cuhadar2023: 'Çuhadar, C. Hakan. “Necil Kazım Akses’in 50. Yıl Marşı’nın Prozodi Bağlamında İncelenmesi.” <i>AKÜ Amader</i> IX (17), 2023: 275–292.',
+  kabak2001: 'Kabak, Barış, and Irene Vogel. “The Phonological Word and Stress Assignment in Turkish.” <i>Phonology</i> 18, no. 3 (2001): 315–360.',
+  inkelas2003: 'Inkelas, Sharon, and Cemil Orhan Orgun. “Turkish Stress: A Review.” <i>Phonology</i> 20, no. 1 (2003): 139–161.',
+  goksel2005: 'Göksel, Aslı, and Celia Kerslake. <i>Turkish: A Comprehensive Grammar</i>. London: Routledge, 2005.',
+  tanrikorur1991: 'Tanrıkorur, Cinuçen. “Türk Mûsikîsinde Usûl-Vezin Münasebeti.” <i>Erdem</i> 7, no. 20 (1991): 709–732.',
+  bektas2005: 'Bektaş, Tolga. “Relationships between Prosodic and Musical Meters in the Beste Form of Classical Turkish Music.” <i>Asian Music</i> 36, no. 1 (2005): 1–26.',
+  cevik1997: 'Çevik, Suna. <i>Koro Eğitimi ve Yönetim Teknikleri</i>. Ankara: Doruk, 1997.',
+  eguz2009: 'Egüz, Saip. <i>Koro Eğitimi ve Yönetimi</i>. İstanbul: Evrensel Müzikevi, 2009.',
+  ades1966: 'Ades, Hawley. <i>Choral Arranging</i>. Delaware Water Gap: Shawnee Press, 1966.',
+  ostrander1986: 'Ostrander, Arthur E., and Dana Wilson. <i>Contemporary Choral Arranging</i>. Englewood Cliffs: Prentice-Hall, 1986.',
+  symbtr2012: 'Karaosmanoğlu, M. Kemal. “A Turkish Makam Music Symbolic Database for Music Information Retrieval: SymbTr.” <i>Proceedings of the 13th International Society for Music Information Retrieval Conference</i>, 2012: 223–228. github.com/MTG/SymbTr, CC BY-NC-SA 4.0.',
+  aciksoz2023: 'Açıksöz, F., ve M. Çamlıtepe. “Muammer Sun’un Eşliksiz Karma Koro Eserleri Üzerine Bir İnceleme: Koro İçin Beş Türkü Örneği.” <i>AKÜ Amader</i> IX (17), 2023: 1–29.'
+});
+TTD.REFG.push(
+  [['Prozodi: söz ve müzik', 'Prosody: words and music'], ['arel1992', 'hatipoglu1988', 'bozkaya2001', 'guldas2003', 'cuhadar2023', 'tanrikorur1991', 'bektas2005', 'kabak2001', 'inkelas2003', 'goksel2005']],
+  [['Koro için yazı ve düzenleme', 'Writing and arranging for choir'], ['ades1966', 'ostrander1986', 'cevik1997', 'eguz2009', 'aciksoz2023', 'symbtr2012']]
+);
+TTD.L.push(
+{ id: 'prozodi', u: 'd', t: ['Söz ve ezgi: prozodi', 'Words and melody: prosody'],
+  s: ['Türkçede hece ve vurgu, vurgunun müzikte üç yolla karşılanması, hece uzunluğu ve ünlüler, şiir ölçüsü ve durak, sözlü nota yazımı ve bir dizeye ezgi yazmanın adımları.', 'Syllable and stress in Turkish, three ways music supports a stress, syllable length and vowels, verse metre and caesura, writing words under notes, and the steps of setting a line to music.'],
+  b: [
+    ['h2', 'Prozodi nedir?', 'What is prosody?'],
+    ['p', 'Dilbilimde prozodi, sesbirimlerin üstündeki özellikleri inceler: vurgu, tonlama, süre ve duraklama. Müzikte prozodi, <b>sözün bu doğal akışıyla ezginin ölçü, süre ve perde yapısının uyuşmasıdır</b>. Uyum iyi olduğunda söz ilk dinleyişte anlaşılır; bozuk olduğunda dinleyici sözcüğü yanlış yerden vurgulanmış duyar. Türk müziğinde konuyu Hüseyin Sadettin Arel ders notlarında ele aldı; Ahmet Hatipoğlu ve Saadet Güldaş’ın kitapları alanın başlıca Türkçe kaynaklarıdır.', 'In linguistics prosody studies what lies above the individual sounds: stress, intonation, duration and pausing. In music, prosody is <b>the agreement between this natural flow of the words and the metre, durations and pitches of the melody</b>. When the fit is good the words are understood at first hearing; when it is poor the listener hears words stressed in the wrong place. In Turkish music Hüseyin Sadettin Arel treated the subject in his lecture notes; the books by Ahmet Hatipoğlu and Saadet Güldaş are the main Turkish sources.'],
+    ['h2', 'Türkçede hece', 'The syllable in Turkish'],
+    ['p', 'Türkçede her hecede tek ünlü vardır; ünlü sayısı hece sayısını verir. İki ünlü arasındaki tek ünsüz sonraki heceye geçer (<i>ka-pı</i>), iki ünsüzün ilki öndeki hecede kalır (<i>kar-tal</i>). Ünlüyle biten hece <b>açık</b>, ünsüzle biten hece <b>kapalıdır</b>. Alıntı sözcüklerde uzun ünlüler bulunur (<i>kâ-tip</i>, <i>lâ-le</i>); bunlar uzun notada rahat eder.', 'In Turkish every syllable has one vowel, so the number of vowels gives the number of syllables. A single consonant between two vowels goes with the following syllable (<i>ka-pı</i>); of two consonants the first stays with the preceding one (<i>kar-tal</i>). A syllable ending in a vowel is <b>open</b>, one ending in a consonant <b>closed</b>. Loanwords contain long vowels (<i>kâ-tip</i>, <i>lâ-le</i>), which are comfortable on long notes.'],
+    ['h2', 'Türkçede sözcük vurgusu', 'Word stress in Turkish'],
+    ['p', 'Kural olarak vurgu <b>son hecededir</b> ve ek aldıkça sona kayar: <i>çi-ÇEK, çi-çek-LER, çi-çek-le-RİM</i>. Kuralın düzenli ayrıkları vardır; söz yazarken en çok bunlar yanlış yazılır.', 'As a rule the stress is on the <b>last syllable</b> and moves to the end as suffixes are added: <i>çi-ÇEK, çi-çek-LER, çi-çek-le-RİM</i>. There are regular exceptions, and these are the words most often set wrongly.'],
+    ['tbl', [['Ayrık', 'Örnek', 'Açıklama'], ['Exception', 'Example', 'Explanation']], [
+      [['Yer adları', 'Place names'], ['AN-ka-ra, is-TAN-bul, a-DA-na', 'AN-ka-ra, is-TAN-bul, a-DA-na'], ['Sondan üçüncü hece kapalı, ikinci açıksa üçüncü; değilse sondan ikinci hece vurguludur.', 'The third syllable from the end if it is closed and the second from the end is open; otherwise the second from the end.']],
+      [['Olumsuzluk eki -me/-ma', 'Negative suffix -me/-ma'], ['GEL-me, GEL-me-di', 'GEL-me, GEL-me-di'], ['Vurgu ekten önceki hecededir. Geniş zamanda ek vurguludur: gel-MEZ.', 'The stress falls before the suffix. In the aorist the suffix itself is stressed: gel-MEZ.']],
+      ['-yor', ['ge-Lİ-yor, GEL-mi-yor', 'ge-Lİ-yor, GEL-mi-yor'], ['Vurgu -yor’dan önceki hecededir; olumsuzda eylemin köküne geçer.', 'The stress is on the syllable before -yor; in the negative it moves to the verb stem.']],
+      [['Soru eki, ile, -ken, -dir', 'Question particle, ile, -ken, -dir'], ['gel-Dİ mi, se-NİN-le, gi-DER-ken, gü-ZEL-dir', 'gel-Dİ mi, se-NİN-le, gi-DER-ken, gü-ZEL-dir'], ['Bu ekler vurgu almaz, önlerindeki heceyi vurgulatır.', 'These elements are unstressed and put the stress on the syllable before them.']],
+      [['Kişi eki', 'Person ending'], ['öğ-ret-ME-nim / öğ-ret-me-NİM', 'öğ-ret-ME-nim / öğ-ret-me-NİM'], ['“Ben öğretmenim” ile “benim öğretmenim” yalnız vurguyla ayrılır.', '“I am a teacher” and “my teacher” differ only in stress.']],
+      [['Belirteç, soru sözcüğü, akrabalık adı', 'Adverbs, question words, kinship terms'], ['ŞİM-di, NE-re-de, HAN-gi, AN-ne', 'ŞİM-di, NE-re-de, HAN-gi, AN-ne'], ['Çoğunda ilk hece vurguludur.', 'In most of them the first syllable is stressed.']]
+    ]],
+    ['p', '<i>Bir, ve, de, ki, mi</i> gibi tek heceli yardımcı sözcükler çoğunlukla vurgusuzdur. Cümlede ayrıca en önemli sözcük öne çıkar; Türkçede bu yer genellikle yüklemin hemen önüdür. Vurgunun yerinden kuşku duyduğunuzda dizeyi sesli okuyun ve doğal söyleyişi dinleyin.', 'Short function words such as <i>bir, ve, de, ki, mi</i> are usually unstressed. In the sentence the most important word also stands out; in Turkish this place is usually just before the verb. When in doubt about a stress, read the line aloud and listen to the natural delivery.'],
+    ['h2', 'Vurgu müzikte nasıl karşılanır?', 'How does music support a stress?'],
+    ['p', 'Müzikte bir ses üç yolla öne çıkar. İyi bir ezgide vurgulu hece bunlardan <b>en az birini</b> alır; vurgusuz bir hece ise üçünü birden almaz.', 'A note stands out in music in three ways. In a good setting the stressed syllable gets <b>at least one</b> of them, and an unstressed syllable never gets all three.'],
+    ['tbl', [['Vurgu', 'Nasıl oluşur', 'Kullanımı'], ['Accent', 'How it arises', 'Use']], [
+      [['Ölçü vurgusu', 'Metric accent'], ['Kuvvetli zamana düşmek', 'Falling on a strong beat'], ['En temel yol; sonu vurgulu sözcük eksik ölçüyle (üst vuruş) başlar.', 'The basic way; a word stressed at the end begins with an upbeat.']],
+      [['Süre vurgusu', 'Durational (agogic) accent'], ['Komşularından uzun olmak', 'Being longer than its neighbours'], ['Zayıf zamandaki vurgulu hece uzatılır (senkop).', 'A stressed syllable on a weak beat is lengthened (syncopation).']],
+      [['Yükseklik vurgusu', 'Pitch accent'], ['Komşularından tiz olmak', 'Being higher than its neighbours'], ['Ezginin tepe noktası anlamca önemli sözcüğe verilir.', 'The peak of the melody goes to the word that matters most.']]
+    ]],
+    ['p', 'Yunus Emre’nin dizesinde <i>gel, gör, be-Nİ, aşk</i> ve <i>NEY-le-di</i> vurguludur. Birinci ezgide bu heceler kuvvetli zamanlara düşer:', 'In this line by Yunus Emre the stressed syllables are <i>gel, gör, be-Nİ, aşk</i> and <i>NEY-le-di</i>. In the first melody they fall on strong beats:'],
+    ['sz', { key: 'C', time: '4/4', n: 'A4:2:Gel C5:1:gör B4:1:be- D5:2:ni C5:2:aşk B4:1.5:ney- A4:0.5:le- A4:2:di', cap: ['Doğru: “ni” ölçü başında ve tepede, “ney” kuvvetli zamanda ve uzun.', 'Good: “ni” is on the downbeat and at the peak, “ney” is on a strong beat and long.'] }],
+    ['p', 'İkinci ezgide <i>BE-ni</i> ve <i>ney-LE-di</i> duyulur; kuvvetli zaman, uzunluk ve yükseklik yanlış hecelerde toplanmıştır:', 'In the second melody we hear <i>BE-ni</i> and <i>ney-LE-di</i>; strong beat, length and height are gathered on the wrong syllables:'],
+    ['sz', { key: 'C', time: '4/4', n: 'A4:1:Gel C5:1:gör D5:2:be- B4:0.5:ni C5:1:aşk A4:0.5:ney- E5:2:le- A4:4:di', cap: ['Yanlış: vurgu “be” ve “le” hecelerine kayıyor.', 'Poor: the accent shifts to the syllables “be” and “le”.'] }],
+    ['p', 'Türkçede vurgu çoğunlukla sonda olduğundan <b>eksik ölçüyle başlamak</b> çok işe yarar. Aşağıdaki dizede her sözcüğün son hecesi ölçü başına düşer:', 'Because Turkish stress is mostly final, <b>beginning with an upbeat</b> is very useful. In the following line the last syllable of every word falls on a downbeat:'],
+    ['sz', { key: 'C', time: '3/4', pickup: 1, n: 'A4:1:Aş- C5:1.5:kın B4:0.5:_ B4:1:al- D5:2:dı C5:1:ben- B4:1:den C5:0.5:_ B4:0.5:_ A4:1:be- A4:2:ni', cap: ['Yunus Emre’nin dizesi: aş-KIN al-DI ben-DEN be-Nİ. Tire sözcüğün sürdüğünü, çizgi hecenin birden çok notaya yayıldığını gösterir.', 'A line by Yunus Emre: aş-KIN al-DI ben-DEN be-Nİ. A hyphen shows that the word continues, a line that the syllable extends over several notes.'] }],
+    ['h2', 'Başka dillerde', 'In other languages'],
+    ['p', 'Her dilin vurgu düzeni ezginin biçimini etkiler; yabancı dilde bir söz yazarken önce o dilin vurgusunu öğrenin.', 'The stress pattern of each language shapes its melodies; before setting a text in a foreign language, learn how its stress works.'],
+    ['tbl', [['Dil', 'Vurgu', 'Müzikteki sonucu'], ['Language', 'Stress', 'Effect in music']], [
+      [['Türkçe', 'Turkish'], ['Çoğunlukla son hece', 'Mostly the last syllable'], ['Eksik ölçüyle başlayan sözcükler', 'Words that begin on an upbeat']],
+      [['İtalyanca', 'Italian'], ['Çoğunlukla sondan ikinci hece', 'Mostly the second syllable from the end'], ['Dize sonunda zayıf zamana inen ezgi', 'Lines that end by falling to a weak beat']],
+      [['Fransızca', 'French'], ['Söz öbeğinin son hecesi', 'The last syllable of the phrase'], ['Esnek, eşit akışlı ritim', 'A flexible, even flow']],
+      [['Almanca, İngilizce', 'German, English'], ['Sözcüğün kök hecesi; tanımlık ve edatlar vurgusuz', 'The root syllable; articles and prepositions unstressed'], ['Tanımlık eksik ölçüde, ad ölçü başında', 'The article on the upbeat, the noun on the downbeat']]
+    ]],
+    ['h2', 'Hece uzunluğu, ünlüler ve tiz sesler', 'Syllable length, vowels and high notes'],
+    ['ul', [
+      ['<b>Uzun nota ünlüde tutulur.</b> <i>p, ç, t, k</i> ile biten kapalı hecede ünlü sürer, ünsüz notanın sonunda söylenir. Açık heceler uzun notaya daha uygundur.', '<b>A long note is held on the vowel.</b> In a closed syllable ending in <i>p, ç, t, k</i> the vowel is sustained and the consonant comes at the very end. Open syllables suit long notes better.'],
+      ['<b>Tizde açık ünlü.</b> <i>A, e, o</i> tizde rahat söylenir. <i>I, i, u, ü</i> gibi dar ünlülerde ağız kapalıdır; tiz seslerde şarkıcı bunları açarak söylemek zorunda kalır ve sözcük anlaşılmaz olur.', '<b>Open vowels up high.</b> <i>A, e, o</i> are comfortable high up. With close vowels such as <i>ı, i, u, ü</i> the mouth is nearly shut; on high notes the singer has to open them and the word becomes unclear.'],
+      ['<b>Çok nota, çok zaman.</b> Bir hecenin birden çok notaya yayılması (melizma) o heceyi uzatır; bu yüzden vurgulu ya da açık hecelere yakışır.', '<b>Many notes take time.</b> Spreading a syllable over several notes (melisma) lengthens it, so it suits stressed or open syllables.'],
+      ['<b>Ulama.</b> Ünsüzle biten sözcük, ünlüyle başlayan sözcüğe bağlanır: “gel ey” <i>ge-ley</i> diye söylenir. Araya sus koymak bu bağı koparır.', '<b>Liaison.</b> A word ending in a consonant links to a following vowel: “gel ey” is sung <i>ge-ley</i>. A rest between them breaks the link.']
+    ]],
+    ['h2', 'Şiir ölçüsü, durak ve cümle', 'Verse metre, caesura and phrase'],
+    ['p', 'Halk şiirinde <b>hece ölçüsü</b> kullanılır: dizelerin hece sayısı eşittir ve dize, sözcüğü bölmeyen <b>duraklarla</b> ayrılır. Duraklar ezginin motif ve cümle sınırlarına, dize sonları kadanslara denk getirilir. Divan şiirinde ise açık (kısa) ve kapalı (uzun) hecelerin düzenine dayanan <b>aruz</b> kullanılır; klasik Türk müziğinde aruz kalıbıyla usul arasında yerleşik bağlar vardır.', 'Folk poetry uses <b>syllabic metre</b>: the lines have the same number of syllables and are divided by <b>caesuras</b> that never split a word. Caesuras are matched with motif and phrase boundaries, line ends with cadences. Classical Ottoman poetry uses <b>aruz</b>, based on patterns of open (short) and closed (long) syllables; in classical Turkish music there are established links between the aruz pattern and the usul.'],
+    ['tbl', [['Kalıp', 'Durak', 'Örnek'], ['Pattern', 'Caesura', 'Example']], [
+      [['7’li', '7 syllables'], '4 + 3', ['mani dörtlüklerinin ölçüsü', 'the metre of mani quatrains']],
+      [['8’li', '8 syllables'], '4 + 4', ['Gel gör beni / aşk neyledi (Yunus Emre)', 'Gel gör beni / aşk neyledi (Yunus Emre)']],
+      [['11’li', '11 syllables'], '6 + 5', ['Ferman padişahın / dağlar bizimdir (Dadaloğlu)', 'Ferman padişahın / dağlar bizimdir (Dadaloğlu)']]
+    ]],
+    ['note', 'Kurallar her zaman aynı katılıkta uygulanmaz. Türkülerde bütün kıtalar aynı ezgiye söylenir, bu yüzden vurguların her kıtada tam uyması beklenmez. Klasik Türk müziğinde aruz kalıbı ve usul, konuşma vurgusundan daha belirleyici olabilir. Prozodi, bir yasaktan çok sözün anlaşılmasını sağlayan bir ölçüttür.', 'The rules are not always applied with the same strictness. In folk songs all verses are sung to the same tune, so the stresses cannot be expected to fit exactly in every verse. In classical Turkish music the aruz pattern and the usul may count for more than speech stress. Prosody is less a prohibition than a criterion for keeping the words intelligible.'],
+    ['h2', 'Sözlü nota nasıl yazılır?', 'How are words written under notes?'],
+    ['ul', [
+      ['Her hece, söylendiği ilk notanın altına ortalanır; aynı sözcüğün heceleri tireyle ayrılır.', 'Each syllable is centred under the first note it is sung to; the syllables of one word are separated by hyphens.'],
+      ['Sözcüğün son hecesi birkaç notaya yayılıyorsa altına uzatma çizgisi çekilir; notalara bağ konur.', 'If the last syllable of a word spreads over several notes, an extension line is drawn; the notes are slurred.'],
+      ['Eski baskılarda kirişler hecelere göre bölünürdü; bugün vuruşlara göre yazılır.', 'In older editions beams followed the syllables; today they follow the beats.'],
+      ['Nefes yerleri virgülle (’) gösterilir ve anlamı bölmeyen yerlere konur.', 'Breaths are shown with a comma (’) and placed where they do not break the sense.']
+    ]],
+    ['h2', 'Bir dizeye ezgi yazmanın adımları', 'Setting a line step by step'],
+    ['ul', [
+      ['Dizeyi birkaç kez doğal biçimde okuyun; vurguları işaretleyin, heceleri sayın, durağı bulun.', 'Read the line naturally several times; mark the stresses, count the syllables, find the caesura.'],
+      ['Ölçüyü seçin: vurgulu hecelerin aralığı düzenliyse 2/4, 4/4 ya da 3/4; düzensizse 5/8 ve 7/8 gibi aksak ölçüler deneyin.', 'Choose the metre: 2/4, 4/4 or 3/4 if the stresses are evenly spaced; try asymmetric metres such as 5/8 and 7/8 if they are not.'],
+      ['Yalnız ritmi yazın ve sözü bu ritimle konuşun. Konuşma doğal geliyorsa ritim doğrudur.', 'Write the rhythm alone and speak the words in it. If the speech sounds natural, the rhythm is right.'],
+      ['Ezginin tepe noktasını en önemli sözcüğe verin; durakta ve dize sonunda dinlenme sesi kullanın.', 'Give the peak to the most important word; use a resting note at the caesura and at the end of the line.'],
+      ['Söyleyin, dinleyin, düzeltin. İkinci kıta aynı ezgiye söylenecekse vurguların orada da uyduğunu denetleyin.', 'Sing, listen, correct. If a second verse uses the same melody, check that its stresses fit too.']
+    ]],
+    ['go', [['#/temel/sarki', ['Şarkı Yaz', 'Write a Song']], ['#/temel/ezgi', ['Ezgi Yaz', 'Write a Melody']], ['#/temel/ders/koroduz', ['Koro için düzenleme', 'Arranging for choir']], ['#/tm/usul', ['Usul çalar', 'Usul player']]]]
+  ],
+  q: [
+    [['Türkçede sözcük vurgusu kural olarak hangi hecededir?', 'On which syllable is Turkish word stress as a rule?'], [['Son hece', 'The last'], ['İlk hece', 'The first'], ['Ortadaki hece', 'The middle'], ['En uzun hece', 'The longest']], 0, ['Ek geldikçe vurgu da sona kayar: çi-çek-le-RİM.', 'As suffixes are added the stress moves to the end: çi-çek-le-RİM.']],
+    [['“Gelmedi” sözcüğünde hangi hece vurguludur?', 'Which syllable of “gelmedi” is stressed?'], ['gel', 'me', 'di', ['Hiçbiri', 'None']], 0, ['Olumsuzluk eki vurguyu kendinden önceki heceye atar.', 'The negative suffix throws the stress onto the syllable before it.']],
+    [['Sonu vurgulu iki heceli bir sözcük 3/4’lük ezgiye en doğal nasıl girer?', 'How does a two-syllable word with final stress most naturally enter a melody in 3/4?'], [['İlk hece eksik ölçüde, ikinci hece ölçü başında', 'First syllable on the upbeat, second on the downbeat'], ['İlk hece ölçü başında ve uzun', 'First syllable long on the downbeat'], ['İki hece de zayıf zamanda', 'Both syllables on weak beats'], ['İkinci hece çok kısa', 'Second syllable very short']], 0, ['Vurgulu hece kuvvetli zamanı alır.', 'The stressed syllable takes the strong beat.']],
+    [['Zayıf zamana düşen vurgulu bir hece nasıl öne çıkarılır?', 'How can a stressed syllable on a weak beat be brought out?'], [['Uzatılır ya da tize alınır', 'By lengthening or raising it'], ['Susla bölünür', 'By splitting it with a rest'], ['Pese alınıp kısaltılır', 'By lowering and shortening it'], ['Olduğu gibi bırakılır', 'By leaving it as it is']], 0, ['Süre vurgusu ve yükseklik vurgusu ölçü vurgusunun yerini tutabilir.', 'Durational and pitch accents can stand in for the metric accent.']],
+    [['En tiz ses için hangi hece daha uygundur?', 'Which syllable suits the highest note best?'], [['“Sevda”nın “da” hecesi', 'The “da” of “sevda”'], ['“Bulut”un “lut” hecesi', 'The “lut” of “bulut”'], ['“İçti”nin “iç” hecesi', 'The “iç” of “içti”'], ['“Üzüm”ün “züm” hecesi', 'The “züm” of “üzüm”']], 0, ['“Da” açık hecedir ve ünlüsü geniştir; dar ünlüler tizde açılmak zorunda kalır.', '“Da” is an open syllable with an open vowel; close vowels have to be opened high up.']],
+    [['11’li hece ölçüsünün en yaygın durağı hangisidir?', 'What is the most common caesura of the 11-syllable line?'], ['6 + 5', '7 + 4', '3 + 8', '10 + 1'], 0, ['“Ferman padişahın / dağlar bizimdir.”', '“Ferman padişahın / dağlar bizimdir.”']],
+    [['Bir sözcüğün son hecesi üç notaya yayılıyorsa sözün altına ne yazılır?', 'What is written after the last syllable of a word spread over three notes?'], [['Uzatma çizgisi', 'An extension line'], ['Üç tire', 'Three hyphens'], ['Aynı hece üç kez', 'The syllable three times'], ['Fermata', 'A fermata']], 0, ['Tire yalnız sözcük sürerken kullanılır.', 'Hyphens are used only while the word continues.']]
+  ],
+  terms: [['prozodi', 'prosody'], ['vurgu', 'stress, accent'], ['açık hece', 'open syllable'], ['kapalı hece', 'closed syllable'], ['ölçü vurgusu', 'metric accent'], ['süre vurgusu', 'durational (agogic) accent'], ['yükseklik vurgusu', 'pitch accent'], ['eksik ölçü (üst vuruş)', 'upbeat, anacrusis'], ['ulama', 'liaison'], ['hece ölçüsü', 'syllabic metre'], ['durak', 'caesura'], ['melizma', 'melisma'], ['uzatma çizgisi', 'extension line']],
+  r: ['arel1992', 'hatipoglu1988', 'guldas2003', 'bozkaya2001', 'cuhadar2023', 'tanrikorur1991', 'bektas2005', 'kabak2001', 'inkelas2003', 'goksel2005', 'sundberg1987', 'gould2011'] },
+{ id: 'koroduz', u: 'o', t: ['Koro için düzenleme', 'Arranging for choir'],
+  s: ['Koro türleri ve ses alanları, tonun seçimi, temel dokular, ses yürütme ve aralık kuralları, söz ve nefes, Türkiye’de çok sesli koro ve türkü düzenlemeleri.', 'Types of choir and voice ranges, choosing the key, basic textures, voice leading and spacing, words and breath, the polyphonic choir in Türkiye and folk-song settings.'],
+  b: [
+    ['h2', 'Koro türleri ve ses alanları', 'Types of choir and voice ranges'],
+    ['p', 'Karma koro dört partilidir ve SATB diye kısaltılır (soprano, alto, tenor, bas). Kadın ve çocuk koroları SA ya da SSA, erkek koroları TTBB yazılır; erkek sesi az olan topluluklar için SAB (tek erkek partisi) uygundur. Düzenleyici yalnız uç seslere değil, sesin rahat ettiği bölgeye (<b>tessitura</b>) bakar: uçlara kısa süreyle dokunulur, ezgi orada yaşamaz. Tablodaki sınırlar amatör korolar içindir.', 'A mixed choir has four parts, abbreviated SATB (soprano, alto, tenor, bass). Women’s and children’s choirs are written SA or SSA, men’s choirs TTBB; SAB (a single men’s part) suits groups with few men. The arranger looks not only at the extremes but at the comfortable part of the voice (the <b>tessitura</b>): the extremes are touched briefly, the melody does not live there. The limits in the table are for amateur choirs.'],
+    ['tbl', [['Ses', 'Alan', 'Rahat bölge', 'Anahtar'], ['Voice', 'Range', 'Comfortable', 'Clef']], [
+      ['Soprano', ['Do4 – La5', 'C4 – A5'], ['Mi4 – Mi5', 'E4 – E5'], ['sol', 'treble']],
+      ['Alto', ['Sol3 – Re5', 'G3 – D5'], ['La3 – La4', 'A3 – A4'], ['sol', 'treble']],
+      ['Tenor', ['Do3 – La4', 'C3 – A4'], ['Mi3 – Fa4', 'E3 – F4'], ['altında 8 olan sol', 'treble with an 8 below']],
+      [['Bas', 'Bass'], ['Mi2 – Re4', 'E2 – D4'], ['Sol2 – La3', 'G2 – A3'], ['fa', 'bass']]
+    ]],
+    ['h2', 'Ezgi ve ton', 'Melody and key'],
+    ['p', 'İlk karar tondur. Ezgiyi, sesi verecek partinin rahat bölgesine düşecek biçimde aktarın; sonra en pes partinin de rahat ettiğini denetleyin. Ton çok pesse baslar duyulmaz, çok tizse sopranolar yorulur ve koro perde kaybeder. Ezgi her zaman sopranoda olmak zorunda değildir: tenora ya da altoya verilip sopranoya üst ezgi (deskant) yazılabilir, bölümler arasında elden ele geçirilebilir.', 'The first decision is the key. Transpose the melody so that it lies in the comfortable range of the part that sings it, then check that the lowest part is comfortable too. If the key is too low the basses cannot be heard; if it is too high the sopranos tire and the choir loses pitch. The melody need not always be in the soprano: it may go to the tenor or alto with a descant above it, or pass from part to part between sections.'],
+    ['h2', 'Dokular', 'Textures'],
+    ['p', 'Düzenlemenin karakterini armoniden çok doku belirler. Aşağıdaki örnekler aynı ezginin ilk dört ölçüsünü değişik dokularla gösterir: <i>Üsküdar’a Gider İken</i> (ezgi SymbTr derleminden).', 'Texture shapes the character of an arrangement more than harmony does. The examples below show the first four bars of the same tune in different textures: <i>Üsküdar’a Gider İken</i> (tune from the SymbTr corpus).'],
+    ['h', 'Akorlu (homofonik)', 'Homophonic'],
+    ['p', 'Bütün sesler aynı sözü aynı ritimde söyler. Söz en açık biçimde duyulur; Bach korallerinin ve ilahilerin dokusudur. Uzun süre kullanılırsa ağırlaşır.', 'All voices sing the same words in the same rhythm. The words are at their clearest; this is the texture of Bach’s chorales and of hymns. Used for long it becomes heavy.'],
+    ['kor', { m: 'uskudar', e: 'satb', x: 'hom', b: 8 }],
+    ['h', 'Uzun seslerle', 'Sustained'],
+    ['p', 'Ezgiyi bir parti sözle söyler, ötekiler “u” ya da “m” ile akor tutar. Ezgi kendiliğinden öne çıkar; solo için de uygundur.', 'One part sings the melody with the words while the others hold chords on “oo” or “mm”. The melody comes forward by itself; it also suits a soloist.'],
+    ['kor', { m: 'uskudar', e: 'ssa', x: 'uzun', b: 8 }],
+    ['h', 'Dem sesli', 'With a drone'],
+    ['p', 'En pes sesler toniği, istenirse beşliyi sürekli tutar. Armonisi olmayan makamsal ezgilerin rengini bozmaz; Bulgar, Gürcü ve Yunan geleneklerinde de yaygındır.', 'The lowest voices hold the tonic, with the fifth if desired. It does not disturb the colour of modal melodies that have no harmony of their own; it is also common in Bulgarian, Georgian and Greek traditions.'],
+    ['kor', { m: 'uskudar', e: 'sab', x: 'dem', b: 8 }],
+    ['h', 'Ritimli bas', 'Rhythmic bass'],
+    ['p', 'Baslar kök ve beşliyle bir çalgı gibi düzenli ritim söyler (“dum”). Oyun havalarına ve aksak ölçülere canlılık verir. Kısa bir kalıp değişmeden yinelenirse <b>ostinato</b> olur.', 'The basses sing a steady rhythm on root and fifth like an instrument (“doom”). It enlivens dance tunes and asymmetric metres. When a short pattern repeats unchanged it becomes an <b>ostinato</b>.'],
+    ['kor', { m: 'uskudar', e: 'satb', x: 'ost', b: 8 }],
+    ['h', 'Kanon ve taklit', 'Canon and imitation'],
+    ['p', 'Sesler aynı ezgiye sırayla girer. Kanon, bölümleri aynı akorlara oturan ezgilerle yapılabilir; öteki ezgilerde yalnız cümle başları taklit edilir. 13. yüzyıldan kalan İngiliz kanonu <i>Sumer is icumen in</i>, altta sürekli yinelenen iki sesli bir kalıp üzerinde dört sesle söylenir.', 'The voices enter one after another with the same tune. A canon works with tunes whose phrases fit the same chords; with other tunes only the beginnings of phrases are imitated. The 13th-century English canon <i>Sumer is icumen in</i> is sung in four parts over a constantly repeated two-voice pattern.'],
+    ['kor', { m: 'jacques', e: 'ssa', x: 'kan', b: 24 }],
+    ['p', 'İyi bir düzenleme birkaç dokuyu art arda kullanır: örneğin birinci kıta tek ses ve dem, ikinci kıta akorlu, son kıta deskantlı.', 'A good arrangement uses several textures in turn: for example a first verse in unison with a drone, a homophonic second verse, a last verse with a descant.'],
+    ['h2', 'Ses yürütme ve aralıklar', 'Voice leading and spacing'],
+    ['ul', [
+      ['Her partiyi tek başına söyleyin: çoğu adım adım yürümeli, artık ikili, triton ve yedili atlamalardan kaçınmalıdır.', 'Sing every part on its own: most of it should move by step and avoid leaps of an augmented second, a tritone or a seventh.'],
+      ['Soprano ile alto, alto ile tenor arasını bir oktavdan fazla açmayın; tenor ile bas arası daha geniş olabilir.', 'Keep soprano and alto, and alto and tenor, within an octave; tenor and bass may be further apart.'],
+      ['Sesleri çaprazlamayın; altonun sopranonun üstüne çıkması ezgiyi örter.', 'Avoid crossing; an alto above the soprano covers the melody.'],
+      ['Koral üslubunda paralel beşli ve oktavlardan kaçının. Halk müziği düzenlemesinde bunlar bilinçli bir renk olabilir.', 'In chorale style avoid parallel fifths and octaves. In folk-song settings they may be a deliberate colour.'],
+      ['Akorun üçlüsünü eksik bırakmayın; yeden sesi ikilemeyin. İki sesli yazıda üçlü ve altılılar dolgunluk verir.', 'Do not leave out the third of the chord; do not double the leading note. In two-part writing thirds and sixths give fullness.'],
+      ['Zor bir perdeyi, bir önceki akorda başka bir partinin söylediği sesten verin; koristler sesi oradan bulur.', 'Prepare a difficult pitch by letting another part sing it in the chord before; the singers will find it there.']
+    ]],
+    ['h2', 'Söz ve nefes', 'Words and breath'],
+    ['p', 'Bütün partilerde sözün vurgusu ezgininkine uymalıdır; alt seslere yeni ritim yazarken heceler yeniden denetlenir. Sesler sözü ayrı zamanlarda söylüyorsa anlam bulanıklaşır, bu yüzden önemli dizeler birlikte söyletilir. Sözsüz hecelerin rengi değişiktir: “u” yumuşak ve geride, “a” açık ve parlak, “m” en hafiftir. Nefesler cümle sonlarına yazılır; uzun cümle ve demlerde zincirleme nefes istenir.', 'In every part the stress of the words must agree as in the melody; when a new rhythm is written for the lower voices the syllables are checked again. If the voices sing the words at different times the sense blurs, so important lines are sung together. Neutral syllables have different colours: “oo” is soft and distant, “ah” open and bright, “mm” the lightest. Breaths are written at the ends of phrases; long phrases and drones call for staggered breathing.'],
+    ['h2', 'Türkiye’de çok sesli koro', 'The polyphonic choir in Türkiye'],
+    ['p', 'Türk Beşleri ve sonraki kuşaklar halk türkülerini çok sesli koro için düzenleyerek ortak bir dağar oluşturdu. TRT Ankara Radyosu Çoksesli Korosu 1970’te, Devlet Çoksesli Korosu 1988’de kuruldu. Muammer Sun’un <i>Koro İçin Beş Türkü</i>’sü (1963–64) çoğunlukla Kemal İlerici’nin dörtlü armoni anlayışına dayanır; karşı ezgiler, kanonik girişler ve partiler arasında soru–cevap kullanır. Makamsal ezgilerde üçlü armoni yerine dörtlü aralıklar, dem ve karşı ezgi seçmek, ezginin rengini korumanın bilinen yollarındandır.', 'The Turkish Five and later generations built a shared repertoire by arranging folk songs for polyphonic choir. The TRT Ankara Radio Polyphonic Choir was founded in 1970 and the State Polyphonic Choir in 1988. Muammer Sun’s <i>Koro İçin Beş Türkü</i> (Five Folk Songs for Choir, 1963–64) relies mostly on Kemal İlerici’s quartal harmony and uses countermelodies, canonic entries and call and response between the parts. For modal melodies, choosing fourths, drones and countermelodies instead of tertian harmony is a well-known way of keeping the colour of the tune.'],
+    ['h2', 'Adım adım', 'Step by step'],
+    ['ul', [
+      ['Topluluğu tanıyın: kaç kişi, hangi sesler, hangi düzey?', 'Know the group: how many singers, which voices, what level?'],
+      ['Tonu seçin, ezginin cümlelerini ve doruğunu işaretleyin.', 'Choose the key; mark the phrases and the climax of the melody.'],
+      ['Her kıta için bir doku belirleyin; giriş, bağlantı ve bitişi planlayın.', 'Decide on a texture for each verse; plan the introduction, the links and the ending.'],
+      ['Önce ezgi ve bası, sonra iç sesleri yazın.', 'Write the melody and the bass first, then the inner voices.'],
+      ['Her partiyi söyleyin; nefes, nüans ve sözü ekleyin; provada duyduklarınıza göre düzeltin.', 'Sing each part; add breaths, dynamics and words; revise after what you hear in rehearsal.']
+    ]],
+    ['go', [['#/temel/koro', ['Koro Düzenlemesi', 'Choral Arranging']], ['#/temel/sarki', ['Şarkı Yaz', 'Write a Song']], ['#/temel/ders/seflik', ['Şeflik ve koro yönetimi', 'Conducting and choral direction']], ['#/temel/ders/prozodi', ['Söz ve ezgi: prozodi', 'Words and melody: prosody']]]]
+  ],
+  q: [
+    [['Kadın sesleri çok, erkek sesleri az olan bir koro için en uygun yazı hangisidir?', 'Which scoring suits a choir with many women and few men?'], ['SAB', 'TTBB', 'SATB', ['SATB divisi', 'SATB divisi']], 0, ['Tek erkek partisi herkesi bir araya toplar.', 'A single men’s part keeps them all together.']],
+    [['Tessitura ne demektir?', 'What does tessitura mean?'], [['Sesin en rahat ettiği bölge', 'The part of the range where the voice is most comfortable'], ['Söylenebilen en tiz ses', 'The highest note that can be sung'], ['Korodaki kişi sayısı', 'The number of singers'], ['Nefes yeri', 'The place for a breath']], 0, ['Alanın uçlarına yalnız kısa süreyle çıkılır.', 'The extremes of the range are touched only briefly.']],
+    [['Karma koroda hangi iki ses arasında bir oktavdan geniş aralık normaldir?', 'In a mixed choir, between which two voices is more than an octave normal?'], [['Tenor ve bas', 'Tenor and bass'], ['Soprano ve alto', 'Soprano and alto'], ['Alto ve tenor', 'Alto and tenor'], ['Hiçbiri', 'None']], 0, ['Pesteki geniş aralık tınıyı bulandırmaz.', 'A wide gap at the bottom keeps the sound clear.']],
+    [['Söz en açık biçimde hangi dokuda anlaşılır?', 'In which texture are the words clearest?'], [['Akorlu (homofonik)', 'Homophonic'], ['Kanon', 'Canon'], ['Taklit', 'Imitation'], ['Serbest kontrpuan', 'Free counterpoint']], 0, ['Bütün sesler aynı heceyi aynı anda söyler.', 'All voices sing the same syllable at the same time.']],
+    [['Makamsal bir ezginin rengini en az değiştiren eşlik hangisidir?', 'Which accompaniment changes the colour of a modal tune least?'], [['Dem', 'A drone'], ['Kromatik akorlar', 'Chromatic chords'], ['Dominant yedili zinciri', 'A chain of dominant sevenths'], ['Modülasyon', 'Modulation']], 0, ['Dem yalnız durak sesini sürdürür.', 'A drone only sustains the final.']],
+    [['Bir ezgi neden kanon olarak söylenebilir?', 'Why can a tune be sung as a canon?'], [['Bölümleri aynı akorlara oturduğu için', 'Because its phrases fit the same chords'], ['Çok hızlı olduğu için', 'Because it is very fast'], ['Minör olduğu için', 'Because it is in the minor'], ['Tek cümle olduğu için', 'Because it has a single phrase']], 0, ['Üst üste gelen bölümler birbirine uymalıdır.', 'The overlapping phrases must fit together.']],
+    [['Muammer Sun’un Koro İçin Beş Türkü’sü çoğunlukla hangi armoni anlayışına dayanır?', 'On which kind of harmony does Muammer Sun’s Koro İçin Beş Türkü mostly rely?'], [['Kemal İlerici’nin dörtlü armonisi', 'Kemal İlerici’s quartal harmony'], ['On iki ses tekniği', 'Twelve-note technique'], ['Klasik üçlü armoni', 'Common-practice tertian harmony'], ['Mikropolifoni', 'Micropolyphony']], 0, ['1963–64.', '1963–64.']]
+  ],
+  terms: [['karma koro', 'mixed choir'], ['tessitura (rahat bölge)', 'tessitura'], ['doku', 'texture'], ['dem', 'drone'], ['ostinato', 'ostinato'], ['kanon', 'canon'], ['üst ezgi (deskant)', 'descant'], ['eşliksiz (a cappella)', 'a cappella'], ['ses çaprazlanması', 'voice crossing'], ['bölünme (divisi)', 'divisi'], ['zincirleme nefes', 'staggered breathing'], ['dörtlü armoni', 'quartal harmony']],
+  r: ['ades1966', 'ostrander1986', 'garretson1998', 'cevik1997', 'eguz2009', 'aciksoz2023', 'symbtr2012'] }
+);
+
+/* ------------------------------------------------------------------ */
 /* Müzik Sözlüğü (Temel Teori): genel müzik terimleri + uygulamanın     */
 /* bütün bölüm sözlükleri. Giriş: [baş sözcük, İngilizce, kategori,     */
 /* köken dili, tanım TR, tanım EN]. Kaynaklar: Randel 2003, Say 2002,   */
@@ -28780,7 +28983,9 @@ const ttParseList = s => String(s).split(/\s+/).filter(Boolean).map(ttP);
 function ttBlock(b, ctx) {
   const k = b[0], o = b[1] || {};
   const cap = o.cap ? `<p class="adv-cap">${JL(o.cap)}</p>` : '';
-  if (k === 'ins') return insChips(b[1]);   // çalgıları gerçek sesleriyle dinle (9.3)
+  if (k === 'ins') return insChips(b[1]);   // çalgıları gerçek sesleriyle dinle (9.2)
+  if (k === 'sz') return srkBox(o);         // sözlü örnek (9.3)
+  if (k === 'kor') return korBox(o);        // koro düzenlemesinden kesit (9.3)
   if (k === 'mel' || k === 'sc') {
     let ps, lab;
     if (k === 'sc') { ps = ttScale(ttP(o.t), o.type); lab = o.lab === 'deg' ? ps.map((p, i) => i < 7 || ps.length < 8 ? String(i + 1) : '8') : o.lab === 'step' ? ps.map((p, i) => i ? ttStepTxt(ps[i - 1], p) : '') : ps.map(p => ttNm(p)); }
@@ -28955,6 +29160,8 @@ function ttHomeBody(pg) {
     ['pen', J('Aralık Yaz', 'Write Intervals'), J('Verilen sesin üstüne ya da altına', 'Above or below a given note'), '#/temel/yaz/aralik'],
     ['pen', J('Akor Yaz', 'Write Chords'), J('Üç sesliler, çevrimler, yedililer', 'Triads, inversions, sevenths'), '#/temel/yaz/akor'],
     ['pen', J('Ezgi Yaz', 'Write a Melody'), J('Kurallara göre ezgi besteleme; MIDI desteği', 'Compose a melody by the rules; MIDI support'), '#/temel/ezgi'],
+    ['pen', J('Şarkı Yaz', 'Write a Song'), J('Söze ezgi yazma; hece, vurgu ve prozodi denetimi', 'Set words to music; syllables, stress and a prosody check'), '#/temel/sarki'],
+    ['note', J('Koro Düzenlemesi', 'Choral Arranging'), J('SA, SSA, SAB, SATB ve TTBB; beş doku, ses ses çalışma', 'SA, SSA, SAB, SATB and TTBB; five textures, part practice'), '#/temel/koro'],
     ['note', J('Orkestraya Aktarma', 'Scoring for Orchestra'), J('Koral ve piyano parçalarını çalgılara dağıt, denetle, dinle', 'Distribute chorales and piano pieces among instruments, check and listen'), '#/temel/orkestra'],
     ['play', J('Deşifre', 'Note Reading'), J('Dört anahtarda hızlı okuma', 'Fast reading in four clefs'), '#/kl/desifre'],
     ['metro', J('Ritim Okuma', 'Rhythm Reading'), J('Vurarak ritim okuma', 'Read rhythms by tapping'), '#/kl/ritim'],
@@ -30283,6 +30490,611 @@ function viewTtEzgi() {
   window.PXT._tte = { st: st, add: add, check: check, model: () => tteModel(st.K, tteS.lv) };
 }
 if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { tteCheck: tteCheck, tteModel: tteModel, TTE_R: TTE_R });
+
+/* ------------------------------------------------------------------ */
+/* 9.3: Şarkı Yaz (#/temel/sarki): Türkçe söze ezgi. Heceleme, kelime    */
+/* vurgusu, vurguya uygun ritim ve ezgi önerisi, hece hece düzenleme,     */
+/* prozodi denetimi, sözlü nota, dinleme, MusicXML; koroya aktarma.       */
+/* ------------------------------------------------------------------ */
+const SRK_V = 'aeıioöuüâîûAEIİOÖUÜÂÎÛ', SRK_NARROW = /[ıiuüîûIİUÜÎÛ]/;
+const srkLow = s => s.toLocaleLowerCase('tr');
+/* hece bölme: iki ünlü arasındaki son ünsüz sonraki heceye geçer (kont-rol, is-tan-bul, sa-at) */
+function srkHece(w) {
+  if (w.includes('-')) return w.split('-').filter(Boolean);
+  const v = []; for (let i = 0; i < w.length; i++) if (SRK_V.includes(w[i])) v.push(i);
+  if (v.length < 2) return [w];
+  const cut = [];
+  for (let k = 0; k + 1 < v.length; k++) { let c = 0, last = -1; for (let i = v[k] + 1; i < v[k + 1]; i++) if (/[\p{L}]/u.test(w[i])) { c++; last = i; } cut.push(c === 0 ? v[k + 1] : last); }
+  const out = []; let a = 0; for (const c of cut) { out.push(w.slice(a, c)); a = c; } out.push(w.slice(a)); return out;
+}
+/* kelime vurgusu: varsayılan son hece; bilinen ayrıklar listesi ve vurguyu öne çeken ekler (öneridir, kullanıcı değiştirir) */
+const SRK_EK = new Set('mı mi mu mü da de ta te ki ya ile ve ise'.split(' '));
+const SRK_ILK = new Set('şimdi sonra belki ancak yalnız hangi hani nasıl nerede nereye nereden niçin niye haydi hadi henüz ansızın ayrıca hâlâ yine gene şöyle böyle öyle artık sakın bazen daima bugün yarın önce çünkü fakat lakin eğer hiçbir birkaç anne teyze hala amca abla radyo banka masa lamba posta ankara izmir konya bursa erzurum türkiye üsküdar sivas urfa maraş türkçe neden nedir kimse neyledi neyleyim nice elbet elbette keşke meğer sanki bence sence bizce sizce vardı yoktu varmış yokmuş vardır yoktur varsa yoksa nerde nerdesin neredesin nerden neresi hangisi hiçbiri kimdir'.split(' '));
+// şarkı sözlerinde sık geçen olumsuz buyruklar: vurgu -ma/-me’den önceki hecede
+const SRK_NEG = new Set('gitme gelme ağlama unutma bakma sevme sorma üzme üzülme yapma deme durma kırma bırakma inanma korkma küsme darılma aldatma söyleme sanma kalma ölme solma yanma kıyma ağlatma incitme sönme dönme susma kapatma uyanma uyuma bekleme isteme arama yalvarma vurma verme aldırma gülme düşme geçme görme dökme çekme aldanma utanma'.split(' '));
+// geniş zaman birinci tekil kişi (sevérim); -erim ile biten adlarla karışmasın diye liste
+const SRK_GZ = new Set('severim gelirim giderim bilirim isterim beklerim söylerim yanarım ölürüm olurum veririm görürüm gezerim dönerim düşerim yaşarım ararım sorarım korkarım bakarım yaparım gülerim özlerim'.split(' '));
+const SRK_YER = 'ankara izmir konya bursa erzurum türkiye üsküdar sivas urfa maraş istanbul adana antalya anadolu avrupa karadeniz'.split(' ');
+const SRK_IKI = { istanbul: 1, adana: 1, antalya: 1, anadolu: 2, avrupa: 1, karadeniz: 1, sandalye: 1, lokanta: 1, gazete: 1, efendim: 1 };
+function srkVurgu(w0, sy) {
+  const w = srkLow(w0).replace(/[^\p{L}]/gu, ''), n = sy.length, kok = srkLow(w0).split(/[’']/)[0].replace(/[^\p{L}]/gu, '');   // özel adlarda ek vurguyu değiştirmez: İstánbul’un
+  if (SRK_EK.has(w)) return -1;
+  if (n === 1) return w === 'bir' ? -1 : 0;
+  if (SRK_ILK.has(kok)) return 0;
+  if (SRK_IKI[kok] != null) return Math.min(n - 1, SRK_IKI[kok]);
+  const tail = s => { let c = 0; for (const ch of s) if (SRK_V.includes(ch)) c++; return c; }, pre = re => { const m = re.exec(w); if (!m) return -1; const k = n - tail(m[0]) - 1; return k >= 0 ? k : -1; };
+  { const y = SRK_YER.find(z => w.startsWith(z) && !/^l[ıiuü]/.test(w.slice(z.length))); if (y) return Math.min(n - 1, SRK_IKI[y] || 0); }          // Ánkaraya, İstánbulda
+  if (n >= 2 && (SRK_NEG.has(w) || SRK_GZ.has(w))) return n - 2;                                                 // ağlá-ma, sevé-rim
+  let k;
+  if (n >= 2 && (k = pre(/m[ıiuü]yor(um|sun|uz|sunuz|lar)?$/)) >= 0) return k;                                  // gélmiyor
+  if (n >= 2 && (k = pre(/yor(um|sun|uz|sunuz|lar|du|muş|dum|dun|duk)?$/)) >= 0) return k;                       // geli´yor
+  if (n >= 3 && (k = pre(/m[ae]d[ıi](m|n|k|n[ıi]z|lar|ler)?$/)) >= 0) return k;                                  // gélmedi
+  if (n >= 3 && (k = pre(/m[ae](d[ae]n|s[ıi]n(lar|ler)?|y(en|an)(ler|lar)?|y(ip|ıp|ince|ınca)|y[ae]c[ae][kğ][ıi]?[mnz]?)$/)) >= 0) return k;   // gélmeyen, ólmasın, gélmeden
+  { const m = /[ıiuüae]r(s[ae](m|n|k|n[ıi]z|lar|ler)?|s[ıiuü]n([ıiuü]z)?)$|m[ae]zs[ıi]n([ıi]z)?$/.exec(w); if (m && n >= 3) return n - tail(m[0].replace(/^(m[ae]z|.r)/, '')) - 1; }   // olúrsa, sevérsin, bilmézsin
+  if (n >= 3 && (k = pre(/m[ae]m[ıi]ş(t[ıi]r?|[ıi]m|s[ıi]n)?$/)) >= 0) return k;
+  if (n >= 3 && (k = pre(/(d|t)[ıiuü]r$/)) >= 0) return k;                                                      // güzéldir
+  if (n >= 3 && /([ıiuü][mn]|y)l[ae]$/.test(w)) return n - 2;                                                  // seni´nle
+  if (n >= 3 && (k = pre(/ken$/)) >= 0) return k;                                                               // gidérken
+  if (n >= 3 && (k = pre(/[cç][ae]$/)) >= 0) return k;                                                          // güzélce
+  return n - 1;
+}
+/* metin → [{s hece, w sözcük no, l dize no, st vurgulu mu, a sözcük başı, z sözcük sonu, e dize sonu}]; * işareti vurguyu, - heceyi elle belirler */
+function srkParse(txt) {
+  // * varsa metin elle işaretlidir: işaretsiz sözcük vurgusuz, tiresiz sözcük tek hece (yabancı dilde söz için; İngilizce arayüzde tire yeter)
+  const out = [], el0 = String(txt).includes('*'), el1 = el0 || (srkEn() && String(txt).includes('-')); let wi = 0;
+  String(txt).split('\n').map(x => x.trim()).filter(Boolean).slice(0, 4).forEach((line, li) => {
+    const ws = line.split(/\s+/).filter(x => /[\p{L}]/u.test(x));
+    ws.forEach((w, k) => {
+      const man = w.includes('*'), sy = el1 && !w.includes('-') ? [w] : srkHece(w), clean = sy.map(x => x.replace(/\*/g, '')), v = man ? sy.findIndex(x => x.includes('*')) : el0 ? -1 : srkVurgu(w, clean);
+      clean.forEach((s, i) => out.push({ s: s, w: wi, l: li, st: man ? sy[i].includes('*') : i === v, a: i === 0, z: i === clean.length - 1, e: k === ws.length - 1 && i === clean.length - 1 }));
+      wi++;
+    });
+  });
+  return out.slice(0, 48);
+}
+const SRK_TXT = [
+  { t: ['Blake', 'Blake'], en: 1, src: ['William Blake, “The Tyger” (1794)', 'William Blake, “The Tyger” (1794)'], x: '*Ty-ger *ty-ger *burn-ing *bright\n*In the *for-ests *of the *night' },
+  { t: ['Shakespeare', 'Shakespeare'], en: 1, src: ['William Shakespeare, 18. Sone (1609)', 'William Shakespeare, Sonnet 18 (1609)'], x: 'Shall *I com-*pare thee *to a *sum-mer’s *day' },
+  { t: ['Yunus Emre', 'Yunus Emre'], src: ['Yunus Emre (13.–14. yüzyıl)', 'Yunus Emre (13th–14th century)'], x: '*Gel *gör be-*ni *aşk *ney-le-di' },
+  { t: ['Karacaoğlan', 'Karacaoğlan'], src: ['Karacaoğlan (17. yüzyıl)', 'Karacaoğlan (17th century)'], x: '*İn-ce-cik-ten bir *kar ya-*ğar\nTo-*zar E-*lif E-*lif di-*ye' },
+  { t: ['Dadaloğlu', 'Dadaloğlu'], src: ['Dadaloğlu (19. yüzyıl)', 'Dadaloğlu (19th century)'], x: 'Fer-*man pa-di-şa-*hın dağ-*lar bi-*zim-dir' },
+  { t: ['Yunus: Sarı çiçek', 'Yunus: The yellow flower'], src: ['Yunus Emre (13.–14. yüzyıl)', 'Yunus Emre (13th–14th century)'], x: 'Sor-*dum sa-*rı çi-çe-*ğe' },
+  { t: ['Ninni', 'Lullaby'], src: ['Anonim ninni', 'Anonymous lullaby'], x: 'Dan-di-*ni dan-di-*ni das-ta-*na\nDa-na-*lar gir-*miş bos-ta-*na' }
+];
+// Türkçe arayüzde Türkçe dizeler, İngilizcede önce İngilizce örnekler
+const srkEn = () => typeof _L !== 'undefined' && _L === 'en', srkLib = () => srkEn() ? SRK_TXT : SRK_TXT.filter(x => !x.en);
+// ölçüler: sekizlik başına kuvvet (3 en kuvvetli), kiriş kümeleri (dörtlük)
+const SRK_M = {
+  '2/4': { w: [3, 0, 1, 0] }, '3/4': { w: [3, 0, 1, 0, 1, 0] }, '4/4': { w: [3, 0, 1, 0, 2, 0, 1, 0] }, '6/8': { w: [3, 0, 0, 2, 0, 0] },
+  '5/8': { w: [3, 0, 2, 0, 0], g: [1, 1.5] }, '7/8': { w: [3, 0, 0, 2, 0, 2, 0], g: [1.5, 1, 1] }, '9/8': { w: [3, 0, 1, 0, 2, 0, 2, 0, 0], g: [1, 1, 1, 1.5] }
+};
+const SRK_LET = [0, 2, 4, 5, 7, 9, 11];
+const SRK_K = [['C', 0, 0, 'M'], ['D', 1, 0, 'M'], ['F', 3, 0, 'M'], ['G', 4, 0, 'M'], ['A', 5, 0, 'm'], ['D', 1, 0, 'm'], ['E', 2, 0, 'm'], ['G', 4, 0, 'm']].map(([k, s, a, md]) => ({ k: k, s: s, a: a, mode: md, pc: (SRK_LET[s] + a + 12) % 12, id: md === 'M' ? k : k.toLowerCase() }));
+const SRK_SC = { M: [0, 2, 4, 5, 7, 9, 11], m: [0, 2, 3, 5, 7, 8, 10] };
+const srkTon = K => { let t = 60 + K.pc; if (t > 67) t -= 12; return t; };
+// derece → midi (minörde toniğe çıkan 7. derece yükseltilir)
+const srkMidi = (K, d, up) => { const k = ((d % 7) + 7) % 7; return srkTon(K) + 12 * Math.floor(d / 7) + SRK_SC[K.mode][k] + (up && K.mode === 'm' && k === 6 ? 1 : 0); };
+function srkSpell(K, m) {
+  const pc = ((m % 12) + 12) % 12, r = (pc - K.pc + 12) % 12, S = SRK_SC[K.mode]; let i = S.indexOf(r);
+  if (i < 0 && K.mode === 'm') i = r === 11 ? 6 : r === 9 ? 5 : i;
+  if (i < 0) i = S.indexOf((r + 11) % 12);
+  if (i < 0) i = 0;
+  const s = (K.s + i) % 7, a = ((pc - SRK_LET[s] + 18) % 12) - 6; return { s: s, a: a, o: Math.floor((m - SRK_LET[s] - a) / 12) - 1 };
+}
+const srkUp = (P, i) => i + 1 < P.length && ((P[i] % 7) + 7) % 7 === 6 && P[i + 1] === P[i] + 1;
+/* ritim önerisi: dize başına dinamik programlama. Dönen: [{d (sekizlik), r (önündeki sus)}] */
+function srkRitim(sy, mt, rnd) {
+  rnd = rnd || Math.random; const W = SRK_M[mt].w, M = W.length, out = [], L = Math.max(...sy.map(x => x.l)) + 1;
+  for (let l = 0; l < L; l++) {
+    const Y = sy.filter(x => x.l === l), N = Y.length; let best = null;
+    for (let B = Math.max(1, Math.ceil(N / M)); B <= Math.ceil(3.2 * N / M) + 1; B++) {
+      const T = B * M, D = [1, 2, 3, 4].concat(M >= 6 ? [6] : [], M >= 8 ? [8] : []);
+      let F = {}; for (let p = 0; p < M; p++) if (T - p >= N) F[p] = { c: p ? 0.35 * p + (Y[0].st ? 2.6 : 0.4) + (W[p] > 1 ? 0.5 : 0) : 0, h: [], p0: p };
+      for (let i = 0; i < N; i++) {
+        const G = {}, y = Y[i], last = i === N - 1, narrow = SRK_NARROW.test(y.s), closed = !SRK_V.includes(y.s.replace(/[^\p{L}]/gu, '').slice(-1));
+        for (const k in F) {
+          const pos = +k, w = W[pos % M];
+          for (const d of last ? D.concat([5, 7]) : D) {
+            const e = pos + d; if (e > T || T - e < N - 1 - i) continue; if (last && e !== T) continue;
+            let c = F[k].c + rnd() * 0.8;
+            if (y.st) c += [5, 2.2, 0.6, 0][w] + (d === 1 ? 1 : 0); else c += [0, 0.3, 1.3, 2.7][w] + (d >= 3 && !last ? 1.5 * (d - 2) : 0);
+            for (let q = pos + 1; q < e; q++) if (W[q % M] > w) c += (W[q % M] - w) * (last ? 0.4 : 1);
+            if (d >= 3 && narrow && closed && !last) c += 0.6; if (!last && d >= 4 && !y.z) c += 1.2; if (last && d < 2) c += 4; if (d === 1 && y.s.length >= 4) c += 0.5;
+            if (!G[e] || c < G[e].c) G[e] = { c: c, h: F[k].h.concat([d]), p0: F[k].p0 };
+          }
+        }
+        F = G;
+      }
+      const f = F[T]; if (!f) continue; const c = f.c + Math.abs(T / N - 1.9) * 2.4 + (B % 2 && B > 1 ? 1.4 : 0);
+      if (!best || c < best.c) best = { c: c, h: f.h, p0: f.p0 };
+    }
+    if (!best) best = { h: Y.map(() => 2), p0: 0 };
+    best.h.forEach((d, i) => out.push({ d: d, r: i ? 0 : best.p0 }));
+  }
+  return out;
+}
+/* ezgi önerisi: derece dizisi; vurgulu hece yükselir, dize ortası kemerlenir, son dize tonikte biter */
+function srkEzgi(sy, ry, mt, K, rnd) {
+  rnd = rnd || Math.random; const semi = {}; if (K) for (let a = -3; a <= 10; a++) semi[a] = srkMidi(K, a); const W = SRK_M[mt].w, M = W.length, L = Math.max(...sy.map(x => x.l)) + 1, out = []; let prev = null;
+  for (let l = 0; l < L; l++) {
+    const ix = sy.map((x, i) => i).filter(i => sy[i].l === l), N = ix.length, last = l === L - 1; let pos = 0;
+    const st = ix.map(i => { pos += ry[i].r; const p = pos; pos += ry[i].d; return p; }), pk = 4 + Math.floor(rnd() * 3), at = 0.35 + rnd() * 0.3;
+    let F = {}; for (let d = -2; d <= 8; d++) F[d] = { c: (prev == null ? ([0, 2, 4].includes(d) ? 0 : 7) : Math.abs(d - prev) <= 3 ? Math.abs(d - prev) * 0.5 : 6) + rnd(), h: [d] };
+    for (let k = 1; k < N; k++) {
+      const G = {}, i = ix[k], y = sy[i], w = W[st[k] % M], x = k / (N - 1 || 1), tg = pk * (x < at ? x / at : (1 - x) / (1 - at)) + (last ? 0 : 1), nar = SRK_NARROW.test(y.s);
+      for (let d = -2; d <= 9; d++) {
+        for (const q in F) {
+          const e = +q, v = d - e, a = Math.abs(v); if (a > 5) continue; const h = F[q].h, p2 = h.length > 1 ? h[h.length - 2] : null;
+          let c = F[q].c + rnd() * 0.7 + [0.7, 0, 0.6, 1.6, 2, 3][a] + (K && [6, 10, 11].includes(Math.abs(semi[d] - semi[e])) ? 9 : 0) + 0.11 * (d - tg) * (d - tg);
+          if (a === 0 && p2 === d) c += 1.6; if (y.st && v > 0) c -= 0.9; if (!y.st && v > 0 && sy[ix[k - 1]].st && sy[ix[k - 1]].w === y.w) c += 1.8; if (y.st && v < 0 && !y.a) c += 1;
+          if (p2 != null && Math.abs(e - p2) >= 3 && Math.sign(v) === Math.sign(e - p2)) c += 1.6; if (a === 3 && (((e % 7) + 7) % 7 === 3 && v > 0 || ((e % 7) + 7) % 7 === 6 && v < 0)) c += 6;
+          // yükseltilmiş yedinci dereceye artık ikili, artık dörtlü ve yedili atlama yok
+          if (K && K.mode === 'm' && ((e % 7) + 7) % 7 === 6 && v === 1 && p2 != null) { const z = Math.abs(semi[e] + 1 - semi[p2]); if ([6, 10, 11].includes(z) || (z === 3 && Math.abs(e - p2) === 1)) c += 9; }
+          if (nar && d >= 7) c += 0.8; if (w === 3 && [3, 5, 6].includes(((d % 7) + 7) % 7)) c += 0.5;
+          if (k === N - 1) { if (last) c += d === 0 || d === 7 ? 0 : 30; else c += [1, 4].includes(d) ? 0 : d === 2 ? 1 : 8; if (last && a > 1) c += 2.5; }
+          if (!G[d] || c < G[d].c) G[d] = { c: c, h: h.concat([d]) };
+        }
+      }
+      F = G;
+    }
+    const b = Object.values(F).reduce((a, z) => !a || z.c < a.c ? z : a, null); b.h.forEach(d => out.push(d)); prev = b.h[b.h.length - 1];
+  }
+  return out;
+}
+/* bestedeki yerler: her hecenin başlangıcı (sekizlik); dize sonu ölçüyü doldurur */
+function srkPos(S) {
+  const M = SRK_M[S.mt].w.length, P = []; let t = 0;
+  S.sy.forEach((y, i) => { t += S.ry[i].r; P.push(t); t += S.ry[i].d; });
+  return { p: P, end: t, M: M, tot: Math.ceil(t / M - 1e-9) * M };
+}
+/* prozodi ve ezgi denetimi */
+function srkCheck(S) {
+  const W = SRK_M[S.mt].w, Q = srkPos(S), sy = S.sy, wt = i => W[Q.p[i] % Q.M], d = i => S.ry[i].d, p = i => S.pt[i], out = [], ms = S.pt.map((x, i) => srkMidi(S.K, x, srkUp(S.pt, i)));
+  const q = s => '“' + s.replace(/[.,;:!?…]+$/, '') + '”', add = (ok, id, tr, en, tip) => out.push({ ok: ok, id: id, t: [tr, en], tip: tip || null });
+  const words = {}; sy.forEach((y, i) => { (words[y.w] = words[y.w] || []).push(i); });
+  const bad = [], hard = [];
+  for (const k in words) {
+    const I = words[k]; if (I.length < 2) continue; const v = I.find(i => sy[i].st); if (v == null) continue; const o = I.filter(i => i !== v), txt = I.map(i => sy[i].s).join('');
+    const mw = Math.max(...o.map(wt)), md = Math.max(...o.filter(i => !sy[i].e).map(d).concat([0])), mp = Math.max(...o.map(p));
+    const sup = (wt(v) > mw) + (d(v) > md) + (p(v) > mp), same = wt(v) === mw && wt(v) > 0;
+    const thief = o.find(i => wt(i) > wt(v) && (d(i) >= d(v) || sy[i].e) && p(i) >= p(v));
+    if (thief != null) hard.push([txt, sy[thief].s, sy[v].s]); else if (!sup && !same) bad.push([txt, sy[v].s]);
+  }
+  add(!hard.length, 'kayma', hard.length ? 'Vurgu kayıyor: ' + hard.map(h => `${q(h[0])} sözcüğünde kuvvetli zaman, uzunluk ve yükseklik ${q(h[1])} hecesinde, vurgu ise ${q(h[2])} hecesinde`).join('; ') + '.' : 'Hiçbir sözcükte vurgu yanlış heceye kaymıyor.', hard.length ? 'Misplaced accents: ' + hard.map(h => `in ${q(h[0])} the strong beat, length and height fall on ${q(h[1])}, but the stress is on ${q(h[2])}`).join('; ') + '.' : 'In no word does the accent shift to the wrong syllable.', hard.length ? ['Heceyi bir sekizlik kaydırın ya da vurgulu heceyi uzatın.', 'Shift the syllable by a quaver or lengthen the stressed syllable.'] : null);
+  add(!bad.length, 'vurgu', bad.length ? 'Vurgulu hecesi belirginleşmeyen sözcükler: ' + bad.map(b => `${q(b[0])} (${b[1].replace(/[.,;:!?…]+$/, '')})`).join(', ') + '. Kuvvetli zaman, uzunluk ya da yükseklikten en az biri vurgulu hecede olmalı.' : 'Her vurgulu hece kuvvetli zaman, uzunluk ya da yükseklikle destekleniyor.', bad.length ? 'Words whose stressed syllable does not stand out: ' + bad.map(b => `${q(b[0])} (${b[1].replace(/[.,;:!?…]+$/, '')})`).join(', ') + '. At least one of strong beat, length or height should fall on the stressed syllable.' : 'Every stressed syllable is supported by a strong beat, length or height.');
+  const cut = sy.map((y, i) => i).filter(i => S.ry[i].r > 0 && !sy[i].a);
+  add(!cut.length, 'bolme', cut.length ? 'Sus bir sözcüğü ortadan bölüyor: ' + cut.map(i => q(sy.filter(y => y.w === sy[i].w).map(y => y.s).join('-'))).join(', ') + '.' : 'Suslar ve nefesler sözcükleri bölmüyor.', cut.length ? 'A rest splits a word: ' + cut.map(i => q(sy.filter(y => y.w === sy[i].w).map(y => y.s).join('-'))).join(', ') + '.' : 'Rests and breaths do not split words.');
+  const ends = sy.map((y, i) => i).filter(i => sy[i].e), se = ends.filter(i => { const nx = i + 1 < sy.length ? S.ry[i + 1].r : 9; return d(i) < 2 && nx < 1; });
+  add(!se.length, 'nefes', se.length ? 'Dize sonunda nefes yeri yok: son heceyi uzatın ya da arkasına sus koyun.' : 'Dize sonları uzun ses ya da susla nefes veriyor.', se.length ? 'There is no room to breathe at the end of a line: lengthen the last syllable or add a rest.' : 'The ends of lines give room to breathe, with a long note or a rest.');
+  const hi = Math.max(...S.pt), top = sy.map((y, i) => i).filter(i => S.pt[i] === hi), tz = top.filter(i => SRK_NARROW.test(sy[i].s) && !sy[i].st && hi >= 6);
+  add(!tz.length, 'tiz', tz.length ? `En tiz ses vurgusuz ve dar ünlülü bir hecede: ${q(sy[tz[0]].s)}. Tizde a, e, o gibi açık ünlüler daha rahat söylenir.` : 'En tiz ses uygun bir hecede.', tz.length ? `The highest note is on an unstressed syllable with a close vowel: ${q(sy[tz[0]].s)}. Open vowels such as a, e, o are easier to sing high.` : 'The highest note is on a suitable syllable.');
+  const lp = ms.map((m, i) => i).filter(i => i && (Math.abs(ms[i] - ms[i - 1]) > 9 || Math.abs(ms[i] - ms[i - 1]) === 6));
+  add(!lp.length, 'atlama', lp.length ? 'Söylemesi zor atlama (triton ya da altılıdan büyük): ' + lp.map(i => q(sy[i].s)).join(', ') + '.' : 'Atlamalar söylenebilir.', lp.length ? 'A leap that is hard to sing (tritone or larger than a sixth): ' + lp.map(i => q(sy[i].s)).join(', ') + '.' : 'The leaps are singable.');
+  const rg = Math.max(...ms) - Math.min(...ms); add(rg <= 16, 'alan', rg <= 16 ? 'Ses alanı ondan dar; her ses türü bir aktarımla söyleyebilir.' : 'Ses alanı ondan geniş; amatör sesler için zor.', rg <= 16 ? 'The range is within a tenth; any voice type can sing it after transposition.' : 'The range is wider than a tenth; hard for amateur voices.');
+  const fin = ((S.pt[S.pt.length - 1] % 7) + 7) % 7 === 0; add(fin, 'bitis', fin ? 'Şarkı tonikte bitiyor.' : 'Şarkı tonikte bitmiyor; açık bir son istemiyorsanız son heceyi toniğe getirin.', fin ? 'The song ends on the tonic.' : 'The song does not end on the tonic; unless you want an open ending, bring the last syllable to the tonic.');
+  return out;
+}
+/* sözlü nota: psRender yapısı */
+// aksak ölçünün tamamını dolduran ses kümelere bölünüp bağlanır (7/8: noktalı dörtlük + ikilik)
+const srkTok = (p, d, bg) => { const q = bg && { 2.5: [1, 1.5], 3.5: [1.5, 2], 4.5: [3, 1.5] }[d]; return q ? q.map((x, i) => p + ':' + x + (i || p === 'r' ? '' : '~')).join(' ') : p + ':' + d; };
+function srkScore(S, hl) {
+  const Q = srkPos(S), v = []; let t = 0;
+  S.sy.forEach((y, i) => { if (S.ry[i].r) v.push(srkTok('r', S.ry[i].r / 2)); v.push(srkTok(orkP2s(srkSpell(S.K, srkMidi(S.K, S.pt[i], srkUp(S.pt, i)))), S.ry[i].d / 2, SRK_M[S.mt].g)); });
+  if (Q.tot > Q.end) v.push('r:' + (Q.tot - Q.end) / 2);
+  const ly = S.sy.map((y, i) => [Q.p[i] / 2, y.s, y.z ? 0 : 1]), rn = S.ak ? korFromS(S).ch.map(c => [c.t, c.c]) : null;
+  return Object.assign({ key: S.K.id, time: S.mt, st: [{ clef: 'T', v: [v.join(' ')] }], ly: [[0, ly]], ms: 27 }, rn ? { rn: rn } : {}, SRK_M[S.mt].g ? { bg: SRK_M[S.mt].g } : {}, hl != null && Q.p[hl] != null ? { hl: [[Q.p[hl] / 2, (Q.p[hl] + S.ry[hl].d) / 2]] } : {});
+}
+/* eşlik: bas ve akor (akorlar korAuto ya da kullanıcının seçimi) */
+const SRK_PT = { '2/4': [1, 1], '3/4': [1, 1, 1], '4/4': [1, 1, 1, 1], '6/8': [0.5, 0.5, 0.5, 0.5, 0.5, 0.5], '5/8': [1, 1.5], '7/8': [1.5, 1, 1], '9/8': [1, 1, 1, 1.5] };
+function srkAcc(S) {
+  const X = korFromS(S), P = SRK_PT[S.mt], M = SRK_M[S.mt].w.length / 2, out = { b: [], c: [] }; let pv = [60, 64, 67], t = 0, i = 0;
+  const trd = c => { const pc = korCh(X.K, c).pcs; let best = null; for (let r = 0; r < 3; r++) for (let b = 52; b <= 62; b++) { if (b % 12 !== pc[r]) continue; const v = [b]; for (let q = 1; q < 3; q++) { let m = v[q - 1] + 1; while (m % 12 !== pc[(r + q) % 3]) m++; v.push(m); } const z = v.reduce((a, m, k) => a + Math.abs(m - pv[k]), 0); if (!best || z < best[0]) best = [z, v]; } pv = best[1]; return best[1]; };
+  const bas = c => { const r = korCh(X.K, c).pcs[0]; let m = 36 + r; if (m > 46) m -= 12; if (m < 38) m += 12; return m; }, last = X.ch[X.ch.length - 1]; let cur = null, tr = null;
+  while (t < X.tot - 1e-6) {
+    const c = X.ch.find(z => t >= z.t - 1e-6 && t < z.t + z.d - 1e-6) || last, d = P[i % P.length];
+    if (c !== cur) { cur = c; tr = trd(c.c); }
+    const lm = Math.floor((X.tot - 1e-6) / M) * M; if (t >= lm - 1e-6 && c === last) { const e = X.tot - t; out.b.push({ t: t, d: e, m: bas(c.c) }); out.c.push({ t: t, d: e, ms: tr }); break; }
+    if (Math.abs(t - c.t) < 1e-6 || i % P.length === 0) out.b.push({ t: t, d: d, m: bas(c.c) }); else out.c.push({ t: t, d: d, ms: tr });
+    t = +(t + d).toFixed(4); i++;
+  }
+  return out;
+}
+function srkXml(S, title) {
+  const tm = H.parseTime(S.mt), ns = []; let t = 0;
+  S.sy.forEach((y, i) => { if (S.ry[i].r) { ns.push({ t: t, d: S.ry[i].r / 2, p: null }); t += S.ry[i].r / 2; } ns.push({ t: t, d: S.ry[i].d / 2, p: srkSpell(S.K, srkMidi(S.K, S.pt[i], srkUp(S.pt, i))), lyric: y.s, syl: y.a && y.z ? 'single' : y.a ? 'begin' : y.z ? 'end' : 'middle' }); t += S.ry[i].d / 2; });
+  const parts = [{ name: J('Ses', 'Voice'), staves: ['G'], prog: 52, voices: [{ v: 1, staff: 1, notes: ns }] }];
+  if (S.ak) {
+    const A = srkAcc(S), sp = m => srkSpell(S.K, m), fill = L => { const o = []; let e = 0; L.forEach(n => { if (n.t > e + 1e-6) o.push({ t: e, d: +(n.t - e).toFixed(4), p: null }); o.push(n); e = n.t + n.d; }); return o; };
+    parts.push({ name: J('Piyano', 'Piano'), staves: ['G', 'F'], prog: 0, voices: [{ v: 1, staff: 1, notes: fill(A.c.map(c => ({ t: c.t, d: c.d, p: sp(c.ms[0]), ch: c.ms.slice(1).map(sp) }))) }, { v: 5, staff: 2, notes: fill(A.b.map(b => ({ t: b.t, d: b.d, p: sp(b.m) }))) }] });
+  }
+  return mxWrite({ title: title, key: S.K.id, beats: tm.n, beatType: tm.d, bpm: S.bpm || 84 }, parts);
+}
+function srkPlay(S, ins) {
+  const q = 30 / (S.bpm || 84), Q = srkPos(S), L = S.sy.map((y, i) => ({ m: srkMidi(S.K, S.pt[i], srkUp(S.pt, i)), t: Q.p[i] * q, d: S.ry[i].d * q * 0.94, ins: ins || null, v: ins ? 0.42 : 0.32 }));
+  if (S.ak) { const A = srkAcc(S), z = 2 * q; A.b.forEach(b => L.push({ m: b.m, t: b.t * z, d: b.d * z * 0.95, ins: null, v: 0.17 })); A.c.forEach(c => L.push({ ms: c.ms, t: c.t * z, d: c.d * z * 0.8, ins: null, v: 0.1 })); }
+  insPlay(L);
+}
+// birkaç deneme içinden denetimi en iyi geçen öneri (pt: yalnız ezgi)
+function srkOner(S, pt) {
+  let best = null; const W = { kayma: 10, bolme: 10, vurgu: 4 };
+  for (let i = 0; i < 16; i++) { const T = Object.assign({}, S, { ry: pt ? S.ry : srkRitim(S.sy, S.mt) }); T.pt = srkEzgi(T.sy, T.ry, T.mt, T.K); const z = srkCheck(T).reduce((a, c) => a + (c.ok ? 0 : W[c.id] || 1), 0); if (!best || z < best[0]) best = [z, T.ry, T.pt]; if (!z) break; }
+  S.ry = best[1]; S.pt = best[2]; S.ch = null; return S;
+}
+function srkNew(txt, mt, ki) { const S = { x: txt, mt: mt || '4/4', ki: ki || 0, sy: srkParse(txt), bpm: 84, ch: null, ak: false, id: null }; S.K = SRK_K[S.ki]; return srkOner(S); }
+const srkPack = S => ({ x: S.x, mt: S.mt, ki: S.ki, bpm: S.bpm, st: S.sy.map(y => y.st ? 1 : 0).join(''), d: S.ry.map(r => r.d), r: S.ry.map(r => r.r), p: S.pt.slice(), ch: S.ch || null, ak: S.ak ? 1 : 0, id: S.id || null });
+const srkSave = S => { store.srk = srkPack(S); save(true); };
+function srkUnpack(z) {
+  if (!z || !z.x) return null;
+  try { const sy = srkParse(z.x); if (sy.length !== z.d.length || sy.length !== z.p.length || !SRK_M[z.mt] || !SRK_K[z.ki]) return null; sy.forEach((y, i) => { y.st = z.st[i] === '1'; }); return { x: z.x, mt: z.mt, ki: z.ki, bpm: z.bpm || 84, K: SRK_K[z.ki], sy: sy, ry: z.d.map((d, i) => ({ d: d, r: z.r[i] })), pt: z.p.slice(), ch: z.ch || null, ak: !!z.ak, id: z.id || null }; } catch (e) { return null; }
+}
+const srkLoad = () => srkUnpack(store.srk);
+/* derslerdeki sözlü örnek: n = 'A4:2:Gel C5:0.5:kın B4:0.5:_' (sondaki - sözcük sürüyor, _ hece sürüyor) */
+function srkEx(o) {
+  const v = [], ly = []; let t = 0;
+  o.n.split(/\s+/).forEach(x => { const [p, d, w] = x.split(':'); v.push(p + ':' + d); if (w && w !== '_') ly.push([t, w.replace(/-$/, ''), /-$/.test(w) ? 1 : 0, t]); else if (w === '_' && ly.length) ly[ly.length - 1][3] = t; t = +(t + +d).toFixed(4); });
+  return Object.assign({ key: o.key || 'C', time: o.time, st: [{ clef: 'T', v: [v.join(' ')] }], ly: [[0, ly]], sl: ly.filter(l => l[3] > l[0] + 1e-6).map(l => [0, l[0], l[3]]), ms: 24 }, o.pickup ? { pickup: o.pickup } : {}, o.bg ? { bg: o.bg } : {});
+}
+function srkBox(o) {
+  const X = srkEx(o), box = el('div', { class: 'adv-ex ps-ex' }), w = el('div', { class: 'scorewrap ps-score' });
+  try { w.innerHTML = psRender(X).svg; } catch (e) { w.textContent = 'Örnek hatası: ' + e.message; }
+  box.appendChild(w); if (o.cap) box.appendChild(el('p', { class: 'adv-cap' }, esc(JL(o.cap)))); box.appendChild(ttPlayBtn(() => earPlayNotes(psPlayList(X, o.bpm || 92, 'ch')))); return box;
+}
+/* ---------- sayfa ---------- */
+function viewTtSarki() {
+  app.appendChild(topbar(J('Şarkı Yaz', 'Write a Song'), { backTo: '#/temel' }));
+  const pg = el('div', { class: 'page srk' }); app.appendChild(pg);
+  let S = srkLoad() || srkNew(srkLib()[0].x, '4/4', srkEn() ? 0 : 5), cur = 0; const hist = [];
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, J('Bir dizeye ezgi yazın. Uygulama heceleri ve Türkçe sözcüklerin vurgusunu işaretler, vurguya uyan bir ritim ve ezgi önerir; siz hece hece değiştirir, prozodiyi denetlersiniz.', 'Set a line of verse to music. The app marks syllables and stresses (automatically for Turkish; for other languages write hyphens between syllables and tap the stressed ones) and suggests a rhythm and melody that fit them. You change it syllable by syllable and check the prosody.')));
+  const bT = el('div', { class: 'box' }), bS = el('div', { class: 'box' }), bN = el('div', { class: 'box' }), bE = el('div', { class: 'box srk-ed' }), act = el('div', { class: 'row2 srk-act' }), out = el('div', { 'aria-live': 'polite' }), bA = el('div', { class: 'box' }), bL = el('div');
+  [bT, bS, bN, bE, act, out, bA, bL].forEach(x => pg.appendChild(x));
+  const mark = () => { hist.push(JSON.stringify(srkPack(S))); if (hist.length > 40) hist.shift(); };   // geri alma
+  const re = full => { if (full) { srkOner(S); cur = 0; } out.innerHTML = ''; srkSave(S); draw(); };
+  // söz
+  bT.innerHTML = `<h3>${J('Söz', 'Words')}</h3>`;
+  const chips = el('div', { class: 'ins-chips', style: 'margin:0 0 8px' }), plain = x => x.replace(/[*-]/g, '');
+  srkLib().forEach(T => chips.appendChild(el('button', { class: 'chip', onclick: () => { mark(); S.x = T.x; S.sy = srkParse(T.x); S.id = null; ta.value = plain(T.x); src.textContent = JL(T.src); re(true); } }, esc(JL(T.t)))));
+  bT.appendChild(chips);
+  const ta = el('textarea', { class: 'inp', rows: 2, maxlength: 160, 'aria-label': J('Şarkı sözü', 'Song text'), placeholder: J('Bir ya da iki dize yazın', 'Type one or two lines') }); ta.value = plain(S.x); bT.appendChild(ta);
+  const src = el('p', { class: 'muted', style: 'font-size:calc(12.5px*var(--fs,1));margin:4px 0 8px' }), srcOf = () => { const T = SRK_TXT.find(x => plain(x.x) === plain(S.x)); src.textContent = T ? JL(T.src) : J('Heceleri ve vurguyu siz de yazabilirsiniz: “se-*vi-yo-rum”. Yabancı dildeki sözlerde bu gereklidir.', 'You can also write the syllables and stresses yourself: “to-*mor-row”. For languages other than Turkish this is necessary.'); }; srcOf(); bT.appendChild(src);
+  bT.appendChild(el('button', { class: 'btn', onclick: () => { const sy = srkParse(ta.value); if (sy.length < 3) { toast(J('En az üç heceli bir dize yazın.', 'Write a line of at least three syllables.')); return; } mark(); S.x = ta.value; S.sy = sy; S.id = null; srcOf(); re(true); } }, J('Hecele ve öner', 'Syllabify and suggest')));
+  function stress() {
+    bS.innerHTML = `<h3>${J('Heceler ve vurgu', 'Syllables and stress')}</h3><p class="muted" style="font-size:calc(12.5px*var(--fs,1));margin:0 0 8px">${J('Sarı heceler vurguludur. Yanlışsa sözcüğün doğru hecesine dokunun; bir daha dokunmak vurguyu kaldırır.', 'Yellow syllables are stressed. If one is wrong, tap the right syllable of the word; tapping it again removes the stress.')}</p>`;
+    const L = Math.max(...S.sy.map(y => y.l)) + 1;
+    for (let l = 0; l < L; l++) {
+      const r = el('div', { class: 'srk-r' }); let g = null, w = -1;
+      S.sy.forEach((y, i) => { if (y.l !== l) return; if (y.w !== w) { w = y.w; g = el('span', { class: 'srk-w' }); r.appendChild(g); }
+        g.appendChild(el('button', { class: 'srk-s' + (y.st ? ' on' : ''), 'aria-pressed': y.st ? 'true' : 'false', onclick: () => { mark(); const v = !y.st; S.sy.forEach(z => { if (z.w === y.w) z.st = false; }); y.st = v; S.x = srkTxtOut(S.sy); re(false); } }, esc(y.s))); });
+      bS.appendChild(r);
+    }
+    const sg = el('div', { class: 'seg srk-m', style: 'margin-top:8px' });
+    Object.keys(SRK_M).forEach(k => sg.appendChild(el('button', { class: S.mt === k ? 'on' : '', 'aria-pressed': S.mt === k ? 'true' : 'false', onclick: () => { mark(); S.mt = k; re(true); } }, k)));
+    bS.appendChild(sg);
+    const ks = el('div', { class: 'ins-chips', style: 'margin-top:8px' });
+    SRK_K.forEach((K, i) => ks.appendChild(el('button', { class: 'chip' + (S.ki === i ? ' on' : ''), 'aria-pressed': S.ki === i ? 'true' : 'false', onclick: () => { mark(); const md = S.K.mode !== SRK_K[i].mode; S.ki = i; S.K = SRK_K[i]; if (md) S.ch = null; re(false); } }, esc(hdkKeyName(K)))));
+    bS.appendChild(ks);
+  }
+  function score() {
+    bN.innerHTML = ''; const w = el('div', { class: 'scorewrap ps-score' }); let R = null;
+    try { R = psRender(srkScore(S, cur)); w.innerHTML = R.svg; } catch (e) { w.textContent = J('Nota çizilemedi.', 'The score could not be drawn.'); }
+    bN.appendChild(w);
+    if (R) { const x = R.xAt(srkPos(S).p[cur] / 2) * (store.set.zoom || 1); setTimeout(() => { w.scrollLeft = Math.max(0, x - w.clientWidth / 2); }, 0); }
+  }
+  const step = d => { cur = (cur + d + S.sy.length) % S.sy.length; score(); editor(); };
+  function editor() {
+    bE.innerHTML = ''; const y = S.sy[cur], m = srkMidi(S.K, S.pt[cur], srkUp(S.pt, cur));
+    const nav = el('div', { class: 'srk-nav' });
+    nav.appendChild(el('button', { class: 'btn', 'aria-label': J('Önceki hece', 'Previous syllable'), onclick: () => step(-1) }, '‹'));
+    nav.appendChild(el('div', { class: 'srk-cur' }, `<b>${esc(y.s)}</b><span class="muted">${cur + 1} / ${S.sy.length} · ${esc(ttNm(srkSpell(S.K, m), true))}</span>`));
+    nav.appendChild(el('button', { class: 'btn', 'aria-label': J('Sonraki hece', 'Next syllable'), onclick: () => step(1) }, '›'));
+    bE.appendChild(nav);
+    const r1 = el('div', { class: 'srk-b' }), D = [[1, '1/8', J('sekizlik', 'quaver')], [2, '1/4', J('dörtlük', 'crotchet')], [3, '1/4·', J('noktalı dörtlük', 'dotted crotchet')], [4, '1/2', J('ikilik', 'minim')], [6, '1/2·', J('noktalı ikilik', 'dotted minim')], [8, '1/1', J('birlik', 'semibreve')]];
+    D.forEach(([d, g, n]) => r1.appendChild(el('button', { class: 'chip' + (S.ry[cur].d === d ? ' on' : ''), 'aria-label': n, title: n, onclick: () => { mark(); S.ry[cur].d = d; chg(true); } }, g)));
+    bE.appendChild(r1);
+    const r2 = el('div', { class: 'srk-b' }), b = (t, a, f) => r2.appendChild(el('button', { class: 'chip', 'aria-label': a, title: a, onclick: f }, t));
+    const mv = k => { const n = S.pt[cur] + k; if (n < -4 || n > 10) return; mark(); S.pt[cur] = n; const c = audioCtx(); if (c) tone(srkMidi(S.K, n, srkUp(S.pt, cur)), c.currentTime + 0.02, 0.5, 0.3); chg(); };
+    b('↑', J('Bir derece yukarı', 'One step up'), () => mv(1)); b('↓', J('Bir derece aşağı', 'One step down'), () => mv(-1));
+    b(S.ry[cur].r ? J('Susu kaldır', 'Remove rest') : J('Önüne sus', 'Rest before'), J('Hecenin önündeki sus', 'Rest before the syllable'), () => { mark(); S.ry[cur].r = S.ry[cur].r ? 0 : 1; chg(true); });
+    if (S.ry[cur].r) { b('+', J('Susu uzat', 'Longer rest'), () => { mark(); S.ry[cur].r = Math.min(8, S.ry[cur].r + 1); chg(true); }); b('−', J('Susu kısalt', 'Shorter rest'), () => { mark(); S.ry[cur].r = Math.max(0, S.ry[cur].r - 1); chg(true); }); }
+    bE.appendChild(r2);
+  }
+  const chg = len => { out.innerHTML = ''; if (len) S.ch = null; srkSave(S); score(); editor(); chords(); acts(); };
+  // akorlar: aç/kapa, dokununca sıradaki akor
+  function chords() {
+    bA.innerHTML = `<h3>${J('Akorlar ve eşlik', 'Chords and accompaniment')}</h3>`;
+    bA.appendChild(el('button', { class: 'btn' + (S.ak ? ' gold' : ''), 'aria-pressed': S.ak ? 'true' : 'false', onclick: () => { S.ak = !S.ak; srkSave(S); score(); chords(); } }, S.ak ? J('Akorlar açık', 'Chords on') : J('Akorları göster ve çal', 'Show and play chords')));
+    if (!S.ak) return;
+    const X = korFromS(S), M = SRK_M[S.mt].w.length / 2, L = S.mt === '9/8' || S.mt === '4/4' || S.mt === '6/8' ? 2 : 1;
+    bA.appendChild(el('p', { class: 'muted', style: 'font-size:calc(12.5px*var(--fs,1));margin:8px 0' }, J('Akorlar ezgiye göre seçildi. Değiştirmek için dokunun; nota, dinleme ve kayıt birlikte değişir.', 'The chords were chosen from the melody. Tap one to change it; the score, playback and export follow.')));
+    const c = el('div', { class: 'ins-chips', style: 'margin:0' }), key = H.parseKey(S.K.id), C = KOR_CS[S.K.mode], sl = X.sl;
+    sl.forEach((z, i) => { const b = el('button', { class: 'chip', onclick: () => { mark(); S.ch = sl.map(q => q.c); S.ch[i] = C[(C.indexOf(z.c) + 1) % C.length]; srkSave(S); score(); chords(); } }, (i % L === 0 ? `<small class="muted">${Math.floor(z.t / M + 1e-6) + 1}</small> ` : '') + `<b>${esc(sfrTok(z.c, key))}</b>`); c.appendChild(b); });
+    bA.appendChild(c); if (S.ch) bA.appendChild(el('button', { class: 'btn', style: 'margin-top:8px', onclick: () => { mark(); S.ch = null; srkSave(S); score(); chords(); } }, J('Akorları yeniden öner', 'Suggest the chords again')));
+  }
+  function check() {
+    const R = srkCheck(S), n = R.filter(x => !x.ok).length;
+    out.innerHTML = `<div class="box ork-r"><h3>${n ? J(`${n} öneri`, `${n} suggestion${n > 1 ? 's' : ''}`) : J('Söz ve ezgi uyumlu', 'Words and melody fit together')}</h3><ul>${R.slice().sort((a, b) => a.ok - b.ok).map(x => `<li class="${x.ok ? 'ok' : 'warn'}"><i>${x.ok ? '✓' : '!'}</i><span>${esc(JL(x.t))}${x.tip ? ' ' + esc(JL(x.tip)) : ''}</span></li>`).join('')}</ul></div>`;
+    out.firstChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function acts() {
+    act.innerHTML = ''; const ab = (t, f, g, dis) => act.appendChild(el('button', Object.assign({ class: 'btn' + (g ? ' gold' : ''), onclick: f }, dis ? { disabled: 'disabled' } : {}), t)), nm = () => plain(S.x).split(/\s+/).slice(0, 4).join(' ');
+    ab(ic('play') + ' ' + J('Dinle', 'Listen'), () => srkPlay(S), true); ab(J('Koro sesiyle', 'With choir sound'), () => srkPlay(S, 'ch')); ab(J('Denetle', 'Check'), check);
+    ab(J('Yeni ritim', 'New rhythm'), () => { mark(); re(true); }); ab(J('Yeni ezgi', 'New melody'), () => { mark(); srkOner(S, true); re(false); });
+    ab(J('Geri al', 'Undo'), () => { const z = hist.pop(), T = z ? srkUnpack(JSON.parse(z)) : null; if (!T) return; S = T; cur = Math.min(cur, S.sy.length - 1); ta.value = plain(S.x); srcOf(); re(false); }, false, !hist.length);
+    ab(J('Şarkıyı sakla', 'Save the song'), () => { const L = store.srkl = store.srkl || []; if (!S.id) S.id = Date.now().toString(36); const o = { n: nm(), z: srkPack(S) }, i = L.findIndex(x => x.z.id === S.id); if (i >= 0) L[i] = o; else L.unshift(o); if (L.length > 40) L.pop(); srkSave(S); list(); toast(J('Şarkı saklandı.', 'Song saved.')); });
+    ab('MusicXML / MIDI', () => mxSave(nm(), srkXml(S, nm()))); ab(J('Koroya düzenle', 'Arrange for choir') + ' ›', () => { srkSave(S); go('#/temel/koro/sarki'); });
+    ab(J('Ders: Söz ve ezgi: prozodi', 'Lesson: Words and melody: prosody') + ' ›', () => go('#/temel/ders/prozodi'));
+  }
+  function list() {
+    bL.innerHTML = ''; const L = store.srkl || []; if (!L.length) return; const b = el('div', { class: 'box' }, `<h3>${J('Şarkılarım', 'My songs')}</h3>`);
+    L.forEach((o, i) => { const r = el('div', { class: 'srk-l' }); r.appendChild(el('button', { class: 'chip' + (o.z.id === S.id ? ' on' : ''), onclick: () => { const T = srkUnpack(o.z); if (!T) return; mark(); S = T; cur = 0; ta.value = plain(S.x); srcOf(); re(false); window.scrollTo(0, 0); } }, `${esc(o.n)} <small class="muted">${o.z.mt}</small>`)); r.appendChild(el('button', { class: 'chip', 'aria-label': J('Sil', 'Delete') + ': ' + o.n, onclick: () => askConfirm(J(`“${o.n}” silinsin mi?`, `Delete “${o.n}”?`), () => { store.srkl = L.filter(x => x !== o); if (o.z.id === S.id) { S.id = null; srkSave(S); } save(true); list(); }) }, '✕')); b.appendChild(r); });
+    bL.appendChild(b);
+  }
+  // MIDI klavye: seçili hecenin perdesini yazar, sonraki heceye geçer
+  midiTarget(ns => { const m = ns[ns.length - 1]; let d = null; for (let k = -4; k <= 10; k++) { const a = srkMidi(S.K, k); if (a === m || (S.K.mode === 'm' && ((k % 7) + 7) % 7 === 6 && a + 1 === m)) d = k; } if (d == null) { toast(J('Bu ses seçilen tonun dizisinde yok.', 'That note is not in the scale of the chosen key.')); return; } mark(); S.pt[cur] = d; if (cur + 1 < S.sy.length) cur++; chg(); });
+  cleanup = () => { midiTarget(null); };
+  function draw() { stress(); score(); editor(); chords(); acts(); list(); }
+  draw();
+}
+const srkTxtOut = sy => { const L = []; sy.forEach(y => { L[y.l] = L[y.l] || []; const R = L[y.l]; if (y.a) R.push([]); R[R.length - 1].push((y.st ? '*' : '') + y.s); }); return L.map(l => l.map(w => w.join('-')).join(' ')).join('\n'); };
+if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { srkHece: srkHece, srkVurgu: srkVurgu, srkParse: srkParse, srkRitim: srkRitim, srkEzgi: srkEzgi, srkCheck: srkCheck, srkNew: srkNew, midiFire: ns => { if (MIDI_T) MIDI_T(ns); return !!MIDI_T; }, srkAcc: srkAcc, srkPack: srkPack, srkUnpack: srkUnpack, srkScore: srkScore, srkXml: srkXml, SRK_TXT: SRK_TXT, SRK_M: SRK_M, SRK_K: SRK_K });
+
+/* ------------------------------------------------------------------ */
+/* 9.3: Koro Düzenlemesi (#/temel/koro): bir ezgiyi iki, üç ya da dört   */
+/* sesli koroya düzenleme. Topluluk, doku ve ton seçimi; ses yürütmeli   */
+/* öneri (dinamik programlama), ses ses düzenleme, denetim, partiyi öne  */
+/* çıkararak dinleme, sözlü partisyon, MusicXML ve MIDI.                 */
+/* ------------------------------------------------------------------ */
+// n: perde:süre(dörtlük):hece — hece sonundaki - sözcük sürüyor, _ aynı hece sürüyor; h: dörtlük başına akor
+const KOR_M = [
+  { id: 'uskudar', t: ['Üsküdar’a Gider İken (Kâtibim)', 'Üsküdar’a Gider İken (Kâtibim)'], src: ['Anonim İstanbul türküsü, Nihavent; ezgi ve sözler SymbTr derleminden (CC BY-NC-SA 4.0), ara nağmeler çıkarıldı', 'Anonymous Istanbul folk song in Nihavent; tune and words from the SymbTr corpus (CC BY-NC-SA 4.0), interludes omitted'], k: [4, 0, 'm'], mt: '2/4', bpm: 76,
+    n: 'G4:0.75:Üs- D5:0.25:kü- D5:0.5:dar’- D5:0.5:a Eb5:0.25:gi- D5:0.25:_ Eb5:0.25:der F5:0.25:_ D5:0.5:i- D5:0.5:ken, C5:0.5:al- C5:0.25:dı C5:0.25:da Bb4:0.5:bir C5:0.5:yağ- D5:2:mur. G4:0.75:Kâ- A4:0.25:ti- Bb4:0.5:bi- C5:0.5:min D5:0.25:set- Eb5:0.25:_ D5:0.25:re- C5:0.25:si Bb4:0.25:u- A4:0.25:_ G4:0.5:zun, A4:0.25:e- C5:0.25:_ Bb4:0.25:te- A4:0.25:_ A4:0.25:ği G4:0.25:_ F#4:0.25:ça- G4:0.25:_ A4:1:mur. r:1 G4:0.75:Kâ- A4:0.25:ti- Bb4:0.5:bi- C5:0.5:min D5:0.25:set- Eb5:0.25:_ D5:0.25:re- C5:0.25:si Bb4:0.25:u- A4:0.25:_ G4:0.5:zun, A4:0.25:e- C5:0.25:_ Bb4:0.25:te- A4:0.25:_ A4:0.25:ği G4:0.25:_ G4:0.25:ça- F#4:0.25:_ G4:2:mur.',
+    h: 'i i i i iv iv V V i i V i V V V V i i iv i V V i i' },
+  { id: 'nese', t: ['Beethoven: Neşeye Övgü', 'Beethoven: Ode to Joy'], src: ['Beethoven, 9. Senfoni op. 125, IV. bölüm (1824); söz: Friedrich Schiller (1785)', 'Beethoven, Symphony No. 9 op. 125, 4th movement (1824); words: Friedrich Schiller (1785)'], k: [1, 0, 'M'], mt: '4/4', bpm: 112,
+    n: 'F#4:1:Freu- F#4:1:de, G4:1:schö- A4:1:ner A4:1:Göt- G4:1:ter- F#4:1:fun- E4:1:ken, D4:1:Toch- D4:1:ter E4:1:aus F#4:1:E- F#4:1.5:ly- E4:0.5:si- E4:2:um, F#4:1:wir F#4:1:be- G4:1:tre- A4:1:ten A4:1:feu- G4:1:er- F#4:1:trun- E4:1:ken, D4:1:Himm- D4:1:li- E4:1:sche, F#4:1:dein E4:1.5:Hei- D4:0.5:lig- D4:2:tum!',
+    h: 'I I V I I IV I V I vi V I I I V V I I V I I IV I V I vi V I V V I I' },
+  { id: 'jacques', t: ['Frère Jacques', 'Frère Jacques'], src: ['Anonim Fransız şarkısı (18. yüzyıl)', 'Anonymous French song (18th century)'], k: [3, 0, 'M'], mt: '4/4', bpm: 104, can: 8,
+    n: 'F4:1:Frè- G4:1:re A4:1:Jac- F4:1:ques, F4:1:frè- G4:1:re A4:1:Jac- F4:1:ques, A4:1:dor- Bb4:1:mez- C5:2:vous? A4:1:Dor- Bb4:1:mez- C5:2:vous? C5:0.5:Son- D5:0.5:nez C5:0.5:les Bb4:0.5:ma- A4:1:ti- F4:1:nes, C5:0.5:son- D5:0.5:nez C5:0.5:les Bb4:0.5:ma- A4:1:ti- F4:1:nes, F4:1:din, C4:1:din, F4:2:don, F4:1:din, C4:1:din, F4:2:don.',
+    h: 'I V I I I V I I I V I I I V I I I V I I I V I I I V I I I V I I' }
+];
+// ses: [en pes, en tiz, rahat alt, rahat üst], anahtar
+const KOR_R = {
+  S: [60, 81, 64, 76, 'T'], S1: [60, 81, 64, 76, 'T'], S2: [58, 77, 61, 72, 'T'], A: [55, 74, 57, 69, 'T'], T: [48, 69, 52, 65, 'T8'], B: [40, 62, 43, 57, 'B'], Br: [45, 64, 48, 60, 'B'],
+  T1: [50, 71, 54, 67, 'T8'], T2: [48, 69, 52, 64, 'T8'], B1: [43, 65, 48, 60, 'B'], B2: [40, 60, 43, 55, 'B']
+};
+const KOR_VN = { S: ['Soprano', 'Soprano'], S1: ['Soprano I', 'Soprano I'], S2: ['Soprano II', 'Soprano II'], A: ['Alto', 'Alto'], T: ['Tenor', 'Tenor'], B: ['Bas', 'Bass'], Br: ['Bariton', 'Baritone'], T1: ['Tenor I', 'Tenor I'], T2: ['Tenor II', 'Tenor II'], B1: ['Bas I', 'Bass I'], B2: ['Bas II', 'Bass II'] };
+const KOR_E = [['sa', ['S', 'A']], ['ssa', ['S1', 'S2', 'A']], ['sab', ['S', 'A', 'Br']], ['satb', ['S', 'A', 'T', 'B']], ['ttbb', ['T1', 'T2', 'B1', 'B2']]];
+const KOR_X = {
+  hom: { n: ['Akorlu', 'Homophonic'], d: ['Bütün sesler aynı ritimde, aynı sözle: koral dokusu. Söz en anlaşılır biçimde duyulur.', 'All voices in the same rhythm with the same words: a chorale texture. The words are at their clearest.'] },
+  uzun: { n: ['Uzun seslerle', 'Sustained'], d: ['Ezgi üstte, öteki sesler “u” ile akor tutar. Ezgi kendiliğinden öne çıkar.', 'The melody is on top and the other voices hold chords on “oo”. The melody comes forward by itself.'] },
+  dem: { n: ['Dem sesli', 'With a drone'], d: ['En pes ses toniği, üstündeki ses beşliyi tutar (dem); makamsal ve modal ezgilere yakışır. Dört seste altta ezgiyi izleyen bir ses daha vardır.', 'The lowest voice holds the tonic and the one above it the fifth (a drone); it suits modal melodies. With four voices another part follows the melody below.'] },
+  ost: { n: ['Ritimli bas', 'Rhythmic bass'], d: ['En pes ses kök ve beşliyle düzenli bir ritim (“dum”) çalar, orta sesler uzun akor tutar.', 'The lowest voice keeps a steady rhythm on root and fifth (“doom”) while the middle voices hold chords.'] },
+  kan: { n: ['Kanon', 'Canon'], d: ['Bütün sesler aynı ezgiyi sırayla söyler. Yalnız kanona uygun ezgilerde (burada Frère Jacques) kullanılabilir.', 'All voices sing the same tune one after another. It works only with tunes that fit a canon (here Frère Jacques).'] }
+};
+const KOR_KEYS = { M: ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'], m: ['Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B', 'C', 'Db', 'D'] };   // minörde ilgili majörün donanımı (pc → do minör = Eb)
+const KOR_TON = { M: [[0, 0], [1, -1], [1, 0], [2, -1], [2, 0], [3, 0], [4, -1], [4, 0], [5, -1], [5, 0], [6, -1], [6, 0]], m: [[0, 0], [0, 1], [1, 0], [2, -1], [2, 0], [3, 0], [3, 1], [4, 0], [4, 1], [5, 0], [6, -1], [6, 0]] };
+const korKey = (pc, mode) => { pc = ((pc % 12) + 12) % 12; const [s, a] = KOR_TON[mode][pc]; const id = 'CDEFGAB'[s] + (a > 0 ? '#' : a < 0 ? 'b' : ''); return { s: s, a: a, mode: mode, pc: pc, sig: KOR_KEYS[mode][pc], id: mode === 'm' ? id.charAt(0).toLowerCase() + id.slice(1) : id }; };
+/* ezgi → { K, mt, bpm, ev: [{t, d, m|null, w hece, c sözcük sürüyor, g hece no}], ch: [{t, d, c}], tot } (özgün tonda) */
+function korMel(M) {
+  const K = korKey(SRK_LET[M.k[0]] + M.k[1], M.k[2]), ev = []; let t = 0, g = -1;
+  M.n.split(/\s+/).forEach(x => { const [p, d, w] = x.split(':'); if (p !== 'r' && w !== '_') g++; ev.push({ t: t, d: +d, m: p === 'r' ? null : H.midi(H.parsePitch(p)), w: p === 'r' || w === '_' ? '' : w.replace(/-$/, ''), c: /-$/.test(w || ''), g: p === 'r' ? -1 : g }); t = +(t + +d).toFixed(4); });
+  const ch = []; M.h.split(' ').forEach((c, i) => { const p = ch[ch.length - 1]; if (p && p.c === c) p.d += 1; else ch.push({ t: i, d: 1, c: c }); });
+  return { K: K, mt: M.mt, bpm: M.bpm, ev: ev, ch: ch, tot: t, can: M.can || 0, bg: null };
+}
+// Şarkı Yaz’daki şarkı; akorlar: kullanıcının seçimi (S.ch) ya da kendiliğinden
+const KOR_CS = { M: ['I', 'ii', 'iii', 'IV', 'V', 'vi'], m: ['i', 'ii°', 'III', 'iv', 'V', 'VI', 'VII'] };
+const korMerge = sl => { const ch = []; sl.forEach(z => { const p = ch[ch.length - 1]; if (p && p.c === z.c) p.d += z.d; else ch.push({ t: z.t, d: z.d, c: z.c }); }); return ch; };
+const korSong = () => { const S = srkLoad(); return S ? korFromS(S) : null; };
+function korFromS(S) {
+  const ev = [], Q = srkPos(S); let t = 0;
+  S.sy.forEach((y, i) => { if (S.ry[i].r) { ev.push({ t: t, d: S.ry[i].r / 2, m: null, w: '', g: -1 }); t += S.ry[i].r / 2; } ev.push({ t: t, d: S.ry[i].d / 2, m: srkMidi(S.K, S.pt[i], srkUp(S.pt, i)), w: y.s, c: !y.z, g: i }); t += S.ry[i].d / 2; });
+  if (Q.tot > Q.end) ev.push({ t: t, d: (Q.tot - Q.end) / 2, m: null, w: '', g: -1 });
+  const X = { K: korKey(S.K.pc, S.K.mode), mt: S.mt, bpm: S.bpm || 84, ev: ev, tot: Q.tot / 2, can: 0, bg: SRK_M[S.mt].g || null }; X.sl = korAuto(X); if (S.ch && S.ch.length === X.sl.length) X.sl.forEach((z, i) => { z.c = S.ch[i]; }); X.ch = korMerge(X.sl); return X;
+}
+/* akor: diyatonik derece → perde sınıfları (kök, üçlü, beşli[, yedili]) */
+const KOR_DEG = { I: 0, i: 0, ii: 1, 'ii°': 1, III: 2, iii: 2, IV: 3, iv: 3, V: 4, VI: 5, vi: 5, VII: 6 };
+function korCh(K, c) {
+  const S = SRK_SC[K.mode], d = KOR_DEG[c], up = K.mode === 'm' && c === 'V', at = i => (K.pc + S[(d + i) % 7] + (up && (d + i) % 7 === 6 ? 1 : 0)) % 12;
+  return { c: c, pcs: [at(0), at(2), at(4)], lt: c === 'V' ? at(2) : -1 };
+}
+/* kendiliğinden armonileme: vuruş kümelerine akor (melodi notaları ve ilerleyiş maliyeti); dönen: [{t, d, c}] */
+function korAuto(X) {
+  const SL = { '2/4': [2], '3/4': [3], '4/4': [2, 2], '6/8': [1.5, 1.5], '5/8': [2.5], '7/8': [3.5], '9/8': [2, 2.5] }[X.mt], C = X.K.mode === 'M' ? ['I', 'ii', 'IV', 'V', 'vi'] : ['i', 'iv', 'V', 'VI', 'VII', 'III'], T = [];
+  for (let t = 0, i = 0; t < X.tot - 1e-6; i++) { T.push([t, SL[i % SL.length]]); t += SL[i % SL.length]; }
+  const F = { I: 0, i: 0, ii: 1, IV: 1, iv: 1, V: 2, vi: 3, VI: 3, VII: 2, III: 3 }, fit = (t, d, c) => { const P = korCh(X.K, c).pcs; let z = 0; X.ev.forEach(e => { if (e.m == null) return; const a = Math.max(t, e.t), b = Math.min(t + d, e.t + e.d); if (b - a > 1e-6 && !P.includes(e.m % 12)) z += (b - a) * (Math.abs(e.t - t) < 1e-6 ? 4 : 2.2); }); return z; };
+  const go1 = (a, b) => a === b ? 0.5 : F[a] === 2 && F[b] === 1 ? 3 : F[a] === 2 && F[b] === 0 ? -0.6 : F[a] === 1 && F[b] === 2 ? -0.4 : F[a] === 0 ? 0 : 0.4;
+  // son sesin sürdüğü yerde tonik akoru
+  const le = X.ev.filter(e => e.m != null).pop(), lt = le ? le.t : 1e9;
+  let B = {}; C.forEach(c => { B[c] = { z: fit(T[0][0], T[0][1], c) + (F[c] === 0 ? 0 : 3), h: [c] }; });
+  for (let i = 1; i < T.length; i++) { const N = {}; C.forEach(c => { const f = fit(T[i][0], T[i][1], c) + (i === T.length - 1 && F[c] !== 0 ? 99 : 0) + (T[i][0] >= lt - 1e-6 && F[c] !== 0 ? 9 : 0) + (i === T.length - 2 && F[c] === 2 ? -0.8 : 0) + ({ vi: 0.3, VI: 0.3, III: 0.8, VII: 0.6, ii: 0.2 }[c] || 0); for (const p in B) { const z = B[p].z + f + go1(p, c); if (!N[c] || z < N[c].z) N[c] = { z: z, h: B[p].h.concat([c]) }; } }); B = N; }
+  return Object.values(B).reduce((a, x) => !a || x.z < a.z ? x : a, null).h.map((c, i) => ({ t: T[i][0], d: T[i][1], c: c }));
+}
+const korPl = m => { const [s, a] = [[0, 0], [0, 1], [1, 0], [2, -1], [2, 0], [3, 0], [3, 1], [4, 0], [5, -1], [5, 0], [6, -1], [6, 0]][m % 12]; return ttNm({ s: s, a: a, o: Math.floor(m / 12) - 1 }, true); };
+const korAt = (X, t) => X.ch.find(c => t >= c.t - 1e-6 && t < c.t + c.d - 1e-6) || X.ch[X.ch.length - 1];
+/* ezginin en üst sese rahat düştüğü aktarım (−6…+6 yarım ses; erkek korosunda bir oktav aşağı) */
+const KOR_ACC = { C: 0, G: 1, F: 1, D: 2, Bb: 2, A: 3, Eb: 3, E: 4, Ab: 4, B: 5, Db: 5, Gb: 6 };
+function korShift(X, en, tx) {
+  const V = (KOR_E.find(e => e[0] === en) || KOR_E[3])[1], ms = X.ev.filter(e => e.m != null), R = KOR_R[V[0]], D = ms.reduce((s, e) => s + e.d, 0), mean = ms.reduce((s, e) => s + e.m * e.d, 0) / D, tg = { ssa: 70, sa: 68, sab: 68 }[en] || 0; let best = [1e9, 0];
+  for (let o = -12; o <= 12; o += 12) for (let k = -5; k <= 6; k++) {
+    const s = o + k; let z = Math.abs(k) * 0.35 + (o ? 2 : 0) + D * 0.07 * KOR_ACC[korKey(X.K.pc + s, X.K.mode).sig] + D * 0.6 * Math.max(0, tg - mean - s); ms.forEach(e => { const m = e.m + s; z += e.d * (m < R[0] || m > R[1] ? 20 : m < R[2] ? (R[2] - m) : m > R[3] ? (m - R[3]) * 1.3 : 0); });
+    // kanon ve demde öteki seslerin alanı da belirleyici
+    if ((tx === 'kan' || tx === 'dem') && z < D * 8) korCheck(korMake(X, en, tx, s), X).forEach(r => { z += r.lv === 'err' ? D * 6 : r.lv === 'warn' ? D * 1.5 : 0; });
+    if (z < best[0]) best = [z, s];
+  }
+  return best[1];
+}
+/* ses yürütme: olaylar [{t, d, mel (olaydaki en pes ezgi), top (başlangıç), P (akor)}] için alt seslerin dizilişi */
+// op.root: en pes ses hep kökte; op.inner: en pes ses bir iç ses gibi yürür (dem üstündeki alto)
+function korVoice(E, V, op) {
+  op = op || {}; const n = V.length, inn = op.inner || n === 1, lastC = E[E.length - 1].P.c;
+  E.forEach((e, k) => { const nx = E[k + 1]; e.cd = !nx ? 9 : nx.t > e.t + e.d + 1e-3 || e.lg ? 6 : 0; if (nx) { let j = k + 1; while (j < E.length && E[j].P.c === lastC) j++; if (j === E.length && e.P.c !== lastC) e.cd = Math.max(e.cd, 4); } });
+  const cand = E.map(e => { const out = [], rec = (i, a) => {
+    if (i === n) { if (!op.root || a[n - 1] % 12 === e.P.pcs[0]) out.push(a); return; } const R = KOR_R[V[i]], hi = Math.min(R[1], i ? a[i - 1] : e.mel);
+    for (let m = Math.max(R[0], i === n - 1 ? e.lo || 0 : 0); m <= hi; m++) if (e.P.pcs.includes(m % 12)) rec(i + 1, a.concat([m])); };
+    rec(0, []); return out.length ? out : [V.map((v, i) => { const R = KOR_R[v]; let m = Math.round((R[2] + R[3]) / 2); while (!e.P.pcs.includes(m % 12)) m--; return m; })]; });
+  const st = (e, a) => {
+    let z = 0; const all = [e.top].concat(a), pcs = new Set(all.map(m => m % 12)), P = e.P.pcs;
+    if (!pcs.has(P[1])) z += 7; if (!pcs.has(P[0])) z += 5; if (all.length >= 4 && !pcs.has(P[2])) z += 1.5;
+    const low = a[n - 1] % 12; if (!op.inner) z += low === P[0] ? 0 : (low === P[1] ? (n >= 3 ? 2.2 : 0.6) : n >= 2 ? 5 : 2) + (n >= 2 ? e.cd || 0 : (e.cd || 0) * (low === P[1] ? 0.3 : 0.6));
+    if (e.P.lt >= 0 && all.filter(m => m % 12 === e.P.lt).length > 1) z += 9; if (all.filter(m => m % 12 === P[1]).length > 1 && P[1] !== e.P.lt) z += 1.2;
+    a.forEach((m, i) => { const R = KOR_R[V[i]], up = i ? a[i - 1] : e.top, g = up - m; if (g === 0) z += 3; const lim = i === n - 1 && n >= 3 ? 19 : 12; if (g > lim) z += 3 + (g - lim) * 0.6; if (g < 3 && g > 0) z += 0.8; if (m < R[2]) z += (R[2] - m) * 0.55; if (m > R[3]) z += (m - R[3]) * 0.55; });
+    return z; };
+  const tr = (p, q, a, b) => {
+    let z = 0; const A = [p.top].concat(a), B = [q.top].concat(b), same = p.P.c === q.P.c;
+    for (let i = 1; i < A.length; i++) { const d = Math.abs(B[i] - A[i]), last = i === n && !inn; z += d * (last ? 0.16 : 0.34); if (d > (last ? 12 : inn ? 5 : 7)) z += last ? 9 : 4; if (d === 6 || d === 10 || d === 11) z += 7; if (d === 0) z -= 0.3; }
+    for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) { if (A[i] === B[i] || A[j] === B[j]) continue; const x = (A[i] - A[j]) % 12, y = (B[i] - B[j]) % 12; if (x === y && (x === 0 || x === 7) && Math.sign(B[i] - A[i]) === Math.sign(B[j] - A[j])) z += 13; }
+    if (!same && p.P.lt >= 0) A.forEach((m, i) => { if (i && m % 12 === p.P.lt && B[i] !== m + 1) z += B[i] % 12 === p.P.lt ? 0 : 4; });
+    for (let i = 1; i < A.length; i++) if (B[i] > A[i - 1] || A[i] > B[i - 1]) z += 1.5;
+    return z; };
+  let F = cand[0].map(a => ({ z: st(E[0], a), a: a, p: null }));
+  for (let k = 1; k < E.length; k++) {
+    F.sort((x, y) => x.z - y.z); const keep = F.slice(0, 60), G = cand[k].map(b => { const s = st(E[k], b); let best = null; for (const f of keep) { const z = f.z + tr(E[k - 1], E[k], f.a, b); if (!best || z < best.z) best = { z: z, p: f }; } return { z: best.z + s, a: b, p: best.p }; });
+    F = G;
+  }
+  let b = F.reduce((x, y) => !x || y.z < x.z ? y : x, null); const path = []; while (b) { path.unshift(b.a); b = b.p; } return path;
+}
+/* düzenleme: { V: sesler, P: ses başına [{t, d, m|null, w, c, g}] } */
+function korMake(X, en, tx, sh) {
+  const V = (KOR_E.find(e => e[0] === en) || KOR_E[3])[1], K = korKey(X.K.pc + sh, X.K.mode), mel = X.ev.map(e => Object.assign({}, e, { m: e.m == null ? null : e.m + sh })), P = [mel], low = V.slice(1), n = low.length;
+  const span = (a, b) => mel.filter(e => e.m != null && e.t < b - 1e-6 && e.t + e.d > a + 1e-6), chAt = t => korCh(K, korAt(X, t).c);
+  if (tx === 'kan') { const R0 = KOR_R[V[0]]; for (let i = 1; i <= n; i++) { const R = KOR_R[V[i]], lo = Math.min(...mel.filter(e => e.m != null).map(e => e.m)), hi = Math.max(...mel.filter(e => e.m != null).map(e => e.m)), mid = (R[2] + R[3]) / 2, o = 12 * Math.round((mid - (lo + hi) / 2) / 12), L = [{ t: 0, d: X.can * i, m: null, w: '', g: -1 }]; mel.forEach(e => { const t = e.t + X.can * i; L.push(Object.assign({}, e, { t: t, m: e.m == null ? null : e.m + (R[0] <= lo + o && hi + o <= R[1] ? o : lo >= R[0] && hi <= R[1] ? 0 : o) })); }); P.push(L); }
+    const tot = X.tot + X.can * n; P.forEach(L => { const e = L[L.length - 1], end = e.t + e.d; if (end < tot - 1e-6) L.push({ t: end, d: tot - end, m: null, w: '', g: -1 }); }); return { V: V, P: P, K: K, tot: tot, sh: sh, en: en, tx: tx }; }
+  // olay ızgaraları
+  const homE = []; mel.forEach(e => { if (e.m == null) return; const p = homE[homE.length - 1]; if (p && p.g === e.g) { p.d = +(e.t + e.d - p.t).toFixed(4); return; } homE.push({ t: e.t, d: e.d, g: e.g, w: e.w, c: e.c }); });
+  homE.forEach(e => { const S = span(e.t, e.t + e.d); e.P = chAt(e.t); e.mel = Math.min(...S.map(x => x.m)); e.top = S[0].m; e.lg = e.d >= 2 - 1e-6; const ct = S.find(x => e.P.pcs.includes(x.m % 12)); if (ct) e.top = ct.m; });
+  const M = H.parseTime(X.mt).measure, longE = []; X.ch.forEach(c => { let t = c.t; while (t < c.t + c.d - 1e-6) { const be = (Math.floor(t / M + 1e-6) + 1) * M, d = Math.min(c.t + c.d, be) - t; longE.push({ t: t, d: d, P: korCh(K, c.c) }); t = +(t + d).toFixed(4); } });
+  longE.forEach(e => { const S = span(e.t, e.t + e.d); e.mel = S.length ? Math.min(...S.map(x => x.m)) : 90; e.top = S.length ? S[0].m : 72; const ct = S.find(x => e.P.pcs.includes(x.m % 12)); if (ct) e.top = ct.m; });
+  const put = (E, path, i, w) => { const L = []; let t = 0; E.forEach((e, k) => { if (e.t > t + 1e-6) L.push({ t: t, d: +(e.t - t).toFixed(4), m: null, w: '', g: -1 }); L.push({ t: e.t, d: e.d, m: path[k][i], w: w == null ? e.w || '' : k ? '' : w, c: e.c, g: k }); t = e.t + e.d; }); if (t < X.tot - 1e-6) L.push({ t: t, d: X.tot - t, m: null, w: '', g: -1 }); return L; };
+  const merge = L => { const o = []; L.forEach(e => { const p = o[o.length - 1]; if (p && p.m === e.m && e.m != null && Math.floor(p.t / M + 1e-6) === Math.floor(e.t / M + 1e-6)) p.d += e.d; else o.push(Object.assign({}, e)); }); return o; };
+  if (tx === 'hom') { const path = korVoice(homE, low); low.forEach((v, i) => P.push(put(homE, path, i))); }
+  else if (tx === 'uzun') { const path = korVoice(longE, low); low.forEach((v, i) => P.push(merge(put(longE, path, i, J('u', 'oo'))))); }
+  else if (tx === 'ost') {
+    const path = korVoice(longE, low, { root: true }); low.slice(0, -1).forEach((v, i) => P.push(merge(put(longE, path, i, J('u', 'oo')))));
+    const bs = low[n - 1], R = KOR_R[bs], L = [], pat = { '2/4': [1, 1], '3/4': [1, 1, 1], '4/4': [1, 1, 1, 1], '6/8': [1, 0.5, 1, 0.5], '5/8': [1, 1.5], '7/8': [1.5, 1, 1], '9/8': [1, 1, 1, 1.5] }[X.mt]; let t = 0, i = 0;
+    while (t < X.tot - 1e-6) { const d = Math.min(pat[i % pat.length], X.tot - t), k = longE.findIndex(e => t >= e.t - 1e-6 && t < e.t + e.d - 1e-6), e = longE[k], root = path[k][n - 1], up = n > 1 ? path[k][n - 2] : e.mel, nx = t + d < e.t + e.d - 1e-6 ? root : k + 1 < path.length ? path[k + 1][n - 1] : root; let m = root;
+      if (t > e.t + 1e-6 && (i % pat.length) % 2) { let b = 6; for (let c = R[0]; c <= Math.min(R[1], up); c++) { if (c % 12 !== e.P.pcs[2] || Math.abs(c - root) > 12) continue; const j = x => (x === 6 || x === 10 || x === 11 || x > 12 ? 20 : x * 0.35), z = j(Math.abs(c - root)) + j(Math.abs(nx - c)) + (c < R[2] || c > R[3] ? 1 : 0); if (z < b) { b = z; m = c; } } } L.push({ t: t, d: d, m: m, w: J('dum', 'doom'), c: false, g: i }); t = +(t + d).toFixed(4); i++; }
+    // son ölçü: kökte uzun ses
+    const lb = Math.floor((X.tot - 1e-6) / M) * M, cut = L.filter(e => e.t < lb - 1e-6); cut.push({ t: lb, d: X.tot - lb, m: path[path.length - 1][n - 1], w: J('dum', 'doom'), c: false, g: 999 }); P.push(cut);
+  } else {   // dem
+    const pick = (v, pc, top) => { const R = KOR_R[v], C = []; for (let m = R[0]; m <= R[1]; m++) if (m % 12 === pc) C.push(m); const D = C.filter(m => m <= top), md = (R[2] + R[3]) / 2; return (D.length ? D : C).reduce((b, m) => b == null || Math.abs(m - md) < Math.abs(b - md) ? m : b, null); };
+    const step = 2 * M, dr = m => { const L = []; for (let t = 0; t < X.tot - 1e-6; t += step) L.push({ t: t, d: Math.min(step, X.tot - t), m: m, w: t ? '' : J('m', 'mm'), g: t }); return L; }, ton = K.pc, fif = (K.pc + 7) % 12, low0 = Math.min(...mel.filter(e => e.m != null).map(e => e.m));
+    const bas = pick(low[n - 1], ton, low0);
+    if (n === 1) P.push(dr(bas));
+    else { let f = pick(low[n - 2], fif, n === 3 ? low0 - 5 : low0); while (f < bas) f += 12; if (n === 3) { const path = korVoice(homE.map(e => Object.assign({}, e, { lo: f, P: { c: e.P.c, lt: -1, pcs: e.P.pcs } })), [low[0]], { inner: true }); P.push(put(homE, path, 0)); } P.push(dr(f)); P.push(dr(bas)); }
+  }
+  return { V: V, P: P, K: K, tot: X.tot, sh: sh, en: en, tx: tx };
+}
+/* denetim */
+function korCheck(A, X) {
+  const out = [], add = (lv, tr, en) => out.push({ lv: lv, t: [tr, en] }), nm = (v, l) => KOR_VN[v][l], nn = m => ttNm(srkSpell(A.K, m), true), M = H.parseTime(X.mt).measure, bar = t => Math.floor(t / M + 1e-6) + 1;
+  const at = (i, t) => { const e = A.P[i].find(x => t >= x.t - 1e-6 && t < x.t + x.d - 1e-6); return e ? e.m : null; };
+  let okR = true;
+  A.V.forEach((v, i) => { const R = KOR_R[v], E = A.P[i].filter(e => e.m != null), lo = E.reduce((a, e) => e.m < a.m ? e : a, E[0]), hi = E.reduce((a, e) => e.m > a.m ? e : a, E[0]), D = E.reduce((s, e) => s + e.d, 0), out1 = E.reduce((s, e) => s + (e.m < R[2] || e.m > R[3] ? e.d : 0), 0);
+    if (hi.m > R[1]) { okR = false; add('err', `${nm(v, 0)} ${bar(hi.t)}. ölçüde ${nn(hi.m)} ile alanını aşıyor (en tiz ${korPl(R[1])}).`, `${nm(v, 1)} exceeds its range in bar ${bar(hi.t)} with ${nn(hi.m)} (highest ${korPl(R[1])}).`); }
+    if (lo.m < R[0]) { okR = false; add('err', `${nm(v, 0)} ${bar(lo.t)}. ölçüde ${nn(lo.m)} ile alanının altına iniyor (en pes ${korPl(R[0])}).`, `${nm(v, 1)} goes below its range in bar ${bar(lo.t)} with ${nn(lo.m)} (lowest ${korPl(R[0])}).`); }
+    if (hi.m <= R[1] && lo.m >= R[0] && out1 > D * 0.4) { okR = false; add('warn', `${nm(v, 0)} zamanının büyük bölümünde rahat bölgesinin (${korPl(R[2])}–${korPl(R[3])}) dışında. Tonu değiştirmeyi deneyin.`, `${nm(v, 1)} spends most of its time outside its comfortable register (${korPl(R[2])}–${korPl(R[3])}). Try another key.`); } });
+  if (okR) add('ok', 'Bütün sesler alanlarının rahat bölgesinde.', 'All voices stay in the comfortable part of their ranges.');
+  const T = Array.from(new Set([].concat(...A.P.map(L => L.map(e => +e.t.toFixed(3)))))).sort((a, b) => a - b), cr = [], gap = [], par = [], n = A.V.length;
+  if (A.tx !== 'kan') T.forEach((t, k) => { const m = A.V.map((v, i) => at(i, t)); for (let i = 0; i + 1 < n; i++) if (m[i] != null && m[i + 1] != null) { if (m[i + 1] > m[i]) cr.push([t, i]); if (A.tx === 'hom' && m[i] - m[i + 1] > (i + 1 === n - 1 && n > 2 ? 19 : 14)) gap.push([t, i]); }
+    if (!k) return; const p = A.V.map((v, i) => at(i, T[k - 1])); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { if ([m[i], m[j], p[i], p[j]].some(x => x == null) || m[i] === p[i] || m[j] === p[j]) continue; const x = (p[i] - p[j]) % 12, y = (m[i] - m[j]) % 12; if (x === y && (x === 0 || x === 7) && Math.sign(m[i] - p[i]) === Math.sign(m[j] - p[j])) par.push([t, i, j, x]); } });
+  if (cr.length) add('err', `Sesler çaprazlanıyor: ${nm(A.V[cr[0][1] + 1], 0)}, ${nm(A.V[cr[0][1]], 0)} partisinin üstüne çıkıyor (${bar(cr[0][0])}. ölçü).`, `Voice crossing: ${nm(A.V[cr[0][1] + 1], 1)} rises above ${nm(A.V[cr[0][1]], 1)} (bar ${bar(cr[0][0])}).`);
+  if (gap.length > 1) add('warn', `${nm(A.V[gap[0][1]], 0)} ile ${nm(A.V[gap[0][1] + 1], 0)} arasında bir oktavı aşan boşluklar var (ilki ${bar(gap[0][0])}. ölçüde).`, `There are gaps wider than an octave between ${nm(A.V[gap[0][1]], 1)} and ${nm(A.V[gap[0][1] + 1], 1)} (first in bar ${bar(gap[0][0])}).`);
+  if (par.length) add(par.length > 3 ? 'warn' : 'info', `${par.length} yerde paralel ${par.every(x => x[3] === 7) ? 'beşli' : par.every(x => x[3] === 0) ? 'oktav' : 'beşli ya da oktav'} var (ilki ${bar(par[0][0])}. ölçüde, ${nm(A.V[par[0][1]], 0)}–${nm(A.V[par[0][2]], 0)}). Koral yazısında kaçınılır; halk müziği düzenlemelerinde bilinçli kullanılabilir.`, `Parallel ${par.every(x => x[3] === 7) ? 'fifths' : par.every(x => x[3] === 0) ? 'octaves' : 'fifths or octaves'} in ${par.length} place${par.length > 1 ? 's' : ''} (first in bar ${bar(par[0][0])}, ${nm(A.V[par[0][1]], 1)}–${nm(A.V[par[0][2]], 1)}). Avoided in chorale style; may be used deliberately in folk-song settings.`);
+  if (!cr.length && gap.length < 2 && !par.length && A.tx !== 'kan') add('ok', 'Sesler çaprazlanmıyor, aralarındaki uzaklık dengeli, paralel beşli ve oktav yok.', 'The voices do not cross, the spacing is even, and there are no parallel fifths or octaves.');
+  A.V.forEach((v, i) => { if (!i && A.tx !== 'kan') return; const E = A.P[i]; let z = null; for (let k = 1; k < E.length; k++) if (E[k].m != null && E[k - 1].m != null) { const d = Math.abs(E[k].m - E[k - 1].m); if (d === 6 || d === 10 || d === 11 || d > 12) { z = E[k]; break; } } if (z) add('warn', `${nm(v, 0)}: ${bar(z.t)}. ölçüde söylemesi zor bir atlama (triton, yedili ya da oktavdan büyük).`, `${nm(v, 1)}: a leap that is hard to sing in bar ${bar(z.t)} (tritone, seventh or larger than an octave).`); });
+  if (A.tx === 'hom') { let miss = 0; X.ch.forEach(c => { const P = korCh(A.K, c.c), m = A.V.map((v, i) => at(i, c.t)).filter(x => x != null); if (m.length > 1 && !m.some(x => x % 12 === P.pcs[1])) miss++; }); if (miss) add('info', `${miss} akorda üçlü eksik: akorun rengi (majör/minör) belirsiz kalır.`, `The third is missing in ${miss} chord${miss > 1 ? 's' : ''}: the colour of the chord (major/minor) stays unclear.`); }
+  const S = A.P.map(L => { let run = 0, mx = 0; L.forEach(e => { if (e.m == null) run = 0; else run += e.d; mx = Math.max(mx, run); }); return mx * 60 / X.bpm; }), lg = S.findIndex(x => x > 12);
+  if (lg >= 0) add('info', `${nm(A.V[lg], 0)} ${Math.round(S[lg])} saniye susmadan söylüyor: nefes yerlerini virgülle işaretleyin ya da sırayla nefes (koro nefesi) isteyin.`, `${nm(A.V[lg], 1)} sings for ${Math.round(S[lg])} seconds without a rest: mark the breaths or ask for staggered breathing.`);
+  if (A.tx === 'kan') { add('ok', `Kanon: sesler ${X.can / M} ölçü arayla giriyor; ezginin bütün bölümleri aynı akorlara (I–V–I) oturduğu için üst üste gelebiliyor.`, `Canon: the voices enter ${X.can / M} bars apart; every phrase of the tune fits the same chords (I–V–I), so they can be combined.`); }
+  return out;
+}
+/* partisyon */
+// aynı heceye söylenen notaların sonuncusu
+const korMlz = (L, k) => { let j = k; while (j + 1 < L.length && L[j + 1].m != null && !L[j + 1].w && L[j + 1].g === L[k].g) j++; return j; };
+function korScore(A, X, hl, rn) {
+  const tok = L => L.map(e => srkTok(e.m == null ? 'r' : orkP2s(srkSpell(A.K, e.m)), +e.d.toFixed(4), X.bg)).join(' ');
+  const ly = A.V.map((v, i) => [i, A.P[i].map((e, k, L) => { if (e.m == null || !e.w) return null; return [e.t, e.w, e.c ? 1 : 0, L[korMlz(L, k)].t]; }).filter(Boolean)]).filter(x => x[1].length && (x[0] === 0 || A.tx !== 'hom'));
+  const sl = []; A.P.forEach((L, i) => { for (let k = 0; k < L.length; k++) { if (L[k].m == null || !L[k].w) continue; const j = korMlz(L, k); if (j > k) sl.push([i, L[k].t, L[j].t]); } });
+  return Object.assign({ key: A.K.id, time: X.mt, sl: sl, st: A.V.map((v, i) => ({ clef: KOR_R[v][4], name: [v === 'Br' ? 'Bar.' : v, v === 'Br' ? 'Bar.' : v], v: [tok(A.P[i])] })), groups: [[0, A.V.length - 1]], ly: ly, ms: 23 }, rn ? { rn: X.ch.filter(c => c.t < A.tot - 1e-6).map(c => [c.t, c.c]) } : {}, X.bg ? { bg: X.bg } : {}, hl ? { hl: [hl] } : {});
+}
+function korXml(A, X, title) {
+  const tm = H.parseTime(X.mt);
+  return mxWrite({ title: title, key: A.K.id, beats: tm.n, beatType: tm.d, bpm: X.bpm }, A.V.map((v, i) => ({ name: JL(KOR_VN[v]), staves: [{ T: 'G', T8: 'G8', B: 'F' }[KOR_R[v][4]]], prog: 52, voices: [{ v: 1, staff: 1, notes: A.P[i].map((e, k) => { const L = A.P[i], pc = L.slice(0, k).reverse().find(z => z.m != null && z.w); return { t: e.t, d: e.d, p: e.m == null ? null : srkSpell(A.K, e.m), lyric: e.w || null, ext: !!e.w && !e.c && korMlz(L, k) > k, sl: e.m == null ? null : e.w && korMlz(L, k) > k ? 'start' : !e.w && k && L[k - 1].m != null && L[k - 1].g === e.g && (k + 1 >= L.length || L[k + 1].m == null || L[k + 1].w || L[k + 1].g !== e.g) ? 'stop' : null, syl: !e.w ? null : (pc && pc.c ? (e.c ? 'middle' : 'end') : e.c ? 'begin' : 'single') }; }) }] })));
+}
+function korPlay(A, X, lead, solo) {
+  const q = 60 / X.bpm, L = []; A.V.forEach((v, i) => { if (solo && lead != null && lead !== i) return; const g = lead == null ? (i ? 0.2 : 0.27) : i === lead ? 0.36 : 0.09; A.P[i].forEach(e => { if (e.m != null) L.push({ m: e.m, t: e.t * q, d: e.d * q * 0.96, ins: 'ch', v: g }); }); }); insPlay(L);
+}
+/* derslerdeki kesit: { m ezgi, e topluluk, x doku, b dörtlük } */
+function korBox(o) {
+  const X = korMel(KOR_M.find(m => m.id === o.m)), A = korMake(X, o.e, o.x, korShift(X, o.e, o.x)), box = el('div', { class: 'adv-ex ps-ex' }), w = el('div', { class: 'scorewrap ps-score' });
+  if (o.b) { A.P = A.P.map(L => L.filter(e => e.t < o.b - 1e-6).map(e => Object.assign({}, e, { d: Math.min(e.d, o.b - e.t) }))); A.tot = o.b; }
+  try { w.innerHTML = psRender(korScore(A, X)).svg; } catch (e) { w.textContent = 'Örnek hatası: ' + e.message; }
+  box.appendChild(w); box.appendChild(el('p', { class: 'adv-cap' }, `${esc(o.e.toUpperCase())} · ${esc(hdkKeyName(A.K))}`));
+  const r = el('div', { class: 'row2', style: 'gap:6px;flex-wrap:wrap' }); r.appendChild(ttPlayBtn(() => korPlay(A, X))); A.V.forEach((v, i) => r.appendChild(ttPlayBtn(() => korPlay(A, X, i), v === 'Br' ? 'Bar.' : v))); box.appendChild(r); return box;
+}
+/* ---------- sayfa ---------- */
+let korS = null;
+function viewTtKoro(arg) {
+  app.appendChild(topbar(J('Koro Düzenlemesi', 'Choral Arranging'), { backTo: '#/temel' }));
+  const pg = el('div', { class: 'page srk kor' }); app.appendChild(pg);
+  const Z = store.kor || {}, st = { id: arg === 'sarki' ? 'sarki' : Z.id || 'uskudar', en: Z.en || 'satb', tx: Z.tx || 'hom', sh: null, v: 1, k: 0, solo: false, rn: Z.rn !== 0, ch: null }, hist = [];
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, J('Bir ezgi, bir topluluk ve bir doku seçin. Uygulama ses yürütmeli bir düzenleme önerir; siz partileri nota nota değiştirir, denetler ve her partiyi ayrı çalışırsınız.', 'Choose a melody, an ensemble and a texture. The app suggests an arrangement with smooth voice leading; you change the parts note by note, check it, and practise each part on its own.')));
+  const b1 = el('div', { class: 'box' }), b2 = el('div', { class: 'box' }), bE = el('div', { class: 'box srk-ed' }), act = el('div', { class: 'row2 srk-act' }), out = el('div', { 'aria-live': 'polite' }), bC = el('div', { class: 'box' });
+  [b1, b2, bE, act, out, bC].forEach(x => pg.appendChild(x));
+  let X = null, A = null;
+  const useCh = () => { if (st.ch && X.ch.length === st.ch.length) X.ch.forEach((c, i) => { c.c = st.ch[i]; }); else st.ch = null; };
+  const load = () => { X = st.id === 'sarki' ? korSong() : korMel(KOR_M.find(m => m.id === st.id) || KOR_M[0]); if (!X) { st.id = 'uskudar'; X = korMel(KOR_M[0]); } useCh(); if (st.tx === 'kan' && !X.can) st.tx = 'hom'; st.sh = korShift(X, st.en, st.tx); };
+  // e: elle değiştirilmiş perdeler; song: şarkı değişmişse kayıtlı değişiklikler kullanılmaz
+  const song = () => st.id === 'sarki' && store.srk ? JSON.stringify([store.srk.x, store.srk.mt, store.srk.ki, store.srk.d, store.srk.r, store.srk.p, store.srk.ch]) : '', keep = ed => { store.kor = { id: st.id, en: st.en, tx: st.tx, sh: st.sh, rn: st.rn ? 1 : 0, ch: st.ch, e: ed ? A.P.map(L => L.map(x => x.m)) : null, sg: song() }; save(true); };
+  const make = () => { A = korMake(X, st.en, st.tx, st.sh); st.v = Math.min(st.v, A.V.length - 1); st.k = 0; hist.length = 0; keep(false); out.innerHTML = ''; draw(); };
+  function opts() {
+    b1.innerHTML = `<h3>${J('Ezgi', 'Melody')}</h3>`; const c = el('div', { class: 'ins-chips', style: 'margin:0' });
+    KOR_M.concat(srkLoad() ? [{ id: 'sarki', t: ['Şarkı Yaz’daki şarkım', 'My song from Write a Song'], src: ['Akorlar ezgiye göre kendiliğinden seçildi', 'The chords were chosen automatically from the melody'] }] : []).forEach(M => c.appendChild(el('button', { class: 'chip' + (st.id === M.id ? ' on' : ''), 'aria-pressed': st.id === M.id ? 'true' : 'false', onclick: () => { st.id = M.id; st.ch = null; load(); make(); } }, esc(JL(M.t)))));
+    b1.appendChild(c); const M = st.id === 'sarki' ? { src: ['Akorlar ezgiye göre kendiliğinden seçildi', 'The chords were chosen automatically from the melody'] } : KOR_M.find(m => m.id === st.id); b1.appendChild(el('p', { class: 'muted', style: 'font-size:calc(12.5px*var(--fs,1));margin:6px 0 10px' }, esc(JL(M.src))));
+    b1.appendChild(el('h3', {}, J('Topluluk', 'Ensemble'))); const s1 = el('div', { class: 'seg srk-m' }); KOR_E.forEach(([k]) => s1.appendChild(el('button', { class: st.en === k ? 'on' : '', 'aria-pressed': st.en === k ? 'true' : 'false', onclick: () => { st.en = k; st.sh = korShift(X, st.en, st.tx); make(); } }, k.toUpperCase()))); b1.appendChild(s1);
+    b1.appendChild(el('h3', { style: 'margin-top:12px' }, J('Doku', 'Texture'))); const c2 = el('div', { class: 'ins-chips', style: 'margin:0' });
+    Object.keys(KOR_X).forEach(k => c2.appendChild(el('button', { class: 'chip' + (st.tx === k ? ' on' : ''), 'aria-pressed': st.tx === k ? 'true' : 'false', onclick: () => { if (k === 'kan' && !X.can) { toast(J('Bu ezgi kanona uygun değil; Frère Jacques’ı deneyin.', 'This tune does not work as a canon; try Frère Jacques.')); return; } const re = [k, st.tx].some(z => z === 'kan' || z === 'dem'); st.tx = k; if (re) st.sh = korShift(X, st.en, st.tx); make(); } }, esc(JL(KOR_X[k].n))))); b1.appendChild(c2);
+    b1.appendChild(el('p', { class: 'muted', style: 'font-size:calc(12.5px*var(--fs,1));margin:6px 0 10px' }, esc(JL(KOR_X[st.tx].d))));
+    const r = el('div', { class: 'srk-nav' }), stp = d => { const ns = st.sh + d; if (ns < -17 || ns > 17) return; st.sh = ns; make(); };
+    r.appendChild(el('button', { class: 'btn', 'aria-label': J('Yarım ses pese aktar', 'Transpose down a semitone'), onclick: () => stp(-1) }, '−')); r.appendChild(el('div', { class: 'srk-cur' }, `<b>${esc(hdkKeyName(A.K))}</b><span class="muted">${J('ton', 'key')}</span>`)); r.appendChild(el('button', { class: 'btn', 'aria-label': J('Yarım ses tize aktar', 'Transpose up a semitone'), onclick: () => stp(1) }, '+')); b1.appendChild(r);
+  }
+  const evs = () => A.P[st.v].filter(e => e.m != null);
+  function score() {
+    b2.innerHTML = ''; const w = el('div', { class: 'scorewrap ps-score' }), e = evs()[st.k]; let R = null;
+    try { R = psRender(korScore(A, X, e ? [e.t, e.t + Math.min(e.d, 1)] : null, st.rn && !['dem', 'kan'].includes(st.tx))); w.innerHTML = R.svg; } catch (x) { w.textContent = J('Partisyon çizilemedi.', 'The score could not be drawn.'); }
+    b2.appendChild(w); if (R && e) setTimeout(() => { w.scrollLeft = Math.max(0, R.xAt(e.t) * (store.set.zoom || 1) - w.clientWidth / 2); }, 0);
+  }
+  function editor() {
+    bE.innerHTML = ''; const E = evs(), e = E[st.k];
+    const sg = el('div', { class: 'seg srk-m' }); A.V.forEach((v, i) => sg.appendChild(el('button', { class: st.v === i ? 'on' : '', 'aria-pressed': st.v === i ? 'true' : 'false', onclick: () => { st.v = i; st.k = 0; score(); editor(); } }, v === 'Br' ? 'Bar.' : v))); bE.appendChild(sg);
+    const nav = el('div', { class: 'srk-nav', style: 'margin-top:8px' }), mvk = d => { st.k = (st.k + d + E.length) % E.length; score(); editor(); };
+    nav.appendChild(el('button', { class: 'btn', 'aria-label': J('Önceki nota', 'Previous note'), onclick: () => mvk(-1) }, '‹')); nav.appendChild(el('div', { class: 'srk-cur' }, `<b>${e ? esc(ttNm(srkSpell(A.K, e.m), true)) : '–'}</b><span class="muted">${JL(KOR_VN[A.V[st.v]])} · ${st.k + 1} / ${E.length}${e && e.w ? ' · ' + esc(e.w) : ''}</span>`)); nav.appendChild(el('button', { class: 'btn', 'aria-label': J('Sonraki nota', 'Next note'), onclick: () => mvk(1) }, '›')); bE.appendChild(nav);
+    const r = el('div', { class: 'srk-b' }), ton = (d, ch) => { if (!e) return; const P = ch ? korCh(A.K, korAt(X, e.t).c).pcs : SRK_SC[A.K.mode].map(s => (A.K.pc + s) % 12); let m = e.m + d; for (let g = 0; g < 12 && !P.includes(((m % 12) + 12) % 12); g++) m += d; if (m < 36 || m > 84) return; hist.push([st.v, st.k, e.m]); e.m = m; keep(true); const c = audioCtx(); if (c) tone(m, c.currentTime + 0.02, 0.5, 0.3); out.innerHTML = ''; score(); editor(); acts(); };
+    [[J('Akor sesi ↑', 'Chord note ↑'), 1, 1], [J('Akor sesi ↓', 'Chord note ↓'), -1, 1], [J('Derece ↑', 'Step ↑'), 1, 0], [J('Derece ↓', 'Step ↓'), -1, 0]].forEach(([t, d, c]) => r.appendChild(el('button', { class: 'chip', onclick: () => ton(d, c) }, t))); bE.appendChild(r);
+  }
+  function check() { const R = korCheck(A, X), O = { err: 0, warn: 1, info: 2, ok: 3 }, ic2 = { ok: '✓', warn: '!', err: '✕', info: 'i' }, ne = R.filter(x => x.lv === 'err').length, nw = R.filter(x => x.lv === 'warn').length; out.innerHTML = `<div class="box ork-r"><h3>${ne ? J(`${ne} hata`, `${ne} error${ne > 1 ? 's' : ''}`) : nw ? J(`${nw} uyarı`, `${nw} warning${nw > 1 ? 's' : ''}`) : J('Düzenleme söylenebilir', 'The arrangement is singable')}</h3><ul>${R.sort((a, b) => O[a.lv] - O[b.lv]).map(x => `<li class="${x.lv}"><i>${ic2[x.lv]}</i><span>${esc(JL(x.t))}</span></li>`).join('')}</ul></div>`; out.firstChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  function acts() {
+    act.innerHTML = ''; const ab = (t, f, g, dis) => act.appendChild(el('button', Object.assign({ class: 'btn' + (g ? ' gold' : ''), onclick: f }, dis ? { disabled: 'disabled' } : {}), t));
+    ab(ic('play') + ' ' + J('Hepsini dinle', 'Hear all'), () => korPlay(A, X), true);
+    A.V.forEach((v, i) => ab(ic('play') + ' ' + (v === 'Br' ? 'Bar.' : v), () => korPlay(A, X, i, st.solo)));
+    ab(st.solo ? J('Öteki sesler: kapalı', 'Other voices: off') : J('Öteki sesler: kısık', 'Other voices: soft'), () => { st.solo = !st.solo; acts(); });
+    ab(J('Denetle', 'Check'), check); ab(J('Geri al', 'Undo'), () => { const h = hist.pop(); if (!h) return; st.v = h[0]; st.k = h[1]; evs()[st.k].m = h[2]; keep(true); out.innerHTML = ''; score(); editor(); acts(); }, false, !hist.length); ab(J('Öneriye dön', 'Back to the suggestion'), make); ab('MusicXML / MIDI', () => { const t = st.id === 'sarki' ? J('Şarkım', 'My song') : JL(KOR_M.find(m => m.id === st.id).t); mxSave(t + ' (' + st.en.toUpperCase() + ')', korXml(A, X, t)); });
+  }
+  // akorlar: dokununca sıradaki akor, düzenleme yeniden yazılır
+  function chords() {
+    bC.innerHTML = `<h3>${J('Akorlar', 'Chords')}</h3>`; if (['dem', 'kan'].includes(st.tx)) { bC.appendChild(el('p', { class: 'muted', style: 'font-size:calc(12.5px*var(--fs,1));margin:0' }, st.tx === 'dem' ? J('Dem dokusunda sesler akor değiştirmez.', 'With a drone the voices do not change chords.') : J('Kanonda akorlar ezginin kendisinden doğar.', 'In a canon the chords arise from the tune itself.'))); return; }
+    bC.appendChild(el('p', { class: 'muted', style: 'font-size:calc(12.5px*var(--fs,1));margin:0 0 8px' }, J('Bir akora dokunursanız sıradaki akora geçer ve düzenleme yeniden yazılır.', 'Tap a chord to move to the next one; the arrangement is rewritten.')));
+    const c = el('div', { class: 'ins-chips', style: 'margin:0' }), key = H.parseKey(A.K.id), C = KOR_CS[A.K.mode], M = H.parseTime(X.mt).measure; let pb = 0;
+    X.ch.forEach((z, i) => { const b = Math.floor(z.t / M + 1e-6) + 1; c.appendChild(el('button', { class: 'chip', onclick: () => { st.ch = X.ch.map(q => q.c); st.ch[i] = C[(C.indexOf(z.c) + 1) % C.length]; z.c = st.ch[i]; make(); } }, (b !== pb ? `<small class="muted">${b}</small> ` : '') + `<b>${esc(sfrTok(z.c, key))}</b>`)); pb = b; }); bC.appendChild(c);
+    const r = el('div', { class: 'row2 srk-act', style: 'margin-bottom:0' }); r.appendChild(el('button', { class: 'btn', 'aria-pressed': st.rn ? 'true' : 'false', onclick: () => { st.rn = !st.rn; keep(!!(store.kor && store.kor.e)); score(); chords(); } }, st.rn ? J('Notada göster: açık', 'Show in score: on') : J('Notada göster: kapalı', 'Show in score: off')));
+    if (st.ch) r.appendChild(el('button', { class: 'btn', onclick: () => { st.ch = null; load(); make(); } }, J('İlk akorlara dön', 'Back to the first chords'))); bC.appendChild(r);
+  }
+  const lk = el('div', { class: 'row2 srk-act' }); lk.appendChild(el('button', { class: 'btn', onclick: () => go('#/temel/ders/koroduz') }, J('Ders: Koro için düzenleme', 'Lesson: Arranging for choir') + ' ›')); lk.appendChild(el('button', { class: 'btn', onclick: () => go('#/temel/sarki') }, J('Şarkı Yaz', 'Write a Song') + ' ›')); pg.appendChild(lk);
+  function draw() { opts(); score(); editor(); acts(); chords(); }
+  // önceki çalışmayı aç: aynı ezgi ve şarkıysa ton, akor ve elle yapılan değişiklikler korunur
+  if (Z.id === st.id && (!Z.sg || Z.sg === song())) st.ch = Z.ch || null;
+  load(); if (Z.id === st.id && Z.en === st.en && Z.tx === st.tx && Z.sh != null && (Z.sg || '') === song()) { st.sh = Z.sh; A = korMake(X, st.en, st.tx, st.sh); if (Z.e && Z.e.length === A.P.length && Z.e.every((L, i) => L.length === A.P[i].length && L.every((m, k) => (m == null) === (A.P[i][k].m == null)))) { Z.e.forEach((L, i) => L.forEach((m, k) => { A.P[i][k].m = m; })); draw(); } else make(); } else make();
+  korS = { get A() { return A; }, get X() { return X; } };
+}
+if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { KOR_M: KOR_M, KOR_E: KOR_E, KOR_X: KOR_X, KOR_R: KOR_R, korMel: korMel, korSong: korSong, korFromS: korFromS, korState: () => korS, korAuto: korAuto, korShift: korShift, korMake: korMake, korCheck: korCheck, korScore: korScore, korXml: korXml });
 
 /* ------------------------------------------------------------------ */
 /* Müzik Tarihi sekmesi (8.7): veri. İki dilli metinler [tr, en].       */
@@ -35242,6 +36054,8 @@ GD.S.push(
       ['<b>Eğitim</b>: nota adları (sol, fa, alto, tenor anahtarları), aralık adlandırma ve kurma, dizi tanıma, donanım ve ton, derece adları, akor türleri, Romen rakamları, ölçü sayısı, terimler ve aktarım; <b>Çalgılar ve alanlar</b> (aileler, boş teller, anahtarlar, ses alanları, partinin yazıldığı ton), <b>Partisyon okuma</b> (partisyon sırası, İtalyanca, Almanca ve Fransızca çalgı adları; aktarımlı partilerden konser perdesindeki akoru bulma).', '<b>Drills</b>: note names (treble, bass, alto and tenor clefs), naming and building intervals, scale recognition, key signatures and keys, degree names, chord types, Roman numerals, time signatures, terms and transposition; <b>Instruments and ranges</b> (families, open strings, clefs, ranges, the key a part is written in), <b>Score reading</b> (score order, Italian, German and French instrument names; finding the concert-pitch chord from transposed parts).'],
       ['<b>Dizi / Aralık / Akor Yaz</b>: istenen diziyi, aralığı ya da akoru porteye doğru yazımla yazarsınız. Harf düğmesine dokunmadan önce değiştiriciyi (𝄫 ♭ ♮ ♯ 𝄪) seçin; nota bir öncekinin hemen üstüne (aşağı yönlü görevlerde altına) yazılır.', '<b>Write Scales / Intervals / Chords</b>: write the requested scale, interval or chord on the staff with correct spelling. Choose the accidental (𝄫 ♭ ♮ ♯ 𝄪) before tapping the letter; each note goes just above the previous one (below it in downward tasks).'],
       ['<b>Ezgi Yaz</b> (kompozisyona giriş): verilen tonda 8, 10 ya da 12 notalık bir ezgi yazın; ezgi başlangıç ve bitiş, ses alanı, doruk, sıçramadan sonra dönüş, adım ağırlığı ve yeden gibi kurallara göre tek tek denetlenir. Tek doğru cevap yoktur; “Örnek göster” kurallara uyan bir ezgi önerir.', '<b>Write a Melody</b> (an introduction to composition): write a melody of 8, 10 or 12 notes in the given key; it is checked rule by rule for beginning and ending, range, climax, recovery after leaps, the share of steps and the leading tone. There is no single right answer; “Show an example” suggests a melody that follows the rules.'],
+      ['<b>Şarkı Yaz</b>: bir dize yazın ya da örneklerden seçin. Uygulama heceleri ve sözcük vurgularını işaretler (yanlışsa heceye dokunup düzeltin), seçtiğiniz ölçü ve tonda vurguya uyan bir ritim ve ezgi önerir. Oklarla hece hece gezinip süreyi ve perdeyi değiştirin; <b>Denetle</b> vurgu, nefes, tiz ses, atlama ve bitişi inceler. Şarkıyı sözleriyle MusicXML ve MIDI olarak kaydedebilir ya da <b>Koroya düzenle</b> ile koro aracına aktarabilirsiniz.', '<b>Write a Song</b>: type a line or choose one of the samples. The app marks the syllables and word stresses (tap a syllable to correct it) and suggests a rhythm and melody that fit them in the chosen metre and key. Move through the syllables with the arrows and change durations and pitches; <b>Check</b> examines stress, breath, high notes, leaps and the ending. Save the song with its words as MusicXML and MIDI, or send it to the choir tool with <b>Arrange for choir</b>.'],
+      ['<b>Koro Düzenlemesi</b>: bir ezgi (<i>Üsküdar’a Gider İken</i>, <i>Neşeye Övgü</i>, <i>Frère Jacques</i> ya da kendi şarkınız), bir topluluk (SA, SSA, SAB, SATB, TTBB) ve bir doku (akorlu, uzun seslerle, dem sesli, ritimli bas, kanon) seçin; uygulama ses yürütmeli bir düzenleme yazar. Partileri nota nota değiştirin, <b>Denetle</b> ile alan, çaprazlanma, paralel ve atlamalara bakın, her partiyi öne çıkararak koro sesiyle çalışın; partisyonu sözleriyle kaydedin.', '<b>Choral Arranging</b>: choose a tune (<i>Üsküdar’a Gider İken</i>, <i>Ode to Joy</i>, <i>Frère Jacques</i> or your own song), an ensemble (SA, SSA, SAB, SATB, TTBB) and a texture (homophonic, sustained, with a drone, rhythmic bass, canon); the app writes an arrangement with smooth voice leading. Change the parts note by note, look at range, crossing, parallels and leaps with <b>Check</b>, practise each part with a choir sound while the others stay soft, and save the score with its words.'],
       ['<b>Deşifre</b>: porteye çıkan notayı olabildiğince hızlı adlandırın ya da klavyede çalın; her tur 20 notadır, doğruluk ve ortalama süre ölçülür.', '<b>Note Reading</b>: name or play the note on the staff as fast as you can; each round is 20 notes, and accuracy and average time are measured.'],
       ['<b>Ritim Okuma</b>: yazılan ritmi ekrana dokunarak çalarsınız; uygulama zamanlamanızı değerlendirir.', '<b>Rhythm Reading</b>: tap the written rhythm on the screen; the app rates your timing.'],
       ['<b>Akustik Laboratuvarı</b>: doğuşkan dizisini ve eşit düzenden sapmalarını tablo ve sesle inceleyin; flüt, klarnet ve yaylı benzeri spektrumları karşılaştırın; eksik temeli, vuruları ve saf ile eşit düzen büyük üçlüsünün farkını dinleyin.', '<b>Acoustics Lab</b>: study the harmonic series and its deviations from equal temperament in a table and by ear; compare flute-, clarinet- and string-like spectra; hear the missing fundamental, beats and the difference between the pure and equal-tempered major third.'],
@@ -35529,8 +36343,8 @@ function gdToc() {
   T.push({ k: 'temel', t: ['Temel Teori', 'Fundamentals'], it: [
     it(['Dersler', 'Lessons'], '#/temel', null, null), ...gdLessons(TTD, '#/temel/ders/', '#/temel/dersler/').map(x => it(x.t, x.h, null, x.sub)),
     it(['Eğitimler', 'Drills'], null, null, [['nota', ['Nota adları', 'Note names']], ['aralik', ['Aralık adlandırma', 'Naming intervals']], ['aralikkur', ['Aralık kurma', 'Building intervals']], ['dizi', ['Dizi tanıma', 'Scale recognition']], ['donanim', ['Donanım ve ton', 'Key signatures and keys']], ['derece', ['Derece adları', 'Degree names']], ['akor', ['Akor türleri', 'Chord types']], ['romen', ['Romen rakamları', 'Roman numerals']], ['olcu', ['Ölçü sayısı', 'Time signatures']], ['terim', ['Terimler', 'Terms']], ['aktarim', ['Aktarım', 'Transposition']], ['calgilar', ['Çalgılar ve alanlar', 'Instruments and ranges']], ['partisyon', ['Partisyon okuma', 'Score reading']]].map(([m, t]) => ({ t: t, h: '#/temel/egitim/' + m }))),
-    it(['Çalışmalar', 'Exercises'], null, null, [[['Dizi yaz', 'Write scales'], '#/temel/yaz/dizi'], [['Aralık yaz', 'Write intervals'], '#/temel/yaz/aralik'], [['Akor yaz', 'Write chords'], '#/temel/yaz/akor'], [['Ezgi yaz', 'Write a melody'], '#/temel/ezgi'], [['Deşifre', 'Note reading'], '#/kl/desifre'], [['Ritim okuma', 'Rhythm reading'], '#/kl/ritim'], [['Çalışma kâğıtları', 'Worksheets'], '#/kagit']].map(([t, h]) => ({ t: t, h: h }))),
-    it(['Akustik Laboratuvarı', 'Acoustics Lab'], '#/temel/akustik'), it(['Şeflik Kalıpları', 'Conducting Patterns'], '#/temel/seflik'), it(['Beşli Çemberi', 'Circle of Fifths'], '#/temel/cember'), it(['Müzik Sözlüğü', 'Music Dictionary'], '#/temel/sozluk'), it(['Kaynaklar', 'References'], '#/temel/kaynak')] });
+    it(['Çalışmalar', 'Exercises'], null, null, [[['Dizi yaz', 'Write scales'], '#/temel/yaz/dizi'], [['Aralık yaz', 'Write intervals'], '#/temel/yaz/aralik'], [['Akor yaz', 'Write chords'], '#/temel/yaz/akor'], [['Ezgi yaz', 'Write a melody'], '#/temel/ezgi'], [['Şarkı yaz (söz ve ezgi)', 'Write a song (words and melody)'], '#/temel/sarki'], [['Koro düzenlemesi', 'Choral arranging'], '#/temel/koro'], [['Orkestraya aktarma', 'Scoring for orchestra'], '#/temel/orkestra'], [['Deşifre', 'Note reading'], '#/kl/desifre'], [['Ritim okuma', 'Rhythm reading'], '#/kl/ritim'], [['Çalışma kâğıtları', 'Worksheets'], '#/kagit']].map(([t, h]) => ({ t: t, h: h }))),
+    it(['Çalgı Sesleri', 'Instrument Sounds'], '#/temel/sesler'), it(['Akustik Laboratuvarı', 'Acoustics Lab'], '#/temel/akustik'), it(['Şeflik Kalıpları', 'Conducting Patterns'], '#/temel/seflik'), it(['Beşli Çemberi', 'Circle of Fifths'], '#/temel/cember'), it(['Müzik Sözlüğü', 'Music Dictionary'], '#/temel/sozluk'), it(['Kaynaklar', 'References'], '#/temel/kaynak')] });
   T.push({ k: 'armoni', t: ['Armoni', 'Harmony'], it: [
     it(['Armoni Dersleri', 'Harmony Lessons'], '#/armoni', null, null), ...gdLessons(HDD, '#/armoni/ders/', '#/armoni/dersler/').map(x => it(x.t, x.h, null, x.sub)),
     it(['Kurallar Rehberi', 'Rules Guide'], '#/rules'), it(['Formüller (kadans, sekvens, oktav kuralı)', 'Formulas (cadences, sequences, rule of the octave)'], '#/rules?formul'), it(['Şifreli Bas Rehberi', 'Figured Bass Guide'], '#/sifre'),
@@ -37453,7 +38267,9 @@ function psRender(X, opt) {
   // porteye özgü donanım (9.2): X.st[i].key — ör. Bartók op. 6 no. 1 (üstte dört diyez, altta dört bemol)
   const sigs = X.st.map(s => s.key ? H.parseKey(s.key) : sig), nkOf = g => Math.min(7, Math.abs(H.keyFifths(g))), nks = Math.max(nkOf(sig), ...sigs.map(nkOf));
   const nBr = (X.br || []).reduce((a, b) => Math.max(a, (b[3] || 0) + 1), 0);
-  const ST = X.st.map((s, i) => ({ sig: sigs[i], clef: s.clef || (i ? 'B' : 'T'), top: 0, V: s.v.map(psParseVoice) }));
+  // 'T8': koro tenoru için altında 8 olan sol anahtarı (bir oktav tiz yazılır, yazıldığından bir oktav pes duyulur)
+  // X.ly = [[porte, [[t, 'hece', sürüyor?, uzatma sonu?], …]], …]: porte altına söz (sürüyor: tire; uzatma sonu: çizgi); X.bg = [1.5, 1, 1]: aksak ölçüde kiriş kümeleri; X.ms: en dar nota aralığı; X.sl = [[porte, t0, t1], …]: hece bağı
+  const ST = X.st.map((s, i) => ({ sig: sigs[i], t8: s.clef === 'T8', clef: s.clef === 'T8' ? 'T' : s.clef || (i ? 'B' : 'T'), top: 0, ly: (X.ly || []).some(l => l[0] === i), V: s.v.map(psParseVoice).map(ev => s.clef === 'T8' ? ev.map(e => Object.assign({}, e, { ps: e.ps.map(p => ({ s: p.s, a: p.a, o: p.o + 1 })) })) : ev) }));
   ST.forEach(st => {
     st.P = st.V.map(evs => psParts(evs, m, pick));
     // portenin üst ve alt taşması (çizgi ve sap payıyla): porteler ve çözümleme satırı buna göre aralanır
@@ -37463,12 +38279,12 @@ function psRender(X, opt) {
   const topPad = 30 + nBr * 18 + Math.max(0, -ST[0].hiY - 26);
   ST.forEach((st, i) => {
     if (!i) { st.top = topPad; return; }
-    const pr = ST[i - 1], below = Math.max(40, pr.loY) + 22, above = Math.min(0, st.hiY) - 22;
+    const pr = ST[i - 1], below = Math.max(40, pr.loY) + 22 + (pr.ly ? 16 : 0), above = Math.min(0, st.hiY) - 22;
     st.top = pr.top + Math.max(96, below - above + 6);
   });
   const lastTop = ST[ST.length - 1].top;
-  const labY = lastTop + Math.max(76, ST[ST.length - 1].loY + 30), hasLab = !!(X.rn && X.rn.length);
-  const HH = (hasLab ? labY + 34 : lastTop + Math.max(70, ST[ST.length - 1].loY + 26)) + ((X.mk || []).length ? 14 : 0);
+  const labY = lastTop + Math.max(76, ST[ST.length - 1].loY + 30) + (ST[ST.length - 1].ly ? 14 : 0), hasLab = !!(X.rn && X.rn.length);
+  const HH = (hasLab ? labY + 34 : lastTop + Math.max(70, ST[ST.length - 1].loY + 26)) + ((X.mk || []).length ? 14 : 0) + (ST[ST.length - 1].ly && !hasLab ? 16 : 0);
   const end = Math.max(0.25, ...ST.map(st => Math.max(0, ...st.V.map(evs => evs.length ? evs[evs.length - 1].t + evs[evs.length - 1].d : 0))));
   const tset = new Set([0]);
   ST.forEach(st => st.P.forEach(L => L.forEach(p => tset.add(+p.t.toFixed(4)))));
@@ -37476,8 +38292,10 @@ function psRender(X, opt) {
   const times = Array.from(tset).filter(t => t < end - 1e-6).sort((a, b) => a - b);
   const head = 44 + nks * 8.5 + 32;
   const XP = {}; let x = head; const bars = [];
-  const minStep = opt.minStep || 21;
+  const minStep = opt.minStep || X.ms || 21;
+  const lyW = w => { let a = 0; for (const c of w) a += 'ıiljtfrIİ.,;:’\'!'.includes(c) ? 3.7 : 'mwMW'.includes(c) ? 10.2 : c !== c.toLowerCase() ? 8.4 : 6.8; return a; }, lyL = (X.ly || []).map(([si, L]) => ({ si: si, L: L.filter(l => l[1]), i: 0, x: -1e9, w: 0 }));
   times.forEach((t, k) => {
+    for (const Y of lyL) { const l = Y.L[Y.i]; if (!l || Math.abs(l[0] - t) > 1e-3) continue; const w = lyW(l[1]), nx = Y.x + (Y.w + w) / 2 + (Y.c ? 13 : 7); if (Y.x > -1e8 && x + 12 < nx) x = nx - 12; Y.x = x + 12; Y.w = w; Y.c = l[2]; Y.i++; }
     XP[t] = x + 12;
     const nt = k + 1 < times.length ? times[k + 1] : end;
     x += Math.max(minStep, 15 + 25 * Math.sqrt(Math.max(0.125, nt - t)));
@@ -37496,6 +38314,7 @@ function psRender(X, opt) {
     if (st.clef === 'T') s += `<path d="${GL.gclef.d}" transform="translate(16,${(st.top + 30 + 190 * KC).toFixed(1)}) scale(${KC.toFixed(4)})" fill="${INK}"/>`;
     else if (st.clef === 'A' || st.clef === 'Te') s += nzCclef(st);
     else s += `<path d="${GL.fclef.d}" transform="translate(15,${(st.top + 10 + 567 * KC).toFixed(1)}) scale(${KC.toFixed(4)})" fill="${INK}"/>`;
+    if (st.t8) s += `<text x="27" y="${st.top + 64}" font-size="11" font-style="italic" font-weight="700" text-anchor="middle" fill="${INK}">8</text>`;
     s += knKeySig({ sig: st.sig, nks: nkOf(st.sig) }, st);
     if (!X.noTime) { const tx = 44 + nks * 8.5 + 12; s += `<text x="${tx}" y="${st.top + 19}" font-size="20" font-weight="bold" text-anchor="middle" fill="${INK}">${tm.n}</text><text x="${tx}" y="${st.top + 39}" font-size="20" font-weight="bold" text-anchor="middle" fill="${INK}">${tm.d}</text>`; }
   }
@@ -37515,6 +38334,7 @@ function psRender(X, opt) {
     const mstarts = [{ x: head - 6, n: pick ? null : m0 }].concat(bars.map((b, i) => ({ x: b.x, n: (pick ? m0 + 1 : m0 + 1) + i })));
     for (const ms of mstarts) if (ms.n != null && ms.n > 0) s += `<text x="${ms.x + 3}" y="${yTop - 8}" font-size="10" fill="#7a6a48" font-family="system-ui,sans-serif">${ms.n}</text>`;
   }
+  const bgOf = t => { const mi = Math.floor((t - pick) / m + 1e-6); let r = t - pick - mi * m, i = 0; for (const g of X.bg) { if (r < g - 1e-6) break; r -= g; i++; } return mi * 16 + i; };
   const measOf = t => t < pick - 1e-6 ? -1 : Math.floor((t - pick) / m + 1e-6);
   // sesler
   for (const st of ST) {
@@ -37575,8 +38395,8 @@ function psRender(X, opt) {
           const yTip = up ? srt[0].y - 32 : srt[srt.length - 1].y + 32;
           p._st = { x: up ? xx + 5.4 : xx - 5.4, y0: up ? srt[srt.length - 1].y : srt[0].y, y1: yTip, up: up, yEnd: up ? srt[0].y : srt[srt.length - 1].y };
           if (p.vd < 1) {
-            const gsz = (tm.n === 4 && tm.d === 4 && p.vd >= 0.5 - 1e-6 && !p.tup) ? 2 : beat;
-            const bt = Math.floor((p.t - pick + 1e-6 + 64 * gsz) / gsz);
+            const gsz = X.bg ? beat : (tm.n === 4 && tm.d === 4 && p.vd >= 0.5 - 1e-6 && !p.tup) ? 2 : beat;
+            const bt = X.bg ? bgOf(p.t) : Math.floor((p.t - pick + 1e-6 + 64 * gsz) / gsz);
             const g = groups[groups.length - 1], prev = g && g.list[g.list.length - 1];
             if (g && g.bt === bt && g.mi === measOf(p.t) && prev && Math.abs(prev.t + prev.d - p.t) < 1e-6 && !!prev.tup === !!p.tup && !(gsz === 2 && g.list.some(n => n.vd < 0.5 - 1e-6))) g.list.push(p);
             else groups.push({ bt: bt, mi: measOf(p.t), list: [p] });
@@ -37610,6 +38430,7 @@ function psRender(X, opt) {
           continue;
         }
         const up = Lg.some(n => n._sh) ? vi === 0 : Lg.filter(n => n._st.up).length >= Lg.length / 2;
+        Lg.forEach(n => { n._up = up; });
         const xs = Lg.map(n => { const x0 = xAt(n.t); return up ? x0 + 5.4 : x0 - 5.4; });
         // ortak yön: kirişteki bütün notalar aynı yöne bakar
         const ends = Lg.map(n => up ? Math.min(...n.ps.map(q => kpY(q, st))) : Math.max(...n.ps.map(q => kpY(q, st))));
@@ -37633,6 +38454,13 @@ function psRender(X, opt) {
       }
     });
   }
+  // hece bağları (9.3): saplar yukarıdaysa altta, değilse üstte
+  for (const [si, t0, t1] of X.sl || []) {
+    const st = ST[si], N = [].concat(...st.P).filter(p => !p.hide && p.ps.length && p.t >= t0 - 1e-6 && p.t <= t1 + 1e-6).sort((a, b) => a.t - b.t); if (N.length < 2) continue;
+    const isUp = n => n._up != null ? n._up : n._st ? n._st.up : true, lo = N.every(isUp), dr = lo ? 1 : -1, hy = n => { const y = n.ps.map(q => kpY(q, st)); return lo ? Math.max(...y) : Math.min(...y, isUp(n) && n._st ? n._st.y1 : 1e9); };
+    const x0 = xAt(N[0].t), x1 = xAt(N[N.length - 1].t), y0 = hy(N[0]) + dr * 8, y1 = hy(N[N.length - 1]) + dr * 8, ex = lo ? Math.max(...N.map(hy)) : Math.min(...N.map(hy)), yc = 2 * (ex + dr * 13) - (y0 + y1) / 2;
+    s += `<path d="M${x0.toFixed(1)},${y0.toFixed(1)} Q${((x0 + x1) / 2).toFixed(1)},${yc.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}" fill="none" stroke="${INK}" stroke-width="1.3"/>`;
+  }
   // çözümleme satırı
   if (hasLab) {
     let lastKey = null;
@@ -37650,6 +38478,14 @@ function psRender(X, opt) {
         s += romanSvg(str === 'I64' || str === 'i64' ? Object.assign({}, lab, { cad64: true }) : lab, xx, labY + 4, INK, 13);
       } catch (e) { s += `<text x="${xx}" y="${labY}" font-size="12" text-anchor="middle" fill="${INK}">${esc(str)}</text>`; }
     }
+  }
+  for (const Y of lyL) {
+    const y = ST[Y.si].top + Math.max(40, ST[Y.si].loY) + 22;
+    Y.L.forEach(([t, w, c, e], i) => {
+      const x0 = xAt(t), r = x0 + lyW(w) / 2, n = Y.L[i + 1]; s += `<text x="${x0}" y="${y}" font-size="12" text-anchor="middle" fill="${INK}" font-family="system-ui,sans-serif">${esc(w)}</text>`;
+      if (c && n) { const m = (r + xAt(n[0]) - lyW(n[1]) / 2) / 2; s += `<path d="M${(m - 2.6).toFixed(1)},${y - 4} h5.2" stroke="${INK}" stroke-width="1.1"/>`; }
+      else if (e > t + 1e-6) { const x1 = xAt(e) + 5; if (x1 > r + 8) s += `<path d="M${(r + 3).toFixed(1)},${y - 1} H${x1.toFixed(1)}" stroke="${INK}" stroke-width="0.9"/>`; }
+    });
   }
   for (const mk of X.mk || []) s += `<text x="${xAt(mk[0])}" y="${HH - 6}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#5b3f0e" font-family="system-ui,sans-serif">${esc(JL(mk[1]))}</text>`;
   for (const b of X.br || []) {
@@ -38687,6 +39523,10 @@ const PXP = [
     st: pxpRange('hd', 6, 16).concat([['R', '#/list', ['Armoni alıştırmaları', 'Harmony exercises']]]).concat(pxpRange('kd', 0, 8)).concat([['R', '#/kp', ['Kontrpuan alıştırmaları', 'Counterpoint exercises']]]).concat(pxpRange('form', 0, 8)) },
   { id: 'tarih', ic: 'hist', t: ['Müzik tarihi', 'Music history'], s: ['İlk Çağ’dan günümüze dönemler, Anadolu ve Türkiye, konular ve eğitimler', 'The periods from Antiquity to today, Anatolia and Türkiye, topics and drills'],
     st: pxpRange('mh', 0, 21).concat([['T', 'mh', 'donem'], ['T', 'mh', 'uslup'], ['T', 'mh', 'kronoloji'], ['T', 'mh', 'sanat'], ['T', 'mh', 'dinle']]) },
+  { id: 'beste', ic: 'pen', t: ['Besteciliğe giriş', 'Introduction to composition'], s: ['Ezgi, söz ve prozodi, küçük formlar, koro ve orkestra için yazı', 'Melody, words and prosody, small forms, writing for choir and orchestra'],
+    st: [['L', 'tt', 'ezgi'], ['R', '#/temel/ezgi', ['Ezgi Yaz', 'Write a Melody']], ['L', 'form', 'motif'], ['L', 'form', 'cumle'], ['L', 'form', 'periyot'], ['R', '#/form/calisma', ['Form çalışmaları: tema ve form yazma', 'Form exercises: writing themes and forms']],
+      ['L', 'tt', 'prozodi'], ['R', '#/temel/sarki', ['Şarkı Yaz', 'Write a Song']], ['L', 'hd', 'susluezgi'], ['L', 'form', 'kucuk'], ['L', 'form', 'sarki'], ['L', 'tt', 'koroduz'], ['R', '#/temel/koro', ['Koro Düzenlemesi', 'Choral Arranging']],
+      ['L', 'tt', 'yayli'], ['L', 'tt', 'nefesli'], ['L', 'tt', 'orkteknik'], ['R', '#/temel/orkestra', ['Orkestraya Aktarma', 'Scoring for Orchestra']], ['L', 'hd', 'duzenleme']] },
   { id: 'caz', ic: 'note', t: ['Caza giriş', 'Introduction to jazz'], s: ['Akor sembolleri, akor-dizi, ii–V–I ve eşlik', 'Chord symbols, chord-scale, ii–V–I and play-along'],
     st: pxpRange('jazz', 0, 8).concat([['T', 'jazz', 'sembol'], ['T', 'jazz', 'dizi'], ['T', 'jazz', 'analiz'], ['R', '#/caz/klavye', ['Klavyede dizilim', 'Voicings at the keyboard']], ['R', '#/caz/eslik', ['Eşlik (play-along)', 'Play-along']]]) },
   { id: 'tm', ic: 'drum', t: ['Türk müziğine giriş', 'Introduction to Turkish music'], s: ['Ses sistemi, makam ve usul; çeşni, makam ve usul kulağı', 'The pitch system, makam and usul; çeşni, makam and usul ear training'],
@@ -38787,6 +39627,8 @@ function mxMidi(meta, parts) {
       if (prev && prev.tie && Math.abs(prev.t + prev.d - n.t) < 1e-6 && prev.m === H.midi(n.p)) { prev.d += n.d; prev.tie = !!n.tieNext; return; }
       notes.push({ t: n.t, d: n.d, m: H.midi(n.p), tie: !!n.tieNext });
     });
+    v.notes.forEach(n => { if (n.p) (n.ch || []).forEach(q => notes.push({ t: n.t, d: n.d, m: H.midi(q) })); });   // akor sesleri (9.3)
+    notes.sort((a, b) => a.t - b.t);
     if (!notes.length) return;
     if (ch === 9) ch++;
     tracks.push({ name: pt.name + (pt.voices.length > 1 ? ' ' + (vi + 1) : ''), ch: ch++, prog: pt.prog || 0, notes: notes });

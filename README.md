@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 9.2).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 9.3).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 9.3’te yeni: **Şarkı Yaz** (Temel Teori: bir dizeye ezgi yazma; heceler ve Türkçe sözcük vurgusu kendiliğinden işaretlenir, yedi ölçüde vurguya uyan ritim ve ezgi önerilir; hece hece düzenleme, prozodi denetimi, akor ve piyano eşliği, şarkı saklama, sözlü MusicXML ve MIDI); **Koro Düzenlemesi** (*Üsküdar’a Gider İken*, *Neşeye Övgü*, *Frère Jacques* ya da kendi şarkınız; SA, SSA, SAB, SATB, TTBB; akorlu, uzun seslerle, dem sesli, ritimli bas ve kanon dokuları; alan, çaprazlanma, paralel ve atlama denetimi, koro sesiyle ses ses çalışma); iki yeni ders (**Söz ve ezgi: prozodi**, **Koro için düzenleme**); Öğrenme Yolları’nda **Besteciliğe giriş**.
 
 Sürüm 9.2’de yeni: **Gerçek çalgı sesleri** (orkestra çalgıları, org, klavsen, gitar ve koro; Temel Teori › Çalgı Sesleri’nde bölgeler, tanınmış sololar ve karşılaştırma; armoni ve kontrpuan çalışmaları org, koro, yaylı ya da üflemeli sesiyle dinlenebilir); **Çalgı Tanıma** kulak eğitimi (aile, tek çalgı, ikili); **Orkestraya Aktarma** (Bach, Mozart, Schumann, Satie ve Chopin’den beş parçayı çalgılara dağıtma: alan, denge, bas ve aralık denetimi, aktarımlı partisyon, dinleme, MusicXML ve MIDI); Müzik Tarihi’nde dört yeni ders (**opera tarihi, çalgıların tarihi, popüler müzik ve Anadolu rock, film müziği**), Gregoryen ilahiden Schönberg’e 26 dinleme alıntısı ve altı dönemli Dinleyerek dönem eğitimi; besteci dizininde çalgı yapımcıları, popüler müzik ve film müziği adları.
 
@@ -100,4 +102,5 @@ Uygulama ücretsizdir ve reklam içermez. İçindeki üçüncü taraf malzemeler
 - Piyano örnekleri: TimGM6mb SoundFont (Tim Brechbill), GNU GPL sürüm 2
 - Çalgı sesleri: FluidR3 GM SoundFont (Frank Wen), [MIDI.js Soundfonts](https://github.com/gleitz/midi-js-soundfonts) (Benjamin Gleitzman) üzerinden, CC BY 3.0
 - Nota alıntıları (yapıtlar kamu malıdır): [DCML derlemeleri](https://github.com/DCMLab) (EPFL) ve Craig Stuart Sapp’ın [Joplin](https://github.com/craigsapp/joplin-rags) ve [Chopin](https://github.com/craigsapp/chopin-preludes) kodlamaları, CC BY-NC-SA 4.0; [Josquin Research Project](https://github.com/josquin-research-project/jrp-scores) (Stanford), CC BY-NC 4.0; [music21](https://github.com/cuthbertLab/music21) derlemi
+- *Üsküdar’a Gider İken* (Koro Düzenlemesi): [SymbTr](https://github.com/MTG/SymbTr) Türk makam müziği derlemi (M. Kemal Karaosmanoğlu, Music Technology Group), CC BY-NC-SA 4.0; kısaltıldı ve çok seslendirildi
 - Bach koralleri: Craig Stuart Sapp, KernScores / bach-370-chorales
