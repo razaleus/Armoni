@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 9.1).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 9.2).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 9.2’de yeni: **Gerçek çalgı sesleri** (orkestra çalgıları, org, klavsen, gitar ve koro; Temel Teori › Çalgı Sesleri’nde bölgeler, tanınmış sololar ve karşılaştırma; armoni ve kontrpuan çalışmaları org, koro, yaylı ya da üflemeli sesiyle dinlenebilir); **Çalgı Tanıma** kulak eğitimi (aile, tek çalgı, ikili); **Orkestraya Aktarma** (Bach, Mozart, Schumann, Satie ve Chopin’den beş parçayı çalgılara dağıtma: alan, denge, bas ve aralık denetimi, aktarımlı partisyon, dinleme, MusicXML ve MIDI); Müzik Tarihi’nde dört yeni ders (**opera tarihi, çalgıların tarihi, popüler müzik ve Anadolu rock, film müziği**), Gregoryen ilahiden Schönberg’e 26 dinleme alıntısı ve altı dönemli Dinleyerek dönem eğitimi; besteci dizininde çalgı yapımcıları, popüler müzik ve film müziği adları.
 
 Sürüm 9.1’de yeni: **Klavye Armonisi** (Armoni sekmesi: kadansları, yedili akorları ve şifreli bası ekrandaki ya da MIDI klavyede çalma; eksik, fazla ve bas sesi için geri bildirim); **Ezgi Yaz** (Temel Teori, kompozisyona giriş: verilen tonda ezgi yazma, 13 ezgi kuralının tek tek denetimi, örnek ezgiler); **Şeflik ve koro yönetimi** dersi ve hareketli **Şeflik Kalıpları** (2/4, 3/4, 4/4, 6/8 ve aksak 5/8, 7/8, 9/8); Müzik Tarihi › Konular’a **Müzik estetiği ve felsefesi** ile **Dünya müzikleri** dersleri; kulak eğitiminde **Atonal Kümeler** ve **Tını ve Spektrum**. Telefonda ana sayfa başlığının kesilmesi düzeltildi. (9.0 ayrı yayımlanmadı; içeriği bu sürümdedir.)
 
@@ -90,3 +92,12 @@ Her cihaz kendi ilerlemesini saklar. Cihaz değiştirirken uygulamadaki **Araçl
 ## Yeni sürüm yükleme
 
 Depodaki `index.html`, `sw.js`, `manifest.webmanifest`, `version.json`, simgeler ve APK dosyasını yenileriyle değiştirin. Açık olan uygulamalar yeni sürümü bir sonraki açılışta alır. `version.json` dosyası uygulamanın güncelleme uyarısını besler; sürüm numarası ve kısa notlar buradan okunur.
+
+## Üçüncü taraf içerikler ve lisansları
+
+Uygulama ücretsizdir ve reklam içermez. İçindeki üçüncü taraf malzemeler kısaltılıp uyarlanmıştır:
+
+- Piyano örnekleri: TimGM6mb SoundFont (Tim Brechbill), GNU GPL sürüm 2
+- Çalgı sesleri: FluidR3 GM SoundFont (Frank Wen), [MIDI.js Soundfonts](https://github.com/gleitz/midi-js-soundfonts) (Benjamin Gleitzman) üzerinden, CC BY 3.0
+- Nota alıntıları (yapıtlar kamu malıdır): [DCML derlemeleri](https://github.com/DCMLab) (EPFL) ve Craig Stuart Sapp’ın [Joplin](https://github.com/craigsapp/joplin-rags) ve [Chopin](https://github.com/craigsapp/chopin-preludes) kodlamaları, CC BY-NC-SA 4.0; [Josquin Research Project](https://github.com/josquin-research-project/jrp-scores) (Stanford), CC BY-NC 4.0; [music21](https://github.com/cuthbertLab/music21) derlemi
+- Bach koralleri: Craig Stuart Sapp, KernScores / bach-370-chorales
