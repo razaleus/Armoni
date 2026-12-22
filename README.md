@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 9.3).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 9.4).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 9.4’te yeni: **Duraklat, devam ettir, durdur** (dinlenen her örnekte altta çıkan küçük oynatıcı); **Müzik İşaretleri Albümü** (nüans, süsleme, artikülasyon, anahtar, tekrar ve daha fazlası: 124 işaret; çizimi, okunuşu, çalınışı ve sesi; sözlük maddelerinde de görseller ve *İşaret tanıma* eğitimi); armoni çözümlemesi ve yazı alıştırmalarında **Ödevi sıfırla**; her sayfada **Ana sayfa** düğmesi; **Konservatuvar 3. ve 4. sınıf** öğrenme yolları; form terimlerinde *mükemmel tam kadans* (perfect authentic cadence, PAC); büyüteçten açılan arama artık kendi sayfasında.
 
 Sürüm 9.3’te yeni: **Şarkı Yaz** (Temel Teori: bir dizeye ezgi yazma; heceler ve Türkçe sözcük vurgusu kendiliğinden işaretlenir, yedi ölçüde vurguya uyan ritim ve ezgi önerilir; hece hece düzenleme, prozodi denetimi, akor ve piyano eşliği, şarkı saklama, sözlü MusicXML ve MIDI); **Koro Düzenlemesi** (*Üsküdar’a Gider İken*, *Neşeye Övgü*, *Frère Jacques* ya da kendi şarkınız; SA, SSA, SAB, SATB, TTBB; akorlu, uzun seslerle, dem sesli, ritimli bas ve kanon dokuları; alan, çaprazlanma, paralel ve atlama denetimi, koro sesiyle ses ses çalışma); iki yeni ders (**Söz ve ezgi: prozodi**, **Koro için düzenleme**); Öğrenme Yolları’nda **Besteciliğe giriş**.
 
