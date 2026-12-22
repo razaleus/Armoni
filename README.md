@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 9.4).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 9.5).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 9.5’te yeni: ana sayfada **Bestecilik ve Kompozisyon** sekmesi: sekiz ünitede **37 ders** (fikir ve süreç, form kurmak, doku ve eşlik, söz–şarkı–koro, çalgılar için yazmak, 20. ve 21. yüzyıl teknikleri, Türk müziğiyle bestelemek, film–oyun müziği ve meslek); yazma araçları **Motif Laboratuvarı** (17 dönüşüm), **Eşlik Yazıcı** (16 kalıp), **Söz Atölyesi** (hece, durak, kafiye ve redif çözümlemesi), **Form Planlayıcı**, **Ritim Laboratuvarı**, **Sahne Zamanlama** ve **Müzikal Zar**; 36 kısıtlı **ödev**, **Beste Defteri**, üç eğitim ve 85 terimlik sözlük. *Ezgi Yaz*, *Şarkı Yaz*, *Koro Düzenlemesi* ve *Orkestraya Aktarma* Temel Teori’den bu sekmeye taşındı (eski bağlantılar çalışır). Yedek dosyası artık müzik tarihi ilerlemesini, şarkıları, koro ve orkestra çalışmalarını, öğrenme yollarını ve beste defterini de içerir.
 
 Sürüm 9.4’te yeni: **Duraklat, devam ettir, durdur** (dinlenen her örnekte altta çıkan küçük oynatıcı); **Müzik İşaretleri Albümü** (nüans, süsleme, artikülasyon, anahtar, tekrar ve daha fazlası: 124 işaret; çizimi, okunuşu, çalınışı ve sesi; sözlük maddelerinde de görseller ve *İşaret tanıma* eğitimi); armoni çözümlemesi ve yazı alıştırmalarında **Ödevi sıfırla**; her sayfada **Ana sayfa** düğmesi; **Konservatuvar 3. ve 4. sınıf** öğrenme yolları; form terimlerinde *mükemmel tam kadans* (perfect authentic cadence, PAC); büyüteçten açılan arama artık kendi sayfasında.
 
