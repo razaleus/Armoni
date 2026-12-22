@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 8.9).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 9.1).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 9.1’de yeni: **Klavye Armonisi** (Armoni sekmesi: kadansları, yedili akorları ve şifreli bası ekrandaki ya da MIDI klavyede çalma; eksik, fazla ve bas sesi için geri bildirim); **Ezgi Yaz** (Temel Teori, kompozisyona giriş: verilen tonda ezgi yazma, 13 ezgi kuralının tek tek denetimi, örnek ezgiler); **Şeflik ve koro yönetimi** dersi ve hareketli **Şeflik Kalıpları** (2/4, 3/4, 4/4, 6/8 ve aksak 5/8, 7/8, 9/8); Müzik Tarihi › Konular’a **Müzik estetiği ve felsefesi** ile **Dünya müzikleri** dersleri; kulak eğitiminde **Atonal Kümeler** ve **Tını ve Spektrum**. Telefonda ana sayfa başlığının kesilmesi düzeltildi. (9.0 ayrı yayımlanmadı; içeriği bu sürümdedir.)
 
 Sürüm 8.9’da yeni: **Genel arama** (ana sayfadaki büyüteçle bütün derslerin metinlerinde, Müzik Sözlüğü’nde ve besteci dizininde arama); müzik tarihi derslerinde **besteci adlarına dokununca** kısa bilgi, dizine ve zaman çizelgesine geçiş; **Öğrenme Yolları** (müziğe başlangıç, yetenek sınavı, konservatuvar 1. ve 2. sınıf, müzik tarihi, caz, Türk müziği; ilerlemeli adımlar); erişilebilirlik: **yüksek kontrast teması** ve nota çizimlerine ekran okuyucu açıklamaları.
 

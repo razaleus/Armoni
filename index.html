@@ -1147,6 +1147,28 @@ html.light .ks-key.bk{background:#3a352e;color:#fff}
 html.hc{--bg:#000;--bg2:#000;--panel:#0c0c0c;--panel2:#181818;--line:#8c8c8c;--text:#fff;--muted:#e4dfd4;--dim:#cfc9bd;--gold:#ffd27a;--gold2:#ffe7b3;--gold3:#e3aa3d}
 html.hc :focus-visible{outline:3px solid #ffd27a !important;outline-offset:2px}
 html.hc .btn,html.hc .tile,html.hc .card,html.hc .mtab,html.hc .chip,html.hc .seg{border-color:#9a9a9a}
+/* Şeflik Kalıpları (9.1) */
+.ttsef-svg{max-width:320px;margin:4px auto 0}
+.ttsef-svg svg{display:block;width:100%;height:auto}
+/* Klavye Armonisi (9.1) */
+.hdk-prog{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 4px;font-size:calc(17px*var(--fs,1));font-weight:650}
+.hdk-ch{padding:2px 6px;border-radius:8px;border:1px solid transparent}
+.hdk-ch.cur{border-color:var(--gold);color:var(--gold2);background:rgba(227,185,95,.12)}
+.hdk-ch.done{color:var(--muted)}
+.hdk-ch sup{font-size:calc(10.5px*var(--fs,1));margin-left:1px}
+.hdk-fb{margin-top:6px}
+.hdk .jzk-wrap{margin:6px 0 4px}
+/* Ezgi Yaz (9.1) */
+.tte-r{list-style:none;padding:0;margin:6px 0 0;font-size:calc(13.5px*var(--fs,1))}
+.tte-r li{padding:3px 0}
+.tte-r li.ok{color:var(--ok)}
+.tte-r li.bad{color:var(--err)}
+.tte .jzk-wrap{margin:6px 0 4px}
+.ttsef-k{display:grid;grid-template-columns:repeat(4,1fr)}
+.tte .row2 .btn,.hdk .row2 .btn{margin:0}
+/* 9.1: ana sayfa üst çubuğu — başlık kesilmesin (iki satıra iner), simgeler geri düğmesiyle aynı boyda */
+.topbar .icon-btn svg{width:22px;height:22px}
+@media (max-width:560px){.topbar .tb-logo + h1{white-space:normal;font-size:calc(15px*var(--fs,1));line-height:1.16;max-height:2.4em}}
 
 </style>
 </head>
@@ -5479,7 +5501,7 @@ window.KontrpuanData.SOL = {"kp1-1":"{\"rh\":[],\"p\":[[\"A4\"],[\"D5\"],[\"C5\"
 (function () {
 'use strict';
 const H = window.Harmony, D = window.ArmoniData, GL = window.GLYPHS, AS = window.ASSETS || {};
-const APP = 'ProjectX Müzik Topluluğu Müzik Çalışma Rehberi', APP_EN = 'ProjectX Music Community Music Study Guide', VERSION = '8.9';
+const APP = 'ProjectX Müzik Topluluğu Müzik Çalışma Rehberi', APP_EN = 'ProjectX Music Community Music Study Guide', VERSION = '9.1';
 function appName() { return _L === 'en' ? APP_EN : APP; }
 const VOICES = H.VOICES, VTR = H.VTR;
 const VCOL = { S: '#c0392b', A: '#1e8449', T: '#1f5fa8', B: '#7d3c98' };
@@ -5617,7 +5639,7 @@ function setLang(l) {
 /* ------------------------------------------------------------------ */
 const app = document.getElementById('app');
 const routes = [
-  [/^\/$/, viewHome], [/^\/list$/, viewList], [/^\/topic\/([\w-]+)$/, viewTopic], [/^\/ex\/([\w-]+)$/, viewExercise],
+  [/^\/$/, viewHome], [/^\/kulak\/(atonal|tini)$/, viewKlTrain], [/^\/list$/, viewList], [/^\/topic\/([\w-]+)$/, viewTopic], [/^\/ex\/([\w-]+)$/, viewExercise],
   [/^\/rules$/, viewRules], [/^\/refs$/, viewRefs], [/^\/settings$/, viewSettings], [/^\/about$/, viewAbout],
   [/^\/custom$/, viewCustom], [/^\/custom\/new$/, viewCustomNew], [/^\/sifre$/, viewSifre],
   [/^\/rehber$/, () => { store.homeTab = 'rehber'; save(true); viewHome(); }], [/^\/rehber\/([\w-]+)$/, viewGdSec],
@@ -5625,7 +5647,7 @@ const routes = [
   [/^\/kpd$/, viewKdHub], [/^\/kpd\/dersler\/([a-z])$/, viewKdLessons], [/^\/kpd\/ders\/([\w-]+)$/, viewKdLesson], [/^\/kpd\/sozluk$/, viewKdGloss], [/^\/kpd\/kaynak$/, viewKdRefs], [/^\/kp\/stretto$/, viewStretto], [/^\/hata$/, viewHb], [/^\/modulasyon$/, viewModPlan],
   [/^\/kp\/custom$/, viewKpCustom], [/^\/kp\/custom\/(new|edit)\/?([\w-]*)$/, viewKpCustomEdit],
   [/^\/kp$/, viewKpList], [/^\/kp\/t\/([\w-]+)$/, viewKpTopic], [/^\/kp\/ex\/([\w-]+)$/, viewKpEx], [/^\/kp\/rules$/, viewKpRules], [/^\/kp\/refs$/, viewKpRefs],
-  [/^\/yedek$/, viewBackup], [/^\/temel$/, viewTtHub], [/^\/temel\/dersler\/(n|d|a|o|k)$/, viewTtLessons], [/^\/temel\/akustik$/, viewTtAkustik], [/^\/temel\/dersler\/m$/, () => location.replace('#/tarih')], [/^\/temel\/tarih$/, () => location.replace('#/tarih/cizelge')], [/^\/temel\/tarih\/(\w+)$/, pid => location.replace('#/tarih/cizelge/' + ({ yirminci: 'modern' }[pid] || pid))],
+  [/^\/yedek$/, viewBackup], [/^\/temel$/, viewTtHub], [/^\/temel\/dersler\/(n|d|a|o|k)$/, viewTtLessons], [/^\/temel\/akustik$/, viewTtAkustik], [/^\/temel\/seflik$/, viewTtSeflik], [/^\/temel\/ezgi$/, viewTtEzgi], [/^\/armoni\/klavye$/, viewHdKlavye], [/^\/temel\/dersler\/m$/, () => location.replace('#/tarih')], [/^\/temel\/tarih$/, () => location.replace('#/tarih/cizelge')], [/^\/temel\/tarih\/(\w+)$/, pid => location.replace('#/tarih/cizelge/' + ({ yirminci: 'modern' }[pid] || pid))],
   [/^\/tarih$/, viewMhHub], [/^\/tarih\/dersler\/(d|t|k)$/, u => crsLessons(MH_C, u)], [/^\/tarih\/ders\/([\w-]+)$/, id => crsLesson(MH_C, id)], [/^\/tarih\/egitim\/(\w+)$/, viewMhTrain], [/^\/tarih\/cizelge$/, () => viewMhTimeline()], [/^\/tarih\/cizelge\/(\w+)$/, viewMhTimeline], [/^\/tarih\/kisiler$/, viewMhPeople], [/^\/tarih\/kisi\/(\w+)$/, viewMhPerson], [/^\/yol$/, viewPaths], [/^\/yol\/(\w+)$/, viewPath], [/^\/tarih\/kaynak$/, viewMhRefs], [/^\/kulak\/sinav$/, viewKsHub], [/^\/kulak\/sinav\/(\w+)$/, viewKs], [/^\/temel\/ders\/([\w-]+)$/, viewTtLesson], [/^\/temel\/egitim\/(\w+)$/, viewTtTrain], [/^\/temel\/yaz\/(\w+)$/, viewTtWrite], [/^\/temel\/cember$/, viewTtCircle], [/^\/temel\/sozluk$/, viewTtGloss], [/^\/temel\/kaynak$/, viewTtRefs], [/^\/armoni$/, viewHdHub], [/^\/armoni\/dersler\/(a|b|c|d|s|u|r)$/, viewHdLessons], [/^\/armoni\/ders\/([\w-]+)$/, viewHdLesson], [/^\/armoni\/kaynak$/, viewHdRefs], [/^\/armoni\/sozluk$/, viewHdGloss], [/^\/ilerleme$/, viewProgress], [/^\/odevler$/, viewClass], [/^\/odevler\/yeni$/, viewClassNew], [/^\/odevler\/g\/([\w-]+)$/, viewClassGot], [/^\/odevler\/o\/([\w-]+)$/, viewClassOwn], [/^\/odev$/, viewOdev], [/^\/zayif$/, viewWeak], [/^\/kulak$/, viewEar], [/^\/kulak\/(\w+)$/, viewEarMode],
   [/^\/pop$/, viewPop], [/^\/pop\/(\w+)$/, viewPopMode], [/^\/paket$/, viewPacks], [/^\/paket\/yeni$/, viewPackNew], [/^\/paket\/([\w-]+)$/, viewPack],
   [/^\/sonuc\/(\d+)$/, viewResult], [/^\/al\/(.+)$/, viewImportLink], [/^\/koral$/, viewKoral], [/^\/koral\/([\w-]+)$/, viewKoralEx],
@@ -5798,6 +5820,7 @@ function armoniHomeSections(total) {
     ['pen', _T(1284), _T(1304), '#/custom'],
     ['note', _T(1305), _T(1306), '#/koral'],
     ['sigma', _T(1307), _T(1308), '#/analiz'],
+    ['play', J('Klavye Armonisi', 'Keyboard Harmony'), J('Kadans, yedili ve şifreli bası klavyede çal; MIDI desteği', 'Play cadences, sevenths and figured bass at the keyboard; MIDI support'), '#/armoni/klavye'],
     ['eye', J('Hata Bulma', 'Error Detection'), J('Dört sesli yazımdaki hataları bul', 'Find the mistakes in a four-part setting'), '#/hata'],
     ['compass', J('Modülasyon Planlayıcı', 'Modulation Planner'), J('Ortak akorla yakın tona: planla, denetle, dört seste yaz', 'To a related key by a pivot chord: plan, check, write in four parts'), '#/modulasyon'],
     ['bulb', _T(1293), _T(1294), '#/zayif?a']]);
@@ -5834,6 +5857,8 @@ function homeExtra(tab) {
     ['eye', J('Hata Bulma', 'Error Detection'), J('Notadan farklı çalınan sesi bul', 'Find the note played differently'), '#/kl/hata'],
     ['sigma', J('Çevrim Tanıma', 'Inversion Recognition'), J('Üç sesli ve yedili akor çevrimleri', 'Triad and seventh-chord inversions'), '#/kl/cevrim'],
     ['sigma', J('Modülasyon', 'Modulation'), J('Hangi yakın tona geçildi?', 'Which related key did it move to?'), '#/kl/mod'],
+    ['sigma', J('Atonal Kümeler', 'Atonal Sets'), J('Üç ve dört sesli kümeleri Forte adıyla tanı', 'Recognize trichords and tetrachords by Forte name'), '#/kulak/atonal'],
+    ['ear', J('Tını ve Spektrum', 'Timbre and Spectrum'), J('Doğuşkan yapısından tınıyı tanı', 'Recognize timbre from its harmonics'), '#/kulak/tini'],
     ['ear', J('Yetenek Sınavı Hazırlığı', 'Entrance Exam Prep'), J('Ses ve ezgi tekrarı, ritim, çok seslilik; deneme sınavı', 'Pitch and melody echo, rhythm, polyphony; mock exam'), '#/kulak/sinav'],
     ['list', _T(1329), _T(1330), '#/kulak']
   ] : [
@@ -7325,11 +7350,12 @@ function viewAbout() {
   pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Uygulama', 'The app')}</h3><p>${J('Bu rehber; armoni, kontrpuan, form bilgisi, kulak eğitimi, caz ve Türk müziği çalışmak için hazırlandı. Armoni bölümünde verilen bas (şifreli bas) ya da verilen soprano üzerine dört sesli yazı yazarsınız; kontrpuan bölümünde Fux’un tür kontrpuanından kanon, envansiyon ve füg sergisine kadar çalışırsınız. Uygulama çözümünüzü konservatuvar kitaplarındaki kurallara göre denetler, her hatayı nedeni ve düzeltme yoluyla açıklar.', 'This guide is for studying harmony, counterpoint, musical form, ear training, jazz and Turkish music. In the harmony section you write four-part harmony over a given bass (figured bass) or a given soprano; in the counterpoint section you work from Fux’s species counterpoint up to canon, invention and fugal exposition. The app checks your solution against the rules of conservatory textbooks and explains each error with its reason and a fix.')}</p><p>${J('Form Bilgisi, İleri Armoni, 20. Yüzyıl Armonisi, Caz ve Türk Müziği bölümlerinde dersler, eğitimler ve çalışmalar bulunur; dersler Türkçe ve uluslararası akademik kaynaklara dayanır ve her bölümün kaynakçası uygulamadadır. Araçlar sekmesinde tekrar kartları, çalışma kâğıtları, sınav modu ve yedekleme yer alır.', 'The Form, Advanced Harmony, 20th-Century Harmony, Jazz and Turkish Music sections contain lessons, drills and exercises; the lessons draw on Turkish and international academic sources, and each section’s bibliography is in the app. The Tools tab holds review cards, worksheets, exam mode and backup.')}</p><p>${J('Tüm içerik cihazınızda çalışır; internet bağlantısı gerekmez.', 'Everything runs on your device; no internet connection is needed.')}</p><p class="muted" style="font-size:calc(12.5px*var(--fs,1))">${J('Bach koralleri', 'Bach chorales')}: J. S. Bach, 371 Vierstimmige Choralgesänge; ${J('dijital kodlama', 'digital encoding')} Craig Stuart Sapp (KernScores, bach-370-chorales). ${J('AEU değiştirme işaretlerinin çizimi', 'AEU accidental outlines')}: Bravura (Steinberg Media Technologies, SIL Open Font License 1.1).</p>`));
   pg.appendChild(el('div', { class: 'box priv' }, `<h3>${J('Gizlilik', 'Privacy')}</h3><p>${J('Uygulama kişisel veri toplamaz; reklam, izleme ya da hesap yoktur. Çalışmalarınız, ayarlarınız ve ilerlemeniz yalnızca bu cihazda saklanır; yedek dosyası yalnızca siz dışa aktardığınızda oluşturulur.', 'The app collects no personal data; there are no ads, no tracking and no accounts. Your work, settings and progress are stored only on this device; a backup file is created only when you export one.')}</p><p>${J('İnternet yalnızca yeni sürüm denetimi için kullanılır: GitHub Pages’teki küçük bir sürüm dosyası (version.json) okunur, isteğe kişisel bilgi eklenmez. Mikrofon yalnızca mikrofonlu çalışmalarda (Söyle, Solfej, Perde söyleme, Koma ölçer), izin verdiğinizde, perdeyi cihaz içinde algılamak için kullanılır; ses kaydedilmez ve gönderilmez. MIDI klavye de yalnızca cihaz içinde çalışır.', 'The internet is used only to check for a new version: a small version file (version.json) is read from GitHub Pages, and no personal information is added to the request. The microphone is used only in the microphone exercises (Sing, Sight-singing, Perde singing, Comma meter), with your permission, to detect pitch on the device; nothing is recorded or sent. MIDI keyboard input also stays on the device.')}</p><p>${J('Gizlilik politikasında değişiklik olursa, değişiklikler uygulamanın yeni güncellemesinde belirtilecektir.', 'If the privacy policy changes, the changes will be stated in a new update of the app.')}</p><p><a href="https://razaleus.github.io/Armoni/privacy.html" target="_blank" rel="noopener">${J('Gizlilik politikasının tam metni', 'Full privacy policy')}</a></p>`));
   // yalnızca son sürümün notları gösterilir (8.1); eski notlar NOTES ve README’de
-  pg.appendChild(el('div', { class: 'box news' }, `<h3>${J('Sürüm 8.9’da yeni', 'New in version 8.9')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
-    J('Genel arama: ana sayfadaki büyüteçle bütün derslerin metinlerinde, Müzik Sözlüğü’nde ve 297 kişilik besteci dizininde arama', 'Global search: the magnifier on the home page searches the text of every lesson, the Music Dictionary and the 297-person composer directory'),
-    J('Müzik tarihi derslerinde besteci ve müzisyen adlarına dokununca kısa bilgi; dizinde ya da zaman çizelgesinde açma', 'In the music history lessons, tapping a composer’s or musician’s name shows a short profile, with links to the directory and the timeline'),
-    J('Öğrenme Yolları: müziğe başlangıç, yetenek sınavı, konservatuvar 1. ve 2. sınıf, müzik tarihi, caz ve Türk müziği için hazır çalışma sıraları ve ilerleme', 'Learning Paths: ready-made study sequences with progress for getting started, the entrance exam, conservatory years 1 and 2, music history, jazz and Turkish music'),
-    J('Erişilebilirlik: yüksek kontrast teması (Ayarlar → Tema) ve ekran okuyucular için nota çizimi açıklamaları', 'Accessibility: a high-contrast theme (Settings → Theme) and notation descriptions for screen readers')
+  pg.appendChild(el('div', { class: 'box news' }, `<h3>${J('Sürüm 9.1’de yeni', 'New in version 9.1')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
+    J('Armoni › Klavye Armonisi: kadansları, yedili akorları ve şifreli bası ekrandaki ya da MIDI klavyede çalın; eksik, fazla ve bas sesi için geri bildirim, örnek çalım ve dinleme', 'Harmony › Keyboard Harmony: play cadences, seventh chords and figured bass on the on-screen or a MIDI keyboard; feedback on missing, extra and bass notes, a sample voicing and playback'),
+    J('Temel Teori › Ezgi Yaz (kompozisyona giriş): verilen tonda ezgi yazın, 13 ezgi kuralına göre tek tek denetlensin; kurallara uyan örnek ezgiler', 'Fundamentals › Write a Melody (an introduction to composition): write a melody in a given key and have it checked against 13 rules of melody writing; sample melodies that follow the rules'),
+    J('Şeflik ve koro yönetimi dersi ve Şeflik Kalıpları: 2/4, 3/4, 4/4, 6/8 ve aksak 5/8, 7/8, 9/8 vuruş kalıpları hareketli nokta ve metronomla', 'A lesson on conducting and choral direction and Conducting Patterns: 2/4, 3/4, 4/4, 6/8 and asymmetric 5/8, 7/8 and 9/8 beat patterns with a moving dot and a metronome'),
+    J('Müzik Tarihi › Konular’a iki ders: Müzik estetiği ve felsefesi (Platon’dan Hanslick ve Adorno’ya, Ziya Gökalp’e) ve Dünya müzikleri (râga, gamelan, Afrika, makam gelenekleri, Doğu Asya); 16 yeni kaynak', 'Two lessons in Music History › Topics: The aesthetics and philosophy of music (from Plato to Hanslick, Adorno and Ziya Gökalp) and Musics of the world (rāga, gamelan, Africa, modal traditions, East Asia); 16 new references'),
+    J('Kulak: Atonal Kümeler (üç ve dört sesli kümeler, Forte adı ve asal biçim) ve Tını ve Spektrum eğitimleri', 'Ear: Atonal Sets (trichords and tetrachords by Forte name and prime form) and Timbre and Spectrum drills')
   ].map(x => '<li>' + x + '</li>').join('')}</ul>`));
   pg.appendChild(el('div', { class: 'box' }, _T(1600)));
   pg.appendChild(el('div', { class: 'box' }, _T(1601)));
@@ -25955,6 +25981,54 @@ function viewKs(mode) {
 if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { ksMake: ksMake });
 
 /* ------------------------------------------------------------------ */
+/* Kulak 9.1: atonal küme tanıma (#/kulak/atonal) ve tını ve spektrum    */
+/* tanıma (#/kulak/tini). Kümeler Forte adları ve asal biçimleriyle;     */
+/* tınılar doğuşkanlardan üretilir (gerçek çalgı kaydı değildir).       */
+/* ------------------------------------------------------------------ */
+const KLA_SETS = {
+  3: [['3-1', '012', ['kromatik küme', 'chromatic cluster']], ['3-2', '013', ['', '']], ['3-3', '014', ['majör/minör üçlüyü içerir', 'contains both thirds']], ['3-4', '015', ['', '']], ['3-5', '016', ['tritonlu küme', 'with a tritone']], ['3-6', '024', ['tam ses parçası', 'whole-tone segment']],
+    ['3-7', '025', ['pentatonik parça', 'pentatonic segment']], ['3-8', '026', ['tam ses ve tritonlu', 'whole-tone with tritone']], ['3-9', '027', ['dörtlü yığını', 'quartal stack']], ['3-10', '036', ['eksik üç sesli', 'diminished triad']], ['3-11', '037', ['majör ya da minör üç sesli', 'major or minor triad']], ['3-12', '048', ['artık üç sesli', 'augmented triad']]],
+  4: [['4-1', '0123', ['kromatik dörtlü', 'chromatic tetrachord']], ['4-9', '0167', ['iki tritonlu', 'two tritones']], ['4-10', '0235', ['minör dörtlü parçası', 'minor tetrachord']], ['4-19', '0148', ['minör-majör yedili', 'minor-major seventh']], ['4-20', '0158', ['majör yedili', 'major seventh']], ['4-21', '0246', ['tam ses dörtlüsü', 'whole-tone tetrachord']],
+    ['4-23', '0257', ['dörtlü yığını', 'quartal stack']], ['4-24', '0248', ['artık yedili parçası', 'augmented seventh']], ['4-25', '0268', ['Fransız altılısı', 'French sixth']], ['4-26', '0358', ['minör yedili', 'minor seventh']], ['4-27', '0258', ['dominant ya da yarı eksik yedili', 'dominant or half-diminished seventh']], ['4-28', '0369', ['eksik yedili', 'diminished seventh']], ['4-Z15', '0146', ['bütün aralıkları içeren dörtlü', 'all-interval tetrachord']], ['4-Z29', '0137', ['bütün aralıkları içeren dörtlü', 'all-interval tetrachord']]]
+};
+const KLA_TRN = {
+  atonal: { t: ['Atonal kümeler', 'Atonal sets'], d: ['Duyduğun üç ya da dört sesin hangi kümeyi (Forte adı ve asal biçim) oluşturduğunu bul. Kümeler rastgele aktarılır ve çevrilir; önce tek tek, sonra birlikte çalınır.', 'Find which set (Forte name and prime form) the three or four notes you hear form. Sets are transposed and inverted at random; they sound one by one, then together.'], lv: [['Üç sesli kümeler', 'Trichords'], ['Dört sesli kümeler', 'Tetrachords'], ['Karışık', 'Mixed']] },
+  tini: { t: ['Tını ve spektrum', 'Timbre and spectrum'], d: ['Duyduğun sesin doğuşkan yapısını tanı. Sesler doğuşkanlardan üretilir; gerçek çalgı kaydı değildir. Akustik Laboratuvarı’nda karşılaştırabilirsin.', 'Recognize the harmonic make-up of the tone you hear. The tones are built from harmonics; they are not recordings of instruments. You can compare them in the Acoustics Lab.'], lv: [['İki tını', 'Two timbres'], ['Üç tını', 'Three timbres'], ['Dört tını', 'Four timbres']] }
+};
+const klaLast = { atonal: '', tini: '' };
+const KLA_Q = {
+  atonal(S) {
+    const lv = S.lv || 1, n = lv === 1 ? 3 : lv === 2 ? 4 : ttRand([3, 4]), pool = KLA_SETS[n];
+    let X; for (let g = 0; g < 10; g++) { X = ttRand(pool); if (X[0] !== klaLast.atonal) break; }
+    klaLast.atonal = X[0];
+    const pf = X[1].split('').map(Number), t = Math.floor(Math.random() * 12), inv = Math.random() < 0.5;
+    const pcs = pf.map(x => (((inv ? t - x : t + x) % 12) + 12) % 12);
+    let cur = 53 + Math.floor(Math.random() * 6); const ms = [];
+    ttShuffle(pcs.slice()).forEach((p, i) => { let m = cur + 1; while (((m % 12) + 12) % 12 !== p) m++; if (i && Math.random() < 0.3) m += 12; ms.push(m); cur = m; });
+    const play = () => { const c = audioCtx(); if (!c) return; const t0 = c.currentTime + 0.05; ms.forEach((m, i) => tone(m, t0 + i * 0.5, 0.45, 0.3)); ms.forEach(m => tone(m, t0 + ms.length * 0.5 + 0.2, 1.4, 0.26)); };
+    const lab = x => `${x[0]} (${x[1]})`;
+    const others = ttShuffle(pool.filter(x => x[0] !== X[0])).slice(0, 3);
+    return { prompt: `<div>${J(`Bu ${n} ses hangi kümeyi oluşturur?`, `Which set do these ${n} notes form?`)}</div>`, opts: ttShuffle([X].concat(others)).map(x => [x[0], lab(x)]), answer: X[0], sm: false, play: play, auto: true,
+      reveal: `<b>${esc(lab(X))}</b>${X[2][0] ? ' · ' + esc(JL(X[2])) : ''}. ${J('Çalınan sesler', 'Notes played')}: ${ms.map(m => esc(ttNm(ttxMidiP(m), true))).join(', ')}${inv ? J(' (çevrilmiş biçim)', ' (inverted form)') : ''}.` };
+  },
+  tini(S) {
+    const lv = S.lv || 1, ks = [['sin', 'yay'], ['sin', 'kla', 'yay'], ['sin', 'flu', 'kla', 'yay']][lv - 1];
+    let k; for (let g = 0; g < 10; g++) { k = ttRand(ks); if (k !== klaLast.tini) break; }
+    klaLast.tini = k;
+    const f0 = 130.8 * Math.pow(2, Math.floor(Math.random() * 13) / 12), play = () => { stopAudio(); ttakPlay(ttakSpec(f0, 16, k), 1.6); };
+    const why = { sin: ['yalnız temel ses; doğuşkan yok, düz ve yumuşak', 'the fundamental alone; no harmonics, plain and soft'], flu: ['birkaç güçsüz doğuşkan; yumuşak ama sinüsten dolgun', 'a few weak harmonics; soft but fuller than a sine'], kla: ['ağırlıkla tek sayılı doğuşkanlar; “oyuk” bir tını', 'mostly odd harmonics; a “hollow” sound'], yay: ['bütün doğuşkanlar, gittikçe azalarak; parlak ve dolgun', 'all harmonics, gradually weaker; bright and full'] };
+    return { prompt: `<div>${J('Bu ses hangi spektruma sahip?', 'Which spectrum does this tone have?')}</div>`, opts: ks.map(x => [x, JL(TTAK_SPEC[x].n)]), answer: k, sm: false, play: play, auto: true,
+      reveal: `<b>${esc(JL(TTAK_SPEC[k].n))}</b>: ${esc(JL(why[k]))}.` };
+  }
+};
+function viewKlTrain(mode) {
+  const M = KLA_TRN[mode]; if (!M) return go('#/');
+  crsTrain({ title: M.t, desc: M.d, backTo: '#/', stat: crsStat('kl', mode), sel: null, levels: M.lv, gen: S => KLA_Q[mode](S) });
+  if (mode === 'tini') { const w = el('div', { class: 'page', style: 'padding-top:0' }); w.appendChild(el('button', { class: 'btn', onclick: () => go('#/temel/akustik') }, J('Akustik Laboratuvarı', 'Acoustics Lab') + ' ›')); app.appendChild(w); }
+}
+if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { KLA_SETS: KLA_SETS, KLA_Q: KLA_Q });
+
+/* ------------------------------------------------------------------ */
 /* Temel teori — çekirdek: aralık, dizi, akor, donanım, aktarım          */
 /* hesapları ve eğitim soruları üreteçleri. Metinler iki dilli (J / JL). */
 /* ------------------------------------------------------------------ */
@@ -27660,6 +27734,65 @@ TTD.L.push(
 );
 
 /* ------------------------------------------------------------------ */
+/* Temel Teori 9.1: Orkestrasyon ve Partisyon ünitesine “Şeflik ve koro  */
+/* yönetimi” dersi. Metinler iki dilli. Kalıplar Şeflik Kalıpları        */
+/* aracında (#/temel/seflik) hareketli olarak gösterilir.              */
+/* ------------------------------------------------------------------ */
+Object.assign(TTD.REF, {
+  berlioz1855: 'Berlioz, Hector. “Le chef d’orchestre: théorie de son art.” <i>Grand traité d’instrumentation et d’orchestration modernes</i> içinde / in. 2nd ed. Paris: Schonenberger, 1855.',
+  wagner1869: 'Wagner, Richard. <i>Über das Dirigieren</i>. Leipzig: Kahnt, 1869.',
+  rudolf1995: 'Rudolf, Max. <i>The Grammar of Conducting: A Comprehensive Guide to Baton Technique and Interpretation</i>. 3rd ed. New York: Schirmer, 1995.',
+  green1997: 'Green, Elizabeth A. H. <i>The Modern Conductor</i>. 6th ed. Upper Saddle River: Prentice Hall, 1997.',
+  garretson1998: 'Garretson, Robert L. <i>Conducting Choral Music</i>. 8th ed. Upper Saddle River: Prentice Hall, 1998.',
+  bowen2003: 'Bowen, José Antonio, ed. <i>The Cambridge Companion to Conducting</i>. Cambridge: Cambridge University Press, 2003.'
+});
+TTD.REFG.push([['Şeflik ve koro', 'Conducting and choir'], ['berlioz1855', 'wagner1869', 'rudolf1995', 'green1997', 'garretson1998', 'bowen2003']]);
+TTD.L.push(
+{ id: 'seflik', u: 'o', t: ['Şeflik ve koro yönetimi', 'Conducting and choral direction'],
+  s: ['Şefliğin tarihi, vuruş kalıpları ve aksak ölçüler, hazırlık ve kesme, sol elin görevleri, partisyon hazırlığı, koroda ses ve nefes.', 'A history of conducting, beat patterns and asymmetric metres, preparation and cut-off, the tasks of the left hand, score study, voice and breath in the choir.'],
+  b: [
+    ['h2', 'Şefin işi ve kısa tarihi', 'The conductor’s task and a short history'],
+    ['p', 'Ortaçağ ve Rönesans’ta korolar el ya da değnekle verilen vuruşlarla yönetilirdi. 17. yüzyılda Lully ağır bir değneği yere vurarak orkestrayı yönetti; 1687’de değneği ayağına vurup açtığı yara ölümüne yol açtı. Barok’ta topluluk çoğunlukla klavsenden ya da birinci kemandan yönetildi (konsertmayster). 19. yüzyılın başında ince bir baget yaygınlaştı; Weber, Spohr ve Leipzig Gewandhaus’ta Mendelssohn bugünkü anlamda şefliğin öncüleri oldu. Berlioz’un şeflik incelemesi (1855) ve Wagner’in <i>Şeflik Üzerine</i>’si (1869) şefi yalnız zamanı tutan değil, yapıtı yorumlayan kişi olarak tanımladı; Hans von Bülow ilk profesyonel şeflerden sayılır.', 'In the Middle Ages and Renaissance choirs were led by beats given with the hand or a staff. In the 17th century Lully directed the orchestra by striking a heavy staff on the floor; in 1687 he struck his foot, and the wound led to his death. In the Baroque the ensemble was mostly led from the harpsichord or by the first violin (the concertmaster). Early in the 19th century a slender baton became common; Weber, Spohr and Mendelssohn at the Leipzig Gewandhaus pioneered conducting in today’s sense. Berlioz’s treatise on conducting (1855) and Wagner’s <i>On Conducting</i> (1869) defined the conductor not only as a time-keeper but as an interpreter of the work; Hans von Bülow is counted among the first professional conductors.'],
+    ['h2', 'Vuruş kalıpları', 'Beat patterns'],
+    ['p', 'Her vuruşun düştüğü noktaya <b>iktus</b> denir. Ölçünün ilk vuruşu her zaman aşağıya, son vuruşu yukarıya verilir; böylece müzisyenler ölçünün başını ve sonunu görür. Dörtlükte ikinci vuruş içe (sağ elle sola), üçüncüsü dışa (sağa) gider. Yavaş 6/8 altı vuruşla, hızlı 6/8 ise iki noktalı dörtlükle yönetilir. Aksak ölçülerde vuruşlar eşit değildir: 5/8 (2 + 3) iki, 7/8 (2 + 2 + 3) üç, 9/8 (2 + 2 + 2 + 3) dört vuruşla ve uzun vuruşta daha geniş bir hareketle yönetilir; Türk müziğindeki aksak usuller bu yüzden şef için önemlidir.', 'The point where each beat falls is called the <b>ictus</b>. The first beat of the bar always goes down and the last beat up, so that the players see where the bar begins and ends. In four, the second beat goes in (to the left for the right hand) and the third out (to the right). A slow 6/8 is conducted in six, a fast 6/8 in two dotted crotchets. In asymmetric metres the beats are unequal: 5/8 (2 + 3) is beaten in two, 7/8 (2 + 2 + 3) in three, 9/8 (2 + 2 + 2 + 3) in four, with a wider motion on the long beat; that is why the aksak usuls of Turkish music matter to conductors.'],
+    ['tbl', [['Ölçü', 'Vuruş yönleri', 'Not'], ['Metre', 'Beat directions', 'Note']], [
+      ['2/4', ['aşağı – yukarı', 'down – up'], ['hızlı 6/8 de böyle', 'also fast 6/8']],
+      ['3/4', ['aşağı – dışa – yukarı', 'down – out – up'], ['hızlı 3/4 bire vurulur', 'fast 3/4 is beaten in one']],
+      ['4/4', ['aşağı – içe – dışa – yukarı', 'down – in – out – up'], ['alla breve (2/2) ikiye', 'alla breve (2/2) in two']],
+      ['6/8', ['aşağı – içe – içe – dışa – dışa – yukarı', 'down – in – in – out – out – up'], ['yavaş tempoda', 'at a slow tempo']],
+      ['5/8', ['aşağı (2) – yukarı (3)', 'down (2) – up (3)'], ['uzun vuruş geniş', 'the long beat wider']],
+      ['7/8', ['aşağı (2) – dışa (2) – yukarı (3)', 'down (2) – out (2) – up (3)'], ['gruplama 3 + 2 + 2 de olabilir', 'grouping may also be 3 + 2 + 2']],
+      ['9/8', ['aşağı – içe – dışa – yukarı (3)', 'down – in – out – up (3)'], ['aksak: 2 + 2 + 2 + 3', 'aksak: 2 + 2 + 2 + 3']]
+    ]],
+    ['h2', 'Hazırlık, kesme ve sol el', 'Preparation, cut-off and the left hand'],
+    ['p', 'Müzik, şefin <b>hazırlık vuruşuyla</b> başlar: başlangıçtan bir vuruş önce verilen bu hareket tempoyu, nüansı ve karakteri birlikte bildirir; müzisyenler hazırlıkla birlikte nefes alır. Ölçünün ortasında başlayan bir giriş için hazırlık bir önceki vuruştan verilir. <b>Kesme</b> sesi birlikte bitirir; fermatada şef sesi tutar ve kesmenin ardından yeni bir hazırlık verir. Sol el bagetin kopyası değildir: girişleri işaret eder, nüansı büyütür ya da küçültür, sesi sürdürür ya da susturur. Göz teması girişlerin en önemli aracıdır.', 'The music begins with the conductor’s <b>preparatory beat</b>: given one beat before the start, it conveys tempo, dynamics and character at once, and the players breathe with it. For an entry starting in mid-bar, the preparation is given from the beat before. The <b>cut-off</b> ends the sound together; at a fermata the conductor sustains the sound and, after the cut-off, gives a new preparation. The left hand is not a copy of the baton: it cues entries, swells or reduces the dynamics, sustains or silences the sound. Eye contact is the most important tool for cues.'],
+    ['h2', 'Partisyon hazırlığı ve prova', 'Score study and rehearsal'],
+    ['ul', [
+      ['Formu, tonal planı, tempo değişimlerini ve doruk noktalarını çıkarın; her partinin önemli girişlerini işaretleyin.', 'Work out the form, the tonal plan, the tempo changes and the climaxes; mark the important entries of every part.'],
+      ['Aktarımlı çalgıların yazılı ve duyulan seslerini bilin; konser perdesini okuyabilmek için alto ve tenor anahtarlarına hâkim olun.', 'Know the written and sounding pitches of transposing instruments; master the alto and tenor clefs so you can read concert pitch.'],
+      ['Ezgileri söyleyin, armoniyi piyanoda çalın; nefes ve yay yerlerini önceden düşünün.', 'Sing the melodies, play the harmony at the piano; plan breaths and bowings in advance.'],
+      ['Provayı zor bölümlerden başlayarak planlayın; düzeltmeleri kısa ve açık söyleyin, mümkünse göstererek anlatın.', 'Plan the rehearsal starting from the difficult passages; give corrections briefly and clearly, and show rather than explain where possible.']
+    ]],
+    ['h2', 'Koro yönetimi', 'Leading a choir'],
+    ['p', 'Karma koro çoğunlukla dört partilidir (soprano, alto, tenor, bas); kadın (SSA) ve erkek (TTBB) koroları da yaygındır. Prova ısınmayla başlar: nefes, rezonans ve ünlü çalışmaları koronun tınısını birleştirir. Şef perdeyi diyapazon ya da piyanoyla verir; eşliksiz söylemede koro zamanla perde kaydırabileceğinden saf aralıklara ve uzun seslere dikkat edilir. Uzun cümlelerde koristler farklı yerlerde nefes alarak sesi kesmeden sürdürür (zincirleme nefes). Türkçe metinlerde ünlülerin birlikte açılması ve sözlerin anlaşılması özel bir çalışma ister.', 'A mixed choir usually has four parts (soprano, alto, tenor, bass); women’s (SSA) and men’s (TTBB) choirs are common too. Rehearsal begins with a warm-up: breathing, resonance and vowel work unify the choir’s sound. The conductor gives the pitch with a tuning fork or the piano; since an unaccompanied choir may drift in pitch, pure intervals and long notes need care. In long phrases the singers breathe at different points so that the sound never stops (staggered breathing). In Turkish texts, shaping the vowels together and making the words understood need special work.'],
+    ['h2', 'Şefler', 'Conductors'],
+    ['p', 'Hans von Bülow, Arthur Nikisch, Gustav Mahler, Arturo Toscanini, Wilhelm Furtwängler, Herbert von Karajan ve Leonard Bernstein şefliğin farklı anlayışlarını temsil eder. Nadia Boulanger 1938’de Boston Senfoni Orkestrası’nı yöneten ilk kadın oldu; Marin Alsop 2007’de büyük bir Amerikan orkestrasının başına geçen ilk kadın şef oldu. Gustavo Dudamel, Venezuela’nın El Sistema gençlik orkestraları programından yetişti. Türkiye’de Hikmet Şimşek, Gürer Aykal ve Rengim Gökmen gibi şefler senfoni ve opera repertuvarının yayılmasında önemli rol oynadı.', 'Hans von Bülow, Arthur Nikisch, Gustav Mahler, Arturo Toscanini, Wilhelm Furtwängler, Herbert von Karajan and Leonard Bernstein represent different ideas of conducting. Nadia Boulanger became the first woman to conduct the Boston Symphony Orchestra in 1938; in 2007 Marin Alsop became the first woman to head a major American orchestra. Gustavo Dudamel came out of Venezuela’s El Sistema youth orchestra programme. In Türkiye conductors such as Hikmet Şimşek, Gürer Aykal and Rengim Gökmen played an important part in spreading the symphonic and operatic repertoire.'],
+    ['go', [['#/temel/seflik', ['Şeflik Kalıpları', 'Conducting Patterns']], ['#/temel/ders/partisyon', ['Partisyon okuma', 'Score reading']], ['#/tm/usul', ['Usul çalar (aksak usuller)', 'Usul player (aksak usuls)']]]]
+  ],
+  q: [
+    [['Ölçünün ilk vuruşu hangi yöne verilir?', 'In which direction is the first beat of the bar given?'], [['Aşağıya', 'Down'], ['Yukarıya', 'Up'], ['Sağa', 'Right'], ['Sola', 'Left']], 0, ['Son vuruş da yukarıya verilir.', 'The last beat is given upward.']],
+    [['Dörtlük kalıbında ikinci vuruş hangi yöne gider?', 'In the four-beat pattern, where does the second beat go?'], [['İçe (sağ elle sola)', 'In (to the left for the right hand)'], ['Dışa (sağa)', 'Out (to the right)'], ['Yukarıya', 'Up'], ['Aşağıya', 'Down']], 0, ['Kalıp: aşağı – içe – dışa – yukarı.', 'The pattern: down – in – out – up.']],
+    [['9/8’lik aksak (2 + 2 + 2 + 3) kaç vuruşla yönetilir?', 'In how many beats is the aksak 9/8 (2 + 2 + 2 + 3) conducted?'], ['4', '9', '3', '2'], 0, ['Dördüncü vuruş uzundur ve daha geniş bir hareketle verilir.', 'The fourth beat is long and given with a wider motion.']],
+    [['Hazırlık vuruşu neyi bildirir?', 'What does the preparatory beat convey?'], [['Tempoyu, nüansı ve karakteri', 'Tempo, dynamics and character'], ['Yalnız tonu', 'Only the key'], ['Yalnız ölçü sayısını', 'Only the time signature'], ['Parçanın adını', 'The title of the piece']], 0, ['Müzisyenler hazırlıkla birlikte nefes alır.', 'The players breathe with the preparation.']],
+    [['Ağır şeflik değneğini ayağına vurup açtığı yara ölümüne yol açan besteci kimdir?', 'Which composer died after striking his foot with his heavy conducting staff?'], [['Jean-Baptiste Lully', 'Jean-Baptiste Lully'], ['Henry Purcell', 'Henry Purcell'], ['Arcangelo Corelli', 'Arcangelo Corelli'], ['Jean-Philippe Rameau', 'Jean-Philippe Rameau']], 0, ['1687.', '1687.']],
+    [['Koristlerin farklı yerlerde nefes alarak sesi kesmeden sürdürmesine ne denir?', 'What is it called when singers breathe at different points so the sound never stops?'], [['Zincirleme nefes', 'Staggered breathing'], ['Kesme', 'Cut-off'], ['Fermata', 'Fermata'], ['Hazırlık', 'Preparation']], 0, ['Uzun cümlelerde kullanılır.', 'It is used in long phrases.']],
+    [['Boston Senfoni Orkestrası’nı yöneten ilk kadın kimdir?', 'Who was the first woman to conduct the Boston Symphony Orchestra?'], [['Nadia Boulanger', 'Nadia Boulanger'], ['Marin Alsop', 'Marin Alsop'], ['Clara Schumann', 'Clara Schumann'], ['Lili Boulanger', 'Lili Boulanger']], 0, ['1938.', '1938.']]
+  ],
+  terms: [['şef', 'conductor'], ['baget', 'baton'], ['iktus', 'ictus'], ['hazırlık vuruşu', 'preparatory beat'], ['kesme', 'cut-off'], ['giriş işareti', 'cue'], ['konsertmayster', 'concertmaster'], ['diyapazon', 'tuning fork'], ['zincirleme nefes', 'staggered breathing']],
+  r: ['rudolf1995', 'green1997', 'garretson1998', 'berlioz1855', 'wagner1869', 'bowen2003'] }
+);
+
+/* ------------------------------------------------------------------ */
 /* Müzik Sözlüğü (Temel Teori): genel müzik terimleri + uygulamanın     */
 /* bütün bölüm sözlükleri. Giriş: [baş sözcük, İngilizce, kategori,     */
 /* köken dili, tanım TR, tanım EN]. Kaynaklar: Randel 2003, Say 2002,   */
@@ -28605,11 +28738,13 @@ function ttHomeBody(pg) {
     ['pen', J('Dizi Yaz', 'Write Scales'), J('Majör, minör ve modlar; doğru yazımla', 'Major, minor and modes, correctly spelled'), '#/temel/yaz/dizi'],
     ['pen', J('Aralık Yaz', 'Write Intervals'), J('Verilen sesin üstüne ya da altına', 'Above or below a given note'), '#/temel/yaz/aralik'],
     ['pen', J('Akor Yaz', 'Write Chords'), J('Üç sesliler, çevrimler, yedililer', 'Triads, inversions, sevenths'), '#/temel/yaz/akor'],
+    ['pen', J('Ezgi Yaz', 'Write a Melody'), J('Kurallara göre ezgi besteleme; MIDI desteği', 'Compose a melody by the rules; MIDI support'), '#/temel/ezgi'],
     ['play', J('Deşifre', 'Note Reading'), J('Dört anahtarda hızlı okuma', 'Fast reading in four clefs'), '#/kl/desifre'],
     ['metro', J('Ritim Okuma', 'Rhythm Reading'), J('Vurarak ritim okuma', 'Read rhythms by tapping'), '#/kl/ritim'],
     ['note', J('Çalışma Kâğıtları', 'Worksheets'), J('Yazdırılabilir, cevap anahtarlı', 'Printable, with answer keys'), '#/kagit']]);
   crsSection(pg, J('Araçlar ve başvuru', 'Tools and reference'), [
     ['chart', J('Akustik Laboratuvarı', 'Acoustics Lab'), J('Doğuşkanlar, tını, eksik temel ve vurular', 'Harmonics, timbre, the missing fundamental and beats'), '#/temel/akustik'],
+    ['metro', J('Şeflik Kalıpları', 'Conducting Patterns'), J('Vuruş kalıpları ve aksak ölçüler, hareketli', 'Beat patterns and asymmetric metres, animated'), '#/temel/seflik'],
     ['sigma', J('Beşli Çemberi', 'Circle of Fifths'), J('Donanım, ilgili ve aynı adlı tonlar', 'Key signatures, relative and parallel keys'), '#/temel/cember'],
     ['book', J('Müzik Sözlüğü', 'Music Dictionary'), J(`${ttDictAll().length} terim · İtalyanca, Almanca, Fransızca; bütün bölümler`, `${ttDictAll().length} terms · Italian, German, French; every section`), '#/temel/sozluk'],
     ['lib', J('Kaynaklar', 'References'), J('Türkçe ve uluslararası ders kitapları', 'Turkish and international textbooks'), '#/temel/kaynak']]);
@@ -29279,6 +29414,177 @@ function viewTtAkustik() {
   pg.querySelectorAll('.jz-go button[data-h]').forEach(b => b.addEventListener('click', () => go(b.dataset.h)));
 }
 if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { ttakNote: ttakNote, TTAK_SPEC: TTAK_SPEC, ttakSpec: ttakSpec, ttakNodes: () => AU.nodes.length });
+
+/* ------------------------------------------------------------------ */
+/* Şeflik Kalıpları (9.1, #/temel/seflik): vuruş kalıplarını hareketli   */
+/* bir noktayla ve metronom tıkırtısıyla gösterir. Aksak ölçülerde uzun  */
+/* vuruş daha uzun sürer. Zaman ses bağlamının saatine bağlıdır.         */
+/* ------------------------------------------------------------------ */
+// p: iktus noktaları (200 × 200 alan), d: vuruş süreleri (sekizlik ya da dörtlük birimi)
+const TTSEF = {
+  '2': { n: '2/4', p: [[100, 168], [132, 112]], d: [1, 1] },
+  '3': { n: '3/4', p: [[100, 168], [166, 138], [124, 92]], d: [1, 1, 1] },
+  '4': { n: '4/4', p: [[100, 168], [44, 136], [162, 138], [122, 88]], d: [1, 1, 1, 1] },
+  '6': { n: '6/8', p: [[100, 168], [74, 150], [42, 134], [140, 148], [172, 132], [122, 86]], d: [1, 1, 1, 1, 1, 1] },
+  '5': { n: '5/8 (2+3)', p: [[100, 168], [128, 96]], d: [2, 3] },
+  '7': { n: '7/8 (2+2+3)', p: [[100, 168], [166, 138], [124, 92]], d: [2, 2, 3] },
+  '9': { n: '9/8 (2+2+2+3)', p: [[100, 168], [44, 136], [162, 138], [122, 88]], d: [2, 2, 2, 3] }
+};
+const ttsefS = { k: '4', bpm: 72, raf: 0 };
+const TTSEF_ORD = ['2', '3', '4', '6', '5', '7', '9'];   // önce düzgün, sonra aksak ölçüler
+// bir vuruştan ötekine sekmeli (yukarı kavisli) yol
+function ttsefSeg(P, i) {
+  const a = P.p[i], b = P.p[(i + 1) % P.p.length], last = i === P.p.length - 1;
+  const c = last ? [100, 6] : [(a[0] + b[0]) / 2 + (b[0] - a[0]) * 0.15, Math.min(a[1], b[1]) - 46];
+  return { a: a, b: b, c: c };
+}
+const ttsefAt = (s, t) => { const u = 1 - t; return [u * u * s.a[0] + 2 * u * t * s.c[0] + t * t * s.b[0], u * u * s.a[1] + 2 * u * t * s.c[1] + t * t * s.b[1]]; };
+function viewTtSeflik() {
+  app.appendChild(topbar(J('Şeflik Kalıpları', 'Conducting Patterns'), { backTo: '#/temel' }));
+  const pg = el('div', { class: 'page ttsef' }); app.appendChild(pg);
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, J('Bir ölçü seçin ve başlatın: nokta sağ elin (bagetin) yolunu izler, her iktusta tıkırtı duyulur; ilk vuruşun sesi daha tizdir. Aksak ölçülerde uzun vuruş daha uzun sürer.', 'Choose a metre and start: the dot follows the path of the right hand (the baton), and a click sounds at every ictus; the first beat is higher. In asymmetric metres the long beat lasts longer.')));
+  const box = el('div', { class: 'box' }); pg.appendChild(box);
+  const segK = el('div', { class: 'seg ttsef-k', style: 'margin:0 0 6px' }), segT = el('div', { class: 'seg', style: 'margin:0 0 8px' });
+  box.appendChild(segK); box.appendChild(el('div', { class: 'muted ttak-lab' }, J('Tempo (vuruş birimi / dakika)', 'Tempo (beat unit per minute)'))); box.appendChild(segT);
+  const svgW = el('div', { class: 'ttsef-svg' }); box.appendChild(svgW);
+  const info = el('p', { class: 'ttsef-info', style: 'margin:6px 0 0;font-size:calc(13.5px*var(--fs,1));text-align:center' }); box.appendChild(info);
+  const row = el('div', { class: 'row2' }); box.appendChild(row);
+  const startB = el('button', { class: 'btn gold' }, J('Başlat', 'Start')), stopB = el('button', { class: 'btn' }, J('Durdur', 'Stop'));
+  row.appendChild(startB); row.appendChild(stopB);
+  let run = null;
+  function stop() { if (ttsefS.raf) cancelAnimationFrame(ttsefS.raf); ttsefS.raf = 0; run = null; stopAudio(); }
+  function draw() {
+    const P = TTSEF[ttsefS.k];
+    segK.innerHTML = ''; TTSEF_ORD.forEach(k => segK.appendChild(el('button', { class: k === ttsefS.k ? 'on' : '', 'aria-pressed': k === ttsefS.k ? 'true' : 'false', onclick: () => { stop(); ttsefS.k = k; draw(); } }, esc(TTSEF[k].n))));
+    segT.innerHTML = ''; [56, 72, 96, 120].forEach(b => segT.appendChild(el('button', { class: b === ttsefS.bpm ? 'on' : '', onclick: () => { stop(); ttsefS.bpm = b; draw(); } }, String(b))));
+    let path = '';
+    P.p.forEach((x, i) => { const s = ttsefSeg(P, i); path += `M${s.a[0]} ${s.a[1]} Q${s.c[0]} ${s.c[1]} ${s.b[0]} ${s.b[1]} `; });
+    svgW.innerHTML = `<svg viewBox="0 48 200 140" role="img" aria-label="${esc(J('Vuruş kalıbı', 'Beat pattern') + ' ' + P.n)}"><path d="${path}" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-dasharray="4 5"/>` +
+      P.p.map((x, i) => `<circle cx="${x[0]}" cy="${x[1]}" r="11" fill="var(--panel2)" stroke="var(--gold3)" stroke-width="1.5"/><text x="${x[0]}" y="${x[1] + 4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">${i + 1}</text>`).join('') +
+      `<circle class="ttsef-dot" cx="${P.p[0][0]}" cy="${P.p[0][1]}" r="8" fill="var(--gold)"/></svg>`;
+    const grp = P.d.some(x => x > 1) ? ' · ' + J('gruplama', 'grouping') + ' ' + P.d.join(' + ') : '';
+    info.innerHTML = `<b>${esc(P.n)}</b> · ${P.p.length} ${J('vuruş', 'beats')}${esc(grp)}`;
+  }
+  function start() {
+    stop();
+    const c = audioCtx(); if (!c) return;
+    const P = TTSEF[ttsefS.k], unit = 60 / ttsefS.bpm / (P.d.some(x => x > 1) ? 2 : 1);
+    const durs = P.d.map(x => x * unit), cyc = durs.reduce((a, b) => a + b, 0), T0 = c.currentTime + 0.25;
+    const starts = durs.map((x, i) => durs.slice(0, i).reduce((a, b) => a + b, 0));
+    let sched = 0;
+    run = { T0: T0 };
+    const dot = svgW.querySelector('.ttsef-dot');
+    const frame = () => {
+      if (!run || !svgW.isConnected) { stop(); return; }
+      const now = c.currentTime;
+      // tıkırtıları bir döngü önceden planla
+      while (T0 + sched * cyc < now + cyc) { starts.forEach((s, i) => ttakPlay([[i ? 1000 : 1568, 1]], 0.06, T0 + sched * cyc + s - c.currentTime - 0.05)); sched++; }
+      const t = Math.max(0, now - T0) % cyc;
+      let i = 0; while (i < durs.length - 1 && t >= starts[i + 1]) i++;
+      const f = (t - starts[i]) / durs[i], s = ttsefSeg(P, i), q = ttsefAt(s, f * f);
+      if (now >= T0) { dot.setAttribute('cx', q[0].toFixed(1)); dot.setAttribute('cy', q[1].toFixed(1)); }
+      ttsefS.raf = requestAnimationFrame(frame);
+    };
+    ttsefS.raf = requestAnimationFrame(frame);
+  }
+  startB.addEventListener('click', start); stopB.addEventListener('click', stop);
+  cleanup = stop;
+  draw();
+  pg.appendChild(el('div', { class: 'row2 jz-go', style: 'gap:6px;flex-wrap:wrap;margin:4px 0 18px' }, `<button class="btn" data-h="#/temel/ders/seflik">${J('Şeflik ve koro yönetimi dersi', 'The conducting and choral direction lesson')} ›</button>`));
+  pg.querySelector('.jz-go button').addEventListener('click', () => go('#/temel/ders/seflik'));
+}
+if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { TTSEF: TTSEF, ttsefS: ttsefS });
+
+/* ------------------------------------------------------------------ */
+/* Ezgi Yazma (9.1, #/temel/ezgi): kompozisyona giriş. Verilen tonda     */
+/* ekrandaki ya da MIDI klavyeyle bir ezgi yazılır; ezgi kuralları tek   */
+/* tek denetlenir (başlangıç ve bitiş, alan, doruk, sıçrama ve ardından  */
+/* dönüş, adım ağırlığı, yeden). Tek doğru cevap yoktur.               */
+/* ------------------------------------------------------------------ */
+const TTE_LEN = { 1: 8, 2: 10, 3: 12 };
+const TTE_LV = [['8 nota, temel kurallar', '8 notes, basic rules'], ['10 nota, doruk ve dönüş', '10 notes, climax and recovery'], ['12 nota, bütün kurallar', '12 notes, all rules']];
+const tteS = { lv: 1 };
+const tteRel = (K, m) => (((m - K.pc) % 12) + 12) % 12;
+const tteOkPcs = K => K.mode === 'M' ? [0, 2, 4, 5, 7, 9, 11] : [0, 2, 3, 5, 7, 8, 10, 9, 11];
+// kurallar: [kimlik, en düşük seviye, [tr, en], denetim(ms, K) → true/false]
+const TTE_R = [
+  ['bas', 1, ['Tonun 1., 3. ya da 5. derecesiyle başlar', 'Begins on scale degree 1, 3 or 5'], (ms, K) => [0, K.mode === 'M' ? 4 : 3, 7].indexOf(tteRel(K, ms[0])) >= 0],
+  ['bit', 1, ['Tonun 1. derecesiyle (tonikle) biter', 'Ends on scale degree 1 (the tonic)'], (ms, K) => tteRel(K, ms[ms.length - 1]) === 0],
+  ['son', 1, ['Son notaya adımla (2→1 ya da 7→1) varılır', 'The last note is approached by step (2→1 or 7→1)'], (ms, K) => { const r = tteRel(K, ms[ms.length - 2]), d = Math.abs(ms[ms.length - 1] - ms[ms.length - 2]); return (r === 2 || r === 11) && d >= 1 && d <= 2; }],
+  ['dizi', 1, ['Bütün notalar tonun dizisinden (minörde 6. ve 7. derece yükseltilebilir)', 'Every note belongs to the key (in minor the 6th and 7th may be raised)'], (ms, K) => ms.every(m => tteOkPcs(K).indexOf(tteRel(K, m)) >= 0)],
+  ['alan', 1, ['Ses alanı ondan geniş değil', 'The range is no wider than a tenth'], ms => Math.max(...ms) - Math.min(...ms) <= 16],
+  ['tek', 1, ['Aynı nota art arda yinelenmez', 'No note is repeated immediately'], ms => ms.every((m, i) => !i || m !== ms[i - 1])],
+  ['sic', 1, ['Oktavdan büyük, triton ve artık ikili sıçrama yok', 'No leap larger than an octave, no tritone or augmented second'], (ms, K) => ms.every((m, i) => { if (!i) return true; const d = Math.abs(m - ms[i - 1]); if (d > 12 || d === 6) return false; const a = tteRel(K, ms[i - 1]), b = tteRel(K, m); return !(d === 3 && ((a === 8 && b === 11) || (a === 11 && b === 8))); })],
+  ['adim', 1, ['Aralıkların en az yarısı adım (yarım ya da tam ses)', 'At least half of the intervals are steps (semitone or tone)'], ms => { const iv = ms.slice(1).map((m, i) => Math.abs(m - ms[i])); return iv.filter(d => d >= 1 && d <= 2).length * 2 >= iv.length; }],
+  ['doruk', 2, ['En tiz nota (doruk) yalnız bir kez çalınır', 'The highest note (the climax) occurs only once'], ms => ms.filter(m => m === Math.max(...ms)).length === 1],
+  ['donus', 2, ['Dörtlü ve daha büyük sıçramadan sonra ezgi ters yöne döner', 'After a leap of a fourth or more the melody turns the other way'], ms => ms.every((m, i) => { if (i < 1 || i >= ms.length - 1) return true; const d = m - ms[i - 1], e = ms[i + 1] - m; return Math.abs(d) < 5 || Math.sign(d) !== Math.sign(e); })],
+  ['yeden', 2, ['Yükseltilmiş yeden (7. derece) toniğe çözülür', 'The raised leading tone (7th degree) resolves to the tonic'], (ms, K) => ms.every((m, i) => i === ms.length - 1 || tteRel(K, m) !== 11 || tteRel(K, ms[i + 1]) === 0)],
+  ['yon', 3, ['Aynı yönde art arda ikiden fazla sıçrama yok', 'No more than two leaps in a row in the same direction'], ms => { for (let i = 3; i < ms.length; i++) { const d = [ms[i - 2] - ms[i - 3], ms[i - 1] - ms[i - 2], ms[i] - ms[i - 1]]; if (d.every(x => Math.abs(x) >= 3) && (d.every(x => x > 0) || d.every(x => x < 0))) return false; } return true; }],
+  ['genis', 3, ['Ses alanı en az bir beşli (ezgi bir yere gider)', 'The range is at least a fifth (the melody goes somewhere)'], ms => Math.max(...ms) - Math.min(...ms) >= 7]
+];
+function tteCheck(ms, K, lv) {
+  return TTE_R.filter(r => r[1] <= lv).map(r => ({ id: r[0], t: r[2], ok: ms.length >= 3 && !!r[3](ms, K) }));
+}
+// örnek ezgi: adım ağırlıklı rastgele yürüyüş, kurallara uyan ilk sonuç
+function tteModel(K, lv) {
+  const n = TTE_LEN[lv], sc = K.mode === 'M' ? [0, 2, 4, 5, 7, 9, 11] : [0, 2, 3, 5, 7, 8, 11];
+  const ton = 64 + ((K.pc - 4 + 12) % 12), deg2m = d => ton + Math.floor(d / 7) * 12 + sc[((d % 7) + 7) % 7];   // tonik Mi4–Re♯5 arasında: ezgi portenin ortasında
+  for (let g = 0; g < 4000; g++) {
+    let d = ttRand([0, 2, 4]); const ds = [d];
+    for (let i = 1; i < n - 2; i++) { const r = Math.random(); d += r < 0.7 ? ttRand([-1, 1]) : ttRand([-3, -2, 2, 3]); ds.push(d); }
+    const end = Math.round(d / 7) * 7; ds.push(Math.random() < 0.5 ? end + 1 : end - 1); ds.push(end);
+    const ms = ds.map(deg2m);
+    if (ms.some(m => m < 55 || m > 84)) continue;
+    if (tteCheck(ms, K, lv).every(x => x.ok)) return ms;
+  }
+  return null;
+}
+function ttePitch(K, m) { const p = hdkSpell(K, ((m % 12) + 12) % 12); return { s: p.s, a: p.a, o: Math.floor((m - HDK_LET[p.s] - p.a) / 12) - 1 }; }
+function viewTtEzgi() {
+  const S = ttStat('yaz-ezgi', 'wk');
+  app.appendChild(topbar(J('Ezgi Yaz', 'Write a Melody'), { backTo: '#/temel' }));
+  const pg = el('div', { class: 'page ear tte' }); app.appendChild(pg);
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, J('Verilen tonda bir ezgi yazın: klavyede notalara sırayla dokunun ya da MIDI klavyede çalın. Tek doğru cevap yoktur; ezgi, iyi bir ezginin temel kurallarına göre tek tek denetlenir.', 'Write a melody in the given key: tap the notes in order on the keyboard or play them on a MIDI keyboard. There is no single right answer; the melody is checked rule by rule against the basics of good melody writing.')));
+  const lvr = el('div', { class: 'seg', style: 'margin:0 0 8px' }); pg.appendChild(lvr);
+  const sc = el('div', { class: 'ear-score' }); pg.appendChild(sc);
+  const task = el('div', { class: 'quiz-p' }); pg.appendChild(task);
+  const staff = el('div', { class: 'ear-svg fit' }); pg.appendChild(staff);
+  const kb = jzKbd({ lo: 55, hi: 84 }); pg.appendChild(kb.el);
+  const act = el('div', { class: 'row2', style: 'gap:6px;flex-wrap:wrap;margin:8px 0' }); pg.appendChild(act);
+  const fb = el('div', { 'aria-live': 'polite' }); pg.appendChild(fb);
+  const st = { K: null, ms: [], done: false, sess: 0, ok: 0 };
+  const drawSc = () => { sc.innerHTML = `<span>${J('Bu oturum', 'This session')}: <b>${st.ok} / ${st.sess}</b></span><span>${J('Toplam', 'Total')}: <b>${S.n ? J('%' + Math.round(100 * S.ok / S.n), Math.round(100 * S.ok / S.n) + '%') : '–'}</b> (${S.n})</span>`; };
+  const n = () => TTE_LEN[tteS.lv];
+  function draw() {
+    task.innerHTML = J(`<b>${esc(hdkKeyName(st.K))}</b> tonunda <b>${n()}</b> notalık bir ezgi yazın (${st.ms.length}/${n()}).`, `Write a melody of <b>${n()}</b> notes in <b>${esc(hdkKeyName(st.K))}</b> (${st.ms.length}/${n()}).`);
+    const ps = st.ms.map(m => ttePitch(st.K, m));
+    staff.innerHTML = ps.length ? ttStaff(ps, { lab: ps.map(p => ttNm(p)), minStep: 30 }) : ttStaff([ttePitch(st.K, 64 + ((st.K.pc - 4 + 12) % 12))], { lab: [J('tonik', 'tonic')], minStep: 30 });
+    act.innerHTML = '';
+    act.appendChild(el('button', { class: 'btn', onclick: () => { if (st.done || !st.ms.length) return; st.ms.pop(); fb.innerHTML = ''; draw(); } }, ic('undo') + ' ' + J('Geri al', 'Undo')));
+    act.appendChild(el('button', { class: 'btn', onclick: () => { if (st.done) return; st.ms = []; fb.innerHTML = ''; draw(); } }, J('Temizle', 'Clear')));
+    act.appendChild(ttPlayBtn(() => { const c = audioCtx(); if (!c) return; st.ms.forEach((m, i) => tone(m, c.currentTime + 0.05 + i * 0.45, 0.42, 0.32)); }, J('Dinle', 'Listen')));
+    if (!st.done) act.appendChild(el('button', { class: 'btn gold', onclick: check }, J('Denetle', 'Check')));
+    act.appendChild(el('button', { class: 'btn', onclick: () => { const ms = tteModel(st.K, tteS.lv); if (!ms) return; const c = audioCtx(); const ps = ms.map(m => ttePitch(st.K, m)); fb.innerHTML = `<div class="box"><p style="margin:0 0 4px"><b>${J('Örnek bir ezgi', 'A sample melody')}</b> · ${esc(ps.map(p => ttNm(p)).join(' – '))}</p>${ttStaff(ps, { lab: ps.map(p => ttNm(p)), minStep: 30 })}</div>`; if (c) ms.forEach((m, i) => tone(m, c.currentTime + 0.05 + i * 0.45, 0.42, 0.32)); } }, J('Örnek göster', 'Show an example')));
+    act.appendChild(el('button', { class: 'btn', onclick: next }, J('Yeni görev', 'New task')));
+    act.querySelectorAll('svg').forEach(x => { x.style.cssText = 'width:16px;height:16px'; });
+  }
+  function add(m) { if (st.done || st.ms.length >= n()) return; st.ms.push(m); draw(); }
+  function check() {
+    if (st.ms.length < n()) { fb.innerHTML = `<p class="fm-why bad">${J(`Önce ${n()} nota yazın.`, `Write ${n()} notes first.`)}</p>`; return; }
+    const R = tteCheck(st.ms, st.K, tteS.lv), good = R.filter(r => r.ok).length, all = good === R.length;
+    st.done = true; S.n++; st.sess++; if (all) { S.ok++; st.ok++; } save(); drawSc();
+    fb.innerHTML = `<div class="box ear-fb ${all ? 'ok' : 'bad'}"><p><b>${all ? J('Bütün kurallar sağlandı!', 'Every rule is met!') : J(`${R.length} kuraldan ${good} tanesi sağlandı.`, `${good} of ${R.length} rules met.`)}</b></p><ul class="tte-r">${R.map(r => `<li class="${r.ok ? 'ok' : 'bad'}">${r.ok ? '✓' : '✗'} ${esc(JL(r.t))}</li>`).join('')}</ul></div>`;
+    draw();
+  }
+  function next() { stopAudio(); st.K = hdkKey(Math.random() < 0.6 ? 'M' : 'm'); st.ms = []; st.done = false; fb.innerHTML = ''; draw(); }
+  kb.el.querySelectorAll('.jzk-k').forEach(k => k.addEventListener('click', () => { const m = +k.dataset.m; setTimeout(() => kb.clear(), 0); add(m); }));
+  midiTarget(ns => ns.forEach(add));
+  cleanup = () => { midiTarget(null); };
+  TTE_LV.forEach((t, i) => lvr.appendChild(el('button', { class: tteS.lv === i + 1 ? 'on' : '', onclick: () => { tteS.lv = i + 1; lvr.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i)); next(); } }, esc(JL(t)))));
+  drawSc(); next(); kb.scrollTo(62);
+  window.PXT._tte = { st: st, add: add, check: check, model: () => tteModel(st.K, tteS.lv) };
+}
+if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { tteCheck: tteCheck, tteModel: tteModel, TTE_R: TTE_R });
 
 /* ------------------------------------------------------------------ */
 /* Müzik Tarihi sekmesi (8.7): veri. İki dilli metinler [tr, en].       */
@@ -30508,6 +30814,119 @@ MHD.L.push(
 );
 
 /* ------------------------------------------------------------------ */
+/* Müzik Tarihi 9.0: Konular ünitesine iki ders — müzik estetiği ve     */
+/* felsefesi; dünya müzikleri. Metinler iki dilli: [tr, en].            */
+/* ------------------------------------------------------------------ */
+Object.assign(MHD.REF, {
+  hanslick1854: ['Hanslick, Eduard. <i>Vom Musikalisch-Schönen</i>. Leipzig: Weigel, 1854. Türkçesi: <i>Müzikte Güzel Üzerine</i>.', 'Hanslick, Eduard. <i>Vom Musikalisch-Schönen</i>. Leipzig: Weigel, 1854. English: <i>On the Musically Beautiful</i>.'],
+  dahlhaus1989b: ['Dahlhaus, Carl. <i>The Idea of Absolute Music</i>. Çev. Roger Lustig. Chicago: University of Chicago Press, 1989.', 'Dahlhaus, Carl. <i>The Idea of Absolute Music</i>. Trans. Roger Lustig. Chicago: University of Chicago Press, 1989.'],
+  bowman1998: ['Bowman, Wayne D. <i>Philosophical Perspectives on Music</i>. New York: Oxford University Press, 1998.', 'Bowman, Wayne D. <i>Philosophical Perspectives on Music</i>. New York: Oxford University Press, 1998.'],
+  kivy2002: ['Kivy, Peter. <i>Introduction to a Philosophy of Music</i>. Oxford: Clarendon Press, 2002.', 'Kivy, Peter. <i>Introduction to a Philosophy of Music</i>. Oxford: Clarendon Press, 2002.'],
+  meyer1956: ['Meyer, Leonard B. <i>Emotion and Meaning in Music</i>. Chicago: University of Chicago Press, 1956.', 'Meyer, Leonard B. <i>Emotion and Meaning in Music</i>. Chicago: University of Chicago Press, 1956.'],
+  adorno1949: ['Adorno, Theodor W. <i>Philosophie der neuen Musik</i>. Tübingen: Mohr, 1949.', 'Adorno, Theodor W. <i>Philosophie der neuen Musik</i>. Tübingen: Mohr, 1949.'],
+  gokalp1923: ['Gökalp, Ziya. <i>Türkçülüğün Esasları</i>. Ankara, 1923.', 'Gökalp, Ziya. <i>Türkçülüğün Esasları</i> [The principles of Turkism]. Ankara, 1923.'],
+  merriam1964: ['Merriam, Alan P. <i>The Anthropology of Music</i>. Evanston: Northwestern University Press, 1964.', 'Merriam, Alan P. <i>The Anthropology of Music</i>. Evanston: Northwestern University Press, 1964.'],
+  nettl2015: ['Nettl, Bruno. <i>The Study of Ethnomusicology: Thirty-Three Discussions</i>. 3. bs. Urbana: University of Illinois Press, 2015.', 'Nettl, Bruno. <i>The Study of Ethnomusicology: Thirty-Three Discussions</i>. 3rd ed. Urbana: University of Illinois Press, 2015.'],
+  titon2009: ['Titon, Jeff Todd, ed. <i>Worlds of Music: An Introduction to the Music of the World’s Peoples</i>. 5. bs. Belmont: Schirmer, 2009.', 'Titon, Jeff Todd, ed. <i>Worlds of Music: An Introduction to the Music of the World’s Peoples</i>. 5th ed. Belmont: Schirmer, 2009.'],
+  hornbostel1914: ['Hornbostel, Erich M. von, ve Curt Sachs. “Systematik der Musikinstrumente.” <i>Zeitschrift für Ethnologie</i> 46 (1914): 553–590.', 'Hornbostel, Erich M. von, and Curt Sachs. “Systematik der Musikinstrumente.” <i>Zeitschrift für Ethnologie</i> 46 (1914): 553–590.'],
+  ruckert2004: ['Ruckert, George E. <i>Music in North India</i>. New York: Oxford University Press, 2004.', 'Ruckert, George E. <i>Music in North India</i>. New York: Oxford University Press, 2004.'],
+  tenzer2000: ['Tenzer, Michael. <i>Gamelan Gong Kebyar: The Art of Twentieth-Century Balinese Music</i>. Chicago: University of Chicago Press, 2000.', 'Tenzer, Michael. <i>Gamelan Gong Kebyar: The Art of Twentieth-Century Balinese Music</i>. Chicago: University of Chicago Press, 2000.'],
+  agawu2003: ['Agawu, Kofi. <i>Representing African Music</i>. New York: Routledge, 2003.', 'Agawu, Kofi. <i>Representing African Music</i>. New York: Routledge, 2003.'],
+  touma1996: ['Touma, Habib Hassan. <i>The Music of the Arabs</i>. Portland: Amadeus Press, 1996.', 'Touma, Habib Hassan. <i>The Music of the Arabs</i>. Portland: Amadeus Press, 1996.'],
+  ellis1885: ['Ellis, Alexander J. “On the Musical Scales of Various Nations.” <i>Journal of the Society of Arts</i> 33 (1885): 485–527.', 'Ellis, Alexander J. “On the Musical Scales of Various Nations.” <i>Journal of the Society of Arts</i> 33 (1885): 485–527.']
+});
+MHD.REFG.push(
+  [['Müzik estetiği', 'Aesthetics of music'], ['hanslick1854', 'dahlhaus1989b', 'bowman1998', 'kivy2002', 'meyer1956', 'adorno1949', 'gokalp1923']],
+  [['Etnomüzikoloji ve dünya müzikleri', 'Ethnomusicology and world musics'], ['merriam1964', 'nettl2015', 'titon2009', 'hornbostel1914', 'ellis1885', 'ruckert2004', 'tenzer2000', 'agawu2003', 'touma1996']]
+);
+MHD.L.push(
+/* ================= MÜZİK ESTETİĞİ ================= */
+{ id: 'estetik', u: 'k', t: ['Müzik estetiği ve felsefesi', 'The aesthetics and philosophy of music'],
+  s: ['Müzik ne anlatır, nasıl etkiler? Platon ve Aristoteles’ten duygulanım kuramına, Kant’tan Hanslick ile Wagner tartışmasına, Adorno ve Cage’e; İslam düşüncesinde semâ ve Cumhuriyet’in müzik görüşü.', 'What does music express, and how does it affect us? From Plato and Aristotle to the doctrine of affections, from Kant to the Hanslick–Wagner debate, Adorno and Cage; samāʿ in Islamic thought and the musical vision of the Republic.'],
+  b: [
+    ['h2', 'İlk Çağ: ethos ve katharsis', 'Antiquity: ethos and catharsis'],
+    ['p', 'Pisagorcular müziği evreni düzenleyen sayı oranlarının sesli bir görüntüsü saydı (“kürelerin müziği”). Platon <i>Devlet</i>’te modların ve ritimlerin karakteri biçimlendirdiğini (ethos) savundu: yumuşatan modları eğitimden çıkarıp yiğitliği ve ölçülülüğü besleyenleri bıraktı. Aristoteles <i>Politika</i>’da müziğin eğitimde, dinlenmede ve duyguların arınmasında (katharsis) yeri olduğunu yazdı. Boethius bu mirası Ortaçağ’a üç katlı bir düzenle aktardı: evrenin müziği, insanın müziği ve çalgı müziği.', 'The Pythagoreans saw music as an audible image of the numerical ratios that order the cosmos (“the music of the spheres”). In the <i>Republic</i> Plato argued that modes and rhythms shape character (ethos): he removed the softening modes from education and kept those that foster courage and temperance. In the <i>Politics</i> Aristotle wrote that music has a place in education, in relaxation and in the purging of emotions (catharsis). Boethius passed this legacy to the Middle Ages in a threefold scheme: the music of the cosmos, of the human being and of instruments.'],
+    ['h2', 'Ortaçağ ve Rönesans: sayı ve söz', 'Middle Ages and Renaissance: number and word'],
+    ['p', 'Augustinus <i>İtiraflar</i>’da ilahinin güzelliğinin onu sözlerden uzaklaştırmasından kaygılandı; kilise müziğinde sözün önceliği yüzyıllarca tartışıldı ve Trento Konsili de metnin anlaşılmasını istedi. Rönesans sonunda Floransa Camerata’sı ve Vincenzo Galilei (1581) çok sesliliğin sözü boğduğunu, müziğin konuşmayı ve duyguyu taklit etmesi gerektiğini savundu; bu düşünce monodiyi ve operayı doğurdu.', 'In the <i>Confessions</i> Augustine worried that the beauty of chant drew him away from the words; the priority of the word in church music was debated for centuries, and the Council of Trent demanded that the text be understood. At the end of the Renaissance the Florentine Camerata and Vincenzo Galilei (1581) argued that polyphony drowned the words and that music should imitate speech and feeling; this idea gave birth to monody and opera.'],
+    ['h2', 'Barok: duygulanımlar ve retorik', 'Baroque: affections and rhetoric'],
+    ['p', 'Barok kuramcılar müziğin dinleyicide belirli duygulanımlar (affekt) uyandırdığını düşündü; Descartes’ın <i>Ruhun Tutkuları</i> (1649) bu görüşe fizyolojik bir temel verdi. Müzik bir söylev gibi kurulabilirdi: Burmeister (1606) ve Mattheson (<i>Der vollkommene Capellmeister</i>, 1739) retorikteki buluş, düzenleme ve süsleme aşamalarını ve “müzikal figürleri” besteciliğe uyguladı.', 'Baroque theorists held that music arouses particular affections in the listener; Descartes’s <i>The Passions of the Soul</i> (1649) gave this view a physiological basis. Music could be built like an oration: Burmeister (1606) and Mattheson (<i>Der vollkommene Capellmeister</i>, 1739) applied rhetoric’s stages of invention, arrangement and ornament, and “musical figures”, to composition.'],
+    ['h2', 'Aydınlanma: taklit ve beğeni', 'The Enlightenment: imitation and taste'],
+    ['p', 'Batteux (1746) bütün güzel sanatları doğanın taklidi ilkesine bağladı; sözsüz çalgı müziği bu ölçüte göre şüpheliydi. Rousseau ezgiyi, Rameau armoniyi müziğin temeli saydı; Buffonlar Kavgası (1752) bu tartışmayı İtalyan ve Fransız operası üzerinden alevlendirdi. Kant <i>Yargı Gücünün Eleştirisi</i>’nde (1790) güzeli çıkarsız bir hoşlanma olarak tanımladı; müziği duyumların güzel bir oyunu saydı ama kavram taşımadığı için sanatlar arasında alt sıraya koydu.', 'Batteux (1746) tied all the fine arts to the principle of imitating nature; by that standard wordless instrumental music was suspect. Rousseau considered melody the basis of music, Rameau harmony; the Querelle des Bouffons (1752) inflamed the debate over Italian and French opera. In the <i>Critique of Judgment</i> (1790) Kant defined the beautiful as disinterested pleasure; he called music a beautiful play of sensations but ranked it low among the arts because it carries no concepts.'],
+    ['h2', '19. yüzyıl: mutlak müzik tartışması', 'The 19th century: the debate over absolute music'],
+    ['p', 'Romantikler bu sıralamayı tersine çevirdi. E. T. A. Hoffmann 1810’da Beethoven’ın 5. Senfonisi üzerine yazdığı eleştiride çalgı müziğini sanatların en romantiği, sonsuza açılan bir dil olarak gördü. Schopenhauer (1819) müziği öteki sanatlardan ayırdı: onlar fikirleri, müzik ise doğrudan isteğin kendisini yansıtırdı. Hanslick (1854) müziğin içeriğinin “sesle hareket eden biçimler” olduğunu, duyguları betimlemenin müziğin işi olmadığını savundu. Liszt ve Wagner ise programlı müziği ve müzik dramını “geleceğin müziği” olarak savundu; Brahms çevresiyle aralarındaki gerilime “Romantiklerin Savaşı” dendi. Nietzsche <i>Tragedyanın Doğuşu</i>’nda (1872) müziği Dionysosçu gücün kaynağı saydı.', 'The Romantics reversed that ranking. In his 1810 review of Beethoven’s Fifth Symphony, E. T. A. Hoffmann saw instrumental music as the most romantic of the arts, a language opening onto the infinite. Schopenhauer (1819) set music apart from the other arts: they copy the Ideas, music the Will itself. Hanslick (1854) argued that the content of music is “tonally moving forms” and that depicting feelings is not music’s task. Liszt and Wagner championed program music and music drama as the “music of the future”; the tension between them and Brahms’s circle was called the “War of the Romantics”. In <i>The Birth of Tragedy</i> (1872) Nietzsche made music the source of Dionysian power.'],
+    ['h2', '20. yüzyıl ve sonrası', 'The 20th century and after'],
+    ['p', 'Stravinski, müziğin doğası gereği bir şey ifade edemeyeceğini öne sürerek biçimciliği uç noktaya taşıdı (1936). Adorno <i>Yeni Müziğin Felsefesi</i>’nde (1949) Schönberg’i ilerici, Stravinski’yi gerici diye karşılaştırdı ve Horkheimer’la birlikte kültür endüstrisini eleştirdi. Susanne Langer (1942) müziği duyguların biçiminin bir simgesi, Leonard Meyer (1956) anlamı beklentinin kurulması ve bozulması olarak açıkladı. Cage sessizliği ve rastlantıyı yapıtın içine aldı; dinlemenin kendisi estetiğin konusu oldu. Peter Kivy gibi filozoflar biçimcilikle duygu kuramlarını uzlaştırmaya, feminist müzikbilim (McClary 1991) ise müzikteki toplumsal anlamları göstermeye çalıştı.', 'Stravinsky pushed formalism to its extreme by claiming that music is by its nature unable to express anything (1936). In the <i>Philosophy of New Music</i> (1949) Adorno contrasted Schoenberg as progressive with Stravinsky as regressive, and with Horkheimer criticized the culture industry. Susanne Langer (1942) explained music as a symbol of the forms of feeling, Leonard Meyer (1956) meaning as the arousal and frustration of expectation. Cage brought silence and chance into the work; listening itself became the subject of aesthetics. Philosophers such as Peter Kivy sought to reconcile formalism with theories of emotion, while feminist musicology (McClary 1991) set out to show music’s social meanings.'],
+    ['h2', 'Doğu’da ve Türkiye’de müzik düşüncesi', 'Musical thought in the East and in Türkiye'],
+    ['p', 'Fârâbî ve İhvân-ı Safâ müziği hem bir bilim hem de ruhu etkileyen bir güç olarak ele aldı; makamların insan üzerindeki etkisi Osmanlı’da müzikle tedavi geleneğine de yansıdı. Gazzâlî, semâ’nın (dinleme) kişiye ve niyete göre meşru ya da sakıncalı olabileceğini tartıştı; Mevlevîlikte semâ bir ibadet biçimi oldu. Ziya Gökalp <i>Türkçülüğün Esasları</i>’nda (1923) halk ezgilerinin Batı tekniğiyle işlenmesini önerdi; bu görüş Cumhuriyet’in müzik politikasının ve Türk Beşleri’nin kuramsal dayanaklarından biri oldu.', 'Al-Fārābī and the Brethren of Purity treated music both as a science and as a power acting on the soul; the effect of the makams on people was also reflected in the Ottoman tradition of music therapy. Al-Ghazālī argued that samāʿ (listening) may be lawful or harmful depending on the listener and intention; in the Mevlevi order the semā became a form of worship. In <i>The Principles of Turkism</i> (1923) Ziya Gökalp proposed working folk melodies with Western technique; this view became one of the theoretical foundations of the Republic’s music policy and of the Turkish Five.'],
+    ['tbl', [['Düşünür', 'Dönem', 'Ana düşünce'], ['Thinker', 'Period', 'Main idea']], [
+      ['Platon', ['MÖ 4. yüzyıl', '4th century BCE'], ['modlar karakteri biçimlendirir (ethos)', 'modes shape character (ethos)']],
+      ['Boethius', ['y. 520', 'c. 520'], ['evrenin, insanın ve çalgıların müziği', 'the music of the cosmos, of the human being and of instruments']],
+      ['Mattheson', '1739', ['müzik bir söylev gibi kurulur', 'music is built like an oration']],
+      ['Kant', '1790', ['duyumların güzel oyunu; kavram taşımaz', 'a beautiful play of sensations; it carries no concepts']],
+      ['Schopenhauer', '1819', ['müzik isteğin doğrudan yansımasıdır', 'music is a direct copy of the Will']],
+      ['Hanslick', '1854', ['içerik: sesle hareket eden biçimler', 'its content: tonally moving forms']],
+      ['Adorno', '1949', ['müzik toplumun çelişkilerini taşır', 'music bears the contradictions of society']],
+      ['Meyer', '1956', ['anlam beklentiden doğar', 'meaning arises from expectation']],
+      ['Gökalp', '1923', ['halk ezgisi ve Batı tekniğinin bireşimi', 'a synthesis of folk melody and Western technique']]
+    ]]
+  ],
+  q: [
+    [['Modların karakteri biçimlendirdiği düşüncesine ne denir?', 'What is the idea that modes shape character called?'], [['Ethos', 'Ethos'], ['Katharsis', 'Catharsis'], ['Mimesis', 'Mimesis'], ['Affekt', 'Affect']], 0, ['Platon’un <i>Devlet</i>’inde ayrıntılı biçimde savunulur.', 'It is argued at length in Plato’s <i>Republic</i>.']],
+    [['Müziğin içeriğinin “sesle hareket eden biçimler” olduğunu kim savundu?', 'Who argued that the content of music is “tonally moving forms”?'], [['Eduard Hanslick', 'Eduard Hanslick'], ['Richard Wagner', 'Richard Wagner'], ['Arthur Schopenhauer', 'Arthur Schopenhauer'], ['E. T. A. Hoffmann', 'E. T. A. Hoffmann']], 0, ['<i>Müzikte Güzel Üzerine</i>, 1854.', '<i>On the Musically Beautiful</i>, 1854.']],
+    [['Müziği isteğin doğrudan yansıması sayan filozof kimdir?', 'Which philosopher regarded music as a direct copy of the Will?'], [['Arthur Schopenhauer', 'Arthur Schopenhauer'], ['Immanuel Kant', 'Immanuel Kant'], ['G. W. F. Hegel', 'G. W. F. Hegel'], ['Platon', 'Plato']], 0, ['<i>İstem ve Tasarım Olarak Dünya</i>, 1819.', '<i>The World as Will and Representation</i>, 1819.']],
+    [['Barok’ta müziği bir söylev gibi kurmayı öğreten kuramcı hangisidir?', 'Which Baroque theorist taught building music like an oration?'], [['Johann Mattheson', 'Johann Mattheson'], ['Eduard Hanslick', 'Eduard Hanslick'], ['Theodor Adorno', 'Theodor Adorno'], ['Leonard Meyer', 'Leonard Meyer']], 0, ['<i>Der vollkommene Capellmeister</i>, 1739.', '<i>Der vollkommene Capellmeister</i>, 1739.']],
+    [['Adorno <i>Yeni Müziğin Felsefesi</i>’nde hangi iki besteciyi karşılaştırdı?', 'Which two composers did Adorno contrast in the <i>Philosophy of New Music</i>?'], [['Schönberg ve Stravinski', 'Schoenberg and Stravinsky'], ['Bach ve Händel', 'Bach and Handel'], ['Wagner ve Verdi', 'Wagner and Verdi'], ['Debussy ve Ravel', 'Debussy and Ravel']], 0, ['Schönberg’i ilerici, Stravinski’yi gerici saydı.', 'He saw Schoenberg as progressive and Stravinsky as regressive.']],
+    [['Leonard Meyer’e göre müzikte anlam nereden doğar?', 'According to Leonard Meyer, where does meaning in music come from?'], [['Beklentinin kurulmasından ve bozulmasından', 'From the arousal and frustration of expectation'], ['Sözlerden', 'From the words'], ['Doğanın taklidinden', 'From imitating nature'], ['Sayı oranlarından', 'From numerical ratios']], 0, ['<i>Emotion and Meaning in Music</i>, 1956.', '<i>Emotion and Meaning in Music</i>, 1956.']],
+    [['Halk ezgilerinin Batı tekniğiyle işlenmesini öneren ve Cumhuriyet’in müzik politikasını etkileyen düşünür kimdir?', 'Which thinker proposed working folk melodies with Western technique and influenced the Republic’s music policy?'], [['Ziya Gökalp', 'Ziya Gökalp'], ['Rauf Yekta', 'Rauf Yekta'], ['Fârâbî', 'Al-Fārābī'], ['Hüseyin Sadettin Arel', 'Hüseyin Sadettin Arel']], 0, ['<i>Türkçülüğün Esasları</i>, 1923.', '<i>The Principles of Turkism</i>, 1923.']]
+  ],
+  terms: [['estetik', 'aesthetics'], ['ethos', 'ethos'], ['katharsis', 'catharsis'], ['duygulanım kuramı', 'doctrine of the affections'], ['taklit', 'imitation (mimesis)'], ['mutlak müzik', 'absolute music'], ['programlı müzik', 'program music'], ['biçimcilik', 'formalism'], ['kültür endüstrisi', 'culture industry']],
+  r: ['lippman1992', 'bowman1998', 'dahlhaus1989b', 'hanslick1854', 'kivy2002', 'meyer1956', 'adorno1949', 'gokalp1923'] },
+
+/* ================= DÜNYA MÜZİKLERİ ================= */
+{ id: 'dunya', u: 'k', t: ['Dünya müzikleri', 'Musics of the world'],
+  s: ['Etnomüzikoloji ve başlıca gelenekler: Hint râgası ve tâlası, Endonezya gamelanı, Afrika’da çok ritimlilik, Arap, Fars ve Orta Asya makam gelenekleri, Doğu Asya; karşılaşmalar ve etkiler.', 'Ethnomusicology and major traditions: Indian rāga and tāla, Indonesian gamelan, polyrhythm in Africa, the Arab, Persian and Central Asian modal traditions, East Asia; encounters and influences.'],
+  b: [
+    ['h2', 'Etnomüzikoloji', 'Ethnomusicology'],
+    ['p', 'Alexander Ellis 1885’te farklı halkların dizilerini sentle ölçerek dizilerin “doğal” ya da evrensel olmadığını gösterdi. Hornbostel ve Sachs (1914) çalgıları ses üreten nesneye göre dört sınıfa ayırdı: kendinden sesliler, zarlılar, telliler ve üflemeliler; elektronik çalgılar sonra eklendi. Alan Merriam (1964) müziği kültürün içinde inceleyen bir antropoloji önerdi: müzik yalnız ses değil, kavramlar ve davranışlardır. Bartók’un 1936’da Saygun’la Anadolu’daki derleme gezisi ve Türkiye’deki halk müziği derlemeleri de bu geleneğin parçasıdır.', 'In 1885 Alexander Ellis measured the scales of different peoples in cents and showed that scales are neither “natural” nor universal. Hornbostel and Sachs (1914) divided instruments into four classes by what produces the sound: idiophones, membranophones, chordophones and aerophones; electrophones were added later. Alan Merriam (1964) proposed an anthropology studying music within culture: music is not only sound but also concepts and behaviour. Bartók’s 1936 collecting trip in Anatolia with Saygun and the folk music collections in Türkiye belong to this tradition too.'],
+    ['h2', 'Hindistan: râga ve tâla', 'India: rāga and tāla'],
+    ['p', 'Hint klasik müziğinin iki ana geleneği vardır: kuzeyde Hindustani, güneyde Karnatak. <b>Râga</b> bir diziden fazlasıdır: çıkış ve iniş kalıpları, karakteristik ezgi kalıpları, süslemeler (gamaka), bir ruh hâli ve (kuzeyde) günün bir saatiyle tanımlanır. <b>Tâla</b> döngüsel bir ölçüdür (ör. 16 vuruşluk tîntâl); döngünün ilk vuruşu (sam) buluşma noktasıdır. Bir icra genellikle tanpuranın sürekli sesi üstünde ölçüsüz bir girişle (âlâp) başlar, sonra tabla eşliğinde ölçülü bölüme geçer. Ravi Shankar’ın Yehudi Menuhin ve George Harrison’la çalışmaları bu müziği Batı’da tanıttı; Philip Glass, Terry Riley ve La Monte Young Hint müzisyenlerinden etkilendi.', 'Indian classical music has two main traditions: Hindustani in the north and Karnatak in the south. A <b>rāga</b> is more than a scale: it is defined by ascending and descending patterns, characteristic phrases, ornaments (gamaka), a mood and (in the north) a time of day. A <b>tāla</b> is a cyclic metre (e.g. the 16-beat tīntāl); the first beat of the cycle (sam) is the meeting point. A performance usually begins with an unmetred exposition (ālāp) over the drone of the tanpura and then moves into a metred section with tabla. Ravi Shankar’s work with Yehudi Menuhin and George Harrison introduced this music in the West; Philip Glass, Terry Riley and La Monte Young were influenced by Indian musicians.'],
+    ['h2', 'Endonezya: gamelan', 'Indonesia: gamelan'],
+    ['p', 'Cava ve Bali’nin gamelan toplulukları gonglardan ve metal çubuklu çalgılardan oluşur. İki akort sistemi vardır: beş sesli, aralıkları birbirine yakın <b>slendro</b> ve yedi sesli, aralıkları eşit olmayan <b>pelog</b>. Büyük gong (gong ageng) döngünün sonunu işaretler; öteki gonglar döngüyü böler, ana ezgiyi (balungan) çeşitli çalgılar süsler. Bali’de iki çalgıcı birbirine geçen parçalar (kotekan) çalar; çift çalgılar birbirinden biraz farklı akort edilerek titreşen bir tını (ombak) elde edilir. Debussy 1889 Paris Dünya Sergisi’nde Cava gamelanını dinledi; Colin McPhee, Britten ve Reich da gamelandan etkilendi.', 'The gamelan ensembles of Java and Bali consist of gongs and metallophones. There are two tuning systems: <b>slendro</b>, with five nearly equal steps, and <b>pelog</b>, with seven unequal steps. The large gong (gong ageng) marks the end of the cycle; other gongs subdivide it, and various instruments elaborate the core melody (balungan). In Bali two players play interlocking parts (kotekan); paired instruments are tuned slightly apart to give a shimmering sound (ombak). Debussy heard Javanese gamelan at the 1889 Paris Exposition; Colin McPhee, Britten and Reich were also influenced by gamelan.'],
+    ['h2', 'Afrika: çok ritimlilik ve katılım', 'Africa: polyrhythm and participation'],
+    ['p', 'Sahra altı Afrika müziklerinin çoğunda birden çok ritim katmanı aynı anda ilerler (ör. ikiye karşı üç); çalgıcılar birbirine geçen kısa kalıplar çalar ve bütün ancak birlikte ortaya çıkar. Bir çan ya da çıngırağın çaldığı “zaman çizgisi” kalıbı topluluğun ortak dayanağıdır; çağrı ve yanıt, dansa ve katılıma dayanan yapı yaygındır. Konuşan davullar tonlu dillerin perde eğrilerini taklit eder; Batı Afrika’da griotlar (jeli) kora eşliğinde toplumun tarihini ve soy kütüklerini söyler; Zimbabve’de mbira dinsel törenlerin çalgısıdır. Bu gelenekler blues, caz, Afro-Küba ve Brezilya müziklerinin köklerindedir; Ligeti’nin piyano etütleri Orta Afrika çok sesliliğinden, Reich’ın <i>Drumming</i>’i (1971) Gana’da öğrendiklerinden etkilendi.', 'In many sub-Saharan African musics several rhythmic layers proceed at once (e.g. three against two); players play short interlocking patterns and the whole emerges only together. A “timeline” pattern played on a bell or rattle is the shared reference of the group; call and response and structures built on dance and participation are widespread. Talking drums imitate the pitch contours of tone languages; in West Africa griots (jeli) sing the history and genealogies of their community to the kora; in Zimbabwe the mbira is the instrument of religious ceremonies. These traditions are among the roots of blues, jazz, Afro-Cuban and Brazilian musics; Ligeti’s piano études drew on Central African polyphony, and Reich’s <i>Drumming</i> (1971) on what he learned in Ghana.'],
+    ['h2', 'Arap, Fars ve Orta Asya makam gelenekleri', 'The Arab, Persian and Central Asian modal traditions'],
+    ['p', 'Arap makam müziği Türk makam müziğiyle akrabadır; 20. yüzyılda oktavı 24 çeyrek sese bölen bir kuram yaygınlaştı. 1932 Kahire Arap Müziği Kongresi bu müziği belgelemek ve standartlaştırmak için toplandı; Bartók ve Hindemith de katıldı. İran müziği yedi dastgâh ve beş âvâzdan oluşan bir düzene ve icracıların ezberden öğrendiği <b>radif</b> repertuvarına dayanır. Orta Asya’da Buhara’nın şeşmakamı, Azerbaycan’da mugam gelenekleri sürer; ud, ney, kanun, santur, tar ve kemançe bu coğrafyanın ortak çalgılarıdır.', 'Arab maqam music is related to Turkish makam music; in the 20th century a theory dividing the octave into 24 quarter tones became widespread. The 1932 Cairo Congress of Arab Music met to document and standardize this music; Bartók and Hindemith also attended. Persian music rests on a system of seven dastgāhs and five āvāzes and on the <b>radif</b>, a repertoire performers learn by heart. In Central Asia the shashmaqam of Bukhara and in Azerbaijan the mugham traditions continue; the oud, ney, qanun, santur, tar and kamancheh are shared instruments of this region.'],
+    ['h2', 'Doğu Asya', 'East Asia'],
+    ['p', 'Çin’de bilgin sınıfının çalgısı guqin, Konfüçyüsçü düşüncede müziğin toplumsal düzenle ilişkisini simgeledi; Pekin operası (jingju) 19. yüzyılda şarkıyı, konuşmayı, dansı ve dövüş sanatlarını birleştirdi. Japonya’da saray müziği gagaku bugün de çalınan en eski orkestra geleneklerindendir; nō tiyatrosu, koto ve shakuhachi gelenekleri ses kadar sessizliğe ve aralığa (ma) değer verir. Kore’de tek şarkıcı ve davulcuyla anlatılan pansori 2003’te UNESCO’nun insanlığın somut olmayan mirası listesine alındı. Takemitsu <i>November Steps</i>’te (1967) biwa ve shakuhachiyi orkestrayla buluşturdu.', 'In China the guqin, instrument of the scholar class, symbolized in Confucian thought the bond between music and social order; Peking opera (jingju) combined song, speech, dance and martial arts in the 19th century. In Japan the court music gagaku is among the oldest orchestral traditions still performed; the nō theatre and the koto and shakuhachi traditions value silence and interval (ma) as much as sound. In Korea pansori, told by a singer and a drummer, was proclaimed part of UNESCO’s intangible heritage of humanity in 2003. In <i>November Steps</i> (1967) Takemitsu brought the biwa and shakuhachi together with the orchestra.'],
+    ['h2', 'Karşılaşmalar', 'Encounters'],
+    ['ul', [
+      ['<b>Egzotizm</b>: Avrupa’nın “Türk” modası (Mozart’ın alla turca’sı), Puccini’nin <i>Madama Butterfly</i>’ı (1904) ve <i>Turandot</i>’u öteki kültürleri çoğu zaman Avrupa’nın gözünden gösterdi.', '<b>Exoticism</b>: Europe’s “Turkish” fashion (Mozart’s alla turca), Puccini’s <i>Madama Butterfly</i> (1904) and <i>Turandot</i> often showed other cultures through European eyes.'],
+      ['<b>Öğrenme ve bireşim</b>: Debussy ve gamelan, Bartók ve halk müzikleri, Messiaen ve Hint ritimleri, Reich ve Gana davulculuğu.', '<b>Learning and synthesis</b>: Debussy and gamelan, Bartók and folk musics, Messiaen and Indian rhythms, Reich and Ghanaian drumming.'],
+      ['<b>“Dünya müziği”</b>: 1987’de Londra’da plak şirketlerinin kullanmaya başladığı bir pazarlama adı; Batı dışı müzikleri tek bir rafta toplaması tartışıldı.', '<b>“World music”</b>: a marketing label adopted by record companies in London in 1987; grouping all non-Western musics on one shelf has been debated.'],
+      ['<b>Türkiye’den örnekler</b>: Anadolu rock (Cem Karaca, Barış Manço, Erkin Koray), caz ve makam buluşmaları, Fazıl Say’ın <i>Kara Toprak</i>’ı.', '<b>Examples from Türkiye</b>: Anatolian rock (Cem Karaca, Barış Manço, Erkin Koray), meetings of jazz and makam, Fazıl Say’s <i>Kara Toprak</i>.']
+    ]],
+    ['tbl', [['Gelenek', 'Ses sistemi', 'Zaman', 'Başlıca çalgılar'], ['Tradition', 'Pitch system', 'Time', 'Main instruments']], [
+      [['Hindustani / Karnatak', 'Hindustani / Karnatak'], ['râga', 'rāga'], ['tâla döngüleri', 'tāla cycles'], ['sitar, sarod, bansuri, tabla; vina, mridangam', 'sitar, sarod, bansuri, tabla; veena, mridangam']],
+      [['Cava ve Bali gamelanı', 'Javanese and Balinese gamelan'], ['slendro ve pelog', 'slendro and pelog'], ['gongla işaretlenen döngüler', 'gong-punctuated cycles'], ['gonglar, metal çubuklu çalgılar, davul', 'gongs, metallophones, drums']],
+      [['Batı Afrika', 'West Africa'], ['çoğunlukla beşli ve yedili diziler', 'mostly five- and seven-note scales'], ['çok ritimlilik, zaman çizgisi', 'polyrhythm, timeline'], ['davullar, kora, balafon, çan', 'drums, kora, balafon, bell']],
+      [['Arap ve Fars', 'Arab and Persian'], ['makam, dastgâh', 'maqam, dastgāh'], ['usul (Arap), serbest ve ölçülü bölümler', 'rhythmic modes (Arab), free and metred sections'], ['ud, kanun, ney, santur, tar', 'oud, qanun, ney, santur, tar']],
+      [['Japonya', 'Japan'], ['pentatonik diziler', 'pentatonic scales'], ['esnek, nefese bağlı zaman', 'flexible, breath-based time'], ['koto, shakuhachi, shamisen, biwa', 'koto, shakuhachi, shamisen, biwa']]
+    ]]
+  ],
+  q: [
+    [['Farklı halkların dizilerini sentle ölçerek dizilerin evrensel olmadığını gösteren kimdir?', 'Who measured the scales of different peoples in cents and showed that scales are not universal?'], [['Alexander Ellis', 'Alexander Ellis'], ['Alan Merriam', 'Alan Merriam'], ['Curt Sachs', 'Curt Sachs'], ['Béla Bartók', 'Béla Bartók']], 0, ['1885.', '1885.']],
+    [['Hint müziğinde döngüsel ölçüye ne denir?', 'What is the cyclic metre of Indian music called?'], [['Tâla', 'Tāla'], ['Râga', 'Rāga'], ['Âlâp', 'Ālāp'], ['Gamaka', 'Gamaka']], 0, ['Döngünün ilk vuruşu “sam”dır.', 'The first beat of the cycle is “sam”.']],
+    [['Gamelanın iki akort sistemi hangileridir?', 'What are the two tuning systems of the gamelan?'], [['Slendro ve pelog', 'Slendro and pelog'], ['Râga ve tâla', 'Rāga and tāla'], ['Dastgâh ve âvâz', 'Dastgāh and āvāz'], ['Maqam ve radif', 'Maqam and radif']], 0, ['Slendro beş, pelog yedi seslidir.', 'Slendro has five notes, pelog seven.']],
+    [['Debussy gamelanı nerede dinledi?', 'Where did Debussy hear the gamelan?'], [['1889 Paris Dünya Sergisi’nde', 'At the 1889 Paris Exposition'], ['Bali’de', 'In Bali'], ['Londra’da', 'In London'], ['Bayreuth’ta', 'At Bayreuth']], 0, ['Cava gamelanını dinledi.', 'He heard Javanese gamelan.']],
+    [['Batı Afrika’da toplumun tarihini kora eşliğinde söyleyen müzisyenlere ne denir?', 'What are the West African musicians who sing their community’s history to the kora called?'], [['Griot (jeli)', 'Griots (jeli)'], ['Âşık', 'Âşık'], ['Trubadur', 'Troubadours'], ['Mugamçı', 'Mugham singers']], 0, ['Soy kütüklerini ve olayları kuşaktan kuşağa aktarırlar.', 'They pass genealogies and events down the generations.']],
+    [['1932 Kahire Arap Müziği Kongresi’ne katılan besteci hangisidir?', 'Which composer attended the 1932 Cairo Congress of Arab Music?'], [['Béla Bartók', 'Béla Bartók'], ['Claude Debussy', 'Claude Debussy'], ['Igor Stravinski', 'Igor Stravinsky'], ['Maurice Ravel', 'Maurice Ravel']], 0, ['Hindemith de katıldı.', 'Hindemith attended as well.']],
+    [['Hornbostel ve Sachs çalgıları neye göre sınıflandırdı?', 'By what did Hornbostel and Sachs classify instruments?'], [['Sesi üreten nesneye göre', 'By what produces the sound'], ['Yapıldıkları ülkeye göre', 'By country of origin'], ['Ses alanlarına göre', 'By range'], ['Fiyatlarına göre', 'By price']], 0, ['Kendinden sesliler, zarlılar, telliler, üflemeliler; sonra elektronik çalgılar.', 'Idiophones, membranophones, chordophones, aerophones; later electrophones.']]
+  ],
+  terms: [['etnomüzikoloji', 'ethnomusicology'], ['râga', 'rāga'], ['tâla', 'tāla'], ['gamelan', 'gamelan'], ['slendro / pelog', 'slendro / pelog'], ['çok ritimlilik', 'polyrhythm'], ['zaman çizgisi kalıbı', 'timeline pattern'], ['dastgâh', 'dastgāh'], ['griot', 'griot'], ['egzotizm', 'exoticism']],
+  r: ['nettl2015', 'titon2009', 'merriam1964', 'ellis1885', 'hornbostel1914', 'ruckert2004', 'tenzer2000', 'agawu2003', 'touma1996'] }
+);
+
+/* ------------------------------------------------------------------ */
 /* Müzik Tarihi (8.7): besteci ve müzisyen dizini, dönemler ve olaylar. */
 /* Kayıt: [id, ad, doğum, ölüm (null: yaşıyor ya da bilinmiyor),        */
 /*   bayraklar, dönem, roller, yapıtlar, not]                           */
@@ -30976,7 +31395,8 @@ const MH_SUB = {
   romantik: ['lied, senfonik şiir, Wagner, Verdi', 'Lied, symphonic poem, Wagner, Verdi'], modern: ['Debussy, Schönberg, Stravinski, Bartók', 'Debussy, Schoenberg, Stravinsky, Bartók'],
   cagdas: ['elektronik, minimalizm, spektral, günümüz', 'electronics, minimalism, spectral, today'], anadolu: ['Hitit, Frigya, Bizans, Mevlânâ', 'Hittites, Phrygia, Byzantium, Rumi'],
   osmanli: ['saray, mehter, notalar, Batı ile karşılaşma', 'court, mehter, notations, the West'], cumhuriyet: ['kurumlar, Türk Beşleri, günümüz', 'institutions, the Turkish Five, today'],
-  notasyon: ['neumadan MIDI’ye', 'from neumes to MIDI'], sanatlar: ['resim, şiir, mimarlık, dans, film', 'painting, poetry, architecture, dance, film'], kadin: ['Enheduanna’dan Saariaho’ya', 'from Enheduanna to Saariaho']
+  notasyon: ['neumadan MIDI’ye', 'from neumes to MIDI'], sanatlar: ['resim, şiir, mimarlık, dans, film', 'painting, poetry, architecture, dance, film'], kadin: ['Enheduanna’dan Saariaho’ya', 'from Enheduanna to Saariaho'],
+  estetik: ['Platon’dan Hanslick’e, Adorno’dan Gökalp’e', 'from Plato to Hanslick, from Adorno to Gökalp'], dunya: ['râga, gamelan, Afrika, makam, Doğu Asya', 'rāga, gamelan, Africa, maqam, East Asia']
 };
 const mhName = c => esc(Array.isArray(c.n) ? JL(c.n) : c.n);
 const mhPer = id => MH_T.concat([MH_TR]).find(p => p.id === id);
@@ -32630,6 +33050,134 @@ function hdCheckAll() {
 if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { HDD: HDD, hdCheckAll: hdCheckAll, skSvg: skSvg });
 
 /* ------------------------------------------------------------------ */
+/* Klavye Armonisi (9.2, #/armoni/klavye): kadansları, yedili akorları   */
+/* ve şifreli bası ekrandaki klavyede ya da MIDI klavyede çalma.         */
+/* Denetim: perde sınıfları (yedililerde beşli atlanabilir) ve en pes   */
+/* sesin doğru bas olması. Ses yürütme önerisi ayrıca gösterilir.        */
+/* ------------------------------------------------------------------ */
+const HDK_KEYS = { M: [['C', 0, 0], ['G', 4, 0], ['D', 1, 0], ['A', 5, 0], ['F', 3, 0], ['Bb', 6, -1], ['Eb', 2, -1]], m: [['a', 5, 0], ['e', 2, 0], ['d', 1, 0], ['g', 4, 0], ['c', 0, 0], ['b', 6, 0], ['f#', 3, 1]] };
+const HDK_SC = { M: [0, 2, 4, 5, 7, 9, 11], m: [0, 2, 3, 5, 7, 8, 11] };   // minörde armonik dizi (V ve vii° için)
+const HDK_LET = [0, 2, 4, 5, 7, 9, 11];
+const HDK_PROG = {
+  1: [['I', 'IV', 'V', 'I'], ['I', 'ii6', 'V', 'I'], ['I', 'vi', 'IV', 'V', 'I'], ['I', 'IV', 'I64', 'V', 'I'], ['I', 'V6', 'I', 'IV', 'V', 'I']],
+  2: [['I', 'ii65', 'V7', 'I'], ['I', 'IV', 'V7', 'vi'], ['I', 'V65', 'I', 'V43', 'I6'], ['I', 'vi', 'ii65', 'V7', 'I'], ['I', 'IV6', 'V42', 'I6']]
+};
+const HDK_FIG = { '': 0, '6': 1, '64': 2, '7': 0, '65': 1, '43': 2, '42': 3 };
+const HDK_LV = [['Kadanslar (üç sesli)', 'Cadences (triads)'], ['Yedili akorlar', 'Seventh chords'], ['Şifreli bas', 'Figured bass']];
+const hdkS = { lv: 1 };
+// Romen rakamını akora çevir: { pcs (kök, üçlü, beşli[, yedili]), bass, q (M/m/d), lab }
+function hdkChord(K, rn) {
+  const m = /^(vii|vi|iv|v|iii|ii|i)(°)?(64|65|43|42|6|7)?$/i.exec(rn); if (!m) return null;
+  const deg = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii'].indexOf(m[1].toLowerCase()), fig = m[3] || '', sev = ['7', '65', '43', '42'].indexOf(fig) >= 0;
+  const sc = HDK_SC[K.mode], at = i => (K.pc + sc[(deg + i) % 7]) % 12, pcs = [at(0), at(2), at(4)].concat(sev ? [at(6)] : []);
+  const th = (pcs[1] - pcs[0] + 12) % 12, fi = (pcs[2] - pcs[0] + 12) % 12, q = th === 4 ? 'M' : fi === 6 ? 'd' : 'm';
+  const base = q === 'M' ? m[1].toUpperCase() : m[1].toLowerCase(), lab = base + (q === 'd' ? (sev && (pcs[3] - pcs[0] + 12) % 12 === 10 ? 'ø' : '°') : '') + fig;
+  return { deg: deg, pcs: pcs, bass: pcs[HDK_FIG[fig]], q: q, sev: sev, lab: lab, fig: fig };
+}
+// perde sınıfının tondaki yazımı → { s, a } (harf ve değiştirici)
+function hdkSpell(K, pc) {
+  for (let i = 0; i < 7; i++) {
+    const s = (K.s + i) % 7, nat = HDK_LET[s], a = ((pc - nat + 18) % 12) - 6;
+    const want = (K.pc + HDK_SC[K.mode][i]) % 12;
+    if (want === pc) return { s: s, a: a };
+  }
+  const s = HDK_LET.indexOf(pc); return s >= 0 ? { s: s, a: 0 } : { s: HDK_LET.indexOf((pc + 11) % 12), a: 1 };
+}
+const hdkName = (K, pc) => ttNm(Object.assign({ o: 4 }, hdkSpell(K, pc)), false);
+function hdkKey(mode) {
+  const k = ttRand(HDK_KEYS[mode]);
+  return { k: k[0], s: k[1], a: k[2], mode: mode, pc: (HDK_LET[k[1]] + k[2] + 12) % 12 };
+}
+const hdkKeyName = K => ttNm({ s: K.s, a: K.a, o: 4 }, false) + ' ' + (K.mode === 'M' ? J('majör', 'major') : J('minör', 'minor'));
+// görev: { K, ch: [akorlar], lv }
+function hdkTask(lv) {
+  const K = hdkKey(Math.random() < 0.65 ? 'M' : 'm');
+  if (lv <= 2) {
+    const prog = ttRand(HDK_PROG[lv]);
+    return { K: K, lv: lv, ch: prog.map(r => hdkChord(K, r)) };
+  }
+  // şifreli bas: dört ayrı akor, bas sesi ve rakamlarla
+  const pool = K.mode === 'M' ? ['I', 'I6', 'ii6', 'IV', 'IV6', 'V', 'V6', 'V7', 'V65', 'V43', 'V42', 'vi', 'ii65', 'I64'] : ['i', 'i6', 'iv', 'iv6', 'V', 'V6', 'V7', 'V65', 'V43', 'V42', 'VI', 'ii65', 'i64', 'vii7'];
+  return { K: K, lv: 3, fb: true, ch: ttShuffle(pool.slice()).slice(0, 4).map(r => hdkChord(K, r.replace('vii7', 'vii°7'))) };
+}
+// denetim: ms → { ok, miss[], extra[], bassOk }
+function hdkCheck(c, ms) {
+  if (!ms || ms.length < 3) return { ok: false, few: true, miss: [], extra: [], bassOk: false };
+  const pcs = new Set(ms.map(m => ((m % 12) + 12) % 12)), low = ((Math.min(...ms) % 12) + 12) % 12;
+  const opt = c.sev && c.bass !== c.pcs[2] ? [c.pcs[2]] : [];   // yedilide beşli atlanabilir (bas değilse)
+  const miss = c.pcs.filter(p => !pcs.has(p) && opt.indexOf(p) < 0), extra = Array.from(pcs).filter(p => c.pcs.indexOf(p) < 0);
+  return { ok: !miss.length && !extra.length && low === c.bass, miss: miss, extra: extra, bassOk: low === c.bass };
+}
+// örnek çalım: bas 3. oktavda, üstte sıkı konum
+function hdkModel(c) {
+  let b = 48 + c.bass; if (b > 55) b -= 12;
+  const up = c.sev ? c.pcs.filter(p => p !== c.bass) : c.pcs.slice();
+  const out = [b]; let cur = 59;
+  const start = up.map((p, i) => ({ p: p, i: i })).sort((x, y) => ((x.p - 60 + 120) % 12) - ((y.p - 60 + 120) % 12));
+  for (const { p } of start) { let m = cur + 1; while (((m % 12) + 12) % 12 !== p) m++; out.push(m); cur = m; }
+  return out;
+}
+function viewHdKlavye() {
+  app.appendChild(topbar(J('Klavye Armonisi', 'Keyboard Harmony'), { backTo: '#/' }));
+  const pg = el('div', { class: 'page ear hdk' }); app.appendChild(pg);
+  pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, J('Akorları ekrandaki klavyede seçip “Denetle”ye basın ya da MIDI klavyede çalın (MIDI’de denetim kendiliğinden yapılır). Bas, en pes ses olmalıdır; yedili akorlarda beşli atlanabilir.', 'Select the chords on the on-screen keyboard and press “Check”, or play them on a MIDI keyboard (MIDI is checked automatically). The bass must be the lowest note; in seventh chords the fifth may be omitted.')));
+  const S = crsStat('hdk', 'kb');
+  const lvr = el('div', { class: 'seg', style: 'margin:0 0 8px' }); pg.appendChild(lvr);
+  const sc = el('div', { class: 'ear-score' }); pg.appendChild(sc);
+  const task = el('div', { class: 'box hdk-task' }); pg.appendChild(task);
+  const kb = jzKbd({ lo: 41, hi: 79, onChange: () => kb.mark({}) });
+  pg.appendChild(kb.el);
+  const fb = el('div', { class: 'hdk-fb', 'aria-live': 'polite' });
+  const row = el('div', { class: 'row2' });
+  const bCheck = el('button', { class: 'btn gold' }, J('Denetle', 'Check')), bClear = el('button', { class: 'btn' }, J('Temizle', 'Clear')), bShow = el('button', { class: 'btn' }, J('Göster', 'Show')), bPlay = el('button', { class: 'btn' }, ic('play') + ' ' + J('Dinle', 'Listen')), bNext = el('button', { class: 'btn' }, J('Yeni görev', 'New task'));
+  [bCheck, bClear, bShow, bPlay, bNext].forEach(b => row.appendChild(b));
+  bPlay.querySelector('svg').style.cssText = 'width:16px;height:16px';
+  pg.appendChild(row); pg.appendChild(fb);
+  const st = { T: null, i: 0, miss: 0, sess: 0, ok: 0 };
+  const drawSc = () => { sc.innerHTML = `<span>${J('Bu oturum', 'This session')}: <b>${st.ok} / ${st.sess}</b></span><span>${J('Toplam', 'Total')}: <b>${S.n ? J('%' + Math.round(100 * S.ok / S.n), Math.round(100 * S.ok / S.n) + '%') : '–'}</b> (${S.n})</span>`; };
+  function drawTask() {
+    const T = st.T, c = T.ch[st.i];
+    const items = T.ch.map((x, i) => `<span class="hdk-ch${i < st.i ? ' done' : i === st.i ? ' cur' : ''}">${T.fb ? `${esc(hdkName(T.K, x.bass))}<sup>${esc(x.fig || '5/3')}</sup>` : esc(x.lab)}</span>`).join('<span class="muted"> – </span>');
+    task.innerHTML = `<p style="margin:0 0 6px"><b>${esc(hdkKeyName(T.K))}</b> · ${T.fb ? J('Bas sesinin üstüne rakamların gösterdiği akoru çalın.', 'Play the chord the figures show above each bass note.') : J('Dizideki akorları sırayla çalın.', 'Play the chords of the progression in order.')}</p><div class="hdk-prog">${items}</div>` +
+      (c ? `<p class="muted" style="margin:6px 0 0;font-size:calc(13px*var(--fs,1))">${J('Sıradaki', 'Next')}: <b>${T.fb ? esc(hdkName(T.K, c.bass)) + ' ' + esc(c.fig || '5/3') : esc(c.lab)}</b>${T.fb ? '' : ' · ' + J('bas', 'bass') + ' ' + esc(hdkName(T.K, c.bass))}</p>` : '');
+  }
+  function newTask() { stopAudio(); st.T = hdkTask(hdkS.lv); st.i = 0; st.miss = 0; kb.clear(); fb.innerHTML = ''; drawTask(); }
+  function playMs(ms) { const c = audioCtx(); if (!c) return; ms.forEach(m => tone(m, c.currentTime + 0.03, 1.1, 0.3)); }
+  function check(fromMidi) {
+    const T = st.T, c = T.ch[st.i]; if (!c) return;
+    const ms = kb.get(), R = hdkCheck(c, ms);
+    if (R.ok) {
+      playMs(ms); kb.mark(Object.fromEntries(ms.map(m => [m, { c: 'ok', t: '' }])));
+      st.i++;
+      if (st.i >= T.ch.length) {
+        const good = st.miss === 0; S.n++; st.sess++; if (good) { S.ok++; st.ok++; } save(); drawSc();
+        fb.innerHTML = `<p class="fm-why ok"><b>${J('Tamam!', 'Done!')}</b> ${good ? J('Bütün akorlar ilk denemede doğru.', 'Every chord was right at the first try.') : J(`${st.miss} yanlış denemeyle tamamlandı.`, `Completed with ${st.miss} wrong attempt${st.miss === 1 ? '' : 's'}.`)}</p>`;
+      } else fb.innerHTML = `<p class="fm-why ok"><b>${J('Doğru.', 'Correct.')}</b> ${J('Sıradaki akora geçin.', 'Go on to the next chord.')}</p>`;
+      drawTask();
+      if (st.i < T.ch.length) setTimeout(() => { if (!fromMidi) kb.set([]); kb.mark({}); }, 650);
+      return;
+    }
+    st.miss++;
+    const nm = a => a.map(p => hdkName(T.K, p)).join(', ');
+    fb.innerHTML = `<p class="fm-why bad"><b>${J('Olmadı.', 'Not quite.')}</b> ${R.few ? J('En az üç ses seçin.', 'Select at least three notes.') : [R.miss.length ? J('Eksik: ', 'Missing: ') + esc(nm(R.miss)) : '', R.extra.length ? J('Fazla: ', 'Extra: ') + esc(nm(R.extra)) : '', R.bassOk ? '' : J('En pes ses ', 'The lowest note should be ') + esc(hdkName(T.K, c.bass)) + J(' olmalı', '')].filter(Boolean).join(' · ')}</p>`;
+    kb.mark(Object.fromEntries(ms.filter(m => c.pcs.indexOf(((m % 12) + 12) % 12) < 0).map(m => [m, { c: 'bad', t: '' }])));
+  }
+  bCheck.addEventListener('click', () => check(false));
+  bClear.addEventListener('click', () => { kb.clear(); fb.innerHTML = ''; });
+  bShow.addEventListener('click', () => { const c = st.T.ch[st.i]; if (!c) return; st.miss++; const ms = hdkModel(c); kb.set(ms); kb.mark(Object.fromEntries(ms.map(m => [m, { c: 'ok', t: '' }]))); playMs(ms); fb.innerHTML = `<p class="fm-why">${J('Örnek çalım: bas sol elde, üç ses sağ elde sıkı konumda. Şimdi “Denetle”ye basın.', 'A sample voicing: the bass in the left hand, three notes close in the right. Now press “Check”.')}</p>`; });
+  bPlay.addEventListener('click', () => { const c = st.T.ch[st.i]; if (c) playMs(hdkModel(c)); });
+  bNext.addEventListener('click', newTask);
+  HDK_LV.forEach((t, i) => lvr.appendChild(el('button', { class: hdkS.lv === i + 1 ? 'on' : '', onclick: () => { hdkS.lv = i + 1; lvr.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i)); newTask(); } }, esc(JL(t)))));
+  midiTarget(ns => { kb.set(ns); check(true); });
+  cleanup = () => { midiTarget(null); };
+  drawSc(); newTask(); kb.scrollTo(43);
+  pg.appendChild(el('div', { class: 'row2 jz-go', style: 'gap:6px;flex-wrap:wrap;margin:10px 0 18px' }, `<button class="btn" data-h="#/sifre">${J('Şifreli Bas Rehberi', 'Figured Bass Guide')} ›</button><button class="btn" data-h="#/temel/ders/kadans">${J('Kadanslar dersi', 'The Cadences lesson')} ›</button>`));
+  pg.querySelectorAll('.jz-go button').forEach(b => b.addEventListener('click', () => go(b.dataset.h)));
+  window.PXT._hdk = { answer: () => { const c = st.T.ch[st.i]; kb.set(hdkModel(c)); check(false); }, wrong: () => { kb.set([60, 61, 62]); check(false); }, st: st };
+}
+if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, { hdkChord: hdkChord, hdkTask: hdkTask, hdkCheck: hdkCheck, hdkModel: hdkModel, hdkKey: hdkKey });
+
+/* ------------------------------------------------------------------ */
 /* Şifreleme ekolleri (7.9): motorun akor etiketlerini (H.label)        */
 /* seçilen ekolün yazımına çevirir. Ayar: store.set.sfr                  */
 /*   rn  Romen rakamı, Amerikan / İngiliz (büyük-küçük harf, ⁶₅)        */
@@ -33567,6 +34115,7 @@ GD.S.push(
     ['h', 'Bach Koralleri, Analiz ve Zayıf Noktalarım', 'Bach Chorales, Analysis and My Weak Spots'],
     ['ul', [
       ['<b>Bach Koralleri</b>: her koralde iki yol vardır. <b>Bach’ın akorlarıyla</b>: soprano ve Bach’ın akorları verilir, alto, tenor ve bası siz yazar, Bach’ın kendi dizilimiyle karşılaştırırsınız. <b>Kendi armonin</b>: yalnız ezgi verilir, akorları siz seçersiniz (ya da öneri alırsınız) ve sonunda Bach’ın akorlarıyla karşılaştırırsınız. Karşılaştırma kaç vuruşta Bach’la aynı akoru ve notaları seçtiğinizi gösterir; farklı olmak yanlış olmak demek değildir.', '<b>Bach Chorales</b>: every chorale offers two ways. <b>With Bach’s chords</b>: the soprano and Bach’s chords are given; you write alto, tenor and bass and compare with Bach’s own voicing. <b>Your own harmony</b>: only the melody is given; you choose the chords (or ask for a suggestion) and compare them with Bach’s at the end. The comparison shows on how many beats you chose the same chord and notes as Bach; being different does not mean being wrong.'],
+      ['<b>Klavye Armonisi</b>: kadansları (I–IV–V–I, ii6, I64…), yedili akorları (V7 çevrimleri, ii65) ve şifreli bası ekrandaki klavyede seçip denetleyin ya da MIDI klavyede çalın. Bas en pes ses olmalıdır; yedili akorlarda beşli atlanabilir. “Göster” örnek bir çalım verir, “Dinle” akoru çalar.', '<b>Keyboard Harmony</b>: select cadences (I–IV–V–I, ii6, I64…), seventh chords (V7 inversions, ii65) and figured bass on the on-screen keyboard and check them, or play them on a MIDI keyboard. The bass must be the lowest note; in seventh chords the fifth may be omitted. “Show” gives a sample voicing, “Listen” plays the chord.'],
       ['<b>Analiz</b>: üç seviyede (diyatonik üç sesliler ve çevrimleri; yedili akorlar ve minör tonlar; kromatik akorlar ve Bach koralleri) mavi “?” ile işaretli akorları adlandırırsınız: önce akoru, sonra çevrimini seçin. Düğmeler seçtiğiniz şifreleme ekolüyle yazılır; sonuçta akor ve çevrim doğruysa tam, yalnız akor doğruysa yarım puan alırsınız.', '<b>Analysis</b>: in three levels (diatonic triads and inversions; seventh chords and minor keys; chromatic chords and Bach chorales) you name the chords marked with a blue “?”: first choose the chord, then its inversion. The buttons are written in your chosen labelling school; a right chord and inversion earn a full point, a right chord alone half.'],
       ['<b>Hata Bulma</b>: dört sesli bir yazıma motorla denetlenen kural hataları yerleştirilir; hatalı akorun numarasına dokunup hatanın türünü seçersiniz. Kolay (bir hata), orta (iki) ve zor (üç hata, ezgisel hatalar ve 6/4 kullanımı dahil) düzeyler; “Doğrusunu göster” kurallara uygun çözümü gösterir.', '<b>Error Detection</b>: rule errors checked by the engine are planted in a four-part setting; tap the number of the faulty chord and choose the kind of error. Easy (one error), medium (two) and hard (three, including melodic errors and 6/4 use) levels; “Show the correct setting” shows a rule-abiding solution.'],
       ['<b>Modülasyon Planlayıcı</b>: başlangıç ve hedef tonu seçip Romen rakamlarıyla bir ortak akor (pivot) modülasyonu planlarsınız; plan yedi maddeyle denetlenir (ton kuruldu mu, ortak akor iki tonda da dizi içi mi, yeni dominant ve tam kadans var mı…). Uygun plan dört seste dinlenir ve şifreli bas alıştırmasına dönüşür.', '<b>Modulation Planner</b>: choose a home and a target key and plan a pivot-chord modulation in Roman numerals; the plan is checked on seven points (is the key established, is the pivot diatonic in both keys, are the new dominant and a cadence present…). A sound plan can be heard in four parts and becomes a figured-bass exercise.'],
@@ -33658,9 +34207,11 @@ GD.S.push(
     ['ul', [
       ['<b>Eğitim</b>: nota adları (sol, fa, alto, tenor anahtarları), aralık adlandırma ve kurma, dizi tanıma, donanım ve ton, derece adları, akor türleri, Romen rakamları, ölçü sayısı, terimler ve aktarım; <b>Çalgılar ve alanlar</b> (aileler, boş teller, anahtarlar, ses alanları, partinin yazıldığı ton), <b>Partisyon okuma</b> (partisyon sırası, İtalyanca, Almanca ve Fransızca çalgı adları; aktarımlı partilerden konser perdesindeki akoru bulma).', '<b>Drills</b>: note names (treble, bass, alto and tenor clefs), naming and building intervals, scale recognition, key signatures and keys, degree names, chord types, Roman numerals, time signatures, terms and transposition; <b>Instruments and ranges</b> (families, open strings, clefs, ranges, the key a part is written in), <b>Score reading</b> (score order, Italian, German and French instrument names; finding the concert-pitch chord from transposed parts).'],
       ['<b>Dizi / Aralık / Akor Yaz</b>: istenen diziyi, aralığı ya da akoru porteye doğru yazımla yazarsınız. Harf düğmesine dokunmadan önce değiştiriciyi (𝄫 ♭ ♮ ♯ 𝄪) seçin; nota bir öncekinin hemen üstüne (aşağı yönlü görevlerde altına) yazılır.', '<b>Write Scales / Intervals / Chords</b>: write the requested scale, interval or chord on the staff with correct spelling. Choose the accidental (𝄫 ♭ ♮ ♯ 𝄪) before tapping the letter; each note goes just above the previous one (below it in downward tasks).'],
+      ['<b>Ezgi Yaz</b> (kompozisyona giriş): verilen tonda 8, 10 ya da 12 notalık bir ezgi yazın; ezgi başlangıç ve bitiş, ses alanı, doruk, sıçramadan sonra dönüş, adım ağırlığı ve yeden gibi kurallara göre tek tek denetlenir. Tek doğru cevap yoktur; “Örnek göster” kurallara uyan bir ezgi önerir.', '<b>Write a Melody</b> (an introduction to composition): write a melody of 8, 10 or 12 notes in the given key; it is checked rule by rule for beginning and ending, range, climax, recovery after leaps, the share of steps and the leading tone. There is no single right answer; “Show an example” suggests a melody that follows the rules.'],
       ['<b>Deşifre</b>: porteye çıkan notayı olabildiğince hızlı adlandırın ya da klavyede çalın; her tur 20 notadır, doğruluk ve ortalama süre ölçülür.', '<b>Note Reading</b>: name or play the note on the staff as fast as you can; each round is 20 notes, and accuracy and average time are measured.'],
       ['<b>Ritim Okuma</b>: yazılan ritmi ekrana dokunarak çalarsınız; uygulama zamanlamanızı değerlendirir.', '<b>Rhythm Reading</b>: tap the written rhythm on the screen; the app rates your timing.'],
       ['<b>Akustik Laboratuvarı</b>: doğuşkan dizisini ve eşit düzenden sapmalarını tablo ve sesle inceleyin; flüt, klarnet ve yaylı benzeri spektrumları karşılaştırın; eksik temeli, vuruları ve saf ile eşit düzen büyük üçlüsünün farkını dinleyin.', '<b>Acoustics Lab</b>: study the harmonic series and its deviations from equal temperament in a table and by ear; compare flute-, clarinet- and string-like spectra; hear the missing fundamental, beats and the difference between the pure and equal-tempered major third.'],
+      ['<b>Şeflik Kalıpları</b>: 2/4, 3/4, 4/4, 6/8 ve aksak 5/8, 7/8, 9/8 vuruş kalıplarını hareketli bir nokta ve metronomla izleyin; tempo seçilebilir. Orkestrasyon ve Partisyon ünitesindeki “Şeflik ve koro yönetimi” dersiyle birlikte kullanın.', '<b>Conducting Patterns</b>: follow the 2/4, 3/4, 4/4, 6/8 and asymmetric 5/8, 7/8 and 9/8 beat patterns with a moving dot and a metronome; the tempo can be chosen. Use it with the “Conducting and choral direction” lesson of the Orchestration and Score Reading unit.'],
       ['<b>Beşli Çemberi</b>: bir tona dokunarak donanımını, ilgili ve aynı adlı tonunu görürsünüz.', '<b>Circle of Fifths</b>: tap a key to see its key signature and its relative and parallel keys.'],
       ['<b>Çalışma Kâğıtları</b>: yazdırılabilir, cevap anahtarlı soru kâğıtları (bkz. Araçlar).', '<b>Worksheets</b>: printable question sheets with an answer key (see Tools).']
     ]],
@@ -33670,6 +34221,7 @@ GD.S.push(
 { id: 'kulak', ic: 'play', t: ['Kulak eğitimi, solfej ve mikrofon', 'Ear training, sight-singing and the microphone'], s: ['Her kulak çalışmasının işi, seviyeler, ton seçimi, mikrofonlu çalışmalar ve ipuçları', 'What each ear exercise does, levels, key choice, microphone exercises and tips'],
   b: [
     ['p', 'Kulak sekmesindeki her bölümde üç seviye vardır; doğru cevaplarınız ve en uzun seriniz kaydedilir. <b>Tüm Bölümler</b> sayfası seviyeleri ve başarı oranlarını bir arada gösterir.', 'Every section in the Ear tab has three levels; your correct answers and longest streak are recorded. The <b>All Sections</b> page shows the levels and success rates together.'],
+    ['p', '<b>Atonal Kümeler</b>: üç ve dört sesli kümeleri dinleyip Forte adı ve asal biçimiyle tanıyın (ör. 3-11 (037) majör ya da minör üç sesli, 4-28 (0369) eksik yedili); kümeler rastgele aktarılır ve çevrilir. <b>Tını ve Spektrum</b>: sinüs, flüt, klarnet ve yaylı benzeri tınıları doğuşkan yapılarından ayırt edin; bunlar doğuşkanlardan üretilmiş seslerdir, gerçek çalgı kaydı değildir.', '<b>Atonal Sets</b>: listen to trichords and tetrachords and name them by Forte name and prime form (e.g. 3-11 (037) major or minor triad, 4-28 (0369) diminished seventh); sets are transposed and inverted at random. <b>Timbre and Spectrum</b>: tell sine-, flute-, clarinet- and string-like timbres apart by their harmonics; these are tones built from harmonics, not recordings of instruments.'],
     ['ul', [
       ['<b>Aralıklar</b>: melodik (çıkıcı, inici) ve harmonik aralıkları tanıyın.', '<b>Intervals</b>: recognize melodic (ascending, descending) and harmonic intervals.'],
       ['<b>Akor Türleri</b>: üç sesliler, yedililer ve çevrimler. <b>Kadanslar</b>: tam, yarım, plagal, aldatıcı ve Frig.', '<b>Chord Types</b>: triads, sevenths and inversions. <b>Cadences</b>: authentic, half, plagal, deceptive and Phrygian.'],
@@ -33710,7 +34262,7 @@ GD.S.push(
     ['p', 'Müzik Tarihi sekmesi İlk Çağ’dan günümüze {#mh} ders içerir. <b>Dönemler</b> ünitesinin her dersinde tarihsel bağlam, dönemin müziği, <b>öteki sanatlar</b> (resim, heykel, mimarlık, edebiyat, tiyatro, dans, film) ve sanatların <b>birbirine etkileri</b>, başlıca besteciler, <b>az bilinen besteci ve müzisyenler</b>, aynı dönemde Anadolu ve bir dinleme listesi bulunur. Barok, Klasik ve Romantik derslerinde dinlenebilir nota örnekleri vardır; her dersin sonunda kendini dene soruları, terimler ve kaynaklar yer alır.', 'The Music History tab has {#mh} lessons from Antiquity to today. Every lesson of the <b>Periods</b> unit covers the historical context, the music of the period, <b>the other arts</b> (painting, sculpture, architecture, literature, theatre, dance, film) and their <b>influence on one another</b>, the major composers, <b>lesser-known composers and musicians</b>, Anatolia in the same period and a listening list. The Baroque, Classical and Romantic lessons have playable score examples; every lesson ends with check-yourself questions, terms and references.'],
     ['ul', [
       ['<b>Anadolu ve Türkiye</b>: Hitit, Frigya ve Bizans’tan Selçuklu ve Osmanlı saray ve tekke müziğine, 19. yüzyıldaki Batılılaşmadan Cumhuriyet’in kurumlarına ve günümüz bestecilerine üç ders.', '<b>Anatolia and Türkiye</b>: three lessons from the Hittites, Phrygia and Byzantium to Seljuk and Ottoman court and Sufi music, from 19th-century Westernization to the institutions of the Republic and today’s composers.'],
-      ['<b>Konular</b>: nota yazısının tarihi, sanatlar arası etkileşim ve kadın besteciler.', '<b>Topics</b>: the history of notation, interaction between the arts and women composers.'],
+      ['<b>Konular</b>: nota yazısının tarihi, sanatlar arası etkileşim, kadın besteciler, müzik estetiği ve felsefesi, dünya müzikleri.', '<b>Topics</b>: the history of notation, interaction between the arts, women composers, the aesthetics and philosophy of music, musics of the world.'],
       ['<b>Zaman Çizelgesi</b>: dönemler alt alta sıralanır; birine dokununca üslup özellikleri, dönemle özdeşleşen türler, başlıca ve az bilinen kişilerin yaşam çubukları (dokununca ayrıntısı) ve olaylar açılır. Olaylar müzik, öteki sanatlar ya da düşünce ve tarih diye süzülebilir. Barok, Klasik ve Romantik dönemlerde <b>Örnek dinle</b> o dönemden bir alıntı çalar.', '<b>Timeline</b>: the periods are listed one below the other; tap one to open its style features, the genres associated with it, lifespan bars of major and lesser-known people (tap for details) and events. Events can be filtered by music, the other arts, or thought and history. In the Baroque, Classical and Romantic periods <b>Hear an example</b> plays an excerpt from that period.'],
       ['<b>Besteciler ve Müzisyenler</b>: {#mhp} kişiyi aşan dizin; ada, yapıta ya da nota göre arama, döneme göre süzme ve yalnız az bilinenleri gösterme.', '<b>Composers and Musicians</b>: a directory of over {#mhp} people; search by name, work or note, filter by period and show only the lesser-known.'],
       ['<b>Eğitimler</b>: besteciler ve dönemler (başlıca adlar, az bilinenler, yapıttan besteciyi bulma), üslup ve türler, kronoloji (müzik, sanat ve tarih olayları), sanatlar arası eşleşmeler ve dinleyerek dönem tanıma.', '<b>Drills</b>: composers and periods (major names, the lesser-known, finding the composer of a work), style and genres, chronology (events in music, art and history), pairings between the arts and recognizing periods by ear.']
@@ -33941,14 +34493,14 @@ function gdToc() {
   T.push({ k: 'temel', t: ['Temel Teori', 'Fundamentals'], it: [
     it(['Dersler', 'Lessons'], '#/temel', null, null), ...gdLessons(TTD, '#/temel/ders/', '#/temel/dersler/').map(x => it(x.t, x.h, null, x.sub)),
     it(['Eğitimler', 'Drills'], null, null, [['nota', ['Nota adları', 'Note names']], ['aralik', ['Aralık adlandırma', 'Naming intervals']], ['aralikkur', ['Aralık kurma', 'Building intervals']], ['dizi', ['Dizi tanıma', 'Scale recognition']], ['donanim', ['Donanım ve ton', 'Key signatures and keys']], ['derece', ['Derece adları', 'Degree names']], ['akor', ['Akor türleri', 'Chord types']], ['romen', ['Romen rakamları', 'Roman numerals']], ['olcu', ['Ölçü sayısı', 'Time signatures']], ['terim', ['Terimler', 'Terms']], ['aktarim', ['Aktarım', 'Transposition']], ['calgilar', ['Çalgılar ve alanlar', 'Instruments and ranges']], ['partisyon', ['Partisyon okuma', 'Score reading']]].map(([m, t]) => ({ t: t, h: '#/temel/egitim/' + m }))),
-    it(['Çalışmalar', 'Exercises'], null, null, [[['Dizi yaz', 'Write scales'], '#/temel/yaz/dizi'], [['Aralık yaz', 'Write intervals'], '#/temel/yaz/aralik'], [['Akor yaz', 'Write chords'], '#/temel/yaz/akor'], [['Deşifre', 'Note reading'], '#/kl/desifre'], [['Ritim okuma', 'Rhythm reading'], '#/kl/ritim'], [['Çalışma kâğıtları', 'Worksheets'], '#/kagit']].map(([t, h]) => ({ t: t, h: h }))),
-    it(['Akustik Laboratuvarı', 'Acoustics Lab'], '#/temel/akustik'), it(['Beşli Çemberi', 'Circle of Fifths'], '#/temel/cember'), it(['Müzik Sözlüğü', 'Music Dictionary'], '#/temel/sozluk'), it(['Kaynaklar', 'References'], '#/temel/kaynak')] });
+    it(['Çalışmalar', 'Exercises'], null, null, [[['Dizi yaz', 'Write scales'], '#/temel/yaz/dizi'], [['Aralık yaz', 'Write intervals'], '#/temel/yaz/aralik'], [['Akor yaz', 'Write chords'], '#/temel/yaz/akor'], [['Ezgi yaz', 'Write a melody'], '#/temel/ezgi'], [['Deşifre', 'Note reading'], '#/kl/desifre'], [['Ritim okuma', 'Rhythm reading'], '#/kl/ritim'], [['Çalışma kâğıtları', 'Worksheets'], '#/kagit']].map(([t, h]) => ({ t: t, h: h }))),
+    it(['Akustik Laboratuvarı', 'Acoustics Lab'], '#/temel/akustik'), it(['Şeflik Kalıpları', 'Conducting Patterns'], '#/temel/seflik'), it(['Beşli Çemberi', 'Circle of Fifths'], '#/temel/cember'), it(['Müzik Sözlüğü', 'Music Dictionary'], '#/temel/sozluk'), it(['Kaynaklar', 'References'], '#/temel/kaynak')] });
   T.push({ k: 'armoni', t: ['Armoni', 'Harmony'], it: [
     it(['Armoni Dersleri', 'Harmony Lessons'], '#/armoni', null, null), ...gdLessons(HDD, '#/armoni/ders/', '#/armoni/dersler/').map(x => it(x.t, x.h, null, x.sub)),
     it(['Kurallar Rehberi', 'Rules Guide'], '#/rules'), it(['Formüller (kadans, sekvens, oktav kuralı)', 'Formulas (cadences, sequences, rule of the octave)'], '#/rules?formul'), it(['Şifreli Bas Rehberi', 'Figured Bass Guide'], '#/sifre'),
     it(['Şifreleme Ekolleri', 'Labelling Schools'], '#/sifreleme', null, SFD.L.map(l => ({ t: l.t, h: '#/sifreleme/ders/' + l.id })).concat([{ t: ['Karşılaştırma tablosu', 'Comparison table'], h: '#/sifreleme/tablo' }, { t: ['Çeviri alıştırması', 'Translation drill'], h: '#/sifreleme/cevir' }])),
     it(['Alıştırmalar (konular)', 'Exercises (topics)'], '#/list', null, D.TOPICS.map(tp => ({ t: tp.title, h: '#/topic/' + tp.id }))),
-    it(['Kendi Alıştırman', 'Your Own Exercise'], '#/custom'), it(['Bach Koralleri', 'Bach Chorales'], '#/koral'), it(['Analiz', 'Analysis'], '#/analiz'), it(['Hata Bulma', 'Error Detection'], '#/hata'), it(['Modülasyon Planlayıcı', 'Modulation Planner'], '#/modulasyon'), it(['Zayıf Noktalarım', 'My Weak Spots'], '#/zayif?a'), it(['Armoni kaynakları', 'Harmony references'], '#/refs'),
+    it(['Kendi Alıştırman', 'Your Own Exercise'], '#/custom'), it(['Bach Koralleri', 'Bach Chorales'], '#/koral'), it(['Analiz', 'Analysis'], '#/analiz'), it(['Klavye Armonisi', 'Keyboard Harmony'], '#/armoni/klavye'), it(['Hata Bulma', 'Error Detection'], '#/hata'), it(['Modülasyon Planlayıcı', 'Modulation Planner'], '#/modulasyon'), it(['Zayıf Noktalarım', 'My Weak Spots'], '#/zayif?a'), it(['Armoni kaynakları', 'Harmony references'], '#/refs'),
     it(['İleri Armoni', 'Advanced Harmony'], '#/ileri', null, gdLessons(ADVD, '#/ileri/ders/', '#/ileri/dersler/').reduce((a, x) => a.concat([{ t: x.t, h: x.h, u: 1 }], x.sub), []).concat([[['Tonnetz Laboratuvarı', 'Tonnetz Laboratory'], '#/ileri/tonnetz'], [['Partimento', 'Partimento'], '#/ileri/partimento'], [['Galant şemalar', 'Galant schemata'], '#/ileri/semalar']].map(([t, h]) => ({ t: t, h: h })))),
     it(['20. Yüzyıl Armonisi', '20th-Century Harmony'], '#/yy20', null, gdLessons(YYD, '#/yy20/ders/', '#/yy20/dersler/').reduce((a, x) => a.concat([{ t: x.t, h: x.h, u: 1 }], x.sub), []).concat([[['Küme Hesaplayıcı', 'Set Calculator'], '#/yy20/kume'], [['12 Ton Matrisi', '12-Tone Matrix'], '#/yy20/matris']].map(([t, h]) => ({ t: t, h: h })))),
     it(['Pop ve Caz Armonisi', 'Pop and Jazz Harmony'], '#/pop')] });
@@ -33966,7 +34518,7 @@ function gdToc() {
     it(['Besteciler ve Müzisyenler', 'Composers and Musicians'], '#/tarih/kisiler'),
     it(['Eğitimler', 'Drills'], null, null, Object.keys(MH_TRN).map(m => ({ t: MH_TRN[m].t, h: '#/tarih/egitim/' + m }))),
     it(['Kaynaklar', 'References'], '#/tarih/kaynak')] });
-  T.push({ k: 'kulak', t: ['Kulak', 'Ear'], it: [[['Aralıklar', 'Intervals'], '#/kulak/aralik'], [['Akor türleri', 'Chord types'], '#/kulak/akor'], [['Kadanslar', 'Cadences'], '#/kulak/kadans'], [['Armonik dikte', 'Harmonic dictation'], '#/kulak/dikte'], [['Ezgi diktesi', 'Melodic dictation'], '#/kulak/ezgi'], [['Ritim diktesi', 'Rhythmic dictation'], '#/kulak/ritim'], [['Söyle (mikrofon)', 'Sing (microphone)'], '#/kulak/soyle'], [['Pop akor renkleri', 'Pop chord colours'], '#/pop/kulak'], [['Ritim okuma', 'Rhythm reading'], '#/kl/ritim'], [['Solfej (prima vista)', 'Sight-singing'], '#/kl/solfej'], [['Deşifre: nota okuma', 'Note reading'], '#/kl/desifre'], [['İki sesli dikte', 'Two-voice dictation'], '#/kl/iki'], [['Hata bulma', 'Error detection'], '#/kl/hata'], [['Çevrim tanıma', 'Inversion recognition'], '#/kl/cevrim'], [['Modülasyon', 'Modulation'], '#/kl/mod'], [['Tüm bölümler ve başarı oranları', 'All sections and success rates'], '#/kulak']].map(([t, h]) => it(t, h)).concat([it(['Yetenek Sınavı Hazırlığı', 'Entrance Exam Prep'], '#/kulak/sinav', null, Object.keys(KS_T).map(k => ({ t: KS_T[k].t, h: '#/kulak/sinav/' + k })))]) });
+  T.push({ k: 'kulak', t: ['Kulak', 'Ear'], it: [[['Aralıklar', 'Intervals'], '#/kulak/aralik'], [['Akor türleri', 'Chord types'], '#/kulak/akor'], [['Kadanslar', 'Cadences'], '#/kulak/kadans'], [['Armonik dikte', 'Harmonic dictation'], '#/kulak/dikte'], [['Ezgi diktesi', 'Melodic dictation'], '#/kulak/ezgi'], [['Ritim diktesi', 'Rhythmic dictation'], '#/kulak/ritim'], [['Atonal kümeler', 'Atonal sets'], '#/kulak/atonal'], [['Tını ve spektrum', 'Timbre and spectrum'], '#/kulak/tini'], [['Söyle (mikrofon)', 'Sing (microphone)'], '#/kulak/soyle'], [['Pop akor renkleri', 'Pop chord colours'], '#/pop/kulak'], [['Ritim okuma', 'Rhythm reading'], '#/kl/ritim'], [['Solfej (prima vista)', 'Sight-singing'], '#/kl/solfej'], [['Deşifre: nota okuma', 'Note reading'], '#/kl/desifre'], [['İki sesli dikte', 'Two-voice dictation'], '#/kl/iki'], [['Hata bulma', 'Error detection'], '#/kl/hata'], [['Çevrim tanıma', 'Inversion recognition'], '#/kl/cevrim'], [['Modülasyon', 'Modulation'], '#/kl/mod'], [['Tüm bölümler ve başarı oranları', 'All sections and success rates'], '#/kulak']].map(([t, h]) => it(t, h)).concat([it(['Yetenek Sınavı Hazırlığı', 'Entrance Exam Prep'], '#/kulak/sinav', null, Object.keys(KS_T).map(k => ({ t: KS_T[k].t, h: '#/kulak/sinav/' + k })))]) });
   T.push({ k: 'caz', t: ['Caz', 'Jazz'], it: [
     ...gdLessons(JZD, '#/caz/ders/', '#/caz/dersler/').map(x => it(x.t, x.h, null, x.sub)),
     it(['Alt türler', 'Styles'], '#/caz/stiller', null, (JZD.ST || []).map(st => ({ t: st.t || st.n || st.id, h: '#/caz/stil/' + st.id })).filter(x => x.t)),
@@ -36729,7 +37281,7 @@ try {
 /* Günlük etkinlik: store.act[gün] = [gün başı toplam, son toplam]      */
 /* ------------------------------------------------------------------ */
 const PX_DAY = d => { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-const PX_KLX = { ritim: ['Ritim okuma', 'Rhythm reading'], iki: ['İki sesli dikte', 'Two-voice dictation'], hata: ['Hata bulma', 'Error detection'] };
+const PX_KLX = { atonal: ['Atonal kümeler', 'Atonal sets'], tini: ['Tını ve spektrum', 'Timbre and spectrum'], ritim: ['Ritim okuma', 'Rhythm reading'], iki: ['İki sesli dikte', 'Two-voice dictation'], hata: ['Hata bulma', 'Error detection'] };
 // bütün eğitimler: {sec, id, name, n, ok, route}
 const pxPct = v => J('%' + v, v + '%');   // Türkçede yüzde işareti sayıdan önce gelir
 function pxDrills() {
@@ -37096,7 +37648,7 @@ const PXP = [
   { id: 'sinif2', ic: 'chord', t: ['Konservatuvar 2. sınıf: armoni, kontrpuan, form', 'Conservatory year 2: harmony, counterpoint, form'], s: ['Dört sesli yazının devamı, tür kontrpuanı, formun temelleri', 'Four-part writing continued, species counterpoint, the basics of form'],
     st: pxpRange('hd', 6, 16).concat([['R', '#/list', ['Armoni alıştırmaları', 'Harmony exercises']]]).concat(pxpRange('kd', 0, 8)).concat([['R', '#/kp', ['Kontrpuan alıştırmaları', 'Counterpoint exercises']]]).concat(pxpRange('form', 0, 8)) },
   { id: 'tarih', ic: 'hist', t: ['Müzik tarihi', 'Music history'], s: ['İlk Çağ’dan günümüze dönemler, Anadolu ve Türkiye, konular ve eğitimler', 'The periods from Antiquity to today, Anatolia and Türkiye, topics and drills'],
-    st: pxpRange('mh', 0, 15).concat([['T', 'mh', 'donem'], ['T', 'mh', 'uslup'], ['T', 'mh', 'kronoloji'], ['T', 'mh', 'sanat'], ['T', 'mh', 'dinle']]) },
+    st: pxpRange('mh', 0, 17).concat([['T', 'mh', 'donem'], ['T', 'mh', 'uslup'], ['T', 'mh', 'kronoloji'], ['T', 'mh', 'sanat'], ['T', 'mh', 'dinle']]) },
   { id: 'caz', ic: 'note', t: ['Caza giriş', 'Introduction to jazz'], s: ['Akor sembolleri, akor-dizi, ii–V–I ve eşlik', 'Chord symbols, chord-scale, ii–V–I and play-along'],
     st: pxpRange('jazz', 0, 8).concat([['T', 'jazz', 'sembol'], ['T', 'jazz', 'dizi'], ['T', 'jazz', 'analiz'], ['R', '#/caz/klavye', ['Klavyede dizilim', 'Voicings at the keyboard']], ['R', '#/caz/eslik', ['Eşlik (play-along)', 'Play-along']]]) },
   { id: 'tm', ic: 'drum', t: ['Türk müziğine giriş', 'Introduction to Turkish music'], s: ['Ses sistemi, makam ve usul; çeşni, makam ve usul kulağı', 'The pitch system, makam and usul; çeşni, makam and usul ear training'],
