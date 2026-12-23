@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 10.6).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 10.7).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 10.7’de yeni: ana sayfada **Performans** sekmesi. **İfade Laboratuvarı** (44 ezgi, yedi üslup, beş duygu, on iki yorum kuralı; düz ve yorumlu çalışı karşılaştırma, elle düzenleme), **Tempo Eğrisi** (ezgiyi vuruşla yönetip kendi rubatonuzu ölçme), **Pasaj Atölyesi** (zor yer için yirmi ritim, küme, vurgu ve kurma çeşitlemesi), **Çalışma Karıştırıcı**, **Ezber Haritası**, **Konser Planı** (program denetimi, sekiz haftalık geri sayım, takvime aktarma), **Nefes ve Rutin**, **Kayıt Karnesi** ve **Ses Dozu**. Beş ünitede 22 ders (etkili çalışma, bellek ve okuma, yorum, sahne, müzisyen sağlığı), sekiz eğitim, 52 terim ve 83 kaynak; “Sahneye hazırlık” öğrenme yolu. Ayrıca 4/4’lük ölçülerde karışık ritimlerin kirişleri vuruşlara göre bölünür; yedek birleştirmede gitar akor defteri ve TAB’lar da korunur.
 
 Sürüm 10.6’da yeni: ana sayfada **Gitar** sekmesi. **Klavye Haritası** (18 dizi, arpejler, flajoleler; CAGED, telde üç ses ve pentatonik kutularla konum çalışması; yedi telli gitar, bas gitar, ukulele, değişik akortlar ve solak görünümü), **Akor Bulucu** (28 akor türü, parmak numaraları, seslerden akoru adlandırma, akor defteri), **Eşlik Atölyesi** (18 vuruş ve arpej kalıbı, en az el hareketi, kapo önerileri, döngüyle çalma) ve **TAB Yazıcı** (nota ile TAB birlikte, iki ses, kitaplıktaki 44 ezgiden birini gitara yerleştirme, metin TAB, MusicXML ve PDF). Altı ünitede otuz ders, Milán’dan Tárrega’ya yirmi parça ve alıntı (Mutopia Project, CC0), on iki eğitim, 56 terimlik sözlük ve 41 kaynak.
 
