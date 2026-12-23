@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 10.4).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 10.5).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 10.5’te yeni: **Kontrpuan Dersleri** 25’ten 32’ye çıktı ve hepsi genişledi (bicinium, Rönesans moteti, karşı ve çift füg, ostinato, 20. yüzyıl kontrpuanı, Füg Sanatı’nın ilk fügü; bu ders için yazılmış 35 ölçülük bir fügle “Baştan sona bir füg yazmak”). **Caz**’da 28 ders genişledi, 7 yeni ders eklendi (bebop cümlesi, motifle doğaçlama, transkripsiyon, ritim bölümü, aksak ölçüler, küçük grup düzenlemesi, caz teması yazmak). **20. Yüzyıl Armonisi** 8’den 24 derse çıktı: Debussy, Boulanger, Satie, Berg, Schoenberg ve Webern’den tam çözümlemeler. Uzun nota örnekleri okunacak büyüklükte dizeklere bölünür; Kompozisyon ve Müzik Teknolojileri derslerinin sonundaki bağlantılar düzeltildi.
 
 Sürüm 10.4’te yeni: **Metronom** (23 ölçü, aksaklar farklı gruplamalarla; vuruş vurgusu, bölünme, swing, poliritim; basamaklı hızlanma, sessiz ölçü ve seyrek vuruş programları; **iç nabız testi**), **Akort Aleti** (kromatik ya da on iki çalgıya göre, dört akort sistemi, dem sesi, vuruşla akort) ve **Çalışma Defteri** (süreölçer, dönüşümlü seans planı, eserler, haftalık hedef, takvim, tablo). **Kulak Seansı** size uyar; **Gerçek Ezgi Diktesi** Beethoven’den halk şarkılarına 44 ezgi sunar. **Günlük Çalışma** artık on yedi alandan kendi planınızı kurar. Kulak ve Araçlar sekmeleri bölümlere ayrıldı; yedek dosyası koro ve beste çalışmalarını da taşır.
 
