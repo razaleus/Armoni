@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 10.9).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 11.0).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 11.0’da yeni: **Kompozisyon** sekmesinde **Gitar için besteleme**: iki ünitede 22 ders (idiyomatik yazı, elin haritası, açık teller ve ton seçimi, akor dizilimi, kayan biçim, arpej, üç katmanlı yazı, tremolo, kontrpuan, campanella; skordatura, tını, flajole, genişletilmiş teknikler, ritim, caz, türkü ve makam, düzenleme, oda müziği, biçim, çözümleme ve baştan sona bir prelüd), 72 örnek, 88 soru ve 53 akademik kaynak. **Gitar Atölyesi** nota ve TAB’ı birlikte yazar, yazılanın tek elle çalınıp çalınmadığını denetler ve besteciye öneri verir; akor denetimi, kayan biçim, arpej dokusu, flajole ve akort bölümleri vardır. Ayrıca üç eğitim, on iki ödev ve bir öğrenme yolu eklendi.
 
 Sürüm 10.9’da yeni: düzeltme sürümü. 20. Yüzyıl Armonisi’nde “Tam çözümlemeler” ile “Süreç, tını, rastlantı” sekmeleri yeniden açılıyor; telefonun geri tuşu aynı sayfada takılmıyor, ‹ ve “Ana sayfa” düğmeleri geçmişi geri sarıyor. Uygulamanın bütün sayfaları açılıp her düğmesi, bağlantısı ve seçim kutusu denendi; Blues Şeması, İfade Laboratuvarı, Beste Masası, metronom ve kulak eğitimindeki kusurlar giderildi; mikrofon, izin penceresi açıkken sayfadan çıkılınca artık açık kalmıyor. Gitar bölümü (10.6) kaldırıldı.
 
