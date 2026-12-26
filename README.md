@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 11.7).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 11.8).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 11.8’de yeni: Performans sekmesinde **Ses ve diksiyon** ile **Müzik mesleği**, Müzik Tarihi’nde **Araştırma ve yazı**, Müzik Eğitimi’nde **Müzik terapisine giriş**: yirmi sekiz ders. Araçlar: **Ünlü Haritası** (sekiz ünlü, mikrofonla kendi sesiniz), **Okunuş Çevirici** (İtalyanca, Latince, Almanca, Fransızca), **Proje Masası**, **Biyografi Kurucu**, **Kaynakça Kurucu** (Chicago, APA), **Yazı Masası** (program notu, konser eleştirisi, özet). Yedi yeni eğitim, üç yeni öğrenme yolu; arama artık bu sekmelerin ders metinlerini de tarıyor.
 
 Sürüm 11.7’de yeni: Performans sekmesinde **Şeflik ve partisyon** ünitesi: on dört ders ve üç araç. **Vuruş Atölyesi** (parmağınız baget: kalıbı ölçer ya da koroyu, yaylıları size çaldırır), **Partisyon Çalma** (do anahtarları ve aktarımlı çalgılarla dokuz düzen), **Prova Planı** (süre, geri sayım, konuşma payı). Kulak sekmesinde dört yıllık **Solfej Programı** (sekiz yarıyıl, 119 görev); solfejde dört yeni düzey, yedi anahtar, ikinci ses. Dört yeni eğitim, on sekiz terim. Düzeltildi: iOS 16.3 ve öncesindeki iPhone’larda uygulamanın açılmasını engelleyen bir yazım; Kulaklıkta 3B Ses’te WAV kaydının seyrek de olsa takılması.
 
