@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 11.5).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 11.6).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 11.6’da yeni: Müzik Teknolojileri’nde altı yeni araç. **Miks Alıştırmaları** (hazır çok kanallı üç parçayla 13 görev; kanalları ölçer, neyi düzelteceğinizi söyler), **Onarım Masası** (kendi kaydınızda uğultu, tık, kırpılma, hışırtı, “p”, “s”, yankı), **Görüntüye Ses** (üç sessiz sahne, eşzamanlılık ölçümü), **Kulaklıkta 3B Ses**, **Çınlama Avı** (geri besleme), **Patchbay Simülatörü**. **Mini Kayıt Stüdyosu**’nun her kanalında ekolayzer, kompresör ve otomasyon. Beş yeni kulak eğitimi, üç proje, dokuz terim.
 
 Sürüm 11.5’te yeni: Müzik Teknolojileri’nde beş ünite, 49 ders. **Film, oyun ve medya sesi** (diyalog, onarım, foley, ses tasarımı, film miksi, podcast), **Canlı ses ve uzamsal ses: ileri** (kazanç, hoparlör, alt bas, sistem ayarı, geri besleme, binaural, Ambisonics, Atmos), **Müzisyen için elektronik** (empedans, süzgeç, bozulma, lehim, modüler synth, sensörler), **Ses programlama: adım adım** (sayfada çalışan 26 kod kutusu), **Prodüksiyon ve remix** (düzenleme, ritim, alt uç, vokal, remix). Ayrıca 32 hesaplayıcı, dört öğrenme yolu, on proje, 69 terim ve 70 kaynak.
 
