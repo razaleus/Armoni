@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 11.3).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 11.4).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 11.4’te yeni: caz araçları. **Eşlik** 20 üslupta çalar (swing, balad, vals, bossa nova, samba, funk, 5/4, 7/8…), kendi akorlarınızı kabul eder, turdan tura tempo, ton ve yoğunluk değiştirir, WAV olarak kaydeder. **Doğaçlama Koçu** solonuzu mikrofondan ya da MIDI’den notaya döker; armoni, zaman, cümle ve fikir yönünden okur, üç öneri verir. **Transkripsiyon Atölyesi** kendi kaydınızı perdesi değişmeden yavaşlatır, döngüye alır, yazdığınızı denetler. **Lead Sheet Defteri**: ezgi, akor, söz, form, aktarım, MusicXML. **Düzenleme Masası**: beş saksafon, bakır grubu, küçük grup ve on üç kişilik tutti için dizilim, denetim ve partiler. İki yeni dikte: akor yürüyüşü ve yürüyen bas.
 
 Sürüm 11.3’te yeni: **Caz** sekmesinde beş yeni ünite, 43 yeni ders (toplam 78). **Caz Düzenlemesi** (lead sheet’ten tam big band partisyonuna), **Caz Ritmi** (konnakol, çoklu ritim, metrik modülasyon, aksak, big band figürleri), **Caz Vokali** (ton bulucu, cümleleme, scat, soloya söz yazmak, caz korosu), **İleri Doğaçlama** (pentatonikler, üç ses çiftleri, armoni dışına çıkmak, serbest ve makamla doğaçlama), **Caz Tarihi** (köklerden bugüne; cazın kadınları, Türkiye’de cazın tarihi, caz tarih yazımı). **Caz Ustaları**: Louis Armstrong’dan Tuna Ötenel’e 38 müzisyenin dili; özellikler, özgün örnek, dinleme ve alıştırmalar. 130 yeni örnek, 49 terim, dört öğrenme yolu, yüz elliden çok kaynak. Arama aksansız yazımı da bulur.
 
