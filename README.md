@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 11.6).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 11.7).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 11.7’de yeni: Performans sekmesinde **Şeflik ve partisyon** ünitesi: on dört ders ve üç araç. **Vuruş Atölyesi** (parmağınız baget: kalıbı ölçer ya da koroyu, yaylıları size çaldırır), **Partisyon Çalma** (do anahtarları ve aktarımlı çalgılarla dokuz düzen), **Prova Planı** (süre, geri sayım, konuşma payı). Kulak sekmesinde dört yıllık **Solfej Programı** (sekiz yarıyıl, 119 görev); solfejde dört yeni düzey, yedi anahtar, ikinci ses. Dört yeni eğitim, on sekiz terim. Düzeltildi: iOS 16.3 ve öncesindeki iPhone’larda uygulamanın açılmasını engelleyen bir yazım; Kulaklıkta 3B Ses’te WAV kaydının seyrek de olsa takılması.
 
 Sürüm 11.6’da yeni: Müzik Teknolojileri’nde altı yeni araç. **Miks Alıştırmaları** (hazır çok kanallı üç parçayla 13 görev; kanalları ölçer, neyi düzelteceğinizi söyler), **Onarım Masası** (kendi kaydınızda uğultu, tık, kırpılma, hışırtı, “p”, “s”, yankı), **Görüntüye Ses** (üç sessiz sahne, eşzamanlılık ölçümü), **Kulaklıkta 3B Ses**, **Çınlama Avı** (geri besleme), **Patchbay Simülatörü**. **Mini Kayıt Stüdyosu**’nun her kanalında ekolayzer, kompresör ve otomasyon. Beş yeni kulak eğitimi, üç proje, dokuz terim.
 
