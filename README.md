@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 11.8).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 11.9).
 
-ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Yunus Gökbayrak (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 11.9’da yeni: Performans sekmesinde **Ses Açma Stüdyosu** (sopranodan basa dokuz ses türüne göre notalı ve piyanolu ısınma ve ses açma, 16 program, 47 egzersiz, 12 vokaliz) ve on bir ses dersi. Yenilenen **Çalışma Planı**: gün, hafta ve ay görünümü, 19 hazır plan, takvime aktarma. **Motif Laboratuvarı**’nda üçleme, beşleme, on beş ölçü, seksen ritim kalıbı ve ritim ızgarası. Teknoloji sekmesinde **Müzik ve yapay zekâ** ile **Nota yazma programları**: on altı ders, Yapay Zekâ Araç Haritası, Kullanım Beyanı, Program Seçici ve Kısayol Kartları. İki yeni öğrenme yolu.
 
 Sürüm 11.8’de yeni: Performans sekmesinde **Ses ve diksiyon** ile **Müzik mesleği**, Müzik Tarihi’nde **Araştırma ve yazı**, Müzik Eğitimi’nde **Müzik terapisine giriş**: yirmi sekiz ders. Araçlar: **Ünlü Haritası** (sekiz ünlü, mikrofonla kendi sesiniz), **Okunuş Çevirici** (İtalyanca, Latince, Almanca, Fransızca), **Proje Masası**, **Biyografi Kurucu**, **Kaynakça Kurucu** (Chicago, APA), **Yazı Masası** (program notu, konser eleştirisi, özet). Yedi yeni eğitim, üç yeni öğrenme yolu; arama artık bu sekmelerin ders metinlerini de tarıyor.
 
