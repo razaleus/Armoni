@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 11.4).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 11.5).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Y.G. (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 11.5’te yeni: Müzik Teknolojileri’nde beş ünite, 49 ders. **Film, oyun ve medya sesi** (diyalog, onarım, foley, ses tasarımı, film miksi, podcast), **Canlı ses ve uzamsal ses: ileri** (kazanç, hoparlör, alt bas, sistem ayarı, geri besleme, binaural, Ambisonics, Atmos), **Müzisyen için elektronik** (empedans, süzgeç, bozulma, lehim, modüler synth, sensörler), **Ses programlama: adım adım** (sayfada çalışan 26 kod kutusu), **Prodüksiyon ve remix** (düzenleme, ritim, alt uç, vokal, remix). Ayrıca 32 hesaplayıcı, dört öğrenme yolu, on proje, 69 terim ve 70 kaynak.
 
 Sürüm 11.4’te yeni: caz araçları. **Eşlik** 20 üslupta çalar (swing, balad, vals, bossa nova, samba, funk, 5/4, 7/8…), kendi akorlarınızı kabul eder, turdan tura tempo, ton ve yoğunluk değiştirir, WAV olarak kaydeder. **Doğaçlama Koçu** solonuzu mikrofondan ya da MIDI’den notaya döker; armoni, zaman, cümle ve fikir yönünden okur, üç öneri verir. **Transkripsiyon Atölyesi** kendi kaydınızı perdesi değişmeden yavaşlatır, döngüye alır, yazdığınızı denetler. **Lead Sheet Defteri**: ezgi, akor, söz, form, aktarım, MusicXML. **Düzenleme Masası**: beş saksafon, bakır grubu, küçük grup ve on üç kişilik tutti için dizilim, denetim ve partiler. İki yeni dikte: akor yürüyüşü ve yürüyen bas.
 
