@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 12.0).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 12.1).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Yunus Gökbayrak (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 12.1’de yeni: Form Bilgisi’nde **Klasik dönem: sonatın içi** ünitesi. On iki ders (genişleyen tema, köprü ve orta sezura, üç tonlu ve minör sergi, gelişmenin içi, yeniden serginin sapmaları, kural dışı sonatlar, sonat-rondo, yavaş bölümler, giriş ve koda, uvertür, konçerto), eski derslere eklenen gerçek notalar, dokununca açıklayan form çizelgeleri, notada bulma soruları, on üç bölümlük Dinleme Rehberi, “Klasik sonat: ileri” eğitimi ve altı haftalık hazır plan.
 
 Sürüm 12.0’da yeni: Kulak sekmesinde **Üç Sesli Dikte** ve **Dört Sesli Dikte**. Akorlu ya da ezgisel, altı düzeyde sınırsız parça ve Bach korallerinden Brahms’a kırk dokuz gerçek alıntı; önce eksik ses, sonra iki ses, sonunda bütün sesler yazılır. Sesi öne çıkarma, üç hız, ölçü ölçü dinleme, yanılgının türünü söyleyen denetim, sınav düzeni ve sınıfla paylaşılan dikte numarası. **Çok Sesli Dikte Nasıl Yazılır?** dersi, altı haftalık hazır plan ve Solfej Programı’nda yeni görevler.
 
