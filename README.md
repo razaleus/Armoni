@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 11.9).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 12.0).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Yunus Gökbayrak (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 12.0’da yeni: Kulak sekmesinde **Üç Sesli Dikte** ve **Dört Sesli Dikte**. Akorlu ya da ezgisel, altı düzeyde sınırsız parça ve Bach korallerinden Brahms’a kırk dokuz gerçek alıntı; önce eksik ses, sonra iki ses, sonunda bütün sesler yazılır. Sesi öne çıkarma, üç hız, ölçü ölçü dinleme, yanılgının türünü söyleyen denetim, sınav düzeni ve sınıfla paylaşılan dikte numarası. **Çok Sesli Dikte Nasıl Yazılır?** dersi, altı haftalık hazır plan ve Solfej Programı’nda yeni görevler.
 
 Sürüm 11.9’da yeni: Performans sekmesinde **Ses Açma Stüdyosu** (sopranodan basa dokuz ses türüne göre notalı ve piyanolu ısınma ve ses açma, 16 program, 47 egzersiz, 12 vokaliz) ve on bir ses dersi. Yenilenen **Çalışma Planı**: gün, hafta ve ay görünümü, 19 hazır plan, takvime aktarma. **Motif Laboratuvarı**’nda üçleme, beşleme, on beş ölçü, seksen ritim kalıbı ve ritim ızgarası. Teknoloji sekmesinde **Müzik ve yapay zekâ** ile **Nota yazma programları**: on altı ders, Yapay Zekâ Araç Haritası, Kullanım Beyanı, Program Seçici ve Kısayol Kartları. İki yeni öğrenme yolu.
 
