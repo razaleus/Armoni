@@ -41,7 +41,7 @@ button:disabled{opacity:.35;cursor:default}
 .topbar .tb-logo{height:26px}
 .topbar .icon-btn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--panel)}
 .page{padding:14px 14px 0}
-.hero{text-align:center;padding:26px 16px 10px;background:radial-gradient(ellipse at 50% 0%,rgba(227,185,95,.16),transparent 65%)}
+.hero{position:relative;text-align:center;padding:26px 16px 10px;background:radial-gradient(ellipse at 50% 0%,rgba(227,185,95,.16),transparent 65%)}
 .hero img{width:min(78vw,380px);height:auto;display:block;margin:0 auto 6px}
 .hero .t1{color:var(--gold2);font-size:calc(13px*var(--fs,1));letter-spacing:.32em;text-transform:uppercase;margin-top:4px}
 .hero .t2{font-size:calc(26px*var(--fs,1));font-weight:750;letter-spacing:.01em;margin-top:2px;
@@ -2635,6 +2635,10 @@ html.light .fzc0{background:#b9bec6}html.light .fzc7{color:#fff}html.light .fzc6
 .fz-yc{display:block;margin-top:2px}.fz-yc path{fill:none;stroke:#a86f00;stroke-width:2.6}.fz-yc .o{stroke:#9c8f6e;stroke-width:.8;stroke-dasharray:4 4}.fz-yc .b{stroke:#9c8f6e;stroke-width:1}.fz-yc text{font-size:calc(13px*var(--fs,1));font-weight:600;fill:#6b5a2a}
 .fz-ssm .fa-map{max-width:360px}
 .fg-seg.fa-ht{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.4) 0 3px,transparent 3px 9px)}
+/* 12.6: Küçült ve Çıkış (yalnız Android uygulaması) */
+.px-win button{position:absolute;top:8px;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border-radius:19px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:calc(13.5px*var(--fs,1));font-weight:600;line-height:1;cursor:pointer;z-index:1}
+.px-win button svg{width:17px;height:17px;color:var(--gold)}.px-win .px-wmin{left:12px}.px-win .px-wexit{right:12px}.px-win button:active{transform:scale(.97)}
+.btn.mtr-min{margin-top:6px;min-height:42px;font-size:calc(14px*var(--fs,1));display:inline-flex;align-items:center;gap:8px}.btn.mtr-min svg{width:18px;height:18px;flex:none}
 
 </style>
 </head>
@@ -6967,7 +6971,7 @@ window.KontrpuanData.SOL = {"kp1-1":"{\"rh\":[],\"p\":[[\"A4\"],[\"D5\"],[\"C5\"
 (function () {
 'use strict';
 const H = window.Harmony, D = window.ArmoniData, GL = window.GLYPHS, AS = window.ASSETS || {};
-const APP = 'ProjectX Müzik Topluluğu Müzik Çalışma Rehberi', APP_EN = 'ProjectX Music Community Music Study Guide', VERSION = '12.5';
+const APP = 'ProjectX Müzik Topluluğu Müzik Çalışma Rehberi', APP_EN = 'ProjectX Music Community Music Study Guide', VERSION = '12.6';
 function appName() { return _L === 'en' ? APP_EN : APP; }
 const VOICES = H.VOICES, VTR = H.VTR;
 const VCOL = { S: '#c0392b', A: '#1e8449', T: '#1f5fa8', B: '#7d3c98' };
@@ -6997,6 +7001,7 @@ function el(tag, attrs, html) {
 }
 const ICON = {
   back: '<path d="M15 18l-6-6 6-6"/>',
+  power: '<path d="M12 3.5v8"/><path d="M6.6 6.8a7.6 7.6 0 1 0 10.8 0"/>',
   home: '<path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M10 20v-5.6h4V20"/>',
   note: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
   book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M20 17v4H6.5a2.5 2.5 0 0 1 0-5"/>',
@@ -7091,7 +7096,7 @@ let store = {};
 try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
 store.ans = store.ans || {}; store.best = store.best || {}; store.custom = store.custom || [];
 if (store.set && !store.set.sfr) store.set.sfr = store.set.roman === 'upper' ? 'st' : 'rn';   // 7.9: eski Romen rakamı ayarı → şifreleme ekolü
-store.set = Object.assign({ naming: _L === 'en' ? 'abc' : 'solf', roman: 'case', sfr: 'rn', func: false, strict: false, sound: true, piano: true, tempo: 76, auto: false, zoom: 1, live: false, theme: 'dark', fs: 1 }, store.set || {});
+store.set = Object.assign({ naming: _L === 'en' ? 'abc' : 'solf', roman: 'case', sfr: 'rn', func: false, strict: false, sound: true, piano: true, oto: true, tempo: 76, auto: false, zoom: 1, live: false, theme: 'dark', fs: 1 }, store.set || {});
 let saveT = null;
 function save(now) {
   clearTimeout(saveT);
@@ -7171,7 +7176,7 @@ let cleanup = null;
 window.PXT = Object.assign(window.PXT || {}, { hasRoute: h => routes.some(r => r[0].test(String(h).replace(/^#/, '') || '/')), stopAll: () => { plStop(); if (typeof mtrStop === 'function') mtrStop(); } });   // testler için
 /* ---------- gezinti geçmişi (10.9) ----------
    Her geçmiş kaydına sıra numarası verilir (history.state.n). Uygulamadaki ‹ ve “Ana sayfa” düğmeleri hedef daha önce
-   açılmışsa oraya geri sarar; böylece telefonun geri tuşu kapatılan sayfalara dönmez, ana sayfada uygulamadan çıkar.
+   açılmışsa oraya geri sarar; böylece telefonun geri tuşu kapatılan sayfalara dönmez. Ana sayfada geri tuşu uygulamadan çıkmaz (pxBack, native.js).
    Geri dönülen sayfa kaldığı yerden (kaydırma konumu) açılır. */
 const NAVH = { i: 0, h: {}, y: {}, ok: true, rep: false };
 try { history.scrollRestoration = 'manual'; } catch (e) { /* yok */ }
@@ -7184,6 +7189,7 @@ function navNote() {   // route() başında: yeni kayıt mı, geri dönüş mü?
   NAVH.rep = false; NAVH.h[NAVH.i] = h; return y;
 }
 function navMark(x) { try { history.replaceState(Object.assign({}, history.state, x, { n: NAVH.i }), ''); } catch (e) { NAVH.ok = false; } }
+function navRepl(h) { try { history.replaceState(history.state, '', h); NAVH.h[NAVH.i] = navHash(); } catch (e) { /* adres değişmez */ } }   // sayfa içi sekme: aynı kayıt, yeni adres (sıra numarası korunur)
 function navPushed() { NAVH.i++; NAVH.h[NAVH.i] = navHash(); navMark(); }   // tam ekran katman da bir kayıttır (ovlOpen)
 window.addEventListener('popstate', () => { const s = history.state; if (s && s.n && s.n < NAVH.i && NAVH.h[s.n] === navHash() && NAVH.h[NAVH.i] === navHash()) NAVH.i = s.n; });   // katman kapandı: sayfa aynı
 window.addEventListener('scroll', () => { if (!ROUTING) NAVH.y[NAVH.i] = [navKey(navHash()), window.scrollY]; }, { passive: true });
@@ -7200,7 +7206,7 @@ function navUp(t) {   // t adresine çık: geçmişte varsa geri sar, yoksa aç
   location.hash = t;
 }
 function route() {
-  NAV_P = 0;
+  NAV_P = 0; ROUTE_T = Date.now();
   const y0 = navNote();
   plStop();
   MIDI_T = null;
@@ -7220,7 +7226,7 @@ window.addEventListener('hashchange', route);
 function goRep(h) { NAVH.rep = true; location.replace(h); }   // bu kaydın yerine geç
 // Bir sayfa çizilirken başka sayfaya yönleniyorsa (ör. #/caz → Caz sekmesi) geçmişe yeni kayıt eklenmez; yoksa telefonun
 // geri tuşu hep aynı sayfaya düşerdi (10.9). goHook: test/tikla_gezgin.js
-let ROUTING = false;
+let ROUTING = false, ROUTE_T = 0;
 function go(h) { if (window.PXT && PXT.goHook && PXT.goHook(h)) return; if (ROUTING) goRep(h); else location.hash = h; }
 // erişilebilirlik (8.9): nota çizimlerine görüntü rolü ve açıklama
 function pxA11y() {
@@ -7266,6 +7272,7 @@ function viewHome() {
   hero.innerHTML = (AS.logo ? `<img src="${AS.logo}" alt="ProjectX">` : '') +
     `<div class="t1">${J('Müzik Topluluğu', 'Music Community')}</div><div class="t2">${J('Müzik Çalışma Rehberi', 'Music Study Guide')}</div>` +
     `<div class="t3">${{ rehber: J('Uygulamadaki her bölüm, çalışmaların nasıl kullanılacağı, kısayollar ve bütün ayarlar; aramayla bulun', 'Every section of the app, how to use the exercises, shortcuts and all settings; find them by search'), temel: J('Sesten akora: porte ve anahtarlar, nota değerleri ve ölçüler, diziler, aralıklar, akorlar, kadanslar; çalgılar, orkestrasyon ve partisyon okuma; dersler, eğitimler ve yazma çalışmaları', 'From sound to chords: staff and clefs, note values and metre, scales, intervals, chords, cadences; instruments, orchestration and score reading; lessons, drills and writing exercises'), beste: J('Bir motiften bitmiş yapıta: ezgi, armoni, form, doku, söz, koro, çalgı, gitar, opera ve çağdaş teknikler; dersler, on altı yazma aracı, kısıtlı ödevler ve beste defteri', 'From a motif to a finished piece: melody, harmony, form, texture, words, choir, instruments, guitar, opera and contemporary techniques; lessons, sixteen writing tools, constrained assignments and a composer’s notebook'), tarih: J('İlk Çağ’dan günümüze: her dönemde müzik, öteki sanatlar ve etkileşimleri; başlıca ve az bilinen besteciler, Anadolu ve Türkiye, zaman çizelgesi; araştırma ve yazı', 'From Antiquity to today: music, the other arts and their interactions in every period; major and lesser-known composers, Anatolia and Türkiye, a timeline; research and writing'), kp: _T(1274), form: _T(1275), kulak: J('Size uyarlanan seans, aralık, akor ve kadans tanıma, dikte, solfej ve sınav hazırlığı', 'An adaptive session, recognition of intervals, chords and cadences, dictation, sight-singing and exam preparation'), arac: J('Günlük plan, metronom, akort aleti, çalışma defteri, sözlük, sınav, sınıf ve yedekleme', 'Daily plan, metronome, tuner, practice journal, dictionary, exams, class and backup'), egt: J('Müzik öğretenler ve öğretmen adayları için: Dalcroze, Kodály, Orff ve Suzuki; ders planı, Orff düzenlemesi, el işaretleri, ritim heceleri, rubrik; müzik terapisine giriş', 'For those who teach music and those learning to: Dalcroze, Kodály, Orff and Suzuki; lesson plans, Orff arrangements, hand signs, rhythm syllables, rubrics; an introduction to music therapy'), perf: J('Çalışma odasından sahneye: etkili çalışma, ezber, yorum, sahne kaygısı ve müzisyen sağlığı; şeflik ve partisyon, ses ve diksiyon, müzik mesleği; araçlar, dersler ve eğitimler', 'From the practice room to the stage: effective practice, memory, interpretation, performance anxiety and musicians’ health; conducting and the score, voice and diction, the music profession; tools, lessons and drills'), tekno: J('Ses dalgasından mastering’e: kayıt, MIDI ve DAW, sentez, miksaj, canlı ve uzamsal ses, film ve oyun sesi, elektronik, ses programlama, prodüksiyon, yapay zekâ, nota yazma programları; dersler, reçeteler, on sekiz laboratuvar, eğitimler ve projeler', 'From the sound wave to mastering: recording, MIDI and DAW, synthesis, mixing, live and spatial sound, film and game audio, electronics, audio programming, production, AI, notation programs; lessons, recipes, eighteen labs, drills and projects'), caz: J('Armoni, form, düzenleme, ritim, vokal, ileri doğaçlama ve caz tarihi; alt türler, ustalar, eşlik, yazma çalışmaları ve eğitimler', 'Harmony, form, arranging, rhythm, singing, advanced improvisation and history; styles, masters, play-along, writing exercises and drills'), tm: J('Makam ve usul: koma işaretleri, makam aileleri (35 makam), 37 küçük ve büyük usul, makam ezgisi yazma, aruz, formlar, halk müziği ve İlerici’nin dörtlü armonisi', 'Makam and usul: comma signs, families of makams (35 makams), 37 small and large usuls, writing makam melodies, aruz, forms, folk music and İlerici’s quartal harmony') }[tab] || _T(1276)}</div>`;
+  if (NATIVE2) hero.appendChild(pxWinBar());   // 12.6: Küçült ve Çıkış
   app.appendChild(hero);
   // ana sekmeler (10.9): Rehber ve Araçlar ilk satırda iki geniş hücre, altında on iki eşit hücre: telefonda 3 × 4, geniş ekranda 6 × 2
   const tabs = el('nav', { class: 'mtabs', 'aria-label': J('Ana sekmeler', 'Main tabs') });
@@ -7762,24 +7769,27 @@ function audioCtx() {
     AU.master = AU.ctx.createGain(); AU.master.gain.value = 0.22;
     AU.master.connect(comp); comp.connect(AU.ctx.destination);
   }
-  if (AU.ctx.state !== 'running' && AU.ctx.state !== 'closed') {   // iOS: 'suspended' ya da 'interrupted'
+  if (!AW.on && AU.ctx.state !== 'running' && AU.ctx.state !== 'closed') {   // iOS: 'suspended' ya da 'interrupted'
     try { const pr = AU.ctx.resume(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* yoksay */ }
   }
   pianoLoad();
   return AU.ctx;
 }
 // Gerçek piyano örnekleri (TimGM6mb SoundFont, GPL-2): base64 MP3 → AudioBuffer
+// 12.6: uygulama açılınca (henüz AudioContext yokken) OfflineAudioContext ile çözülür; ilk “Dinle” beklemez.
 function pianoLoad() {
-  if (PIANO_ST.bufs || PIANO_ST.loading || !window.PIANO || !AU.ctx) return;
+  if (PIANO_ST.bufs || PIANO_ST.loading || !window.PIANO) return;
+  let dc = AU.ctx;
+  if (!dc) { const O = window.OfflineAudioContext || window.webkitOfflineAudioContext; try { dc = O ? new O(1, 1, 44100) : null; } catch (e) { dc = null; } if (!dc) return; }
   PIANO_ST.loading = true;
   const PI = window.PIANO, out = new Array(PI.samples.length);
   let left = PI.samples.length, failed = false;
-  const fail = () => { failed = true; PIANO_ST.failed = true; };
+  const fail = () => { if (failed) return; failed = true; PIANO_ST.loading = false; if (dc === AU.ctx) { PIANO_ST.failed = true; awCheck(); } else if (AU.ctx) pianoLoad(); };   // ön çözme olmadıysa asıl bağlamla yeniden dene
   PI.samples.forEach((sm, i) => {
     let u8;
     try { const bin = atob(sm.b64); u8 = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k); } catch (e) { fail(); return; }
-    const ok = buf => { if (out[i] || !buf) return; out[i] = buf; if (--left === 0 && !failed) PIANO_ST.bufs = out; };
-    try { const pr = AU.ctx.decodeAudioData(u8.buffer, ok, fail); if (pr && pr.then) pr.then(ok, fail); } catch (e) { fail(); }
+    const ok = buf => { if (out[i] || !buf) return; out[i] = buf; if (--left === 0 && !failed) { PIANO_ST.bufs = out; awCheck(); } };
+    try { const pr = dc.decodeAudioData(u8.buffer, ok, fail); if (pr && pr.then) pr.then(ok, fail); } catch (e) { fail(); }
   });
 }
 function pianoNote(m, t, dur, vel, relT) {
@@ -7811,8 +7821,37 @@ function synthNote(m, t, dur, vel) {
   o1.start(t); o2.start(t); o1.stop(t + dur + 0.06); o2.stop(t + dur + 0.06);
   AU.nodes.push(o1, o2);
 }
+/* İlk basışta gerçek çalgı sesi (12.6). Nota istendiğinde piyano ya da çalgı örnekleri henüz çözülmemişse ses saati
+   durdurulur ve notalar sıraya alınır; örnekler hazır olunca hepsi kendi zamanında çalınır. Zamanlar ctx.currentTime’a
+   göre verildiği için planlama ve imleçler kaymaz. Örnek hiç çözülemezse ya da 6 saniyeyi geçerse yedek sesle çalar. */
+const AW = { on: false, q: [], tm: 0, tt: 0, give: false };
+function awNeed(ins) {
+  if (AW.give || !AU.ctx) return false;
+  if (ins && INSN[ins] && typeof INSAUD !== 'undefined' && INSAUD[ins]) { if (INSB[ins]) return false; insLoad([ins]).then(awCheck, awCheck); return true; }
+  if (store.set.piano === false || !window.PIANO || PIANO_ST.bufs || PIANO_ST.failed) return false;
+  pianoLoad(); return !PIANO_ST.bufs && !PIANO_ST.failed;
+}
+function awStart() {
+  if (AW.on) return; AW.on = true;
+  try { const p = AU.ctx.suspend(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* yok */ }
+  AW.tm = setTimeout(() => { AW.give = true; awEnd(); }, 6000); AW.tt = setTimeout(() => { if (AW.on) toast(J('Ses hazırlanıyor…', 'Preparing the sound…'), 1500); }, 900);
+}
+function awCheck() { if (AW.on && !AW.q.some(x => awNeed(x[4]))) awEnd(); }
+function awEnd(iptal) {
+  if (!AW.on) return; AW.on = false; clearTimeout(AW.tm); clearTimeout(AW.tt); const L = AW.q; AW.q = [];
+  if (!iptal) L.forEach(x => tone.apply(null, x));
+  if (!MP.paused && AU.ctx) try { const p = AU.ctx.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* yok */ }
+}
+/* Sayfa açılınca hiçbir ses kendiliğinden başlamaz (12.6). Yeni soru, yalnız sayfadaki bir düğmeyle (“Sonraki”, “Başla”)
+   istendiyse ve Ayarlar’da kapatılmadıysa çalar; düzey, ton gibi seçimler de çaldırmaz. */
+function otoCal(fn) {
+  const b = MP.src; if (ROUTING || store.set.oto === false || !b || MP.srcT <= ROUTE_T || Date.now() - MP.srcT > 2500) return false;
+  if (b.classList.contains('chip') || b.closest('.seg, .chips')) return false;
+  fn(); return true;
+}
 // ins: çalgı kodu (inst.js); örnekler yüklü değilse piyano sesi
 function tone(m, t, dur, vel, ins, sec) {
+  if (awNeed(ins)) { AW.q.push([m, t, dur, vel, ins, sec]); awStart(); return; }
   if (ins && insNote(ins, m, t, dur, vel, sec)) return;
   if (PIANO_ST.bufs && store.set.piano !== false) pianoNote(m, t, dur, Math.min(0.9, vel * 1.9));
   else synthNote(m, t, dur, vel);
@@ -7844,6 +7883,7 @@ function playSeq(seq, onCol, onEnd, ready) {
 }
 function stopAudio() {
   AU.tk = (AU.tk || 0) + 1;   // yüklenmeyi bekleyen çalgı sesleri varsa vazgeç
+  awEnd(true);
   mpReset();
   if (AU.timer && AU.timer !== 'pl') clearInterval(AU.timer);
   AU.timer = null;
@@ -8841,12 +8881,12 @@ function romFromToken(tok, key) {
     return H.label(ch, key);
   } catch (e) { return { text: tok, fig: '' }; }
 }
-function askConfirm(msg, yes) {
-  const m = el('div', { class: 'menu' });
-  const s = el('div', { class: 'sheet' }, `<div class="grab"></div><p style="margin:6px 12px 14px;font-size:calc(15px*var(--fs,1))">${esc(msg)}</p>`);
+function askConfirm(msg, yes, o) {   // o: { y, n: düğme adları, sub: ikinci satır }
+  o = o || {}; const m = el('div', { class: 'menu' });
+  const s = el('div', { class: 'sheet', role: 'alertdialog', 'aria-label': msg }, `<div class="grab"></div><p style="margin:6px 12px ${o.sub ? 4 : 14}px;font-size:calc(15px*var(--fs,1))">${esc(msg)}</p>${o.sub ? `<p class="muted" style="margin:0 12px 14px;font-size:calc(13px*var(--fs,1))">${esc(o.sub)}</p>` : ''}`);
   const r = el('div', { class: 'row2', style: 'margin:0 8px 4px;justify-content:flex-end' });
-  r.appendChild(el('button', { class: 'btn', onclick: () => m.remove() }, _T(1514)));
-  r.appendChild(el('button', { class: 'btn gold', onclick: () => { m.remove(); yes(); } }, _T(1515)));
+  r.appendChild(el('button', { class: 'btn', onclick: () => m.remove() }, o.n ? esc(o.n) : _T(1514)));
+  r.appendChild(el('button', { class: 'btn gold', onclick: () => { m.remove(); yes(); } }, o.y ? esc(o.y) : _T(1515)));
   s.appendChild(r); m.appendChild(s);
   m.addEventListener('click', e => { if (e.target === m) m.remove(); });
   document.body.appendChild(m);
@@ -8984,6 +9024,7 @@ function viewSettings() {
     box.appendChild(row(_T(1573), _T(1574), sw('strict')));
     box.appendChild(row(_T(1575), _T(1576), sw('sound')));
     box.appendChild(row(_T(1577), _T(1578), sw('piano')));
+    box.appendChild(row(J('Yeni soruyu kendiliğinden çal', 'Play new questions automatically'), J('Dinleme eğitimlerinde “Sonraki”ye basınca. Sayfa açılınca hiçbir ses kendiliğinden başlamaz.', 'In listening drills, when you press “Next”. No sound ever starts by itself when a page opens.'), sw('oto')));
     box.appendChild(row(_T(1579), _T(1580), sw('auto')));
     const tempo = el('div', { class: 'seg' });
     for (const t of [56, 76, 96, 120]) tempo.appendChild(el('button', { class: store.set.tempo === t ? 'on' : '', onclick: () => { store.set.tempo = t; save(true); draw(); } }, String(t)));
@@ -8999,6 +9040,10 @@ function viewSettings() {
   }
   draw();
   pg.appendChild(updSettingsBox());
+  if (NATIVE2) {   // 12.6: küçült ve çıkış
+    const w = el('div', { class: 'box' }, `<h3>${J('Uygulama penceresi', 'App window')}</h3><p class="muted">${J('Telefonun geri tuşu uygulamayı küçültmez ve kapatmaz. Küçültünce metronom çalmayı sürdürür.', 'The phone’s back button neither minimises nor closes the app. The metronome keeps playing when you minimise it.')}</p>`), r = el('div', { class: 'row2' });
+    r.appendChild(el('button', { class: 'btn', onclick: pxMin }, J('Küçült', 'Minimise'))); r.appendChild(el('button', { class: 'btn danger', onclick: pxExit }, J('Uygulamadan çık', 'Exit the app'))); w.appendChild(r); pg.appendChild(w);
+  }
   const danger = el('div', { class: 'box' }, _T(1595));
   const rr = el('div', { class: 'row2' });
   rr.appendChild(el('button', { class: 'btn', onclick: () => go('#/yedek') }, _T(1341)));
@@ -9019,13 +9064,13 @@ function viewAbout() {
     sp.appendChild(el('p', { class: 'muted px-cn' }, J('Soru, öneri ve hata bildirimi için e-posta yazabilirsiniz.', 'Write to us by e-mail with questions, suggestions or bug reports.'))); px.appendChild(sp); }
   pg.appendChild(px);
   pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Uygulama', 'The app')}</h3><p>${J('Bu rehber; armoni, kontrpuan, form bilgisi, kompozisyon, müzik teknolojileri, performans, müzik öğretimi, kulak eğitimi, caz ve Türk müziği çalışmak için hazırlandı. Armoni bölümünde verilen bas (şifreli bas) ya da verilen soprano üzerine dört sesli yazı yazarsınız; kontrpuan bölümünde Fux’un tür kontrpuanından kanon, envansiyon ve füg sergisine kadar çalışırsınız. Uygulama çözümünüzü konservatuvar kitaplarındaki kurallara göre denetler, her hatayı nedeni ve düzeltme yoluyla açıklar.', 'This guide is for studying harmony, counterpoint, musical form, composition, music technology, performance, music teaching, ear training, jazz and Turkish music. In the harmony section you write four-part harmony over a given bass (figured bass) or a given soprano; in the counterpoint section you work from Fux’s species counterpoint up to canon, invention and fugal exposition. The app checks your solution against the rules of conservatory textbooks and explains each error with its reason and a fix.')}</p><p>${J('Form Bilgisi, İleri Armoni, 20. Yüzyıl Armonisi, Caz ve Türk Müziği bölümlerinde dersler, eğitimler ve çalışmalar bulunur; dersler Türkçe ve uluslararası akademik kaynaklara dayanır ve her bölümün kaynakçası uygulamadadır. Araçlar sekmesinde tekrar kartları, çalışma kâğıtları, sınav modu ve yedekleme yer alır.', 'The Form, Advanced Harmony, 20th-Century Harmony, Jazz and Turkish Music sections contain lessons, drills and exercises; the lessons draw on Turkish and international academic sources, and each section’s bibliography is in the app. The Tools tab holds review cards, worksheets, exam mode and backup.')}</p><p>${J('Tüm içerik cihazınızda çalışır; internet bağlantısı gerekmez.', 'Everything runs on your device; no internet connection is needed.')}</p><p class="muted" style="font-size:calc(12.5px*var(--fs,1))">${J('Bach koralleri', 'Bach chorales')}: J. S. Bach, 371 Vierstimmige Choralgesänge; ${J('dijital kodlama', 'digital encoding')} Craig Stuart Sapp (KernScores, bach-370-chorales). ${J('AEU değiştirme işaretlerinin çizimi', 'AEU accidental outlines')}: Bravura (Steinberg Media Technologies, SIL Open Font License 1.1).</p>`));
-  pg.appendChild(el('div', { class: 'box priv' }, `<h3>${J('Gizlilik', 'Privacy')}</h3><p>${J('Uygulama kişisel veri toplamaz; reklam, izleme ya da hesap yoktur. Çalışmalarınız, ayarlarınız ve ilerlemeniz yalnızca bu cihazda saklanır; yedek dosyası yalnızca siz dışa aktardığınızda oluşturulur.', 'The app collects no personal data; there are no ads, no tracking and no accounts. Your work, settings and progress are stored only on this device; a backup file is created only when you export one.')}</p><p>${J('İnternet yalnızca yeni sürüm denetimi için kullanılır: GitHub Pages’teki küçük bir sürüm dosyası (version.json) okunur, isteğe kişisel bilgi eklenmez. Mikrofon yalnızca mikrofonlu çalışmalarda (Söyle, Solfej, Perde söyleme, Koma ölçer, Akort Aleti, Ünlü Haritası, Ses Açma Stüdyosu, Ses Laboratuvarı), izin verdiğinizde, sesi cihaz içinde çözümlemek için kullanılır; bu çalışmalarda ses kaydedilmez. Mini Kayıt Stüdyosu yalnızca siz “Kaydet”e bastığınızda ses kaydeder; kayıtlar bu cihazda saklanır, hiçbir yere gönderilmez ve kanalı silince silinir. MIDI klavye de yalnızca cihaz içinde çalışır.', 'The internet is used only to check for a new version: a small version file (version.json) is read from GitHub Pages, and no personal information is added to the request. The microphone is used only in the microphone exercises (Sing, Sight-singing, Perde singing, Comma meter, Tuner, Vowel Map, Vocal Warm-up Studio, Sound Lab), with your permission, to analyse the sound on the device; nothing is recorded in them. The Mini Recording Studio records only when you press “Record”; the recordings are stored on this device, are sent nowhere and are erased when you delete the track. MIDI keyboard input also stays on the device.')}</p><p>${J('Gizlilik politikasında değişiklik olursa, değişiklikler uygulamanın yeni güncellemesinde belirtilecektir.', 'If the privacy policy changes, the changes will be stated in a new update of the app.')}</p><p><a href="https://razaleus.github.io/Armoni/privacy.html" target="_blank" rel="noopener">${J('Gizlilik politikasının tam metni', 'Full privacy policy')}</a></p>`));
+  pg.appendChild(el('div', { class: 'box priv' }, `<h3>${J('Gizlilik', 'Privacy')}</h3><p>${J('Uygulama kişisel veri toplamaz; reklam, izleme ya da hesap yoktur. Çalışmalarınız, ayarlarınız ve ilerlemeniz yalnızca bu cihazda saklanır; yedek dosyası yalnızca siz dışa aktardığınızda oluşturulur.', 'The app collects no personal data; there are no ads, no tracking and no accounts. Your work, settings and progress are stored only on this device; a backup file is created only when you export one.')}</p><p>${J('İnternet yalnızca yeni sürüm denetimi için kullanılır: GitHub Pages’teki küçük bir sürüm dosyası (version.json) okunur, isteğe kişisel bilgi eklenmez. Mikrofon yalnızca mikrofonlu çalışmalarda (Söyle, Solfej, Perde söyleme, Koma ölçer, Akort Aleti, Ünlü Haritası, Ses Açma Stüdyosu, Ses Laboratuvarı), izin verdiğinizde, sesi cihaz içinde çözümlemek için kullanılır; bu çalışmalarda ses kaydedilmez. Mini Kayıt Stüdyosu yalnızca siz “Kaydet”e bastığınızda ses kaydeder; kayıtlar bu cihazda saklanır, hiçbir yere gönderilmez ve kanalı silince silinir. MIDI klavye de yalnızca cihaz içinde çalışır. Bildirim yalnızca metronom arka planda da çalabilsin diye, metronom açıkken gösterilir; durdurunca kalkar.', 'The internet is used only to check for a new version: a small version file (version.json) is read from GitHub Pages, and no personal information is added to the request. The microphone is used only in the microphone exercises (Sing, Sight-singing, Perde singing, Comma meter, Tuner, Vowel Map, Vocal Warm-up Studio, Sound Lab), with your permission, to analyse the sound on the device; nothing is recorded in them. The Mini Recording Studio records only when you press “Record”; the recordings are stored on this device, are sent nowhere and are erased when you delete the track. MIDI keyboard input also stays on the device. A notification is shown only while the metronome is running, so that it can keep playing in the background; it goes away when you stop it.')}</p><p>${J('Gizlilik politikasında değişiklik olursa, değişiklikler uygulamanın yeni güncellemesinde belirtilecektir.', 'If the privacy policy changes, the changes will be stated in a new update of the app.')}</p><p><a href="https://razaleus.github.io/Armoni/privacy.html" target="_blank" rel="noopener">${J('Gizlilik politikasının tam metni', 'Full privacy policy')}</a></p>`));
   // yalnızca son sürümün notları gösterilir (8.1); eski notlar NOTES ve README’de
-  pg.appendChild(el('div', { class: 'box news' }, `<h3>${J('Sürüm 12.5’te yeni', 'New in version 12.5')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
-    J('<b>Form Atölyesi</b>: kendi notanızı (MusicXML, MIDI) ya da kaydınızı açın; sınırları dinlerken koyun, bölmelere harf, ad ve ton verin. Benzerlik haritası neyin nerede döndüğünü gösterir, uygulama sınır ve harf önerir; çizelgenizi resim, metin ya da harfleri yazılmış nota olarak kaydedin', '<b>Form Workshop</b>: open your own score (MusicXML, MIDI) or recording; place the borders while listening and give the sections letters, names and keys. The similarity map shows what returns where, and the app suggests borders and letters; save your chart as a picture, as text or as a score with rehearsal letters'),
-    J('Form sekmesinde yeni ünite <b>Yöntem ve atölye</b>, on ders: yedi adımda çözümleme, aynı sergiye iki kuramla bakmak, Schenker, topikler, müziksel anlatı, beklenti, öbek ritmi, çözümlemeden icraya, çözümleme yazmak, benzerlik haritası', 'A new unit in the Form tab, <b>Method and Workshop</b>, ten lessons: analysis in seven steps, one exposition seen through two theories, Schenker, topics, musical narrative, expectation, phrase rhythm, from analysis to performance, writing an analysis, the similarity map'),
-    J('<b>Formu kulakla tanı</b>: beş yeni eğitim. Bölme döndü mü, cümlenin sonu açık mı kapalı mı, cümle mi periyot mu, kaç ölçü, dizilim hangisi? Kulak sekmesinden de açılır', '<b>Recognise form by ear</b>: five new drills. Did the section return, is the phrase ending open or closed, sentence or period, how many bars, which order of sections? Also in the Ear tab'),
-    J('Öğrenme Yolları’nda <b>Form Bilgisi: altı yarıyıl</b>: 76 ders, 18 eğitim ve 25 dinleme rehberi sıraya dizildi; her yarıyılın sonunda atölyede bir ödev var. Hazır planlara “Çözümlemeden icraya: dört hafta” eklendi', '<b>Musical form: six semesters</b> in Learning Paths: 76 lessons, 18 drills and 25 listening guides in order, with an assignment in the workshop at the end of every semester. A new ready-made plan, “From analysis to performance: four weeks”'),
+  pg.appendChild(el('div', { class: 'box news' }, `<h3>${J('Sürüm 12.6’da yeni', 'New in version 12.6')}</h3><ul style="margin:0;padding-left:18px;font-size:calc(13.5px*var(--fs,1))">${[
+    J('Android uygulamasında telefonun geri tuşu uygulamayı artık küçültmez ve kapatmaz. Bunun için ana sayfanın üst köşelerinde ve Ayarlar’da <b>Küçült</b> ve <b>Çıkış</b> düğmeleri var; çıkmadan önce sorulur', 'In the Android app the phone’s back button no longer minimises or closes the app. Use the <b>Minimise</b> and <b>Exit</b> buttons in the upper corners of the home page and in Settings; the app asks before it closes'),
+    J('<b>Metronom arka planda da çalar</b>: uygulamayı küçültseniz, başka uygulamaya geçseniz ya da ekranı kapatsanız da sürer; bildirimdeki <b>Durdur</b> düğmesiyle durur', '<b>The metronome plays in the background</b>: it goes on when you minimise the app, switch to another app or turn the screen off; stop it with the <b>Stop</b> button in the notification'),
+    J('<b>Dinle</b> ilk basışta gerçek çalgı sesiyle çalar; önceden ilk seferde yapay ses duyulabiliyordu', '<b>Listen</b> plays with the real instrument sound from the first press; before, the first press could start with a synthetic sound'),
+    J('Sayfalar sessiz açılır: Kulak sekmesinde ve öteki dinleme eğitimlerinde hiçbir şey kendiliğinden çalmaz. “Sonraki” yeni soruyu çalar; bunu da Ayarlar’dan kapatabilirsiniz', 'Pages open silently: nothing starts by itself in the Ear tab or in the other listening drills. “Next” plays the new question; you can turn this off in Settings, too'),
   ].map(x => '<li>' + x + '</li>').join('')}</ul>`));
   pg.appendChild(el('div', { class: 'box' }, _T(1600) + `<p class="muted" style="font-size:calc(13px*var(--fs,1));margin-bottom:0">${J('Çalgı sesleri: FluidR3 GM SoundFont (Frank Wen), MIDI.js Soundfonts (Benjamin Gleitzman) üzerinden; CC BY 3.0. Örnekler kısaltıldı, tek kanala indirildi, ses düzeyi eşitlendi.', 'Instrument sounds: FluidR3 GM SoundFont (Frank Wen), via MIDI.js Soundfonts (Benjamin Gleitzman); CC BY 3.0. The samples have been shortened, mixed down to mono and levelled.')}</p>`));
   pg.appendChild(el('div', { class: 'box' }, `<h3>${J('Nota alıntıları', 'Score excerpts')}</h3><p class="muted" style="font-size:calc(13px*var(--fs,1))">${J('Müzik Tarihi’ndeki alıntılar kamu malı yapıtlardandır; sayısal nota kaynakları: DCML derlemeleri (EPFL) ve Craig Stuart Sapp’ın Joplin ve Chopin kodlamaları, CC BY-NC-SA 4.0; Josquin Research Project (Stanford), CC BY-NC 4.0; music21 derlemi. Koro Düzenlemesi’ndeki <i>Üsküdar’a Gider İken</i>, SymbTr Türk makam müziği derleminden alındı (M. Kemal Karaosmanoğlu, Music Technology Group; CC BY-NC-SA 4.0). Alıntılar bu uygulama için kısaltılmış ve uyarlanmıştır; uyarlamalar aynı lisansla paylaşılır.', 'The excerpts in Music History come from works in the public domain; the digital scores are from the DCML corpora (EPFL) and Craig Stuart Sapp’s Joplin and Chopin encodings, CC BY-NC-SA 4.0; the Josquin Research Project (Stanford), CC BY-NC 4.0; and the music21 corpus. <i>Üsküdar’a Gider İken</i> in Choral Arranging comes from the SymbTr corpus of Turkish makam music (M. Kemal Karaosmanoğlu, Music Technology Group; CC BY-NC-SA 4.0). The excerpts have been shortened and adapted for this app; the adaptations are shared under the same licence.')}</p>`));
@@ -10241,8 +10286,8 @@ function viewFormTrainMode(mode) {
     st.q = fmQuestion(mode, S.lv, st.recent);
     if (st.q.kind === 'mc') { st.recent.push(st.q.q); if (st.recent.length > 6) st.recent.shift(); }
     draw();
-    if (st.q.kind === 'listen') fmPlay(st.q.ex);
-    if (st.q.kind === 'fzk') fzkPlay(st.q);
+    if (st.q.kind === 'listen') otoCal(() => fmPlay(st.q.ex));
+    if (st.q.kind === 'fzk') otoCal(() => fzkPlay(st.q));
   }
   function draw() {
     const q = st.q; area.innerHTML = '';
@@ -16619,7 +16664,31 @@ if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, 
 /* ------------------------------------------------------------------ */
 /* Dosya kaydetme / açma / yazdırma (Android köprüsü ya da tarayıcı)   */
 /* ------------------------------------------------------------------ */
-const NATIVE = /PXNative\/1/.test(navigator.userAgent || '');
+const NATIVE = /PXNative\/\d/.test(navigator.userAgent || '');
+const NATIVE2 = /PXNative\/[2-9]/.test(navigator.userAgent || '');   // 12.6: kabuk komutları (küçült, çık, arka plan servisi)
+/* ---------- uygulama penceresi (12.6, yalnız Android) ----------
+   Telefonun geri tuşu uygulamayı küçültmez: açık pencereyi kapatır, geri gider; ana sayfada yalnızca bilgi verir.
+   Küçültmek ve çıkmak için ayrı düğmeler vardır; çıkarken sorulur. Java tarafı: Px.cmd (tools/dexgen.py). */
+function pxCmd(c, name) { if (NATIVE2) clickLink('data:application/x-pxcmd-' + c + (name ? ';name=' + encodeURIComponent(name) : '') + ';base64,AA==', 'px'); }
+window.pxBack = can => {
+  const L = document.querySelectorAll('.menu'), m = L[L.length - 1];
+  if (m) { m.click(); if (m.isConnected) m.remove(); return; }   // önce açık pencere kapanır
+  if (can) { history.back(); return; }
+  if (navHash() !== '#/') { goHome(); return; }
+  window.scrollTo(0, 0); toast(J('Ana sayfadasınız. Küçültmek ya da çıkmak için üstteki düğmeleri kullanın.', 'You are on the home page. Use the buttons at the top to minimise or exit.'), 2800);
+};
+function pxMin() { save(true); pxCmd('min'); }
+function pxExit() {
+  const mt = typeof MTR !== 'undefined' && MTR.on;
+  askConfirm(J('Uygulamadan çıkış yapmak istiyor musunuz?', 'Do you want to exit the app?'), () => { save(true); stopAudio(); if (mt) mtrStop(); setTimeout(() => pxCmd('exit'), mt ? 350 : 60); },
+    { y: J('Evet, çık', 'Yes, exit'), n: J('Hayır', 'No'), sub: mt ? J('Metronom çalıyor; çıkınca durur. Çalışmalarınız kayıtlıdır.', 'The metronome is running and will stop. Your work is saved.') : J('Çalışmalarınız kayıtlıdır.', 'Your work is saved.') });
+}
+// ana sayfanın üst köşelerindeki iki düğme
+function pxWinBar() {
+  const d = el('div', { class: 'px-win', role: 'group', 'aria-label': J('Uygulama penceresi', 'App window') });
+  [['min', 'down', J('Küçült', 'Minimise'), pxMin], ['exit', 'power', J('Çıkış', 'Exit'), pxExit]].forEach(([k, i, t, f]) => d.appendChild(el('button', { type: 'button', class: 'px-w' + k, onclick: f }, `${ic(i)}<span>${t}</span>`)));
+  return d;
+}
 function u8ToB64(u8) {
   let s = '';
   for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
@@ -18265,7 +18334,7 @@ function viewEarMode(mode) {
       st.q = gen(S.lv, keyKind === 'key' ? earKeyOpt(S) : earRootOpt(S));
       if (!st.q) { area.innerHTML = _T(3561); return; }
       if (mode === 'dikte') st.dict = { roms: st.q.roms.map((r, i) => i === 0 ? r : null), bass: st.q.bass.map((p, i) => i === 0 ? p : null), col: 1 };
-      draw(); st.q.play();
+      draw(); otoCal(() => st.q.play());
     }, 30);
   }
   function grade(ok) {
@@ -18465,7 +18534,7 @@ function viewEarEzgi() {
     stopAudio();
     st.q = e2Melody(S.lv, false, earKeyOpt(S)); if (!st.q) { area.innerHTML = _T(3589); return; }
     st.a = st.q.notes.map((n, i) => i === 0 ? n.p : null); st.sel = 1; st.done = false;
-    draw(); e2PlayMel(st.q);
+    draw(); otoCal(() => e2PlayMel(st.q));
   }
   function draw() {
     const q = st.q; area.innerHTML = '';
@@ -18574,13 +18643,13 @@ function e2RhNote(t, dur, acc) {
   if (PIANO_ST.bufs) pianoNote(E2_RH, t, d, acc ? 0.86 : 0.72, 0.09);
   else synthNote(E2_RH, t, d, acc ? 0.42 : 0.36);
 }
-// Piyano örnekleri cihazda çözülene kadar (en çok ~1,5 sn) bekleyip çalar; sayfadan çıkılırsa iptal olur.
+// Piyano örnekleri cihazda çözülene kadar (en çok ~6 sn) bekleyip çalar; sayfadan çıkılırsa iptal olur.
 function e2WithPiano(fn) {
   stopAudio();
   const c = audioCtx(); if (!c) { toast(_T(2431)); return; }
   if (PIANO_ST.bufs || PIANO_ST.failed || !window.PIANO) { fn(c); return; }
   let n = 0;
-  const iv = setInterval(() => { if (PIANO_ST.bufs || ++n > 30) { clearInterval(iv); AU.onStop = null; fn(c); } }, 50);
+  const iv = setInterval(() => { if (PIANO_ST.bufs || ++n > 120) { clearInterval(iv); AU.onStop = null; fn(c); } }, 50);
   AU.onStop = () => clearInterval(iv);
 }
 // q: soru; cellsByBar: [[hücre…], [hücre…]]; met: çalarken vuruşları da duyur
@@ -18618,7 +18687,7 @@ function viewEarRitim() {
   pg.insertBefore(mt, score);
   pg.insertBefore(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(12.5px*var(--fs,1))' }, _T(3599)), mt);
   const play = (cells, slow) => e2PlayRhythm(st.q, cells, slow, S.met);
-  function next() { stopAudio(); st.q = e2RhythmQ(S.lv); st.a = [[], []]; st.done = false; draw(); play(st.q.bars); }
+  function next() { stopAudio(); st.q = e2RhythmQ(S.lv); st.a = [[], []]; st.done = false; draw(); otoCal(() => play(st.q.bars)); }
   function draw() {
     const q = st.q; area.innerHTML = '';
     area.appendChild(el('p', { class: 'muted', style: 'font-size:calc(13px*var(--fs,1));margin:0 0 8px' }, _F(3600,[q.time])));
@@ -18767,7 +18836,7 @@ function viewEarSoyle() {
   }
   function next() {
     st.q = makeQ(); st.k = 0; st.hold = 0; st.hist = []; st.trace = []; st.done = false; st.res = [];
-    st.t0 = 0; draw(); playRef();
+    st.t0 = 0; draw(); otoCal(playRef);
   }
   function finish(ok) {
     st.done = true; S.n++; st.sess++;
@@ -19443,7 +19512,7 @@ function viewPopMode(mode) {
     stopAudio(); st.done = false; st.picked = null;
     st.q = mode === 'iivi' ? iiviQ() : popQ(mode);
     draw();
-    if (mode === 'kulak') st.q.play();
+    if (mode === 'kulak') otoCal(() => st.q.play());
   }
   function draw() {
     area.innerHTML = '';
@@ -23245,7 +23314,7 @@ function viewJzTrain(mode) {
     stopAudio(); st.done = false; st.picked = null;
     st.q = jzQ(mode, S);
     draw();
-    if (st.q && st.q.auto) st.q.play();
+    if (st.q && st.q.auto) otoCal(() => st.q.play());
   }
   function draw() {
     area.innerHTML = '';
@@ -25170,7 +25239,7 @@ function viewJzSwing() {
     st.q = jzdMelody(S.lv || 1, S.ton != null ? { i: S.ton } : null);
     if (!st.q) { area.innerHTML = `<p>${J('Ezgi üretilemedi; tekrar deneyin.', 'Could not make a line; try again.')}</p>`; return; }
     st.a = st.q.ev.map((e, i) => i === 0 ? e.p : null); st.sel = 1; st.done = false;
-    draw(); jzdPlay(st.q);
+    draw(); otoCal(() => jzdPlay(st.q));
   }
   function palette() {
     const q = st.q, ms = q.ev.map(e => e.m), lo = Math.max(JZD_LO - 2, Math.min(...ms) - 3), hi = Math.min(JZD_HI + 2, Math.max(...ms) + 3), out = [];
@@ -25809,7 +25878,7 @@ function crsTrain(o) {
   const st = { q: null, done: false, picked: null, sess: 0, ok: 0 };
   const drawSc = () => { sc.innerHTML = `<span>${J('Bu oturum', 'This session')}: <b>${st.ok} / ${st.sess}</b></span><span>${J('Toplam', 'Total')}: <b>${J('%' + (S.n ? Math.round(100 * S.ok / S.n) : 0), (S.n ? Math.round(100 * S.ok / S.n) : 0) + '%')}</b> (${S.n})</span>`; };
   const grade = ok => { S.n++; st.sess++; if (ok) { S.ok++; st.ok++; } save(); drawSc(); };
-  function next() { stopAudio(); st.done = false; st.picked = null; st.q = o.gen(S); draw(); if (st.q && st.q.auto) st.q.play(); }
+  function next() { stopAudio(); st.done = false; st.picked = null; st.q = o.gen(S); draw(); if (st.q && st.q.auto) otoCal(() => st.q.play()); }
   function draw() {
     area.innerHTML = '';
     const q = st.q; if (!q) return;
@@ -27110,7 +27179,7 @@ function viewAdvTrain(mode) {
   const st = { q: null, done: false, picked: null, sess: 0, ok: 0 };
   const drawSc = () => { sc.innerHTML = `<span>${J('Bu oturum', 'This session')}: <b>${st.ok} / ${st.sess}</b></span><span>${J('Toplam', 'Total')}: <b>${J('%' + (S.n ? Math.round(100 * S.ok / S.n) : 0), (S.n ? Math.round(100 * S.ok / S.n) : 0) + '%')}</b> (${S.n})</span>`; };
   const grade = ok => { S.n++; st.sess++; if (ok) { S.ok++; st.ok++; } save(); drawSc(); };
-  function next() { stopAudio(); st.done = false; st.picked = null; st.q = advQ(mode, S); draw(); if (st.q && st.q.auto) st.q.play(); }
+  function next() { stopAudio(); st.done = false; st.picked = null; st.q = advQ(mode, S); draw(); if (st.q && st.q.auto) otoCal(() => st.q.play()); }
   function draw() {
     area.innerHTML = '';
     const q = st.q; if (!q) return;
@@ -30822,7 +30891,7 @@ function viewTmYazma() {
     let id; do { id = jzRand(pool); } while (id === st.id && pool.length > 1);
     st.id = id; st.done = false; st.marks = tmUsGrid(TM_US[id]).map(() => '');
     draw();
-    if ((S.mode || 'kulak') === 'kulak') tmUsulRun(TM_US[id], TM_US[id].f === 'b' ? { cycles: 1 } : { cycles: 2 });
+    if ((S.mode || 'kulak') === 'kulak') otoCal(() => tmUsulRun(TM_US[id], TM_US[id].f === 'b' ? { cycles: 1 } : { cycles: 2 }));
   }
   function draw() {
     const U = TM_US[st.id], ear = (S.mode || 'kulak') === 'kulak';
@@ -31232,7 +31301,7 @@ function viewTmKoma(mode) {
     else { const tg = q.targets[Math.min(st.k, 1)]; pl(st.k === 0 ? tg : q.targets[0], 1.2, 0.34); }
     MIC.quietUntil = c.currentTime + t + 0.3;
   }
-  function next() { st.q = makeQ(); st.k = 0; st.hold = 0; st.hist = []; st.done = false; st.res = []; draw(); playRef(); }
+  function next() { st.q = makeQ(); st.k = 0; st.hold = 0; st.hist = []; st.done = false; st.res = []; draw(); otoCal(playRef); }
   function finish(ok) {
     st.done = true; S.n = (S.n || 0) + 1; st.sess++;
     if (ok) { S.ok = (S.ok || 0) + 1; st.sessOk++; st.streak++; S.best = Math.max(S.best || 0, st.streak); } else st.streak = 0;
@@ -31248,7 +31317,7 @@ function viewTmKoma(mode) {
     area.appendChild(el('p', { style: 'font-size:calc(15px*var(--fs,1));margin:0 0 8px' }, txt));
     const row = el('div', { class: 'row2', style: 'margin:8px 0' });
     row.appendChild(micBtn());
-    row.appendChild(el('button', { class: 'btn', onclick: playRef }, esc(q.lv === 1 ? J('Çeşni + hedef', 'Çeşni + target') : q.lv === 2 ? J('Durak', 'Durak') : J('Başlangıç perdesi', 'Starting pitch'))));
+    row.appendChild(el('button', { class: 'btn', onclick: playRef }, ic('play') + ' ' + esc(q.lv === 1 ? J('Çeşni + hedef', 'Çeşni + target') : q.lv === 2 ? J('Durak', 'Durak') : J('Başlangıç perdesi', 'Starting pitch'))));
     if (q.lv === 2 || q.lv === 3) row.appendChild(el('button', { class: 'btn', onclick: () => { const c = audioCtx(); if (!c) return; stopAudio(); tmTone(tmMidiFromKoma(tg), c.currentTime + 0.05, 1.2, 0.34); MIC.quietUntil = c.currentTime + 1.5; } }, esc(J('Hedefi çal', 'Play target'))));
     area.appendChild(row);
     const meter = el('div', { class: 'e2-meter tm-km' }, `<div class="e2-note">–</div><div class="tm-krw">${tmKomaRuler(tg)}</div><div class="e2-bar tm-hold"><b></b></div><div class="tm-kd muted">${MIC.on ? J('Dinliyorum…', 'Listening…') : J('Başlamak için mikrofonu açın.', 'Start the microphone to begin.')}</div>`);
@@ -31696,7 +31765,7 @@ function viewTmDikte() {
   const S = tmStat('dikte', 'wk'); S.lv = S.lv || 1; app.appendChild(topbar(J('Makam Diktesi', 'Makam Dictation'), { backTo: '#/tm' })); const pg = el('div', { class: 'page ear tmy' }); app.appendChild(pg); pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13.5px*var(--fs,1))' }, J('Kısa ezgiyi dinleyin; ilk nota verilir, ötekileri perde düğmeleriyle yazın. Perdeler gerçek koma değerleriyle çalınır.', 'Listen to the short melody; the first note is given, write the others with the pitch buttons. Pitches sound at their true comma values.')));
   const lv = el('div', { class: 'seg' }); TMD_LV.forEach((x, i) => lv.appendChild(el('button', { type: 'button', class: S.lv === i + 1 ? 'on' : '', title: JL(x[2]), onclick: () => { S.lv = i + 1; save(); lv.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i)); next(); } }, J(`${i + 1}. düzey`, `Level ${i + 1}`)))); pg.appendChild(lv); const ld = el('p', { class: 'muted tm-usi' }); pg.appendChild(ld); const ck = el('label', { class: 'km-ck' }), ci = el('input', { type: 'checkbox' }); ci.checked = !!S.gz; ck.appendChild(ci); ck.appendChild(el('span', null, J('Makamın adını da ben bulayım', 'Let me find the makam as well'))); ci.addEventListener('change', () => { S.gz = ci.checked ? 1 : 0; save(); next(); }); pg.appendChild(ck); const sc = el('div', { class: 'ear-score' }), bx = el('div', { class: 'box' }); pg.appendChild(sc); pg.appendChild(bx); let Q, A, done, ses = 0, sok = 0, mk = '';
   const score = () => { sc.innerHTML = `<span>${J('Bu oturum', 'This session')}: <b>${sok} / ${ses}</b></span><span>${J('Toplam', 'Total')}: <b>${_L === 'en' ? (S.n ? Math.round(100 * S.ok / S.n) : 0) + '%' : '%' + (S.n ? Math.round(100 * S.ok / S.n) : 0)}</b> (${S.n || 0})</span>`; }, hear = (N, root) => tmMelPlay(N, { bpm: S.bpm || 76, root: root });
-  function next() { stopAudio(); Q = tmdGen(S.lv); A = [Q.N[0].k]; done = false; mk = ''; ld.textContent = JL(TMD_LV[S.lv - 1][2]); score(); draw(); setTimeout(() => { if (bx.isConnected && !done) hear(Q.N); }, 250); }
+  function next() { stopAudio(); Q = tmdGen(S.lv); A = [Q.N[0].k]; done = false; mk = ''; ld.textContent = JL(TMD_LV[S.lv - 1][2]); score(); draw(); otoCal(() => setTimeout(() => { if (bx.isConnected && !done) hear(Q.N); }, 250)); }
   function draw() {
     const n = Q.N.length, sk = S.gz && !done; bx.innerHTML = ''; bx.appendChild(el('div', { class: 'adv-sh' }, `<b>${sk ? J('Hangi makam?', 'Which makam?') : esc(TM_MK[Q.id].n)}</b><span class="adv-tag">${A.length} / ${n}</span>`)); const st = el('div'); st.innerHTML = tmMelHtml(A.map((k, i) => ({ k: k, d: Q.N[i].d })).concat(Array.from({ length: 0 })), Q.id, { names: 1, w: 420 }); bx.appendChild(st); const a = el('div', { class: 'row2' }); bx.appendChild(a); a.appendChild(advPlayBtn(() => hear(Q.N), J('Ezgiyi dinle', 'Hear the melody'))); a.appendChild(advPlayBtn(() => hear(A.map((k, i) => ({ k: k, d: Q.N[i].d })), st), J('Yazdığımı dinle', 'Hear mine')));
     if (sk) { const c = el('div', { class: 'chips', role: 'group', 'aria-label': J('Makam', 'Makam') }); TMD_LV[S.lv - 1][1].forEach(k => { const b = el('button', { type: 'button', class: 'chip' + (mk === k ? ' on' : ''), 'aria-pressed': mk === k ? 'true' : 'false' }, esc(TM_MK[k].n)); b.onclick = () => { mk = k; draw(); }; c.appendChild(b); }); bx.appendChild(c); }
@@ -32656,7 +32725,7 @@ function viewKlHata() {
   const area = el('div'); pg.appendChild(area);
   const st = { q: null, mark: new Set(), done: false, sess: 0, ok: 0 };
   const drawSc = () => { sc.innerHTML = `<span>${J('Bu oturum', 'This session')}: <b>${st.ok} / ${st.sess}</b></span><span>${J('Toplam', 'Total')}: <b>${yuz(S.n ? Math.round(100 * S.ok / S.n) : 0)}</b> (${S.n})</span>`; };
-  function next() { stopAudio(); st.q = klHataQ(S.lv || 1, S.ton); st.mark = new Set(); st.done = false; draw(); klPlayNotes(st.q.played); }
+  function next() { stopAudio(); st.q = klHataQ(S.lv || 1, S.ton); st.mark = new Set(); st.done = false; draw(); otoCal(() => klPlayNotes(st.q.played)); }
   function draw() {
     const q = st.q, M = q.M; area.innerHTML = '';
     area.appendChild(el('div', { class: 'quiz-p' }, `${esc(H.keyName(M.K))} · ${M.time} · <b>${q.errs.length}</b> ${J(q.errs.length > 1 ? 'hata' : 'hata', q.errs.length > 1 ? 'errors' : 'error')}`));
@@ -32773,7 +32842,7 @@ function viewKlIki() {
     return out;
   }
   function next() {
-    stopAudio(); st.q = klIkiQ(S.lv || 1, S.ton); st.a = { s: [st.q.sop[0]], b: [st.q.bas[0]] }; st.done = false; draw(); play('sb', st.q.sopP, st.q.basP);
+    stopAudio(); st.q = klIkiQ(S.lv || 1, S.ton); st.a = { s: [st.q.sop[0]], b: [st.q.bas[0]] }; st.done = false; draw(); otoCal(() => play('sb', st.q.sopP, st.q.basP));
   }
   function draw() {
     const q = st.q; area.innerHTML = '';
@@ -33698,7 +33767,7 @@ function viewKlSolfej() {
   cleanup = () => { micStop(); };
   const drawSc = () => { sc.innerHTML = `<span>${J('Bu oturum', 'This session')}: <b>${st.ok} / ${st.sess}</b></span><span>${J('Toplam', 'Total')}: <b>${J('%' + (S.n ? Math.round(100 * S.ok / S.n) : 0), (S.n ? Math.round(100 * S.ok / S.n) : 0) + '%')}</b> (${S.n})</span>`; };
   let scoreBox = null, msg = null;
-  function next() { micStop(); stopAudio(); st.M = S.lv > 4 ? sfAdv(S.lv, S.clef, earKeyOpt(S), S) : sfMelody(S.lv, S.clef, earKeyOpt(S)); st.M.duo = S.duo ? sfDuo(st.M) : null; st.res = null; st.on = false; st.cur = -1; draw(); sfGiveTone(st.M); }
+  function next() { micStop(); stopAudio(); st.M = S.lv > 4 ? sfAdv(S.lv, S.clef, earKeyOpt(S), S) : sfMelody(S.lv, S.clef, earKeyOpt(S)); st.M.duo = S.duo ? sfDuo(st.M) : null; st.res = null; st.on = false; st.cur = -1; draw(); otoCal(() => sfGiveTone(st.M)); }
   function drawScore() { const nb = sfStaff(st.M, { lab: S.lab, cols: st.res ? st.res.map(r => r.ok ? '#1e8a4c' : r.v ? '#c0392b' : '#9a8a6a') : null, cur: st.cur }); scoreBox.innerHTML = ''; scoreBox.appendChild(nb); }
   function draw() {
     area.innerHTML = '';
@@ -34052,7 +34121,7 @@ function viewKs(mode) {
     const kd = mode === 'sinav' ? st.list[st.i] : mode;
     st.q = ksMake(kd, S.lv); st.ans = []; st.k = 0; st.hold = 0; st.hist = []; st.done = false; st.res = null; st.phase = 'idle'; st.taps = [];
     draw(); drawSc();
-    if (kd !== 'ritim') { const q0 = st.q; setTimeout(() => { if (area.isConnected && st.q === q0) ksPlay(q0, kd === 'ezgi' ? 2 : 1); }, 250); }
+    if (kd !== 'ritim') { const q0 = st.q; otoCal(() => setTimeout(() => { if (area.isConnected && st.q === q0) ksPlay(q0, kd === 'ezgi' ? 2 : 1); }, 250)); }
   }
   function grade() {
     const q = st.q; let frac = 0, detail = '';
@@ -34156,7 +34225,7 @@ function viewKs(mode) {
       row.appendChild(el('button', { class: 'btn', onclick: rhHear }, ic('play') + ' ' + J('Ritmi dinle (2 kez)', 'Hear the rhythm (twice)')));
       if (!st.done && st.phase === 'idle') row.appendChild(el('button', { class: 'btn gold', onclick: rhStart }, ic('metro') + ' ' + J('Başla ve vur', 'Start and tap')));
     } else {
-      row.appendChild(el('button', { class: 'btn', onclick: () => ksPlay(q, 1) }, ic('play') + ' ' + J('Tekrar dinle', 'Hear again')));
+      row.appendChild(el('button', { class: 'btn', onclick: () => ksPlay(q, 1) }, ic('play') + ' ' + J('Dinle', 'Listen')));
       if (S.inp === 'mik' && !st.done) row.appendChild(el('button', { class: 'btn gold', onclick: () => {
         if (MIC.on) { micStop(); draw(); return; }
         micStart(onPitch).then(() => draw()).catch(() => { toast(J('Mikrofona erişilemedi. İzinleri kontrol edin ya da “Dokunarak seç”i kullanın.', 'Could not access the microphone. Check the permissions or use “Choose by tapping”.')); });
@@ -59925,7 +59994,7 @@ function viewMhUstalar(ins) {
   const chips = el('div', { class: 'chips tt-dcats mh-pc' }); pg.appendChild(chips);
   const cur = codes.includes(ins) ? ins : 'k';
   chips.innerHTML = codes.map(k => `<button class="chip${k === cur ? ' on' : ''}" data-k="${k}" aria-pressed="${k === cur}">${esc(JL(MH_INS[k]))}</button>`).join('');
-  chips.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#/tarih/ustalar/' + b.dataset.k); app.innerHTML = ''; viewMhUstalar(b.dataset.k); }));
+  chips.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { navRepl('#/tarih/ustalar/' + b.dataset.k); app.innerHTML = ''; viewMhUstalar(b.dataset.k); }));
   const on = chips.querySelector('.on'); if (on) setTimeout(() => { try { chips.scrollLeft = Math.max(0, on.offsetLeft - 60); } catch (e) { /* yok */ } }, 0);
   const seen = new Set(), tmOnly = 'toneqb'.includes(cur);
   (tmOnly ? [MH_TR] : MH_T.concat([MH_TR])).forEach(P => {
@@ -59974,7 +60043,7 @@ function viewMhDonem(pid, tab) {
     const on = bar.querySelector('.on'); if (on) bar.scrollLeft = Math.max(0, on.offsetLeft - 40);
     body.innerHTML = ''; ({ genel: genel, turler: turler, besteciler: besteciler, populer: populer, dinle: dinle }[k] || (() => icra(k)))();
   };
-  T.forEach(([k, t, n]) => bar.appendChild(el('button', { role: 'tab', 'data-k': k, onclick: () => { history.replaceState(null, '', '#/tarih/donem/' + pid + (k === 'genel' ? '' : '/' + k)); stopAudio(); show(k); } }, esc(t) + (n ? ` <small>${n}</small>` : ''))));
+  T.forEach(([k, t, n]) => bar.appendChild(el('button', { role: 'tab', 'data-k': k, onclick: () => { navRepl('#/tarih/donem/' + pid + (k === 'genel' ? '' : '/' + k)); stopAudio(); show(k); } }, esc(t) + (n ? ` <small>${n}</small>` : ''))));
   function genel() {
     const b = el('div', { class: 'box mh-oz' }, G.t.map(x => `<p>${JL(x)}</p>`).join('') + `<table class="t mh-kart">${Object.keys(MH_PK).map(k => `<tr><td><b>${esc(JL(MH_PK[k]))}</b></td><td>${esc(JL(G.k[k]))}</td></tr>`).join('')}</table>`);
     mhLinkNames(b); mhLinkTur(b); body.appendChild(b);
@@ -70307,6 +70376,8 @@ GD.S.push(
     ['ul', [
       ['Ana sayfanın sağ üstündeki <b>EN / TR</b> düğmesi bütün uygulamanın dilini değiştirir; dişli simgesi <b>Ayarlar</b>’ı açar.', 'The <b>EN / TR</b> button at the top right of the home page switches the language of the whole app; the gear icon opens <b>Settings</b>.'],
       ['Her sayfanın solundaki ‹ düğmesi bir üst sayfaya, yanındaki ev düğmesi ana sayfaya döner; telefonun geri tuşu bir önceki sayfayı açar. Uzun listeler kaldığınız yerden açılır.', 'The ‹ button at the left of every page returns to the page above and the house button next to it to the home page; the phone’s back button opens the previous page. Long lists reopen where you left them.'],
+      ['Android uygulamasında geri tuşu uygulamayı küçültmez ve kapatmaz. Bunun için ana sayfanın üst köşelerinde ve Ayarlar’da iki düğme vardır: <b>Küçült</b> uygulamayı arka plana alır, <b>Çıkış</b> sorduktan sonra kapatır.', 'In the Android app the back button neither minimises nor closes the app. Two buttons do that, in the upper corners of the home page and in Settings: <b>Minimise</b> sends the app to the background and <b>Exit</b> closes it after asking.'],
+      ['Hiçbir sayfa açılınca kendiliğinden ses çıkarmaz; çalmak için düğmesine basın. Dinleme eğitimlerinde <b>Sonraki</b> yeni soruyu çalar; istemezseniz Ayarlar’daki <b>Yeni soruyu kendiliğinden çal</b> seçeneğini kapatın.', 'No page makes a sound by itself when it opens; press its button to play. In listening drills <b>Next</b> plays the new question; if you do not want that, turn off <b>Play new questions automatically</b> in Settings.'],
       ['Armoni ve kontrpuan sekmelerinde <b>Kaldığın yerden devam et</b> kartı son açtığınız alıştırmayı, ders merkezlerinde <b>Kaldığın ders</b> son okuduğunuz dersi açar.', 'In the harmony and counterpoint tabs the <b>Continue where you left off</b> card opens the last exercise, and in lesson hubs <b>Continue reading</b> opens the last lesson.'],
       ['Yeni bir sürüm çıktığında ana sayfada bir bildirim görünür (bkz. Kurulum ve güncelleme).', 'When a new version is out, a notice appears on the home page (see Installation and updates).']
     ]],
@@ -70754,7 +70825,8 @@ GD.S.push(
       ['<b>Tempo</b>: kaydırıcı, artı ve eksi düğmeleri ya da <b>Vurarak bul</b>. Basit, bileşik ve aksak ölçülerden birini seçin (5/8, 7/8, 9/8, 10/8, 11/8 farklı gruplamalarla). Her vuruşa dokunarak kuvvetli, orta, hafif ya da sessiz yapın; bölünme, swing ve ikinci bir katmanla poliritim ekleyin.', '<b>Tempo</b>: the slider, the plus and minus buttons, or <b>Tap</b>. Choose a simple, compound or aksak metre (5/8, 7/8, 9/8, 10/8, 11/8 with different groupings). Tap each beat to make it strong, medium, light or silent; add subdivision, swing, and a second layer for polyrhythm.'],
       ['<b>Çalışma programı</b>: <b>Basamaklı hızlanma</b> hedefe adım adım çıkar; <b>Sessiz ölçü</b> ve <b>Rastgele sessizlik</b> vuruşu sizin taşımanızı ister; <b>Seyrek vuruş</b> yalnız ölçü başını ya da 2 ve 4’ü çalar; <b>İki tempo</b> yavaş ile hızlı arasında gider gelir.', '<b>Practice program</b>: <b>Stepwise acceleration</b> climbs to your goal; <b>Silent bars</b> and <b>Random gaps</b> make you carry the beat; <b>Sparse beat</b> plays only the downbeat or 2 and 4; <b>Two tempos</b> moves between slow and fast.'],
       ['<b>İç nabız testi</b>: birkaç vuruşu metronomla, sonrakileri sessizlikte vurun. Uygulama tempoyu koruyup korumadığınızı ve vuruşların düzenini ölçer, ne çalışmanız gerektiğini söyler.', '<b>Inner pulse test</b>: tap a few beats with the metronome and the rest in silence. The app measures whether you kept the tempo and how even you were, and tells you what to work on.'],
-      ['Metronom çalarken başka sayfalara geçebilirsiniz; tempo ve durdurma düğmesi sağ altta kalır. Sık kullandığınız ayarları adıyla saklayın.', 'You can move to other pages while the metronome runs; the tempo and a stop button stay at the lower right. Save the settings you use often under a name.']
+      ['Metronom çalarken başka sayfalara geçebilirsiniz; tempo ve durdurma düğmesi sağ altta kalır. Sık kullandığınız ayarları adıyla saklayın.', 'You can move to other pages while the metronome runs; the tempo and a stop button stay at the lower right. Save the settings you use often under a name.'],
+      ['<b>Arka planda çalma</b>: uygulamayı küçültseniz, başka uygulamaya geçseniz ya da ekranı kapatsanız da metronom sürer. Android’de bildirimdeki <b>Durdur</b> düğmesiyle durur; istemezseniz metronom sayfasındaki seçeneği kapatın. Bazı telefonlarda pil tasarrufu arka plandaki sesi keser; o zaman telefonun pil ayarlarında uygulamanın kısıtlamasını kaldırın. Web sürümünde de telefon arka plandaki sesi kesebilir.', '<b>Playing in the background</b>: the metronome goes on when you minimise the app, switch to another app or turn the screen off. On Android you can stop it with the <b>Stop</b> button in the notification; if you do not want this, turn the option off on the metronome page. On some phones the battery saver cuts background sound; if so, lift the restriction for the app in the phone’s battery settings. In the web version, too, the phone may cut background sound.']
     ]],
     ['h', 'Akort Aleti', 'Tuner'],
     ['ul', [
@@ -70823,6 +70895,7 @@ GD.S.push(
     ['ul', [
       ['<b>Ses</b>: nota girerken ve dinlerken ses açık ya da kapalı.', '<b>Sound</b>: sound on or off while entering notes and listening.'],
       ['<b>Piyano sesi</b>: gerçek piyano örnekleri; kapalıysa basit bir sentez sesi kullanılır.', '<b>Piano sound</b>: real piano samples; when off, a simple synthesized sound is used.'],
+      ['<b>Yeni soruyu kendiliğinden çal</b>: dinleme eğitimlerinde “Sonraki”ye basınca yeni soru çalınır; kapalıysa çalmak için Dinle’ye basarsınız.', '<b>Play new questions automatically</b>: in listening drills the new question plays when you press “Next”; when off, press Listen to play it.'],
       ['<b>Otomatik ilerle</b>: nota girince aynı akordaki boş sese geçer.', '<b>Auto-advance</b>: after entering a note, moves to the next empty voice of the same chord.'],
       ['<b>Tempo</b>: dinlemenin hızı (dörtlük / dakika: 56, 76, 96, 120).', '<b>Tempo</b>: playback speed (quarter notes per minute: 56, 76, 96, 120).']
     ]],
@@ -70836,6 +70909,7 @@ GD.S.push(
     ['ul', [
       ['<b>MIDI klavye</b>: bağlantı durumunu gösterir; <b>Bağla</b> ile MIDI klavyeyi etkinleştirin (bilgisayarda Chrome ya da Edge; Android uygulamasında ve iPhone’da yok).', '<b>MIDI keyboard</b>: shows the connection status; enable a MIDI keyboard with <b>Connect</b> (Chrome or Edge on a computer; not in the Android app or on the iPhone).'],
       ['<b>Güncellemeler</b>: <b>Otomatik denetim</b> açıkken uygulama günde en çok iki kez yeni sürüm olup olmadığına bakar; <b>Şimdi denetle</b> hemen bakar. Yalnız küçük bir sürüm dosyası okunur.', '<b>Updates</b>: with <b>Automatic check</b> on, the app looks for a new version at most twice a day; <b>Check now</b> looks at once. Only a small version file is read.'],
+      ['<b>Uygulama penceresi</b> (yalnız Android uygulamasında): uygulamayı küçültme ve kapatma düğmeleri. Telefonun geri tuşu bu ikisini yapmaz.', '<b>App window</b> (only in the Android app): buttons to minimise and to close the app. The phone’s back button does neither.'],
       ['<b>Veriler</b>: <b>Yedekleme</b> sayfasına geçiş ve <b>İlerlemeyi sıfırla</b> (puanlar ve ilerleme silinir; önce yedek almanız önerilir).', '<b>Data</b>: a link to the <b>Backup</b> page and <b>Reset progress</b> (scores and progress are deleted; take a backup first).'],
       ['<b>Hakkında</b>: sürüm, topluluk, son güncellemenin yenilikleri, gizlilik ve teşekkürler.', '<b>About</b>: version, the community, what’s new in the latest update, privacy and credits.']
     ]],
@@ -75268,7 +75342,7 @@ function mtrCells(id) {   // varsayılan vurgu: 3 kuvvetli, 2 orta, 1 hafif, 0 s
 }
 function mtrStore() {
   const M = store.met = store.met || {}, S = M.S = M.S || {};
-  const D0 = { bpm: 80, ts: '4/4', tu: 1, sub: 1, snd: 'klik', vol: 0.8, pr: 'yok', to: 120, stp: 4, evb: 4, pa: 2, pb: 2, grow: false, pct: 25, sey: '24', b2: 60, da: 4, db: 4, poly: 0, dk: 0, fl: true, vib: false };
+  const D0 = { bpm: 80, ts: '4/4', tu: 1, sub: 1, snd: 'klik', vol: 0.8, pr: 'yok', to: 120, stp: 4, evb: 4, pa: 2, pb: 2, grow: false, pct: 25, sey: '24', b2: 60, da: 4, db: 4, poly: 0, dk: 0, fl: true, vib: false, arka: true };
   for (const k in D0) if (S[k] == null) S[k] = D0[k];
   if (!Array.isArray(S.cl) || S.cl.length !== mtrTs(S.ts)[2].reduce((a, b) => a + b, 0)) S.cl = mtrCells(S.ts);
   M.F = M.F || []; M.T = M.T || []; M.d = M.d || {};
@@ -75276,12 +75350,12 @@ function mtrStore() {
 }
 /* ---------- sesler ---------- */
 function mtrNoise(c) { if (MTR.nb && MTR.nb.sampleRate === c.sampleRate) return MTR.nb; const b = c.createBuffer(1, Math.round(c.sampleRate * 0.25), c.sampleRate), d = b.getChannelData(0); let s = 7; for (let i = 0; i < d.length; i++) { s = (s * 1103515245 + 12345) & 0x7fffffff; d[i] = s / 0x3fffffff - 1; } return (MTR.nb = b); }
-const mtrKeep = n => { const L = MTR.nd = MTR.nd || []; L.push(n); if (L.length > 60) L.splice(0, L.length - 60); };   // planlanmış vuruşlar (susturmak için)
+const mtrKeep = (n, t) => { (MTR.nd = MTR.nd || []).push([n, t]); };   // planlanmış vuruşlar (susturmak için); çalınıp bitenler mtrPump’ta atılır
 function mtrHit(c, out, t, lv, snd) {   // lv: 3 kuvvetli, 2 orta, 1 hafif, 0.5 bölünme, -1 ikinci katman
   const g = c.createGain(), v = lv === 3 ? 1 : lv === 2 ? 0.62 : lv === 1 ? 0.34 : lv === -1 ? 0.5 : 0.2;
   const env = (a, d) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.001, v * a), t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + d); };
-  const osc = (f, ty, d, f2) => { const o = c.createOscillator(); o.type = ty; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d * 0.7); o.connect(g); o.start(t); o.stop(t + d + 0.02); mtrKeep(o); };
-  const noise = (hp, d) => { const n = c.createBufferSource(), f = c.createBiquadFilter(); n.buffer = mtrNoise(c); f.type = 'highpass'; f.frequency.value = hp; n.connect(f); f.connect(g); n.start(t); n.stop(t + d + 0.02); mtrKeep(n); };
+  const osc = (f, ty, d, f2) => { const o = c.createOscillator(); o.type = ty; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d * 0.7); o.connect(g); o.start(t); o.stop(t + d + 0.02); mtrKeep(o, t); };
+  const noise = (hp, d) => { const n = c.createBufferSource(), f = c.createBiquadFilter(); n.buffer = mtrNoise(c); f.type = 'highpass'; f.frequency.value = hp; n.connect(f); f.connect(g); n.start(t); n.stop(t + d + 0.02); mtrKeep(n, t); };
   if (lv === -1) { env(0.9, 0.07); osc(2200, 'sine', 0.07); }
   else if (snd === 'tahta') { env(1.1, 0.055); osc(lv === 3 ? 1250 : 880, 'triangle', 0.05, lv === 3 ? 1000 : 720); osc(lv === 3 ? 2650 : 1900, 'sine', 0.03); }
   else if (snd === 'zil') { env(1.2, lv === 3 ? 0.13 : 0.05); noise(lv === 3 ? 6000 : 8000, lv === 3 ? 0.13 : 0.05); }
@@ -75308,23 +75382,89 @@ function mtrLevel(S, u, bar, T) {
   if (S.sey === 'son') return bt === st.length - 1 ? 3 : 0;
   return lv;
 }
+/* ---------- arka plan (12.6) ----------
+   Sayfa gizliyken ya da uygulama küçültülmüşken zamanlayıcılar seyrekleşir (tarayıcıda dakikada bire kadar). Bu yüzden
+   vuruşlar 70–100 saniye ileriye planlanır. Binlerce ses düğümü yerine hepsi tek bir ses diliminde karıştırılır
+   (mtrMix); işlemci yükü ve pil tüketimi düşük kalır. Öne dönünce mtrFore() fazlasını geri alır. */
+const MTR_BG = 100, MTR_LO = 70, mtrHid = () => document.hidden || MTR.bg;
+// vuruş örnekleri { 3, 2, 1, 0.5, -1 }; hazır değilse null döner, hazırlanınca mtrPump çağrılır
+function mtrSmp(c, snd) {
+  const sr = c.sampleRate, key = snd + sr, L = [3, 2, 1, 0.5, -1], M = MTR.sm = MTR.sm || {}, O = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (M[key]) return M[key] === 1 ? null : M[key]; if (!O) return null;
+  M[key] = 1; const n = Math.round(sr * 0.25), nd = MTR.nd;
+  try {
+    const o = new O(1, n * L.length, sr); MTR.nd = []; L.forEach((lv, i) => mtrHit(o, o.destination, i * n / sr, lv, snd));
+    o.oncomplete = e => { const d = e.renderedBuffer.getChannelData(0), R = {}; L.forEach((lv, i) => { let z = (i + 1) * n; while (z > i * n + 1 && Math.abs(d[z - 1]) < 2e-5) z--; R[lv] = d.slice(i * n, z); }); M[key] = R; if (MTR.on && mtrHid()) mtrPump(); };
+    const p = o.startRendering(); if (p && p.catch) p.catch(() => {});
+  } catch (e) { /* örnek yok: kısa aralıkla planlanır */ }
+  MTR.nd = nd; return null;
+}
+function mtrMix(c, sm, B) {   // B: [[an, düzey], …] → tek ses dilimi
+  const sr = c.sampleRate; let a = Infinity, z = 0; B.forEach(h => { const k = Math.round(h[0] * sr), e = k + sm[h[1]].length; if (k < a) a = k; if (e > z) z = e; });
+  const b = c.createBuffer(1, z - a + 1, sr), d = b.getChannelData(0), n = c.createBufferSource();
+  B.forEach(h => { const q = sm[h[1]], o = Math.round(h[0] * sr) - a; for (let i = 0; i < q.length; i++) d[o + i] += q[i]; });
+  n.buffer = b; n.connect(MTR.out); n.start(a / sr); (MTR.nd = MTR.nd || []).push([n, a / sr, z / sr]);
+}
 function mtrPump() {
   const c = MTR.ctx; if (!c || !MTR.on) return;
-  const S = mtrStore().S, hz = document.hidden ? 1.6 : 0.14;
-  while (MTR.nt < c.currentTime + hz) {
+  const S = mtrStore().S, now = c.currentTime, son = S.dk ? MTR.t0 + S.dk * 60 : Infinity, bg = mtrHid(), sm = bg ? mtrSmp(c, S.snd) : null, hz = !bg ? 0.14 : !sm ? 6 : MTR.nt > now + MTR_LO ? 0 : MTR_BG, B = [];
+  if (MTR.nd && MTR.nd.length > 80) MTR.nd = MTR.nd.filter(q => (q[2] || q[1]) > now - 1);
+  if (bg && MTR.q.length > 40) MTR.q = MTR.q.filter(e => e.t > now - 3);   // ekran kapalıyken imleç ilerlemez; geçen vuruşlar birikmesin
+  const hit = (t, lv) => { if (t < now - 0.03) return; if (sm && t > now + 1.5) B.push([t, lv]); else mtrHit(c, MTR.out, t, lv, S.snd); };   // gecikmiş vuruş çalınmaz
+  while (MTR.nt < now + hz && MTR.nt < son) {
     const T = mtrTs(S.ts), n = S.cl.length;
     if (MTR.u >= n) { MTR.u = 0; MTR.bar++; }
     if (MTR.u === 0) { MTR.st = mtrBarState(S, MTR.bar); MTR.t1 = MTR.nt; }
     if (S.pr === 'yok' || S.pr === 'seyrek' || S.pr === 'rast' || S.pr === 'sus') { const b = mtrBarState(S, MTR.bar); if (MTR.st) MTR.st.bpm = b.bpm; }   // elle tempo değişimi hemen duyulur
     const st = MTR.st || mtrBarState(S, MTR.bar), ud = 60 / (st.bpm * S.tu), t = MTR.nt, lv = mtrLevel(S, MTR.u, MTR.bar, T);
     let play = lv > 0 && !st.mute; if (play && S.pr === 'rast' && MTR.bar > 0 && Math.random() * 100 < S.pct) play = false;
-    if (play) mtrHit(c, MTR.out, t, lv, S.snd);
-    if (!st.mute && S.sub !== 1 && !(S.pr === 'seyrek')) { if (S.sub === 's') { if (T[1] === 4) mtrHit(c, MTR.out, t + ud * 2 / 3, 0.5, S.snd); } else for (let k = 1; k < S.sub; k++) mtrHit(c, MTR.out, t + ud * k / S.sub, 0.5, S.snd); }
-    if (MTR.u === 0 && S.poly && !st.mute) for (let k = 0; k < S.poly; k++) mtrHit(c, MTR.out, t + ud * n * k / S.poly, -1, S.snd);
-    MTR.q.push({ t: t, u: MTR.u, bar: MTR.bar, bpm: st.bpm, info: st.info, mute: !play, lv: lv });
+    if (play) hit(t, lv);
+    if (!st.mute && S.sub !== 1 && !(S.pr === 'seyrek')) { if (S.sub === 's') { if (T[1] === 4) hit(t + ud * 2 / 3, 0.5); } else for (let k = 1; k < S.sub; k++) hit(t + ud * k / S.sub, 0.5); }
+    if (MTR.u === 0 && S.poly && !st.mute) for (let k = 0; k < S.poly; k++) hit(t + ud * n * k / S.poly, -1);
+    MTR.q.push({ t: t, u: MTR.u, bar: MTR.bar, bpm: st.bpm, info: st.info, mute: !play, lv: lv, st: st, t1: MTR.t1, ud: ud });
     MTR.u++; MTR.nt += ud;
   }
-  if (S.dk && c.currentTime - MTR.t0 > S.dk * 60) { mtrStop(); toast(J('Metronomun süresi doldu.', 'The metronome’s time is up.')); try { mtrBell(); } catch (e) { /* yok */ } }
+  if (B.length) mtrMix(c, sm, B);
+  if (S.dk && now - MTR.t0 > S.dk * 60) { mtrStop(); toast(J('Metronomun süresi doldu.', 'The metronome’s time is up.')); try { mtrBell(); } catch (e) { /* yok */ } }
+}
+// öne dönünce: ileriye planlanmış vuruşları geri al, motoru o vuruştan sürdür (ayar değişikliği hemen duyulsun)
+function mtrFore() {
+  const c = MTR.ctx; if (!c || !MTR.on) return; if (c.state !== 'running') { const p = c.resume(); if (p && p.catch) p.catch(() => {}); }
+  const e = MTR.q.find(x => x.t > c.currentTime + 0.25); if (!e || MTR.q[MTR.q.length - 1].t < c.currentTime + 0.5) { mtrPump(); return; }
+  const S = mtrStore().S, n = S.cl.length, z = e.t - 0.002;
+  MTR.nd = (MTR.nd || []).filter(q => { if (q[1] >= z) { try { q[0].stop(0); q[0].disconnect(); } catch (er) { /* bitti */ } return false; } if (q[2] && q[2] > z) try { q[0].stop(z); q[2] = z; } catch (er) { /* bitti */ } return true; });
+  MTR.q = MTR.q.filter(x => x.t < z); MTR.u = e.u; MTR.bar = e.bar; MTR.nt = e.t; MTR.st = e.st; MTR.t1 = e.t1;
+  if (S.poly && e.u > 0 && e.st && !e.st.mute) for (let k = 0; k < S.poly; k++) { const t = e.t1 + e.ud * n * k / S.poly; if (t >= z) mtrHit(c, MTR.out, t, -1, S.snd); }
+  mtrPump();
+}
+/* Tarayıcıda ve Play sürümünde arka plan: sessiz bir ses döngüsü sayfayı canlı tutar; bildirimde, kilit ekranında ve
+   bilgisayarın ortam denetimlerinde duraklatma düğmesi çıkar. (Android uygulamasında bu işi Bg servisi yapar.) */
+function mtrSes(on) {
+  if (NATIVE) return; const ms = navigator.mediaSession, A = ['pause', 'stop'];
+  if (!on) { if (MTR.au) { MTR.au.pause(); if (ms) try { ms.playbackState = 'none'; ms.metadata = null; A.forEach(a => ms.setActionHandler(a, null)); } catch (e) { /* yok */ } } return; }
+  try {
+    if (!MTR.au) {   // 10 sn sessizlik: 8 kHz, 8 bit WAV
+      const n = 80000, u = new Uint8Array(44 + n).fill(128), d = new DataView(u.buffer), w = (i, s) => { for (let k = 0; k < 4; k++) u[i + k] = s.charCodeAt(k); };
+      w(0, 'RIFF'); d.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, 8000, true); d.setUint32(28, 8000, true); d.setUint16(32, 1, true); d.setUint16(34, 8, true); w(36, 'data'); d.setUint32(40, n, true);
+      MTR.au = new Audio(URL.createObjectURL(new Blob([u], { type: 'audio/wav' }))); MTR.au.loop = true;
+    }
+    const p = MTR.au.play(); if (p && p.catch) p.catch(() => {});
+    if (ms && window.MediaMetadata) { ms.metadata = new MediaMetadata({ title: J('Metronom', 'Metronome'), artist: 'ProjectX' }); A.forEach(a => ms.setActionHandler(a, () => mtrStop())); ms.playbackState = 'playing'; }
+  } catch (e) { /* ses ögesi yok: metronom yine ileriye planlanır */ }
+}
+function mtrTick() { clearInterval(MTR.iv); MTR.iv = setInterval(mtrPump, mtrHid() ? 1000 : 30); }
+function mtrSeen() {   // görünürlük değişti (visibilitychange ya da Android kabuğu: pxBg)
+  if (!MTR.on) return; if (mtrHid()) { if (mtrStore().S.arka === false) mtrStop(); else { mtrTick(); mtrPump(); mtrSes(true); } return; }
+  mtrSes(false); mtrTick(); mtrFore(); mtrLock(); cancelAnimationFrame(MTR.raf); mtrRaf();
+}
+if (typeof document !== 'undefined') { document.addEventListener('visibilitychange', mtrSeen); window.pxBg = on => { MTR.bg = !!on; mtrSeen(); }; window.pxBgStop = () => { MTR.sv = false; mtrStop(); }; }
+function mtrLock() { try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { if (MTR.on) { if (MTR.wl) try { MTR.wl.release(); } catch (e) { /* yok */ } MTR.wl = w; } else w.release(); }).catch(() => {}); } catch (e) { /* yok */ } }
+/* Android: arka planda çalmak için ön plan servisi (bildirimde Durdur düğmesi). Bildirim izni bir kez istenir. */
+function mtrServ(on) {
+  if (!NATIVE2) return; const M = mtrStore(), bas = () => { if (MTR.on && MTR.sv) pxCmd('bgon', J('Metronom çalıyor', 'The metronome is playing') + '|' + J('Durdur', 'Stop')); };
+  if (!on) { if (MTR.sv) { MTR.sv = false; pxCmd('bgoff'); } return; }
+  if (M.S.arka === false) return; MTR.sv = true; bas();
+  if (!M.iz) { M.iz = 1; save(); setTimeout(() => { if (!MTR.on) return; window.addEventListener('focus', () => setTimeout(bas, 300), { once: true }); pxCmd('notif'); }, 700); }
 }
 function mtrBell() { const c = MTR.ctx; if (!c) return; [880, 1320].forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + 0.02 + i * 0.16; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9); o.connect(g); g.connect(MTR.out || c.destination); o.start(t); o.stop(t + 1); }); }
 function mtrCtx() {
@@ -75338,18 +75478,18 @@ function mtrStart() {
   const c = mtrCtx(); if (!c) { toast(J('Bu tarayıcı ses çalmayı desteklemiyor.', 'This browser cannot play sound.')); return; }
   if (MTR.on) return; stopAudio();
   MTR.on = true; MTR.u = 0; MTR.bar = 0; MTR.q = []; MTR.nt = c.currentTime + 0.12; MTR.t0 = MTR.nt; MTR.cur = null; MTR.st = null;
-  MTR.iv = setInterval(mtrPump, 30); mtrPump(); mtrRaf(); mtrPill();
-  try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { if (MTR.on) MTR.wl = w; else w.release(); }).catch(() => {}); } catch (e) { /* yok */ }
+  mtrTick(); mtrPump(); mtrRaf(); mtrPill(); mtrSmp(c, mtrStore().S.snd);
+  mtrLock(); mtrServ(true);
   if (MTR.ui) MTR.ui.state();
 }
 // planlanmış vuruşları hemen sustur: çıkış kapanır, yenisi açılır
 function mtrCut() {
   const c = MTR.ctx; if (!c) return;
-  (MTR.nd || []).forEach(n => { try { n.stop(c.currentTime + 0.04); } catch (e) { /* bitti */ } }); MTR.nd = [];
+  (MTR.nd || []).forEach(n => { try { n[0].stop(c.currentTime + 0.04); } catch (e) { /* bitti */ } }); MTR.nd = [];
   try { MTR.out.gain.cancelScheduledValues(0); MTR.out.gain.setTargetAtTime(0, c.currentTime, 0.008); const old = MTR.out; MTR.out = c.createGain(); const k = c.createDynamicsCompressor(); MTR.out.connect(k); k.connect(c.destination); setTimeout(() => { try { old.disconnect(); } catch (e) { /* yok */ } }, 400); } catch (e) { /* yok */ }
 }
 function mtrStop() {
-  if (!MTR.on) return; MTR.on = false; clearInterval(MTR.iv); cancelAnimationFrame(MTR.raf); MTR.q = []; MTR.cur = null;
+  if (!MTR.on) return; MTR.on = false; mtrServ(false); mtrSes(false); clearInterval(MTR.iv); cancelAnimationFrame(MTR.raf); MTR.q = []; MTR.cur = null;
   const c = MTR.ctx, sec = Math.max(0, c.currentTime - MTR.t0), M = mtrStore(), d = PX_DAY(); if (sec > 20) { M.d[d] = Math.round((M.d[d] || 0) + sec); const ks = Object.keys(M.d).sort(); while (ks.length > 60) delete M.d[ks.shift()]; save(); }
   // planlanmış son vuruşlar duyulmasın
   mtrCut();
@@ -75478,7 +75618,7 @@ function viewMetro() {
     if (S.pr === 'sus') { const l = el('label', { class: 'kl-chk' }, `<input type="checkbox"${S.grow ? ' checked' : ''}> ${J('Her turda sessizlik bir ölçü uzasın', 'Lengthen the silence by one bar each round')}`); l.querySelector('input').addEventListener('change', e => { S.grow = e.target.checked; save(); }); b2.appendChild(l); }
     if (S.pr === 'seyrek') seg(b2, '', [['24', J('2 ve 4', '2 and 4')], ['ilk', J('Ölçü başı', 'Downbeat')], ['iki', J('İki ölçüde bir', 'Every 2 bars')], ['son', J('Son vuruş', 'Last beat')]], S.sey, v => { S.sey = v; });
     seg(b2, J('Kendiliğinden dur', 'Stop by itself'), [[0, J('hayır', 'no')], [2, '2 ' + J('dk', 'min')], [5, '5 ' + J('dk', 'min')], [10, '10 ' + J('dk', 'min')], [20, '20 ' + J('dk', 'min')]], S.dk, v => { S.dk = v; if (MTR.on) MTR.t0 = MTR.ctx.currentTime; });
-    const fx = el('div', { class: 'mtr-chk' }); [['fl', J('Kuvvetli vuruşta ekran parlasın', 'Flash the screen on strong beats')], ['vib', J('Kuvvetli vuruşta titreşim (Android)', 'Vibrate on strong beats (Android)')]].forEach(([k, t]) => { const l = el('label', { class: 'kl-chk' }, `<input type="checkbox"${S[k] ? ' checked' : ''}> ${t}`); l.querySelector('input').addEventListener('change', e => { S[k] = e.target.checked; save(); }); fx.appendChild(l); }); b2.appendChild(fx);
+    const fx = el('div', { class: 'mtr-chk' }); [['fl', J('Kuvvetli vuruşta ekran parlasın', 'Flash the screen on strong beats')], ['vib', J('Kuvvetli vuruşta titreşim (Android)', 'Vibrate on strong beats (Android)')], ['arka', J('Uygulama küçültülünce ve ekran kapanınca da çalsın', 'Keep playing when the app is minimised or the screen is off')]].forEach(([k, t]) => { const l = el('label', { class: 'kl-chk' }, `<input type="checkbox"${S[k] ? ' checked' : ''}> ${t}`); l.querySelector('input').addEventListener('change', e => { S[k] = e.target.checked; save(); if (k === 'arka' && MTR.on) mtrServ(S.arka); }); fx.appendChild(l); }); if (NATIVE2) fx.appendChild(el('button', { type: 'button', class: 'btn mtr-min', onclick: pxMin }, `${ic('down')} ${J('Uygulamayı küçült', 'Minimise the app')}`)); b2.appendChild(fx);
     /* kayıtlılar */
     const b3 = secT(J('Kayıtlı ayarlar', 'Saved settings'));
     if (!M.F.length) b3.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13px*var(--fs,1))' }, J('Bir etüdün ya da eserin temposunu, ölçüsünü ve programını adıyla saklayın.', 'Save the tempo, metre and program of a study or piece under its name.')));
@@ -82708,7 +82848,7 @@ function viewJtDicA() {
   // tek tek: kök ve dizilim, sabit aralıkla
   function block(L, id) { if (st.on === id) { stopAudio(); return; } stopAudio(); const c = audioCtx(); if (!c) return; let t = c.currentTime + 0.08, pv = null, last = 40; const T0 = t, dt = st.slow ? 1.9 : 1.35, W = []; L.forEach((z, i) => { if (z.c) { const v = jzVoice(z.c, 'auto', pv).v; pv = v; const b = jtDeg(z.c, 'R', last); last = b; jzBassTone(b, t, dt * 0.95, 0.42); v.forEach(p => tone(jzMidi(p), t + 0.02, dt * 0.95, 0.19)); } W.push([t, z.b]); t += dt; }); st.on = id; btns(); const iv = setInterval(() => { const n = c.currentTime; let k = -1; W.forEach(([a, b]) => { if (a <= n) k = b; }); hi(k); if (n > t + 0.1) stopAudio(); }, 60); AU.timer = iv; AU.onStop = () => { clearInterval(iv); st.on = null; hi(-1); btns(); }; }
   const btns = () => area.querySelectorAll('[data-pl]').forEach(b => { const on = st.on === b.dataset.pl; b.classList.toggle('on', on); b.innerHTML = (on ? ic('stop') : ic('play')) + ' ' + esc(b.dataset.t); });
-  function next() { stopAudio(); st.q = jdkMake(S.lv, S.ton != null ? S.ton : null); st.a = st.q.S.map((s, i) => i === 0 ? { r: s.r, f: s.f } : null); st.k = 1; st.pd = null; st.done = false; st.hint = {}; draw(); band(st.q.U, null, 'all'); }
+  function next() { stopAudio(); st.q = jdkMake(S.lv, S.ton != null ? S.ton : null); st.a = st.q.S.map((s, i) => i === 0 ? { r: s.r, f: s.f } : null); st.k = 1; st.pd = null; st.done = false; st.hint = {}; draw(); otoCal(() => band(st.q.U, null, 'all')); }
   function draw() {
     const q = st.q; area.innerHTML = ''; area.appendChild(el('p', { class: 'muted', style: 'font-size:calc(13px*var(--fs,1));margin:0 0 8px' }, `${esc(H.keyName(q.key))} · ${esc(JL(JT_ST[q.st].t))} · ♩ = ${Math.round(q.bpm * (st.slow ? 0.7 : 1))} · ${J(`${q.S.length} akor`, `${q.S.length} chords`)}`));
     const r = el('div', { class: 'row2 km-act' }), pb = (id, t, f, cls) => { const b = el('button', { class: 'btn ' + (cls || ''), type: 'button', 'data-pl': id, 'data-t': t, onclick: f }); r.appendChild(b); }; pb('all', J('Dinle', 'Listen'), () => band(q.U, null, 'all'), 'gold'); pb('bar', J('Bu ölçü', 'This bar'), () => { const i = q.S[Math.min(st.k, q.S.length - 1)].b; band([Object.assign({}, q.U[i], { f: true })], { loops: 2, end: 0, at: i }, 'bar'); }); pb('bas', J('Yalnız bas', 'Bass only'), () => band(q.U, { mute: { p: 1, d: 1 } }, 'bas')); pb('blk', J('Tek tek', 'One by one'), () => block(q.S, 'blk')); area.appendChild(r); const sl = el('button', { class: 'chip' + (st.slow ? ' on' : ''), type: 'button', 'aria-pressed': st.slow ? 'true' : 'false' }, J('yavaş', 'slow')); sl.onclick = () => { st.slow = !st.slow; stopAudio(); draw(); }; r.appendChild(sl);
@@ -82757,7 +82897,7 @@ function viewJtDicB() {
   const sg = el('div', { class: 'seg', style: 'margin:0 0 8px' }); [1, 2, 3].forEach(l => sg.appendChild(el('button', { class: S.lv === l ? 'on' : '', type: 'button', onclick: () => { S.lv = l; save(); route(); } }, J('Seviye ' + l, 'Level ' + l)))); pg.appendChild(sg);
   pg.appendChild(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:calc(13px*var(--fs,1))' }, esc(JL([['2 ölçü; akor sesleri, akorlar yazılı', '2 bars; chord tones, chords shown'], ['4 ölçü; kromatik yaklaşmalar, akorlar yazılı', '4 bars; chromatic approaches, chords shown'], ['4 ölçü; ölçüde iki akora kadar, akorlar gizli', '4 bars; up to two chords per bar, chords hidden']][S.lv - 1])))); const ct = el('div', { class: 'jz-ctrl' }); pg.appendChild(ct); ct.appendChild(jzSel(S, () => next(), J('Ton (tonik)', 'Key (tonic)'))); const sc = el('div', { class: 'ear-score' }), area = el('div'); pg.appendChild(sc); pg.appendChild(area); const st = { q: null, a: [], sel: 1, done: false, sess: 0, ok: 0 };
   const drSc = () => { sc.innerHTML = `<span>${J('Bu oturum', 'This session')}: <b>${st.ok} / ${st.sess}</b></span><span>${J('Toplam', 'Total')}: <b>${yuz(S.n ? Math.round(100 * S.ok / S.n) : 0)}</b> (${S.n})</span>`; };
-  function next() { stopAudio(); st.q = jdbMake(S.lv, S.ton != null ? S.ton : null); if (!st.q) { area.innerHTML = `<p>${J('Çizgi üretilemedi; tekrar deneyin.', 'Could not make a line; try again.')}</p>`; return; } st.a = st.q.ev.map((e, i) => i ? null : e.p); st.sel = 1; st.done = false; draw(); jdbPlay(st.q); }
+  function next() { stopAudio(); st.q = jdbMake(S.lv, S.ton != null ? S.ton : null); if (!st.q) { area.innerHTML = `<p>${J('Çizgi üretilemedi; tekrar deneyin.', 'Could not make a line; try again.')}</p>`; return; } st.a = st.q.ev.map((e, i) => i ? null : e.p); st.sel = 1; st.done = false; draw(); otoCal(() => jdbPlay(st.q)); }
   // seçenekler: çizginin alanı; 1. seviyede dizinin sesleri
   function pal() { const q = st.q, ms = q.ev.map(e => e.w), lo = Math.max(40, Math.min(...ms) - 2), hi = Math.min(67, Math.max(...ms) + 2), c = q.ev[st.sel].ch, out = []; for (let m = hi; m >= lo; m--) { if (q.lv === 1 && !jzdScale(c).includes(ar12(m)) && !q.ev.some(e => e.w === m)) continue; out.push(q.lv < 3 ? jzdSp(c, m) : kwSpell2(m, q.key.id)); } return out; }
   function draw() {
@@ -83809,6 +83949,7 @@ if (typeof window !== 'undefined') window.PXT = Object.assign(window.PXT || {}, 
 
 /* başlat */
 route();
+(window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 1500 }) : f => setTimeout(f, 400))(() => { try { pianoLoad(); } catch (e) { /* ilk dinlemede yüklenir */ } });   // 12.6: piyano örnekleri önceden çözülür
 })();
 
 </script>

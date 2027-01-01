@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 12.5).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 12.6).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Yunus Gökbayrak (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 12.6’da yeni: Android uygulamasında telefonun geri tuşu uygulamayı küçültmez ve kapatmaz; ana sayfanın üst köşelerinde ve Ayarlar’da **Küçült** ve sorarak kapatan **Çıkış** düğmeleri var. **Metronom arka planda da çalar** (küçültünce, başka uygulamadayken, ekran kapalıyken; bildirimden durdurulur). **Dinle** ilk basışta gerçek çalgı sesiyle çalar. Sayfalar **sessiz açılır**: hiçbir eğitim kendiliğinden çalmaya başlamaz.
 
 Sürüm 12.5’te yeni: **Form Atölyesi**. Kendi notanızı (MusicXML, MIDI) ya da ses kaydınızı açıp dinlerken bölme sınırlarını koyarsınız; benzerlik haritası neyin nerede döndüğünü gösterir, uygulama sınır ve harf önerir, çizelge resim, metin, Audacity etiketi ya da harfleri yazılmış MusicXML olarak kaydedilir. Form Bilgisi’ne **Yöntem ve atölye** ünitesi (on ders: yedi adım, form kuramları, Schenker, topikler, anlatı, beklenti, öbek ritmi, icra, çözümleme yazmak, benzerlik haritası), **Formu kulakla tanı** (beş eğitim) ve **Form Bilgisi: altı yarıyıl** çalışma yolu eklendi; Form sekmesi 76 derse ulaştı.
 
