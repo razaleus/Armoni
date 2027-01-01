@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 12.1).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 12.4).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Yunus Gökbayrak (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 12.4’te yeni: Form Bilgisi üç yeni üniteyle büyüdü (12.2, 12.3 ve 12.4 bu sürümde bir arada). **Ortaçağdan Baroka** on iki ders, **Romantik dönem** on ders, **20. ve 21. yüzyıl** on ders: kilise ezgisinden izoritmik motete, karakter parçasından opera sahnesine, blok formdan pop, caz ve Türk müziğine. Machaut’tan Berg’e gerçek notalar, yer bulma soruları, derste karıştırılan açık form parçaları, yirmi beş bölümlük Dinleme Rehberi, üç ileri eğitim ve dört haftalık hazır planlar.
 
 Sürüm 12.1’de yeni: Form Bilgisi’nde **Klasik dönem: sonatın içi** ünitesi. On iki ders (genişleyen tema, köprü ve orta sezura, üç tonlu ve minör sergi, gelişmenin içi, yeniden serginin sapmaları, kural dışı sonatlar, sonat-rondo, yavaş bölümler, giriş ve koda, uvertür, konçerto), eski derslere eklenen gerçek notalar, dokununca açıklayan form çizelgeleri, notada bulma soruları, on üç bölümlük Dinleme Rehberi, “Klasik sonat: ileri” eğitimi ve altı haftalık hazır plan.
 
