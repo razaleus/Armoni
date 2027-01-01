@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 12.4).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 12.5).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Yunus Gökbayrak (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 12.5’te yeni: **Form Atölyesi**. Kendi notanızı (MusicXML, MIDI) ya da ses kaydınızı açıp dinlerken bölme sınırlarını koyarsınız; benzerlik haritası neyin nerede döndüğünü gösterir, uygulama sınır ve harf önerir, çizelge resim, metin, Audacity etiketi ya da harfleri yazılmış MusicXML olarak kaydedilir. Form Bilgisi’ne **Yöntem ve atölye** ünitesi (on ders: yedi adım, form kuramları, Schenker, topikler, anlatı, beklenti, öbek ritmi, icra, çözümleme yazmak, benzerlik haritası), **Formu kulakla tanı** (beş eğitim) ve **Form Bilgisi: altı yarıyıl** çalışma yolu eklendi; Form sekmesi 76 derse ulaştı.
 
 Sürüm 12.4’te yeni: Form Bilgisi üç yeni üniteyle büyüdü (12.2, 12.3 ve 12.4 bu sürümde bir arada). **Ortaçağdan Baroka** on iki ders, **Romantik dönem** on ders, **20. ve 21. yüzyıl** on ders: kilise ezgisinden izoritmik motete, karakter parçasından opera sahnesine, blok formdan pop, caz ve Türk müziğine. Machaut’tan Berg’e gerçek notalar, yer bulma soruları, derste karıştırılan açık form parçaları, yirmi beş bölümlük Dinleme Rehberi, üç ileri eğitim ve dört haftalık hazır planlar.
 
