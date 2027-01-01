@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 12.6).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 12.7).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Yunus Gökbayrak (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 12.7’de yeni: Teknoloji sekmesine altı ünite, 45 ders: **müzikal akustik ve ses matematiği**, **psikoakustik**, **analitik dinleme**, **canlı kodlama ve etkileşimli müzik**, **ses sanatı ve ses peyzajı**, **arşiv ve yayın**. Dokuz laboratuvar: **Odanı Ölç** (bir çırpmayla çınlama süresi), **İşitsel Yanılsamalar** ve Kulağını Ölç, **Eşitle**, Titreşim Laboratuvarı, **Kayıt Çözümleme Masası**, **Canlı Kodlama**, Eşleme, Sonifikasyon, Aktarım Masası. Stüdyo ve kayıt, elektronik müzik tarihi ve yapay zekâ derslerine ses örnekleri ve çizimler.
 
 Sürüm 12.6’da yeni: Android uygulamasında telefonun geri tuşu uygulamayı küçültmez ve kapatmaz; ana sayfanın üst köşelerinde ve Ayarlar’da **Küçült** ve sorarak kapatan **Çıkış** düğmeleri var. **Metronom arka planda da çalar** (küçültünce, başka uygulamadayken, ekran kapalıyken; bildirimden durdurulur). **Dinle** ilk basışta gerçek çalgı sesiyle çalar. Sayfalar **sessiz açılır**: hiçbir eğitim kendiliğinden çalmaya başlamaz.
 
