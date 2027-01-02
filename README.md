@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 12.7.1).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 12.8).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Yunus Gökbayrak (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 12.8’de yeni: üç çalışma aracı. **Ya Şöyle Olsaydı?** on yedi ünlü eserde bestecinin tek bir kararını değiştirip iki hâli notasıyla art arda çalar; Bach korallerinde seçtiğiniz akoru değiştirir ve gerisini dört seste kurallara uygun yeniden yazar. **Yanlış Nota Yoktur** yanlış çalınan sesi silmez, onu doğru yapan armonileri bulur. **Günde Tek Nota** her gün ruh hâline göre tek bir nota ister; yıl sonunda bütün yılın armonilenmiş ezgisini çalar. Ayrıca üç yeni ders.
 
 Sürüm 12.7.1’de yeni: **Canlı Kodlama Laboratuvarı** düzeldi; “Çalıştır” artık telefonlarda da ses veriyor (oda yankısı ses kartının hızına göre hesaplanıyor). Ana sayfada **Rehber** ve **Araçlar** iki büyük levha oldu. Yeni ana sekme **Oyunlar**: on iki müzik oyunu tek yerde, her gün başka bir “bugünün oyunu”.
 
