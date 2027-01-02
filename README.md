@@ -1,8 +1,10 @@
 # ProjectX Müzik Topluluğu Müzik Çalışma Rehberi
 
-Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 12.9).
+Temel müzik teorisi, orkestrasyon, müzik tarihi, armoni, kontrpuan, form bilgisi, bestecilik ve kompozisyon, müzik teknolojileri, kulak eğitimi, caz armonisi ve Türk müziği için alıştırma uygulaması (sürüm 12.9.1).
 
 ProjectX Müzik Topluluğu, çeşitli müzik okullarındaki öğrencilerin ve müzisyenlerin bir araya gelerek kolektif bir yapı oluşturduğu, çeşitli müzik projelerini hayata geçirdiği, beraber öğrenmeyi, gelişmeyi, müzik yapmayı hedefleyen ve bu amaçlarını idealist değerlerle sağlamlaştıran bağımsız bir müzik topluluğudur. Uygulamayı yapan: Yunus Gökbayrak (ProjectX kurucusu ve yöneticisi).
+
+Sürüm 12.9.1’de yeni: Müzik Simyası’nda her keşfin artık bir sesi var (sözden orkestra şefine yedi keşif sessizdi).
 
 Sürüm 12.9’da yeni: dört oyun. **Bul Toniği**: müzik ton değiştirdikçe top bardaktan bardağa geçer, ev hangi ses? **Şifreli Bas Kasası**: üç kadranı akorun seslerine getirin, doğru akor sürgüyü açar, kural hatası alarmı çaldırır; on dört hazine kasasında tarihin ünlü basları. **Kanon Yılanı**: yılanın kuyruğu sizin ezginizi geriden söyler, ortaya gerçek bir kanon çıkar. **Müzik Simyası**: iki öğeyi birleştirip 154 müzik kavramını keşfedin.
 
